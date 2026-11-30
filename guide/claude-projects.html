@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — Claude projects：一句需求拆成多條平行 thread · AI 每日動態檔案</title>
+<meta name="description" content="Claude projects 在 Team 與 Enterprise 進入 beta：每個專案有一個 coordinator 主對話，把一則需求拆成多條平行 thread，並繼承專案指示與記憶。Team 組織 12 月 9 日起預設開啟。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>Claude projects：一句需求，拆成多條平行 thread</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Claude 官方資源頁——把專案從「資料夾」改成有協調者的工作空間</p>
+    <p class="g-meta">
+      <span>Claude（Anthropic）</span>·<span>2026-11-30 發布</span>·<span>2026-12-01 收錄</span>·
+      <a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>12 月 9 日</b><span>符合資格的 Team 組織預設開啟；Owner 可選 Keep disabled，Enterprise 需手動開</span></div>
+    <div class="g-stat"><b>3 個入口</b><span>網頁、桌面與手機 App 都能接手、指揮任何一條 thread</span></div>
+    <div class="g-stat"><b>至少 5 類組織用不到</b><span>原文用 including，非窮盡：HIPAA-ready、零資料保留（含 Claude Code）、自管金鑰、部分自訂保留、經 Bedrock 存取</span></div>
+    <div class="g-stat"><b>不與其他成員共享</b><span>新專案從 Chat 與 Code 分頁都能開，但不會共享給其他成員</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">專案的單位從「裝著聊天與檔案的資料夾」，換成一位會拆解工作、會盯進度的協調者。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>球怎麼傳</b> — 你講一次，coordinator 拆成 thread，再彙整回你面前</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">你 → coordinator</span><span class="tr"><i>在專案主對話描述要做的事</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">coordinator → 多條 thread</span><span class="tr"><i>自行判斷要開幾條、各自跑哪一段，平行執行</i></span></span></li>
+        <li class="side"><span class="st">02b</span><span class="body"><span class="hop">分支：你進某一條 thread</span><span class="tr"><i>原文：可打開任一 thread 直接指揮細節</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">thread → coordinator</span><span class="tr"><i>完成品回主對話，標出哪些已完成、哪些待你決定</i></span></span></li>
+        <li class="side"><span class="st">03b</span><span class="body"><span class="hop">分支：關掉筆電</span><span class="tr"><i>雲端 thread 續跑，之後從手機接手</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重排自原文敘述與官方截圖；原文未給 thread 數量上限或執行順序。</p>
+    </figure>
+
+    <p class="g-p">過去每個專案只是一疊資料夾：檔案、指示，加上一段段你自己開的對話。</p>
+    <p class="g-p">新版每個專案有一個 coordinator 主對話。你只講要做什麼，Claude 負責開 thread、盯到完成。</p>
+    <p class="g-p">新 thread 先吃專案指示；雲端 thread 還會讀專案記憶。因此先前談定的決策會沿用，不必重講一次。</p>
+    <p class="g-p">關掉筆電後雲端 thread 仍會繼續跑：重點不只是平行，而是平行的那幾條共用同一份前提。</p>
+    <p class="g-p">原文的截圖就是一個例子：一句「準備上線」的提問，直接開出三條 thread。</p>
+    <p class="g-p">對使用者的差別在於視角：以前要記得「這件事上次講到哪」，現在主對話本身就是進度表。</p>
+    <p class="g-p">（編輯觀點：這其實是把「專案管理」的一小塊搬進模型。誰負責彙整，通常也決定了誰能定義完成。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">官方給的四種用法</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>四種拆法</b> — 共通點是「一件事可切成互不相依的幾份產出」</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>準備發布</b><small>一條寫發布頁、一條寫客服 FAQ、一條寫公告信</small></div>
+        <div class="c"><b><i>②</i>讀客服工單</b><small>丟工單匯出，要它列出最常見的十個整合錯誤，結論寫回專案供後續 thread 沿用</small></div>
+        <div class="c"><b><i>③</i>多 repo 同步改</b><small>把每個服務升到新的 lint 設定，一個 repo 一條 thread、各自開 PR</small></div>
+        <div class="c"><b><i>④</i>遷移</b><small>把應用搬離棄用函式庫，按專案指示拆 thread，新 bug 回到同一個對話</small></div>
+      </div>
+      <p class="x-src">本站整理自原文四個例子，原文未給前後順序或成效數字。</p>
+    </figure>
+    <p class="g-p">四例的共同結構是「同一目標、可切開的產出」。若工作本身是一條必須逐步確認的鏈，拆 thread 只是把等待藏起來。</p>
+    <p class="g-p">②的例子還多一層用法：結論寫回專案後，後續 thread 站在上面繼續做，不必重讀一次工單。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">跟 classic 專案差在哪</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>同一個名字，兩種工作單位</b>（本站整理）</figcaption>
+      <div class="x-cmp">
+        <div><b>classic project</b>
+          <p>一個資料夾：檔案、指示，加上你自己開的一段段對話。</p>
+          <p>原文只說它照舊運作；對話之間會不會互相參照，原文沒談。</p>
+        </div>
+        <div><b>新版 project</b>
+          <p>一個主對話加多條 thread，起點是「你描述工作」而不是「你開對話」。</p>
+          <p>thread 繼承指示；雲端 thread 還繼承記憶，所以結論留在系統裡。</p>
+        </div>
+      </div>
+      <p class="x-src">本站整理自原文對兩者的描述；原文未比較兩者的實際產出品質。</p>
+    </figure>
+    <p class="g-p">升級是選用的，且只有建立者能決定。原專案會被封存、可還原，這是保守但可預期的設計。</p>
+    <p class="g-p">代價是資料不回頭：新專案的工作不會流回舊專案，兩邊會同時存在一段時間。</p>
+    <p class="g-p">原文沒有交代 thread 併發上限，也沒說兩條 thread 改到同一份檔案時怎麼解衝突。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">誰拿得到、怎麼計費</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>對象</th><th>原文說法</th></tr></thead>
+        <tbody>
+          <tr><td data-l="對象"><b>Team</b></td><td data-l="原文">12 月 9 日起預設開啟；不想開的 Owner 要在設定裡選 Keep disabled</td></tr>
+          <tr><td data-l="對象"><b>Enterprise</b></td><td data-l="原文">預設關閉，Owner 在 Organization settings &gt; Projects 打開才生效</td></tr>
+          <tr><td data-l="對象"><b>舊專案</b></td><td data-l="原文">改稱 classic，照舊可用；升級選用、僅建立者可升。共享專案與「其他一些」專案不能升；採自訂資料保留的組織在上線時不能升</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">原文另補一句：成員仍可自行建立 classic 專案，升級前後兩者並列在同一份清單，選擇權在建立者手上。</p>
+    <p class="g-p">計費看「專案在哪裡建立」：Chat 分頁算 Cowork、Code 分頁算 Claude Code。價格不變，但專案會比單一對話更快吃掉方案額度。</p>
+    <p class="g-p">原文未說明專案在方案額度裡怎麼計算，只交代它會比單一對話更快觸頂。</p>
+    <p class="g-p">Enterprise 另有專案標籤（beta，例如成本代碼），由建立者加上；11 月 30 日之後升級的專案會保留標籤。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">誰的工作被改寫</h2>
+    <p class="g-p">發起者從「開很多對話」變成「把指示寫一次」；審核者會同時收到多份成品，而不是排隊等。</p>
+    <p class="g-p">管理員要決定的是組織層級的「開不開」，不是逐一審核每個專案怎麼用。</p>
+    <p class="g-p">若指示寫得模糊，平行只會放大分歧：幾條 thread 各自解讀，彙整時才發現互相矛盾。</p>
+    <p class="g-p">（編輯觀點：門檻不在工具，而在團隊有沒有把指示寫成可重用的規格。這件事原本也是人的瓶頸。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>瓶頸從「開對話」移到「寫指示」。</b>拆工交給 Claude，前提正確與否仍在你手上。</p>
+      <p><b>平行不等於加速。</b>共享指示與記憶是它的真正賣點，前提錯就四條 thread 一起歪。</p>
+      <p><b>先算額度再全組織開。</b>專案比單聊更快觸頂，適合先用小專案試邊界。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+  <p class="g-note" style="margin-top:8px">圖解為本站重繪，原文僅提供一張介面截圖（一次提問開出三條 thread）。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-01 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

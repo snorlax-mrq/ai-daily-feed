@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — Netomi：把整個網站當成一個會即時重排的代理 · AI 每日動態檔案</title>
+<meta name="description" content="OpenAI 客戶案例：Netomi 的 ADX Studio 用串流架構、圖結構世界模型與事前推理，讓企業網站隨每位訪客即時重排內容、優惠與版面，並在數十億次造訪的成本下運作。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>Netomi：把整個網站當成一個會即時重排的代理</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 客戶案例——企業數位體驗從「預先設計旅程」改成「邊逛邊成形」</p>
+    <p class="g-meta">
+      <span>OpenAI</span>·<span>2026-11-30 發布</span>·<span>2026-12-01 收錄</span>·
+      <a href="https://openai.com/business/customer-stories/netomi-2026" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>3 項技術突破</b><span>串流式代理架構、圖結構的數位世界模型、事前推理（primed reasoning）</span></div>
+    <div class="g-stat"><b>數百萬節點</b><span>世界模型要表達的規模：產品、內容、政策、動作各自成節點，連結達數千萬</span></div>
+    <div class="g-stat"><b>數十億次造訪</b><span>原文點名成本必須撐得住這個量級，這是設計約束不只是規模形容</span></div>
+    <div class="g-stat"><b>2 個團隊介面</b><span>Cortex 用自然語言查成效；Experience Simulator 上線前先拿合成客群試</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">它要自動化的不是客服回覆，而是「這家公司怎麼對待這位客人」這件跨部門的判斷。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一次造訪裡的四個動作</b> — 邊逛邊改，不是先設計好路線（本站重排）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">訪客 → runtime</span><span class="tr"><i>系統開始記錄：哪些元素可見、怎麼排、他怎麼互動</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">runtime → 推理層</span><span class="tr"><i>結合購買紀錄、停留時間、庫存變化等訊號，對照企業目標</i></span></span></li>
+        <li class="side"><span class="st">02b</span><span class="body"><span class="hop">分支：意圖不明</span><span class="tr"><i>用「micro-elicits」當場問一句，換取明確偏好</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">推理層 → 版面</span><span class="tr"><i>內容、優惠、排版一起調整，例如把反覆查看的規格並排比較</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重排自原文描述，原文未給單次造訪的延遲、改版頻率或成效數字。</p>
+    </figure>
+
+    <p class="g-p">起點是一個很企業的難題：行銷、商務、客服各管一段客戶關係，各自對自己的指標負責。而企業第一次用 AI，只是給它客服聊天機器人的位置。</p>
+    <p class="g-p">企業可以找專家開會，判斷「追這個部門的目標會不會傷到整體關係」，但這件事無法對數百萬客人各做一次。</p>
+    <p class="g-p">Netomi 想把這種集體判斷變成即時推理：用前沿模型權衡取捨，在客人探索的當下就做出來。</p>
+    <p class="g-p">原文把這種即時小提問叫 micro-elicits：意圖不明時在頁面上問一句，換取對方明示的回饋。</p>
+    <p class="g-p">它選網站與 App 當戰場，因為那是這類判斷後果最重的地方；而舊工具的前提是「先把旅程設計好」。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三項突破各自解一個問題</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>突破</th><th>解決什麼</th><th>原文說法</th></tr></thead>
+        <tbody>
+          <tr><td data-l="突破"><b>串流架構</b></td><td data-l="解決什麼">回合制的線性對話，撐不住多維的頁面狀態</td><td data-l="原文">追蹤可見元素、排列與互動，決定要不要一起改內容、優惠與版面</td></tr>
+          <tr><td data-l="突破"><b>世界模型</b></td><td data-l="解決什麼">模型得知道品牌有哪些資產與規範（本站推得）</td><td data-l="原文">產品、內容資產、政策、動作都是節點，可達數百萬節點、數千萬連結</td></tr>
+          <tr><td data-l="突破"><b>事前推理</b></td><td data-l="解決什麼">客人到了才從零想，太慢也太貴</td><td data-l="原文">在訪客抵達前先用 OpenAI 模型推演一遍</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">三者是疊起來的：世界模型給資料，事前推理先算好常態，串流 runtime 只負責當下要不要偏離。</p>
+    <p class="g-p">原文把成本攤在數十億次造訪上當成設計前提：昂貴的思考挪到訪客抵達前，線上做判斷，必要時才叫模型深入推理。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">跟回合制差在哪</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>兩種互動單位</b>（本站整理）</figcaption>
+      <div class="x-cmp">
+        <div><b>回合制（chatbot）</b>
+          <p>一問一答，線性推進；使用者訊息與系統回應輪流出現。</p>
+          <p>擅長任務：查訂單、退貨、回答 FAQ（本站舉例）。</p>
+        </div>
+        <div><b>串流（ADX Studio）</b>
+          <p>整個頁面是狀態；任一元素的顯眼度、位置、行為一改，整體感知就跟著變。</p>
+          <p>擅長情境：比較、猶豫、需要被引導看某個屬性（本站舉例）。</p>
+        </div>
+      </div>
+      <p class="x-src">本站整理自原文對兩種架構的對比；原文未給兩者的轉換率或成本比較。</p>
+    </figure>
+    <p class="g-p">原文舉的例子很具體：客人反覆看某幾項規格，就把它們並排；一再略過的資訊則降權。</p>
+    <p class="g-p">更難的是取捨。為了拉高終身價值，系統得權衡「這張促銷帶來的回購」與「可能增加的退貨」。</p>
+    <p class="g-p">訊號也不只行為：庫存變化這種現實條件同樣會被讀進來。</p>
+    <p class="g-p">多目標優化意味著它不是最大化單一指標，而是替每個決策估一個跨部門的期望影響。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">可查核，才敢上線</h2>
+    <p class="g-p">（編輯觀點：這類系統最大的企業阻力不是能力，是「為什麼給這位客人看這個」。）</p>
+    <p class="g-p">原文給出三個機制：Cortex、可觀測性與分析、Experience Simulator。</p>
+    <p class="g-p">原文引述 OpenAI API 產品主管的說法：智慧從「在孤立時刻回應」變成「持續形塑體驗」。</p>
+    <p class="g-p">Cortex 讓人用自然語言追問成效、提修改；可觀測性與分析則記錄體驗怎麼變、客人怎麼回應。</p>
+    <p class="g-p">Experience Simulator 用不同背景、目標與處境的合成客群先試，再決定要不要上線或做線上實驗。</p>
+    <p class="g-p">（編輯推論：對企業來說，這順手解了一個治理問題——改版從一次性專案變成一條可追溯的決策流。）</p>
+    <p class="g-p">（編輯觀點：模擬客群能驗證邏輯，卻驗證不了真實客人的反應；這是 A／B 測試仍不能省的原因。）</p>
+    <p class="g-p">原文亦明列限制：一切得在「網頁的技術限制內」完成，成本要能攤在數十億次造訪上。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>「代理式網站」的單位是頁面狀態，不是對話。</b>能被改的不只文字，還有版面與優先序。</p>
+      <p><b>即時性的解法是把思考往前搬。</b>事前推演 ＋ 線上微調，才撐得起量級。</p>
+      <p><b>先設計可解釋介面，再談個人化。</b>沒有查核路徑的即時改版，企業不敢開。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+  <p class="g-note" style="margin-top:8px">原文為 OpenAI 客戶案例，技術與成效敘述屬廠商與客戶自述，無第三方驗證；原文另附一張 build-time／run-time 示意圖，本文兩張圖為本站重繪。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-01 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

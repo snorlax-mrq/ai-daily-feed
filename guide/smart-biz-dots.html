@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — Smart Biz iT：讓 dot 當幕僚長，上線前先攔下付款斷點 · AI 每日動態檔案</title>
+<meta name="description" content="OpenAI 客戶案例：底特律 Smart Biz iT 用名為 Alfred 的 dot 統籌客戶工作與 SecuriNav 開發，上線前自己抓到付款流程的斷點，讓團隊在客戶遇到前有機會修好。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>Smart Biz iT：讓 dot 當幕僚長，上線前先攔下付款斷點</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 客戶案例——一家小團隊如何用一個 dot 同時跑服務案與自家產品</p>
+    <p class="g-meta">
+      <span>OpenAI</span>·<span>2026-11-30 發布</span>·<span>2026-12-01 收錄</span>·
+      <a href="https://openai.com/business/customer-stories/smart-biz-it-dots" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>1 個 dot</b><span>創辦人 Shawn Thornton 把名為 Alfred 的 dot 當幕僚長，管客戶案也管產品開發</span></div>
+    <div class="g-stat"><b>4 類日常</b><span>分類進來的需求、排行程、追後續、協調 SecuriNav 開發</span></div>
+    <div class="g-stat"><b>上線前攔下 1 個 bug</b><span>付款流程預設客戶已有帳號，首次購買者走不到付費</span></div>
+    <div class="g-stat"><b>3 個未來專職 dot</b><span>工程、行銷、資安架構各一個，由幕僚長 dot 統籌（原文為設想）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">這篇案例的重點不是「AI 寫了什麼」，而是「誰在什麼時候把球帶回給人」。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一顆球的日常</b> — 需求進來後，dot 接走搬運，判斷留在人手裡（本站重排）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">客戶／專案 → Alfred</span><span class="tr"><i>需求、訊息、待辦一起進來，由它分類、排進行程</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">Alfred → 另開任務</span><span class="tr"><i>例如替內部資安審查蒐證：自己開一個任務去跑</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">Alfred → Shawn</span><span class="tr"><i>帶回摘要：哪些已可驗證、哪些仍需人工確認</i></span></span></li>
+        <li class="side"><span class="st">03b</span><span class="body"><span class="hop">旁支：上線整備期間</span><span class="tr"><i>Alfred 發現付款流程假設客戶已有帳號，回報給 Shawn</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">Shawn → 決策</span><span class="tr"><i>優先順序與取捨仍由他定，dot 只把待決事項集中</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重排自原文敘述；原文未給任務的處理順序或耗時，案例成效為客戶自述、無第三方驗證。</p>
+    </figure>
+
+    <p class="g-p">Smart Biz iT 在底特律，幫新創與小企業保護資料、準備資安稽核，再把這套經驗做成產品。</p>
+    <p class="g-p">團隊問客戶的問題很直接：如果明天有人進了你的公司信箱，你知道第一步該做什麼嗎？</p>
+    <p class="g-p">產品叫 SecuriNav，定位是「資安教練」：給企業主一份排好優先順序的行動計畫，用白話一步步走。</p>
+    <p class="g-p">客戶案的工作也跑在 ChatGPT 上：安全架構、控制項與證據的覆核、排錯、規劃修補。</p>
+    <p class="g-p">但真正的瓶頸不是產出，是搬運——進度散在好幾個對話裡，得靠人不斷把它們接起來。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">before／after：從五個地方變成一個入口</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>同一個人的兩種工作日</b>（本站整理）</figcaption>
+      <div class="x-cmp">
+        <div><b>沒有 dot 之前</b>
+          <p>在多個 AI 對話之間跳，自己追進度，把資訊從一段對話搬到下一段。</p>
+          <p>代價是「要不斷確認哪裡需要決定」本身就吃掉時間。</p>
+        </div>
+        <div><b>現在</b>
+          <p>需求先被歸類、排進行程，後續追蹤有人盯，產品開發的協調也掛在同一處。</p>
+          <p>好處濃縮成一句引述：不必再查五個地方才知道哪裡要決定。</p>
+        </div>
+      </div>
+      <p class="x-src">本站整理自原文敘述；原文未給導入前後的工時或產能數字。</p>
+    </figure>
+    <p class="g-p">（編輯觀點：最有說服力的一段是資安審查蒐證。）Alfred 另開一個任務，回來時把「它能驗證的」與「要人看的」分開列。</p>
+    <p class="g-p">這其實是在練習一件難事——把不確定性標出來，而不是把半成品交上去假裝完成。</p>
+    <p class="g-p">（編輯觀點：小團隊沒有專職 QA，這類缺口通常要等客戶上線後才會被發現。）</p>
+    <p class="g-p">另一個例子更接近產品：Alfred 注意到付款流程假設客戶已經有帳號，導致首次購買者從註冊到付款走不完。</p>
+    <p class="g-p">這些都不是新工作，只是原本散在人的記憶與五個視窗之間；搬回來之後，同一件事只存在一份。</p>
+    <p class="g-p">原文的措辭很保守：這給了團隊「修好的機會」，沒有說已經修完。它描述的現象是：首次購買者從註冊到付款走不完。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">分工線畫在哪</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>工作</th><th>誰做</th><th>原文依據</th></tr></thead>
+        <tbody>
+          <tr><td data-l="工作"><b>分類與排序</b></td><td data-l="誰做">dot</td><td data-l="原文">整理進來的需求、安排行程、追後續</td></tr>
+          <tr><td data-l="工作"><b>蒐集與彙整</b></td><td data-l="誰做">dot</td><td data-l="原文">另開任務蒐證，帶回可驗證／待確認的摘要</td></tr>
+          <tr><td data-l="工作"><b>優先順序與取捨</b></td><td data-l="誰做">創辦人</td><td data-l="原文">原文敘述：Shawn 仍設定優先順序並做決定</td></tr>
+          <tr><td data-l="工作"><b>對客戶的建議</b></td><td data-l="誰做">Alfred＋團隊</td><td data-l="原文">Alfred 幫著把實務問題轉成一份短的檢查表與計畫</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">原文用「幕僚長」形容它，精確來說是參謀而非指揮官：整理情報、提出選項，蓋章仍是由人來蓋。</p>
+    <p class="g-p">這條線的價值在可審核：dot 交回的是「待你判斷」的清單，不是替你蓋章。</p>
+    <p class="g-p">下一階段他想擴編：工程、行銷、資安架構各一個專職 dot，再由幕僚長 dot 統籌。</p>
+    <p class="g-p">（編輯觀點：先分工再擴編，否則一個無所不包的助理只會變成更大的收件匣。）</p>
+    <p class="g-p">更遠的想像是一個客戶一個 dot，帶著那個帳戶的背景與準則；（編輯觀點：上下文管理會變成新難題。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">SecuriNav 賣的是「先做哪一件」</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>原文舉的三件事</b> — 加上一種使用方式：一次一步、可續做（本站整理）</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>鎖好信箱</b><small>把公司信箱的防護調好</small></div>
+        <div class="c"><b><i>②</i>離職即撤權</b><small>有人離開公司就撤掉他的存取權</small></div>
+        <div class="c"><b><i>③</i>確認備份可用</b><small>不是「有備份」，而是要真的還原得回來</small></div>
+        <div class="c"><b><i>用法</i>一次一步</b><small>老闆能從上次停下的地方接著走</small></div>
+      </div>
+      <p class="x-src">本站整理自原文對 SecuriNav 的描述；原文未給完成率、客戶數或成效數據。</p>
+    </figure>
+    <p class="g-p">原文沒有拿它跟其他資安產品比較，鋪陳的前提只有一個：小企業沒有資安團隊可以問。</p>
+    <p class="g-p">多數小企業沒有資安團隊可以打電話，於是問題往往不是「不知道要防什麼」，而是「不知道先防哪個」。</p>
+    <p class="g-p">原文把它寫成一條產品線：即時應變教學，加上降低出事機率的日常維護，兩者都拆成能一次做完的小步。</p>
+    <p class="g-p">原文引述創辦人：ChatGPT Business Premium 與 dot 讓小團隊「更容易」把 SecuriNav 推到 beta。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先自動化搬運，再談自動化判斷。</b>小團隊最貴的是「東西散在各處」。</p>
+      <p><b>要它回報「不確定」。</b>分開列出可驗證與待人工，才敢把工作交出去。</p>
+      <p><b>一個 dot 管多職能之前，先有一個能收斂的。</b>否則只是把混亂換個地方堆放。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+  <p class="g-note" style="margin-top:8px">原文為 OpenAI 客戶案例，屬廠商與客戶自述，無第三方驗證；原文附兩張 SecuriNav 介面截圖，本文圖解為本站重繪。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-01 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
