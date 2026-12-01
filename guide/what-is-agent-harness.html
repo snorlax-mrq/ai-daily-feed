@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — agent harness：換一層外殼，就換一種成本與能力 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 導讀：harness 是模型外的執行迴圈。Claude Haiku 5.5 多掛 40 個用不到的工具，單次 session 中位成本 $0.00082→$0.00277；開快取後 $0.00071。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>agent harness：換一層外殼，就換一種成本與能力</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter Blog〈What Is an Agent Harness? How It Works, Explained〉——概念解釋文，附一個自家小型成本測試（單一模型、單次 session、中位數）</p>
+    <p class="g-meta">
+      <span>OpenRouter Blog</span>·<span>2026-12-01 發布</span>·<span>2026-12-01 收錄</span>·
+      <a href="https://openrouter.ai/blog/insights/what-is-an-agent-harness/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>$0.00082 → $0.00277</b><span>同一模型、不開快取：多掛 40 個用不到的工具後，單次 session 中位成本</span></div>
+    <div class="g-stat"><b>$0.00071</b><span>開快取後，44 工具設定的中位成本；低於 4 工具不開快取</span></div>
+    <div class="g-stat"><b>5 步</b><span>一個 turn 的迴圈：建請求→呼叫模型→驗證授權→執行→查上限</span></div>
+    <div class="g-stat"><b>5 個控制點</b><span>工具表、脈絡、權限、停止條件、狀態；每個都有一條失效邊界（分類為編輯歸納）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">harness 是模型外面那層軟體：它決定模型看到什麼、能做什麼、何時被停下。選 harness，其實是在選架構。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/openrouter-ai-blog-insights-what-is-an-a/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/openrouter-ai-blog-insights-what-is-an-a/01.webp" alt="Agent loop: request construction, permission checks, tool execution, results, and stopping rules" width="602" height="321" loading="lazy" decoding="async"></a>
+      <figcaption>原文的 agent loop 示意：組請求 → 呼叫模型 → 權限檢查 → 執行工具 → 結果回填，停止條件決定是否再跑一輪。<span class="g-fig-src">圖／OpenRouter Blog，<a href="https://openrouter.ai/blog/insights/what-is-an-agent-harness" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">模型只佔一輪裡的一步</h2>
+    <p class="g-p">原文的定義很短：跑對話迴圈、執行工具、管理脈絡、施加權限與上限。它把模型 API 接到你的 repo、shell 與外部服務。</p>
+    <p class="g-p">Claude Code、Codex、Hermes Agent 都是 harness 的例子。要接既有 agent 可用 Ori Harness；要自己寫，則有 Agent SDK 與 cookbook。</p>
+    <p class="g-p">原文的實例很具體：Claude Haiku 5.5 在一輪裡同時要求 run_tests 與 list_files，prompt 636 token、completion 50 token。</p>
+    <p class="g-p">harness 先確認兩個呼叫都合法且被允許，才執行，再把結果送回對話；模型拿到結果，才決定下一步看哪個檔。</p>
+    <p class="g-p">Claude Code 把自己的迴圈描述成三件事：蒐集 context、採取動作、驗證結果。差別在出錯或只做一半時，誰決定要不要繼續。</p>
+    <p class="g-p">全文最該記住的一句：兩個 harness 用同一顆模型，可以給它不同的對話歷史，也可以在不同的時間點把它停下。</p>
+    <p class="g-p">所以「哪個模型比較強」之前，先問這層外殼給了它什麼、又從它手上拿走什麼。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">成本測試：多掛 40 個用不到的工具</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>工具表變大的代價</b> — 每次 session 的中位成本（OpenRouter 小型測試）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>4 工具 · 無快取</b><span class="t"><span style="--p:30"></span></span><i>$0.00082</i></div>
+        <div class="x-bar hot"><b>44 工具 · 無快取</b><span class="t"><span style="--p:100"></span></span><i>$0.00277</i></div>
+        <div class="x-bar"><b>44 工具 · 開快取</b><span class="t"><span style="--p:26"></span></span><i>$0.00071</i></div>
+      </div>
+      <p class="x-src">本站重繪，數字照 2026-12-01 原文；三條皆為跨多次 session 取中位數、單一模型（原文只寫 Haiku）、OpenRouter 自家小型測試（自報，無第三方驗證）。條愈短＝中位成本愈低。</p>
+    </figure>
+    <p class="g-p">測試只動一個變數：在 4 個必需工具上加 40 個用不到的定義，不開快取，中位成本從 $0.00082 漲到 $0.00277（本刊換算約 3.4 倍）。</p>
+    <p class="g-p">差額不在模型多聰明，在每次呼叫都重送的 input：工具定義本身就佔 token，而模型一次都沒用到它們。</p>
+    <p class="g-p">開快取後，44 工具設定掉到 $0.00071，比 4 工具不開快取還低。工具表大小不是唯一變數。</p>
+    <p class="g-p">（編輯推論：先量你的快取命中率，再談砍工具；兩件事的順序顛倒，就會砍錯東西。）</p>
+    <p class="g-p">原文也給了正規做法：Claude Code 把 MCP 工具定義延後，需要時再用 tool search 找進來，不必每次全送。</p>
+    <p class="g-p">原文把選擇講得很平：每次全送工具目錄、依任務挑一個小集合、或讓模型自己去找還需要的工具；原文把三者講得很平，全送定義會增加每次送出的 input。</p>
+    <p class="g-p">同一個模型、同一份工具清單，換一種載入策略就換一種 input 大小；換模型解決不了（編輯推論）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">五個控制點，五種失效邊界</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>控制點</th><th>原文事實</th><th>失效邊界</th></tr></thead>
+        <tbody>
+          <tr><td data-l="控制點"><b>工具表</b></td><td data-l="原文事實">每次全送、依任務挑小集合、或讓模型自己搜尋後載入完整定義</td><td data-l="失效邊界">定義佔 input token，用不到也照樣計價</td></tr>
+          <tr><td data-l="控制點"><b>脈絡</b></td><td data-l="原文事實">全送舊訊息可保留細節；修剪或摘要換空間；專案規則寫 CLAUDE.md</td><td data-l="失效邊界">摘要會弄丟下一步要用的細節</td></tr>
+          <tr><td data-l="控制點"><b>權限</b></td><td data-l="原文事實">提示裡要求避開敏感檔案，靠模型遵守；sandbox 直接拒絕存取</td><td data-l="失效邊界">只有執行環境的拒絕擋得住工具</td></tr>
+          <tr><td data-l="控制點"><b>停止條件</b></td><td data-l="原文事實">完成、turn 或花費上限、經過時間、重複無效動作</td><td data-l="失效邊界">呼叫結束才查花費，那趟可能已超支</td></tr>
+          <tr><td data-l="控制點"><b>狀態</b></td><td data-l="原文事實">存訊息、工具結果與核准狀態，續跑時重新載入</td><td data-l="失效邊界">歷史能續跑，不會把已寫入的變更倒回去</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">「控制點」的分類與「失效邊界」一欄為本站編輯歸納，事實出自原文 harness 各節。</p>
+    <p class="g-p">權限那句最容易被誤讀：提示是請求，sandbox 是拒絕。原文另外提到，Codex 把核准政策與檔案、網路邊界分開設。</p>
+    <p class="g-p">停止條件看的是檢查時機：等模型呼叫結束才結算，那一趟可能已經把總額推過預算。</p>
+    <p class="g-p">狀態也一樣：存下的歷史讓工作續跑，卻不會還原資料庫裡已經改掉的紀錄；要還原得另外做。</p>
+    <p class="g-p">脈絡那列是同一種取捨：舊的工具結果留著可回查，但吃掉位置；修剪或摘要換回空間，代價是可能丟掉下一步要用的細節。</p>
+    <p class="g-p">原文的建議很務實——長期有效的專案規則寫進 CLAUDE.md，不要賭它活過一次摘要。</p>
+    <p class="g-p">核准狀態也跟著 harness 的政策走：續跑時哪些核准還算數，由 harness 決定，不是由模型記得。</p>
+    <p class="g-p">五個控制點都不在模型裡，而在設定檔與程式碼裡。換一層外殼，就是換掉這五個答案。</p>
+    <div class="g-know">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      <p><b>閱讀前提。</b>那組成本數字出自 OpenRouter 自家一次小型測試：單一模型（原文只寫 Haiku）、跨多次 session 取<em>中位數</em>，只比較工具定義數量與快取開關。換模型、換任務長度都可能改變結論，不能當成你的帳單預測。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>harness 是可換元件，不是附屬品。</b>換它等於換架構，不只換包裝。</p>
+      <p><b>工具定義是輸入成本，不是免費清單。</b>先開快取，再決定砍哪幾個。</p>
+      <p><b>權限要靠執行環境拒絕。</b>寫在提示裡的是請求，不是邊界。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。成本數字為 OpenRouter 自家小型測試（自報，無第三方驗證）；圖解 A、B 為本站重繪。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-01 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

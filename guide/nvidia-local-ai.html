@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 本地 AI 三層到位：控制權、成本與沙箱邊界 · AI 每日動態檔案</title>
+<meta name="description" content="NVIDIA 在 GTC D.C. 補齊本地 AI 三層：DGX Spark 串 8 台跑前緣級開源模型、OpenShell 進 Perplexity 與 ServiceNow、RTX Spark 支援實驗性 Ubuntu。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>本地 AI 三層到位：控制權、成本與沙箱邊界</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：NVIDIA Blog〈NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device〉——產品發布文，同時更新硬體、執行環境與開源模型三層</p>
+    <p class="g-meta">
+      <span>NVIDIA Blog</span>·<span>2026-12-01 發布</span>·<span>2026-12-01 收錄</span>·
+      <a href="https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>8 台</b><span>DGX Spark 叢集上限（NVIDIA Sync app 更新後）；8 台須靠網路交換器，4 台內可用 ConnectX-7 的 QSFP 線直連</span></div>
+    <div class="g-stat"><b>7 倍以上</b><span>8 節點對單節點的預訓練加速（NVIDIA 自報），對象是 8.965 億參數、20 層的 nanochat 模型</span></div>
+    <div class="g-stat"><b>最高 1 petaflop</b><span>每台 DGX Spark 的預訓練算力（自報，up to；原文僅標明為預訓練工作負載，未附模型與精度）</span></div>
+    <div class="g-stat"><b>2 個實驗版本</b><span>RTX Spark 筆電的 Linux：Canonical 的 Ubuntu 與 Omarchy，原文皆標實驗性</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">本地 AI 賣的不是速度，是三項決定權：跑哪個模型、資料留在哪、代理能碰什麼。</p>
+
+    <p class="g-p">原文開頭給的是因果，不是規格：代理開始代替使用者行動，開放技術就該讓使用者決定跑什麼、在哪跑、怎麼跑。</p>
+    <p class="g-p">三個問句對應三種代價：模型選擇權、逐 token 費用，以及代理越界之後的損失。</p>
+    <p class="g-p">硬體那層的門檻寫得很直：最強的開源模型動輒數千億參數，單機記憶體放不下。</p>
+    <p class="g-p">原文說這種規模原本得靠雲端或資料中心；DGX Spark 叢集改成池化記憶體，把模型留在本地。</p>
+    <p class="g-p">留在本地換到兩件事：資料不出門，以及不必為每個 token 付費。</p>
+    <p class="g-p">另一個控制權在後訓練：Nemotron 這類開源模型可用自己的資料 post-train，跑在自己選的基礎設施。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>本地 AI 的三層</b> — 誰撐住誰：模型跑在沙箱裡，沙箱跑在機器上（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>外層 · 硬體</b><small>DGX Spark 叢集（最多 8 台）、DGX Station、RTX Spark 筆電</small><span class="pi">記憶體池</span></div>
+          <div class="ring-inner" style="text-align:left"><b>決定上限</b> — 放得下多大的模型、能串幾台、要不要交換器</div>
+          <div class="ring" style="margin-top:8px">
+            <div class="ring-lb"><b>中層 · 執行環境</b><small>OpenShell 沙箱與政策、Sync 叢集組裝、實驗性 Ubuntu 與 Omarchy</small><span class="pi">邊界</span></div>
+            <div class="ring-inner" style="text-align:left"><b>決定權限</b> — 代理能碰哪些檔案、工具與網路</div>
+            <div class="ring ring--core" style="margin-top:8px">
+              <div class="ring-lb"><b>核心 · 模型</b><small>Nemotron 4 Super、Nemotron 3.5 Decision、Muse Spark Open</small><span class="pi">能力</span></div>
+              <div class="ring-inner"><b>決定任務做得多好</b> — 原文示範 8 台可跑前緣級模型，最少幾台未給</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>回饋</b>：模型要更大時回推硬體（加節點、換交換器）（編輯歸納，原文未給此因果）。</span></div>
+      <p class="x-src">本站重繪，非原文圖。原文分小節敘述硬體、執行環境與模型，未給此巢狀關係與排序；回饋箭頭與其內容為編輯歸納。</p>
+    </figure>
+
+    <p class="g-p">原文標題把這件事寫成 private 與 secure 的取用權，對象是美國市場；本地堆疊因此也進了資料主權的敘事。</p>
+    <p class="g-p">（編輯觀點：本地不是免費——硬體一次買斷，電費與維運自扛，換來可預期的支出與不外流的資料。）</p>
+    <p class="g-p">（編輯觀點：成本結構跟著換——硬體是資本支出，政策與模型維護是固定人力，雲端費用才是變動成本。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">硬體層：一台、四台、八台的分界</h2>
+    <p class="g-p">DGX Spark 這輪改的是規模不是規格：Sync app 更新後，最多可把 8 台組成一個叢集。</p>
+    <p class="g-p">接法有分界：原文說最多 4 台可用 ConnectX-7 的 QSFP 線直連；要串到 8 台，原文明講得靠網路交換器（5–7 台原文未說明）。</p>
+    <p class="g-p">算力跟著疊：每台預訓練算力最高 1 petaflop（自報），8 節點對單節點逾 7 倍（自報）。</p>
+    <p class="g-p">那個 7 倍有具體對象：一個 8.965 億參數、20 層的 nanochat 模型，從零開始預訓練。</p>
+    <p class="g-p">原文把結論下在用途上：叢集適合在自己桌上從頭訓練小模型，不只拿來做推論。</p>
+    <p class="g-p">叢集怎麼裝，原文指向 build.nvidia.com/spark 的 playbooks，Sync app 則把建叢集收斂成一個 App。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>機型</th><th>原文給的定位</th><th>本次公告給的硬資訊</th><th>限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="機型"><b>DGX Spark</b></td><td data-l="定位">可串成叢集的桌邊系統</td><td data-l="硬資訊">最多 8 台；每台最高 1 petaflop；8 節點逾 7 倍加速</td><td data-l="限定語">算力與加速皆 NVIDIA 自報；8 台需網路交換器</td></tr>
+          <tr><td data-l="機型"><b>DGX Station</b></td><td data-l="定位">本地 AI 硬體三款之一</td><td data-l="硬資訊">原文開頭只列名，本次段落未給任何規格</td><td data-l="限定語">無規格即無從比較</td></tr>
+          <tr><td data-l="機型"><b>RTX Spark</b></td><td data-l="定位">筆電形態</td><td data-l="硬資訊">開始支援實驗性 Ubuntu 與 Omarchy</td><td data-l="限定語">相容性依裝置與負載而異；Omarchy 目前只支援 ASUS、Dell</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">三款的分工是：Spark 可堆疊、Station 這次沒展開、RTX Spark 是可攜形態。</p>
+    <p class="g-p">單價、功耗與噪音原文都沒給；要當常駐算力，這三項和算力一樣關鍵（編輯觀點）。</p>
+    <p class="g-p">缺規格就缺比較基礎，這台先當選項存在（編輯說明）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">邊界歸執行環境，能力歸模型</h2>
+    <p class="g-p">OpenShell 佔的是中間那層：代理要讀檔、跑工具、寫程式，就得先講清楚它不能碰什麼。</p>
+    <p class="g-p">原文的例子是政策的分寸：讓編碼代理在某個 repo 自由改測、不必步步請示，其餘系統維持關閉。</p>
+    <p class="g-p">這正是本地端的價值（編輯觀點）：邊界寫在使用者自訂的政策裡，不是寫在雲端廠商的政策頁。</p>
+    <p class="g-p">兩個採用訊號同日出現：Perplexity 的 Portable Computer 其 Windows app 本週稍晚以 beta 啟用 OpenShell。</p>
+    <p class="g-p">ServiceNow 的 Arc 桌面代理則整套建在 OpenShell 上，用它把政策落實到本地系統。</p>
+    <p class="g-p">Arc 另外接上 NeMo Switchyard 做路由：查詢先給小模型，需要時再升級到大模型。</p>
+    <p class="g-p">成本控制因此從「挑一個模型」變成「逐題分流」（編輯觀點：這是本地堆疊最實用的一格）。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>項目</th><th>可用狀態</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="項目"><b>DGX Spark 8 台叢集</b></td><td data-l="狀態">已可用（Sync app 更新）</td><td data-l="限定語">8 台需網路交換器；4 台內可 QSFP 直連</td></tr>
+          <tr><td data-l="項目"><b>OpenShell on Perplexity Portable Computer</b></td><td data-l="狀態">beta，Windows app「本週稍晚」推出</td><td data-l="限定語">上線時間原文導向 @NVIDIARTXSpark 追蹤</td></tr>
+          <tr><td data-l="項目"><b>ServiceNow Arc</b></td><td data-l="狀態">已建在 OpenShell 上</td><td data-l="限定語">原文只說政策在本地系統生效</td></tr>
+          <tr><td data-l="項目"><b>RTX Spark 的 Ubuntu 與 Omarchy</b></td><td data-l="狀態">實驗性，開放回饋</td><td data-l="限定語">相容性依裝置與負載；安裝前須先更新韌體</td></tr>
+          <tr><td data-l="項目"><b>Nemotron 4 Super</b></td><td data-l="狀態">預期明年初</td><td data-l="限定語">原文用 expected，非現貨</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">模型層同一天補了名字：Nemotron 4 Super 是 Nemotron 4 家族首款，鎖定長時間執行的編碼與企業知識工作代理。</p>
+    <p class="g-p">同批名單還有 Nemotron 3.5 Decision、Thinking Machines 的 Inkling 2 Mini，以及 Meta 的 Muse Spark Open。</p>
+    <p class="g-p">模型與硬體是配對的：Muse Spark Open 這種規模，原文只在 8 台叢集的情境下承諾完全本地。</p>
+    <p class="g-p">筆電那條線解的是前置問題：RTX Spark 上開始有實驗性 Ubuntu 與 Omarchy。</p>
+    <p class="g-p">安裝路徑原文寫得細：先跑完 Windows Update 與 ASUS 筆電的額外韌體更新，再做可開機 USB。</p>
+    <p class="g-p">想保留 Windows 就走雙開機；裝好後的建議題目是 ComfyUI、Open WebUI 配 Ollama 或 llama.cpp。</p>
+    <p class="g-p">回報管道也指定了：RTX-Spark-Linux 標籤的開發者論壇，以及 Canonical 與 Omarchy 團隊。</p>
+    <p class="g-p">原文自己標了實驗性與相容性變數——現階段是拿來回報問題的版本，不是產線標準（編輯說明）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>買機器等於買決定權。</b>資料不出門、模型自己挑，代價是硬體與維運自扛。</p>
+      <p><b>8 台是分水嶺。</b>原文只保證 4 台內可直連、8 台須交換器。</p>
+      <p><b>邊界要寫在執行環境。</b>沙箱與政策決定代理能碰什麼，模型只決定做得多好。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">NVIDIA</span><a href="openshell-agent-safety.html">代理安全層成形：權限歸執行期，偵測歸夥伴</a><span class="d">2026-11-10</span></div>
+      <div class="g-relrow"><span class="s">NVIDIA</span><a href="rtx-spark.html">桌機常駐代理：讓代理有自己的機器</a><span class="d">2026-11-19</span></div>
+      <div class="g-relrow"><span class="s">NVIDIA</span><a href="nvidia-omniverse-agent-sims.html">用說的就能組模擬：三個 Omniverse 代理案例</a><span class="d">2026-10-30</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。原文為 NVIDIA 產品發布文，算力、加速倍數與可用時程皆為原廠敘述，無第三方驗證；圖解 A 為本站重繪，非原文圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-01 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

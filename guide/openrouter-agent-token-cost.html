@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理帳單：貴的不是模型單價，是脈絡管理 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 重播同一段 40 步 coding session 六種 context 設定：系統提示加時間戳貴 7.8 倍（$0.658 對 $0.084）；工具結果進入歷史時截一次最省，$0.054；每步重剪貴 3.1 倍。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理帳單：貴的不是模型單價，是脈絡管理</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter Blog〈How to Reduce Token Usage in AI Agents (Measured)〉——實測教學文，把同一段 40 步 coding session 在六種 context 設定下重播，逐項量 token、快取命中、成本與正確率</p>
+    <p class="g-meta">
+      <span>OpenRouter Blog</span>·<span>2026-12-01 發布</span>·<span>2026-12-01 收錄</span>·
+      <a href="https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>$0.658 對 $0.084</b><span>同一段 40 步 session；系統提示開頭多一行時間戳，貴 7.8 倍</span></div>
+    <div class="g-stat"><b>$0.054</b><span>每筆工具結果進入歷史時只截一次，六種設定最低；輸入降 36%</span></div>
+    <div class="g-stat"><b>$0.263</b><span>每步重剪舊工具結果：輸入 token 少 60%，帳單卻貴 3.1 倍</span></div>
+    <div class="g-stat"><b>260K → 63K</b><span>分段壓縮後最後一次請求的 token；對摘要再摘要，正確率剩 1/4</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">同段 40 步 session，最貴與最便宜差約 12 倍（$0.658 對 $0.054，本刊換算）：問題在 context 怎麼進歷史。</p>
+
+    <p class="g-p">代理每一步都重送整段對話：系統提示、工具定義、先前每則訊息、每筆工具結果。一次讀檔或一段測試 log 就幾千 token，之後每一步都跟著送。</p>
+    <p class="g-p">六種設定只在兩件事上不同：系統提示開頭有沒有會變的字，以及舊的工具結果什麼時候被改。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>同一段 40 步 session 的成本</b> — 六種 context 設定中的四種有金額，條愈短愈省</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>加時間戳</b><span class="t"><span style="--p:100"></span></span><i>$0.658</i></div>
+        <div class="x-bar"><b>每步重剪</b><span class="t"><span style="--p:40"></span></span><i>$0.263</i></div>
+        <div class="x-bar"><b>穩定前綴</b><span class="t"><span style="--p:13"></span></span><i>$0.084</i></div>
+        <div class="x-bar hot"><b>截斷一次</b><span class="t"><span style="--p:8"></span></span><i>$0.054</i></div>
+      </div>
+      <p class="x-src">基準＝同一段 40 步 coding session（前綴兩版各 40 次請求共 5.25M 輸入 token；截斷一次降 36%、每步重剪降到 2.09M），2026-10-22 的 openai/gpt-6-luna 價目，每種設定 3 個 seed；條愈短愈省。另兩種設定原文未給金額：分段壓縮含摘要呼叫後「略高於截斷一次」，再摘要只跑一個 session，故不入條。OpenRouter 自報，單一模型、單一 session 樣本，無第三方驗證。本站重繪。</p>
+    </figure>
+
+    <p class="g-p">原文只測一顆模型、用 OpenAI 的自動快取，換到快取折價不同的供應商，省下的比例會變。</p>
+    <p class="g-p">時間戳那一版也最慢：40 次請求 170 秒，穩定前綴 149 秒。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">量法：一段 session，六種設定</h2>
+    <p class="g-p">原文沿用自家 context-rot 測試的 session 產生器，造出一段約 100 萬字元、260K token 的 coding session。</p>
+    <p class="g-p">裡面有數百次工具呼叫，回傳 TypeScript 檔、grep 結果、.env 與測試 log——正是最吃歷史的那種內容。</p>
+    <p class="g-p">重播時把歷史切成 40 個等距時間點，各送一次完整對話，就像代理真的那樣；輸出上限 200 token，因為要量的是輸入。</p>
+    <p class="g-p">40 次之後追加四題、答案唯一的問題來算正確率，其中一題問某個改過四次的設定現在的值。</p>
+    <p class="g-p">模型是 openai/gpt-6-luna、reasoning.effort 設 low，每個 session 一個 session_id。</p>
+    <p class="g-p">每種設定跑 3 個 seed；例外是「再摘要」那一版，只跑一個 session。</p>
+    <p class="g-p">2026-10-22 價目：每百萬輸入 $0.10、快取輸入 $0.01、輸出 $0.50；沒命中的輸入按快取寫入 $0.125 計。</p>
+    <p class="g-p">（編輯觀點：時間戳與穩定前綴送的輸入 token 完全一樣（5.25M），帳單差 7.8 倍——貴的不是用量，是同一份內容被重複收費。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四步照做：固定前綴、截斷一次、分段壓縮、調低 effort</h2>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>原文的四步</b> — 從 Step 1 起往下，後面的設定都建在前一步上（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn hot"><b>1 固定前綴</b><small>時間戳、request ID 移出系統提示；需要當下時間就寫在最後一則使用者訊息</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>2 截斷一次</b><small>工具結果寫進歷史時留頭尾各 800 字元，之後不再改</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>3 分段壓縮</b><small>歷史超過 300,000 字元才摘要，舊摘要原樣保留</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>4 調低 effort</b><small>例行步驟降 reasoning.effort，不是關掉推理</small></div>
+      </div>
+      <p class="x-src">箭頭僅代表原文 Step 1–4 的敘述順序，不是省錢效果排序（分段壓縮含摘要呼叫仍略貴於截斷一次）；原文亦明說後面各設定都建在穩定前綴上。本站重繪。</p>
+    </figure>
+
+    <p class="g-p">兩版前綴送的輸入 token 一模一樣（5.25M），差別只有一行時間戳：快取命中從 95% 掉到零。</p>
+    <p class="g-p">原文的處方很具體：時間戳放進最後一則使用者訊息，工具定義維持固定順序，改順序一樣會讓快取失效。</p>
+    <p class="g-p">每步於是改付每百萬 $0.125 的寫入價，而非 $0.01 的讀取價；相對穩定前綴，同段內容貴 7.8 倍。</p>
+    <p class="g-p">第二步把截斷挪到寫入時：每筆工具結果只截一次，留頭尾各 800 字元並註明刪掉多少。</p>
+    <p class="g-p">輸入降 36%、其中 95% 仍命中快取，$0.054 是六種最低，比只有穩定前綴再省 36%。</p>
+    <p class="g-p">反例是每步重剪：除最近四筆，其餘工具結果每步砍回頭尾 400 字元。輸入從 5.25M 降到 2.09M，帳單卻是 $0.263。</p>
+    <p class="g-p">差別在快取：每步都改上一步已快取過的訊息，省下的 token 得用新輸入價重買，結果還貴 3.1 倍。</p>
+    <p class="g-p">（編輯推論：這也是「省 token」儀表板容易誤導的地方——輸入少了六成，帳單多三倍。）</p>
+    <p class="g-p">第三步分段壓縮：距上次壓縮的歷史超過 300,000 字元，就把最後八則以外的內容以 16,000 字元為單位交給摘要模型。</p>
+    <p class="g-p">摘要工作交給 scaledown/summarize；舊摘要不動，新摘要接在後面。</p>
+    <p class="g-p">最後一次請求由 260K 降到 63K token；含摘要呼叫仍略貴於截斷一次，原文未給金額。</p>
+    <p class="g-p">40 次請求 111 秒跑完，比穩定前綴的 149 秒快（本刊對照原文兩數）。</p>
+    <p class="g-p">第一次嘗試更糟：把上一份摘要連著新回合再摘一次。那一版只跑一個 session，四題對一題。</p>
+    <p class="g-p">第四步是調低而非關掉：推理 token 以輸出價計費；原文處方是例行步驟調低 reasoning.effort。</p>
+    <p class="g-p">正確率大致守住了：五種主要設定在 12 題中對 9 或 10 題；錯的多半是「失敗的測試跑了幾次」這種題。</p>
+    <p class="g-p">兩版前綴送出的內容完全相同也差一題，可見一題差屬雜訊。前三步的共同點，是只改東西怎麼進歷史；第四步改的是推理預算。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先固定前綴，再談修剪。</b>一行時間戳就讓同段 session 貴 7.8 倍。</p>
+      <p><b>截斷只在寫入時做一次。</b>每步重剪省 60% 輸入，帳單貴 3.1 倍。</p>
+      <p><b>壓縮要分段，摘要不再摘要。</b>再摘一次，正確率掉到四分之一。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="context-rot.html">上下文腐化：五種機制把資訊搬出視窗，再按需取回</a><span class="d">2026-10-14</span></div>
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="proactive-context-engineering.html">主動代理的六道新題：脈絡工程從省視窗變成管時間</a><span class="d">2026-11-02</span></div>
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="agent-browser-toolsets.html">瀏覽器工具設計：少回合、少往返，成本約差 13 倍</a><span class="d">2026-11-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，兩張圖解皆為本站重繪（原文只有頁首橫幅，無機制圖）。金額與倍數皆為 OpenRouter 自家測量、單一模型、同一段 session 的 3 個 seed，未經第三方驗證；「約 12 倍」等未在原文出現的倍數為本刊換算。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-01 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

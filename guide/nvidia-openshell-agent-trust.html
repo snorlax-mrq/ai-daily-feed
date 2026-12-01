@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理上生產環境：信任不是模型給的，是執行環境的權限 · AI 每日動態檔案</title>
+<meta name="description" content="NVIDIA 企業副總裁 Justin Boitano 在 GTC 華盛頓 D.C. 談代理安全的整層基礎設施：OpenShell 已捐給 CNCF、Anthropic 接進自架的 Claude Managed Agents、Groq 3 LPX 讓安全模型最多快 20 倍（自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理上生產環境：信任不是模型給的，是執行環境的權限</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：NVIDIA GTC 華盛頓 D.C. 場演講側記——企業部門副總裁 Justin Boitano 談「為代理重做整層基礎設施」</p>
+    <p class="g-meta">
+      <span>NVIDIA Blog</span>·<span>2026-12-01 發布</span>·<span>2026-12-01 收錄</span>·
+      <a href="https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>最多 20×</b><span>Groq 3 LPX 相對現有系統加速代理安全與資安模型效能的說法上限（NVIDIA 自報）</span></div>
+    <div class="g-stat"><b>128GB</b><span>LPX 機櫃架構的晶片上 SRAM 容量，用來換低延遲推論</span></div>
+    <div class="g-stat"><b>數百家組織</b><span>原文稱與 OpenShell 合作的組織達數百家（working with，未給確切數字）</span></div>
+    <div class="g-stat"><b>自架 Claude</b><span>Anthropic 把 OpenShell 接進自架的 Claude Managed Agents，鎖定受監管產業</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">NVIDIA 賣的不是又一個代理平台，而是讓企業敢把代理放進產線的那層控制：沙箱、可自訂的權限，加上跑得夠快的安全模型。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>邊界畫在哪一層</b> — 從模型往外，一層一層換成可控制的東西（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>3 · 企業系統與資料</b><small>最外層：代理真正想碰到的東西</small><span class="pi">企業系統 · 資料 · 外部服務</span></div>
+          <div class="ring">
+            <div class="ring-lb"><b>2 · 執行環境</b><small>中層：所有代理動作的閘口，權限在這裡設</small><span class="pi">OpenShell</span></div>
+            <div class="ring ring--core">
+              <div class="ring-lb"><b>1 · 模型與代理</b><small>核心：不受信任的那一側</small><span class="pi">Claude 前沿智慧</span></div>
+              <div class="ring-inner"><b>代理先在這裡生成動作</b><br>它能不能真的執行，取決於外面那一圈放不放行</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>旁路判斷</b>：動作送出前先由安全模型判惡意意圖，Groq 3 LPX 讓它跑在代理的速度上（原文：contain malicious action before it happens）</span></div>
+      <p class="x-src">本站重繪，非原文圖；原文只有演講現場照，沒有架構圖。環的內外表示「離受保護資產的遠近」，不是呼叫順序；三層的分法與旁路位置都是編輯歸納，原文未給此對照。</p>
+    </figure>
+
+    <p class="g-p">Boitano 是 NVIDIA 企業部門副總裁，星期二在 GTC 華盛頓 D.C. 場演講。</p>
+    <p class="g-p">他的命題很直接：代理是新的應用，讓 token 真正產出工作；信任要靠「為代理而建的基礎設施控制」。</p>
+    <p class="g-p">所以答案是重做整層技術堆疊去強化它（編輯觀點：重點是整層重做，不是局部加檢核）。</p>
+    <p class="g-p">他也交代了轉折點：今年稍早 OpenClaw 興起，他才確定個人代理真的會做有用的工作。</p>
+    <p class="g-p">OpenShell 就是那層執行環境：由 NVIDIA 開創，最近捐給 CNCF，讓組織自訂代理與企業系統、資料、外部服務互動的權限。</p>
+    <p class="g-p">他拿 1950 年代的汽車安全對照：汽車普及數十年後，Volvo 才做出三點式安全帶，之後成為業界標準與法規要求。</p>
+    <p class="g-p">原文引他：OpenShell 是代理的三點式安全帶；而且像 Volvo 一樣，最重要的是把它自由授權給業界。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">誰守哪一段：四張名牌，不是四個產品</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>角色</th><th>守的邊界</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="角色"><b>OpenShell</b></td><td data-l="守的邊界">代理能碰什麼：與企業系統、資料、外部服務互動的權限</td><td data-l="原文限定語">由 NVIDIA 開創、已捐給 CNCF；原文：可自訂權限</td></tr>
+          <tr><td data-l="角色"><b>Anthropic</b><br><small>自架 Claude Managed Agents</small></td><td data-l="守的邊界">前沿模型與存取控制的組合：能存取什麼、能做什麼</td><td data-l="原文限定語">數百家與 OpenShell 合作的組織之一（working with）；訴求是符合受監管產業需求</td></tr>
+          <tr><td data-l="角色"><b>Groq 3 LPX</b></td><td data-l="守的邊界">判斷的速度：低延遲推論，讓安全模型以代理的速度跑</td><td data-l="原文限定語">最多快 20 倍（NVIDIA 自報，對象是現有系統）；128GB 晶片上 SRAM</td></tr>
+          <tr><td data-l="角色"><b>CrowdStrike</b><br><small>SafeMind、Falcon Guardian</small></td><td data-l="守的邊界">偵測模型本身，以及偵測與執行環境的整合</td><td data-l="原文限定語">SafeMind 尚在「評估」LPX 階段；Falcon Guardian 已進一步整合 OpenShell</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">這張表的重點不是誰跟誰合作，而是每張名牌各自守一段邊界，缺一段就從那裡漏。</p>
+    <p class="g-p">Anthropic 那一段最值得企業細看：OpenShell 接的是自架的 Claude Managed Agents。</p>
+    <p class="g-p">原文的措辭是：企業同時拿到 Claude 的前沿智慧，與對「代理能存取什麼、能做什麼」的控制。</p>
+    <p class="g-p">限定語在下一句：這些強化的安全能力，是為了符合受監管產業的需求。</p>
+    <p class="g-p">原文引他：即使最關鍵的受監管產業，現在也能把代理投入工作，這是產業的一大解鎖。</p>
+    <p class="g-p">（編輯觀點：自架才是關鍵字——資料不出自己的機房，治理才談得下去。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">延遲預算就是安全預算</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>一次動作的四道交接</b> — 判斷在前、權限在中，漏了就進系統（本站重排）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">代理 → 安全模型</span><span class="tr"><i>這個動作想幹什麼</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">安全模型 → 權限層</span><span class="tr"><i>放行、縮權或攔下</i></span></span></li>
+        <li class="side"><span class="st">02b</span><span class="body"><span class="hop">分支：判為惡意</span><span class="tr"><i>發生前攔下，不進系統</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">OpenShell → 系統</span><span class="tr"><i>只碰權限允許的部分</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">系統 → 代理</span><span class="tr"><i>結果回寫，下一輪再判</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重排自原文敘述；原文未給安全模型判斷與權限檢查的先後，此順序是編輯依「在動作發生前攔下」推得。20 倍為 NVIDIA 自報上限值。</p>
+    </figure>
+    <p class="g-p">判斷要跑在動作之前，就會撞上延遲。原文說得很直：緊縮的延遲預算，過去把整個產業逼向塞得進窗口的小模型。</p>
+    <p class="g-p">LPX 的解法是把大模型放回那個窗口：機櫃架構有 128GB 晶片上 SRAM，換來低延遲推論。</p>
+    <p class="g-p">換來的是判斷深度：它能在動作送出前推理代理想做什麼，並把惡意動作攔下。</p>
+    <p class="g-p">數字只有一個，而且是廠商自報：相較現有系統，代理安全與資安模型的效能最多快 20 倍（自報）。</p>
+    <p class="g-p">CrowdStrike 同日宣布，正在評估 Groq 3 LPX 來加速 SafeMind 的推論，並已把 Falcon Guardian 進一步與 OpenShell 整合。</p>
+    <p class="g-p">創辦人暨執行長 George Kurtz 上台那句話把定位講反過來：資安長年是煞車，這次第一次變成油門，從 security 走向 safety。</p>
+    <p class="g-p">收尾回到生態系：要建代理原生的安全與控制，得靠一整個生態系一起做，不是一家廠商的事。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>邊界畫在執行環境，不在模型。</b>權限與沙箱是你最直接改得動的一層。</p>
+      <p><b>延遲決定你能用多大的安全模型。</b>跑不動的判斷，等於沒有判斷。</p>
+      <p><b>先問能不能自架、能不能自訂權限。</b>受監管產業少這兩項就別談導入。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+  <p class="g-note" style="margin-top:8px">原文為 NVIDIA 部落格側記，屬廠商自述，無第三方驗證；效能數字為 NVIDIA 自報上限值。原文四張圖皆為演講現場照，無架構圖，本文兩張圖解為本站重繪。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-01 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
