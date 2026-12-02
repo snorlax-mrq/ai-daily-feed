@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理追蹤的兩半 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 用 OpenTelemetry 把代理自己的工具 span 與供應商的模型 span 併進同一條 trace：27 次執行、98 次模型呼叫全數對上，也抓出 131 秒全卡在等首個 token。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理追蹤的兩半：誰看得到工具，誰看得到供應商</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter Blog〈Agent Tracing: See Every Tool Call and Provider Attempt〉——自家教學文，附 27 次訂單客服代理實測</p>
+    <p class="g-meta">
+      <span>OpenRouter Blog</span>·<span>2026-12-02 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://openrouter.ai/blog/tutorials/agent-tracing/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>98 / 98</b><span>27 次執行裡的模型呼叫，全數對上唯一的 generation span，兩邊成本一致</span></div>
+    <div class="g-stat"><b>131.2 秒</b><span>最慢那次 133.5 秒的模型呼叫中，卡在等供應商首個 token 的時間</span></div>
+    <div class="g-stat"><b>3 次換手</b><span>供應商失敗後由 OpenRouter 改派其他供應商並救回的次數</span></div>
+    <div class="g-stat"><b>$0.0227</b><span>27 次執行、三個模型的總花費（2026-11-10 實測）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">一條 trace 有兩半：你的程式知道工具做了什麼，路由層知道誰回答了模型呼叫。少了任何一半，都只能猜。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/openrouter-ai-blog-tutorials-agent-traci/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/openrouter-ai-blog-tutorials-agent-traci/01.webp" alt="Diagram showing an agent sending OTLP spans directly and OpenRouter Broadcast sending provider attempt spans to the same tracing backend under one trace ID." width="624" height="343" loading="lazy" decoding="async"></a>
+      <figcaption>代理把工具 span 直接送進後端，OpenRouter Broadcast 另外把模型生成與供應商嘗試 span 送進同一個 trace ID——兩邊都是 OTLP。<span class="g-fig-src">圖／OpenRouter Blog，<a href="https://openrouter.ai/blog/tutorials/agent-tracing/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">接起來的關鍵只有兩個 ID</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一棵 trace 樹長什麼樣</b> — 誰是誰的父節點（本站整理原文結構）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">你的程式 → trace</span><span class="tr">開一個 run span，帶上 trace_id</span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">run → 模型呼叫</span><span class="tr">PostModelCall 記 duration、token、成本；responseId 對上 generation span</span></span></li>
+        <li class="side"><span class="st">02b</span><span class="body"><span class="hop">旁支：模型呼叫 → 工具呼叫</span><span class="tr">PostToolUse 記工具名、參數、輸出；失敗走 PostToolUseFailure</span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">run → generation span（由 Broadcast 補上）</span><span class="tr">模型、供應商、token、成本、供應商首 token 時間</span></span></li>
+        <li class="side"><span class="st">03b</span><span class="body"><span class="hop">旁支：generation → 供應商嘗試</span><span class="tr">每次嘗試一個 span，含狀態碼與耗時</span></span></li>
+      </ul>
+      <p class="x-src">本站整理原文描述的 span 關係，原文未以樹狀圖呈現、亦未明示工具 span 掛在模型呼叫下；02b、03b 為旁支，不佔主序。</p>
+    </figure>
+    <p class="g-p">請求的 trace 欄位帶 trace_id 與 parent_span_id，OpenRouter 的 span 就會落進你的樹裡。</p>
+    <p class="g-p">TypeScript SDK 吃 camelCase（traceId、parentSpanId），原生 HTTP 吃 snake_case。</p>
+    <p class="g-p">原文自招兩個坑：送假 trace id（非 32 位 hex）會落到別的 trace；用型別轉型硬塞 snake_case，SDK 不報錯、只默默送空物件。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">只有一邊看得到的事</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>現象</th><th>代理自己的 span 看到</th><th>OpenRouter 的 span 看到</th></tr></thead>
+        <tbody>
+          <tr><td data-l="現象"><b>工具參數送錯</b></td><td data-l="代理">失敗的 lookup_order span 與錯誤訊息（9/9 次）</td><td data-l="供應商">只多一次生成，看不出原因</td></tr>
+          <tr><td data-l="現象"><b>供應商掛掉</b></td><td data-l="代理">只覺得這步很慢</td><td data-l="供應商">兩次嘗試的狀態碼與耗時（同一執行內共 3 次生成）</td></tr>
+          <tr><td data-l="現象"><b>誰在服務</b></td><td data-l="代理">看不到</td><td data-l="供應商">Gemini 走 Vertex 35 次＋AI Studio 3 次、Haiku 走 Claude on AWS 30 次</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">27 次執行、98 次模型呼叫的實測歸納，出自原文 2026-11-10 數據（0.0227 美元）。</p>
+    <p class="g-p">最慢那次 151.7 秒的執行，代理端只知道某個模型呼叫花了 133.5 秒；路由端指出其中 131.2 秒在等 Google 吐出第一個 token。</p>
+    <p class="g-p">另一次退款執行，第一個呼叫被 Google 以 504 拒絕（10,282 毫秒），改派 AI Studio 後 2,044 毫秒回應。</p>
+    <p class="g-p">同一模型不同供應商的速度差也現形：中位首 token 時間 Gemini 3.8 Flash 1,963.5 毫秒、Haiku 5.5 1,177.0 毫秒、DeepSeek V4.1 Flash 769.0 毫秒。</p>
+    <div class="g-know">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      <p><b>隱私模式的邊界。</b>開啟後提示、回覆與錯誤文字都會移除，token、成本、延遲、供應商仍保留。<em>停止序列與 trace metadata 仍會送出</em>，不能拿來放敏感內容。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>沒有 trace id，兩半永遠接不上。</b>先傳對 32 位 hex 的 id。</p>
+      <p><b>延遲異常要問供應商那一半。</b>自己量的只算到網路往返。</p>
+      <p><b>追蹤同時是成本帳。</b>每個 span 都對得上實際計費。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文 27 次執行實測（OpenRouter 自報，無第三方驗證），圖解 A 為本站整理、原文未給此樹狀圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-03 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

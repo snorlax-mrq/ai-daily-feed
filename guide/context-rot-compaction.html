@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 長對話的腐化 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 實測五個 1M 上下文模型：單點事實到 90 萬 token 仍全對，跨對話計數卻從 67% 掉到 27%；直接截斷掉到 9/60，分塊摘要壓縮回到 54/60、成本降八成。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>長對話的腐化：窗口裝得下，不代表用得到</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter Blog〈Context Rot: Why Your AI Agent Gets Worse in Long Sessions〉——自家實測文，同一段合成編碼代理 session 送進五個 1M 上下文模型</p>
+    <p class="g-meta">
+      <span>OpenRouter Blog</span>·<span>2026-12-01 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://openrouter.ai/blog/tutorials/context-rot/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>27%</b><span>約 60 萬 token 時，跨整段對話計數題的正確率；約 2 萬 token 時是 67%</span></div>
+    <div class="g-stat"><b>49/60 → 9/60</b><span>2 百萬字元時，全送歷史與直接砍掉舊對話的準確率對比</span></div>
+    <div class="g-stat"><b>54/60</b><span>改成分塊摘要壓縮後；平均提示 60.5 萬 token 降到 11.2 萬</span></div>
+    <div class="g-stat"><b>5 個 1M 模型</b><span>Claude Haiku 5.5、GPT-6 Luna、Gemini 3.8 Flash、DeepSeek V4.1 Flash、MiniMax M3.1 Flash</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">上下文腐化不是「裝不下」，是裝進去以後模型算不動：單點事實一路全對，要跨整段對話統計的題目卻一路往下掉。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">單點全對，計數崩掉</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>唯一會腐化的是「跨對話」題型</b> — 五模型 × 三次 seed 的正確率（本刊重排原文表格）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>約 2 萬 token</b><span class="t"><span style="--p:67"></span></span><i>67%</i></div>
+        <div class="x-bar"><b>約 8 萬 token</b><span class="t"><span style="--p:40"></span></span><i>40%</i></div>
+        <div class="x-bar"><b>約 30 萬 token</b><span class="t"><span style="--p:33"></span></span><i>33%</i></div>
+        <div class="x-bar hot"><b>約 60 萬 token</b><span class="t"><span style="--p:27"></span></span><i>27%</i></div>
+      </div>
+      <p class="x-src">本站重排原文表格（2026-10-22 執行）；題目是「整段 session 中測試失敗幾次」，滿分 15 分（5 模型 × 3 seed）。條愈短＝正確率愈低。原文以表格呈現，此處改繪長條圖。</p>
+    </figure>
+    <p class="g-p">測試塞了四個植入事實：票號、某服務的最新設定值、一條早期禁令，以及三次測試失敗。</p>
+    <p class="g-p">前三題在任何長度都是 15/15；只有計數題掉。長對話時答錯多半回「2」，漏掉三次失敗中的一次；短對話時則多誤答 4。</p>
+    <p class="g-p">原文點出要害：單做 needle-in-a-haystack 會說長上下文沒問題，但代理要的是「整段看過才算得出來」的答案。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三種處置，只有一種修得回來</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>做法</th><th>準確率（滿分 60）</th><th>平均提示 token</th><th>單次請求成本</th></tr></thead>
+        <tbody>
+          <tr><td data-l="做法"><b>全送歷史</b></td><td data-l="準確率">49/60</td><td data-l="提示 token">60.5 萬</td><td data-l="成本">$0.224</td></tr>
+          <tr><td data-l="做法"><b>砍掉舊對話</b></td><td data-l="準確率">9/60</td><td data-l="提示 token">3.6 萬</td><td data-l="成本">$0.009</td></tr>
+          <tr><td data-l="做法"><b>分塊摘要壓縮</b></td><td data-l="準確率">54/60</td><td data-l="提示 token">11.2 萬</td><td data-l="成本">$0.041</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">2 百萬字元 session、五模型 × 三次 seed × 四題；成本為單次請求平均，出自原文 2026-10-22 數據。</p>
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/openrouter-ai-blog-tutorials-context-rot/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/openrouter-ai-blog-tutorials-context-rot/01.webp" alt="Diagram of context compaction splitting old conversation turns into 16K-character chunks for summarization while keeping the system prompt and last 8 messages unchanged." width="624" height="367" loading="lazy" decoding="async"></a>
+      <figcaption>壓縮的分工：系統提示與最後 8 則訊息原封不動，較舊的對話切成約 1.6 萬字元的塊摘要後接在系統提示後面。<span class="g-fig-src">圖／OpenRouter Blog，<a href="https://openrouter.ai/blog/tutorials/context-rot/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="g-p">砍舊對話等於砍掉早期事實：票號、最新設定值、失敗紀錄全部 0/15，還有一次執行生出原文沒有的票號。</p>
+    <p class="g-p">分塊摘要保住三個單點事實，計數題回到 9/15；四個模型進步或持平，GPT-6 Luna 反而少對一題。</p>
+    <p class="g-p">壓縮成本很低：一次 2 百萬字元 session 約 $0.023、88–124 秒（8 路平行），摘要約原稿六分之一。</p>
+    <p class="g-p">（編輯觀點：真正該搬出對話的是「狀態」——失敗次數、已改過的檔案——別指望摘要幫你重算。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>腐化來得比上限早很多。</b>8 萬 token 就掉到 40%，離 1M 還很遠。</p>
+      <p><b>截斷不是壓縮。</b>砍歷史省最多錢，也砍掉最多正確答案。</p>
+      <p><b>計數與狀態寫進外部。</b>別讓模型每次從歷史重算。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。原文樣本為每模型每長度三次 session，屬方向性結果；圖解 A 為本站重排。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-03 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

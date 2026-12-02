@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — WikiBench：讓讀者代理去考 wiki · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 用 WikiBench 驗證自動生成的 wiki：讓讀者代理只靠 wiki 回答 repo 問題，再由兩個 LLM 裁判檢查事實與引用。結果 wiki 加原始碼比只給原始碼更準、更省。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>WikiBench：wiki 有沒幫上忙，讓讀者代理去考</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain Blog〈Evaluating OpenWiki with WikiBench〉——自家開源文件代理的評測方法與實驗結果</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-02 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://www.langchain.com/blog/evaluating-openwiki-with-wikibench" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>2 類題型</b><span>coverage（套件、子系統等大主題）與 retrieval（特定行為），全自動產生</span></div>
+    <div class="g-stat"><b>2 個裁判</b><span>一個查事實是否出現，一個查答案有沒有引用讀過的頁面</span></div>
+    <div class="g-stat"><b>0.738 / 0.683 / 0.324</b><span>同樣的題目，讀者拿 wiki 加原始碼、只拿原始碼、只拿 wiki 的正確率</span></div>
+    <div class="g-stat"><b>$0.44 vs $9.18</b><span>同一份 wiki 任務的成本差：Luna 對 GLM 5.2（原文自報，無第三方驗證）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">WikiBench 不比 wiki 寫得漂不漂亮，比的是「拿著這份 wiki 的代理，能不能答對關於這個 repo 的問題」。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">評分對象是讀者，不是 wiki</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一題的分數怎麼來的</b> — Benchmark 跑在 LangChain 的 Harbor 框架上（本站整理原文流程）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">repo → 固定 commit</span><span class="tr">以某個 commit 檢出的儲存庫當環境</span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">OpenWiki → wiki</span><span class="tr">在這個 repo 上初始化，產生第一版 wiki</span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">題庫 → 讀者代理</span><span class="tr">自動出題，讀者代理只靠 wiki（有時加原始碼）作答</span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">答案 + rubric → 兩個裁判</span><span class="tr">查事實是否出現、是否被讀過的頁面支撐</span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">各題分數 → wiki 總分</span><span class="tr">每題按命中事實比例給分，全題平均即總分</span></span></li>
+      </ul>
+      <p class="x-src">本站依原文流程整理，原文未以流程圖呈現。第 03 步的「有時加原始碼」是刻意設計的對照組，用來量 wiki 到底幫上多少。</p>
+    </figure>
+    <p class="g-p">關鍵設計是把評分責任交給讀者代理：wiki 只是它手上的資料，答得好不好才是分數。</p>
+    <p class="g-p">同一套題也能餵給「只有原始碼」的讀者，於是分數不只比較版本，還能驗證 wiki 到底有沒有用。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">出題與評分都自動化</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>題型</th><th>怎麼出</th><th>評什麼</th></tr></thead>
+        <tbody>
+          <tr><td data-l="題型"><b>coverage</b></td><td data-l="怎麼出">掃出套件、子系統等較大的主題，套共用樣板出題</td><td data-l="評什麼">是否涵蓋整個 repo 的結構與主題</td></tr>
+          <tr><td data-l="題型"><b>retrieval</b></td><td data-l="怎麼出">針對特定行為逐一撰寫</td><td data-l="評什麼">是否講對單一行為的細節</td></tr>
+          <tr><td data-l="題型"><b>rubric</b></td><td data-l="怎麼出">每題附一份 JSON，列出答案應含的事實</td><td data-l="評什麼">五個事實命中三個＝0.6 分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">題型與評分規則出自原文；分數按命中事實比例計算，整份 wiki 取所有題目平均。</p>
+    <p class="g-p">兩個裁判分工，是為了擋掉「模型本來就知道」的得分：答對但沒引用讀過的頁面，不給分。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">wiki 是指引，不是替代品</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>三種讀者設定</b> — 同一份題庫下的相對結果（本站重繪原文結論）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>只有原始碼</b><span class="t"><span style="--p:92.5"></span></span><i>0.683</i></div>
+        <div class="x-bar hot"><b>wiki ＋ 原始碼</b><span class="t"><span style="--p:100"></span></span><i>0.738</i></div>
+        <div class="x-bar"><b>只有 wiki</b><span class="t"><span style="--p:43.9"></span></span><i>0.324</i></div>
+      </div>
+      <p class="x-src">本站重繪原文表格（OpenWiki 0.3.0＋Luna）：正確率 0.683［0.646, 0.721］、0.738［0.706, 0.769］、0.324［0.304, 0.345］；每題成本 $1.73／$1.64／$1.07。條愈長＝正確率愈高。</p>
+    </figure>
+    <p class="g-p">原文把 wiki 定位成索引：給讀者一個起點，不必從零重建整個 repo。</p>
+    <p class="g-p">只有 wiki 反而更差，說明它不是原始碼的替代品；兩者一起用，準確度與成本都優於單看原始碼。</p>
+    <p class="g-p">同一套基準也拿來比 harness 與模型：Bare DeepAgents、OpenWiki 0.2.5、0.3.0 用同一個 Luna 模型，0.3.0 勝出，且進步主要落在 coverage 題。</p>
+    <p class="g-p">模型差異更戲劇化：同一任務 Luna 花 $0.44、GLM 5.2 花 $9.18；時間從 11 分鐘（Terra）到 50 分鐘（GLM 5.2）。</p>
+    <p class="g-p">原文指出：相對 Luna，DeepSeek 與 GLM 讀約三倍檔案，只多寫 1.2–1.5 倍頁數，多出的工夫主要花在理解 repo。（編輯觀點：貴的模型是在買理解，不是買產出。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>評 wiki，要評它的讀者。</b>文件好壞由問答表現定義。</p>
+      <p><b>wiki 是索引，不是替代品。</b>只給 wiki 會比只給程式碼更糟。</p>
+      <p><b>要量成本與時間，不只分數。</b>同任務 agent 成本 $0.44 對 $9.18，約 21 倍。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。圖解 B 數值取自原文表格；成本與時間為 LangChain 自報、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-03 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
