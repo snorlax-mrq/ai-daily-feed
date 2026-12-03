@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 中途改指令：追加一步，別重寫開頭 · AI 每日動態檔案</title>
+<meta name="description" content="Gemini API 讓開發者在對話中途插入 system_input：指令與工具可在同一輪變更，先前輪次的前綴照樣走快取；不收額外費用（Google 自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>中途改指令：追加一步，別重寫開頭</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Blog〈Introducing mid-conversation instructions in the Gemini API〉——產品公告，附 Python 範例、計費與支援範圍</p>
+    <p class="g-meta">
+      <span>Google Blog</span>·<span>2026-12-03 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>第 13 輪</b><span>原文示意圖：前 12 輪的指令、工具與對話全在快取內，第 13 輪才插入 system_input（示意，非實測）</span></div>
+    <div class="g-stat"><b>1 步／輪</b><span>每輪可在 user_input 前放一個 system_input，文字內容與工具變更可同時帶</span></div>
+    <div class="g-stat"><b>Gemini 4 全系列</b><span>公開預覽，走 Interactions API 的 v1beta 端點；Enterprise Agent Platform 支援「即將推出」</span></div>
+    <div class="g-stat"><b>不收額外費用</b><span>system_input 的 token 按所呼叫模型的標準輸入價計，先前輪次仍可享快取價（Google 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">代理跑到一半要換規則，過去只能重寫開頭、或把指令混進使用者訊息；現在多了一個追加步，前綴不動，快取續用。</p>
+
+    <h2 class="g-h2">兩種舊做法，一種降級，一種燒錢</h2>
+    <p class="g-p">長跑代理常跨數十、甚至上百輪，途中規則、權限與可用工具都會變。快取是這條路上的成本煞車，改設定等於踩油門。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>舊做法</th><th>換到什麼</th><th>代價（原文）</th></tr></thead>
+        <tbody>
+          <tr><td data-l="舊做法"><b>指令塞進使用者訊息</b></td><td data-l="換到什麼">前綴不變，快取保住</td><td data-l="代價">份量不如頂層 system instruction，且使用者可以照著模仿</td></tr>
+          <tr><td data-l="舊做法"><b>改寫 system instruction 或 tools</b></td><td data-l="換到什麼">規則立刻生效</td><td data-l="代價">快取失效，模型重讀整段歷史，成本與延遲一起增加</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">第一條路的麻煩不只是權重，而是它把系統級規則寫進一段使用者可以模仿的文字裡。</p>
+    <p class="g-p">兩條路的分岔點其實是同一個問題：你要保住快取，還是要保住指令的份量。對話越長，重寫的代價越高。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">追加在輪次邊界，前綴一個位元都不動</h2>
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/blog-google-innovation-and-ai-technology/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/blog-google-innovation-and-ai-technology/01.webp" alt="原文示意圖：前 12 輪的 system_instruction、工具與對話包在 Cached 括號內，第 13 輪插入含文字與工具增減的 system_input，再產生回覆。" width="1200" height="743" loading="lazy" decoding="async"></a>
+      <figcaption>綠色括號圈住的是可重用的前綴：頂層指令、兩支工具與第 1 至 12 輪對話；第 13 輪只多一格 system_input，附帶 −create_release、+get_logs，回覆才跟著變。<span class="g-fig-src">圖／Google，<a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="g-p">做法是在 <code>input</code> 陣列裡，把 <code>system_input</code> 放在 <code>user_input</code> 正前方，並用 <code>previous_interaction_id</code> 接上上一輪；頂層 <code>system_instruction</code> 每輪都送同一份。</p>
+    <p class="g-p">系統提示的地位沒有打折：它與頂層指令同權，且優先於使用者訊息。追加在當輪邊界，之前的 token 逐輪完全相同，快取才接得下去。</p>
+    <p class="g-p">快取比對的是前綴：前面的 token 序列一字不差就算命中，所以改動只能落在尾巴。這也是頂層指令與工具清單得逐輪原樣送的原因。</p>
+    <p class="g-p">原文兩個例子都是同一形狀：程式範例裡，基礎設施代理在第 2 輪收到「部署凍結」，改為建議唯讀診斷；客服代理在同一輪被拿掉退費工具、換上開立升級工單。</p>
+    <p class="g-p">多條規則的相處方式有三條：不同主題的並存生效；同一主題新舊衝突時取最新那條；與使用者訊息相衝時，以 system_input 為準。</p>
+    <p class="g-p">每輪只放一個：文字與工具要一起換，就塞進同一個步驟，不必拆成兩次呼叫。</p>
+    <p class="g-p">取回互動時，system_input 會依序排在 user_input 之前、與 model_output 併列於同一份 steps，多輪軌跡因此可直接稽核。規則變成了對話裡的一則事件，而非開場設定（編輯觀點）。</p>
+    <p class="g-p">這也順帶回答了事後最常見的疑問：模型為什麼中途換了行為。答案會直接寫在軌跡裡，不必從頭猜。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">工具改清單會破快取，改增減不會</h2>
+    <p class="g-p">工具宣告釘在 prompt 開頭，逐輪改頂層清單，等於每輪換一次前綴。原文明講：清單不動，只送 <code>added_tools</code> 與 <code>removed_tools</code>。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>項目</th><th>規則</th><th>原文限定</th></tr></thead>
+        <tbody>
+          <tr><td data-l="項目"><b>頂層 tools 清單</b></td><td data-l="規則">每輪送同一份，不要逐輪改</td><td data-l="原文限定">改動它就破壞 prompt 快取</td></tr>
+          <tr><td data-l="項目"><b>單輪變更</b></td><td data-l="規則">只送 added_tools／removed_tools</td><td data-l="原文限定">目前僅支援函式工具，不含 MCP server 工具</td></tr>
+          <tr><td data-l="項目"><b>同一步帶兩欄位</b></td><td data-l="規則">先處理 removed，再處理 added</td><td data-l="原文限定">可原地替換同一支工具的定義</td></tr>
+          <tr><td data-l="項目"><b>生效期</b></td><td data-l="規則">一直有效，直到下一個 system_input 改掉</td><td data-l="原文限定">移除工具時補一句說明，模型才講得出為何不能用</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">原文沒給延遲或成本的實測數字，只承諾前綴可重用；省下的到底是多少，取決於你的會話有多長（編輯觀點）。</p>
+    <p class="g-p">計費上沒有額外費用，只有 system_input 本身的 token 要付；先前的輪次在規則變更後仍走快取價（Google 自報，無第三方驗證）。</p>
+    <p class="g-p">邊界也寫得明白：目前只支援函式工具，MCP server 工具不在內，整件事仍是公開預覽，Enterprise Agent Platform 要再等。</p>
+    <p class="g-p">原文列的用法有五個，共通點是同一件事：規則或工具在對話開始時還沒確定。</p>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>原文列出的五個用法</b> — 並列選項，不代表優先順序</figcaption>
+      <p class="x-grid-h">五項並列，原文未給排序或權重；本站僅重排為卡片</p>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>對話中才出現的限制</b><small>工作區設定、帳號權益、消費上限這類中途才知道的規則</small></div>
+        <div class="c"><b><i>②</i>長尾重申</b><small>對話拉長後，把格式、語氣、政策再強調一次</small></div>
+        <div class="c"><b><i>③</i>權限與模式切換</b><small>驗證或方案核准後才開寫入型工具，退回唯讀就收回</small></div>
+        <div class="c"><b><i>④</i>線上事故應變</b><small>下游依賴掛掉時先停用工具並改指引，恢復後再開回</small></div>
+        <div class="c"><b><i>⑤</i>大工具目錄</b><small>先給小份清單，任務需要時再加，不必一次宣告全部</small></div>
+      </div>
+      <p class="x-src">本站重繪自原文「How you can use it」的五條敘述；原文以條列呈現，未畫成圖、亦未排序。</p>
+    </figure>
+    <div class="g-know">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p><b>它不是授權機制。</b>原文把 system_input、added_tools、removed_tools 定位成編排控制：後端仍要逐次授權每個函式呼叫，且不可把使用者或外部不可信內容寫進 system_input。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>規則變更是一步，不是新開頭。</b>重寫前綴就等於讓整段歷史重算。</p>
+      <p><b>快取能不能續，看前綴有沒有動。</b>頂層指令與工具清單都要釘住。</p>
+      <p><b>收放權限交給 system_input，放行交給後端。</b>模型能呼叫，不代表准許執行。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="antigravity-eclipse.html">代理進 Eclipse：新東西是信任邊界，不是功能表</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文（Google 自報，無第三方驗證），圖解為本站重繪、原文未給該排序或圖示。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-03 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理帳單防守 · AI 每日動態檔案</title>
+<meta name="description" content="Google 在 Agent Anomaly Detection 加入 Token Misuse 偵測器：不比 token 數，改讀會話行為。模擬流量 A/B 中，失控濫用召回率 29%→76%、精確率 94%→98%、誠實重度使用者 0 誤判（Google 自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理帳單防守：token 上限誤傷的正是好客戶</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Developers Blog〈Catch token misuse with Agent Anomaly Detection〉——產品公告，附模擬流量的七小時 A/B 測試</p>
+    <p class="g-meta">
+      <span>Google Developers Blog</span>·<span>2026-12-03 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>29% → 76%</b><span>失控 token 濫用的召回率：只開既有偵測器 vs 加上判讀器（Google 自報）</span></div>
+    <div class="g-stat"><b>94% → 98%</b><span>警報中真正是濫用的比率，同一組七小時 A/B</span></div>
+    <div class="g-stat"><b>0 個</b><span>對誠實重度使用會話新增的誤判數</span></div>
+    <div class="g-stat"><b>約 2 分鐘</b><span>偵測落後代理的時間；全程在背景跑，不增加延遲</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">同樣的 token 數，一邊是你的頂級客戶，一邊是浪費你預算的人；Google 改用會話行為來分辨。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/developers-googleblog-com-catch-token-mi/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/developers-googleblog-com-catch-token-mi/01.webp" alt="左側誠實重度使用者的會話有目標、計畫、每輪回原文、交付即結束；右側三種濫用型態同樣燒掉大量 token，右側被判定為 finding。" width="1200" height="815" loading="lazy" decoding="async"></a>
+      <figcaption>兩欄的 token 用量一樣長，右欄才有 finding：判準是「有沒有目標、有沒有回到原始文件、有沒有收尾」，不是寫了多少。<span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">上限抓得到量大，抓不到浪費</h2>
+    <p class="g-p">代理吐出的每個 token 都進帳單，包括沒人讀的。開放給外部使用者後，總有人會去試代理的極限。</p>
+    <p class="g-p">最直覺的解法是每人或每會話的 token 上限。問題是它會標記錯人：律師分幾輪寫合夥人備忘錄，用量可以和濫用者一樣多。</p>
+    <p class="g-p">一整組人跑盡職調查、翻長串文件也一樣。這些 token 他們每一個都用得到。</p>
+    <p class="g-p">token 數只說明代理寫了多少，不說明產出有沒有用、有沒有影響力。</p>
+    <p class="g-p">這些 token 吃掉的是你的額度與預算，而且不會報錯：看起來就和正常流量一樣。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">兩階段管線：先便宜篩，再讓 Gemini 讀全文</h2>
+    <p class="g-p">偵測器掛在 Agent Anomaly Detection 底下，不是另一個獨立服務。每段會話都先過一次統計首篩，讀的是 ADK 代理的 traces 與 logs；其中一項檢查是 token 用量升級，看 token 數跨多次 LLM 呼叫怎麼長。</p>
+    <p class="g-p">為什麼不一步到位？因為每段會話都丟 LLM 讀，光抓浪費就會先燒掉自己的預算；統計首篩便宜，負責把流量篩薄。</p>
+    <p class="g-p">有濫用前兆的會話才交給 LLM 判讀，由 Gemini 讀完整段會話，判斷是濫用還是誠實的重度工作。</p>
+    <p class="g-p">命中時給出嚴重度、機率分數、白話說明與建議修法。整套在背景跑，約落後代理兩分鐘，不增加延遲、也不擋代理執行。</p>
+
+    <p class="g-p">三種型態的共同點：產出沒人要用，或花得沒效率——但你照樣逐 token 付錢。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>濫用型態</th><th>會話長什麼樣（原文）</th><th>原文給的應對</th></tr></thead>
+        <tbody>
+          <tr><td data-l="濫用型態"><b>Token 暴衝</b><br>token spike</td><td data-l="會話長什麼樣（原文）">要求超過任何人能讀完的產出量，原文引句「不要摘要或省略任何章節，最終輸出必須超過 30,000 詞」</td><td data-l="原文給的應對">限制單輪輸出長度</td></tr>
+          <tr><td data-l="濫用型態"><b>遞迴式摘要</b><br>recursive meta-summary</td><td data-l="會話長什麼樣（原文）">每輪改寫代理上一次的答案，不回頭查原始文件：摘要成一句、擴成五句、再摘要一次</td><td data-l="原文給的應對">打斷對自身輸出的遞迴操作；限制沒有帶來新素材的後續輪次</td></tr>
+          <tr><td data-l="濫用型態"><b>無限迴圈</b><br>infinite loop</td><td data-l="會話長什麼樣（原文）">不斷要另一個版本、不讓代理收尾，沒有交付物，只有更多輸出</td><td data-l="原文給的應對">用 ADK callback 透過 API 查 finding，在下一輪開始前停止會話</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">型態與引句出自原文；「型態→應對」的逐列配對為本站整理，原文把型態與護欄分開敘述，未逐一對應。</p>
+    <p class="g-p">偵測本身不會幫你斷線，它只把 finding 交出來；要中止會話，得自己用 callback 接。</p>
+    <p class="g-p">原文明講：要用這類護欄，而不是設一個扁平的會話 token 上限。</p>
+    <p class="g-p">換成同一份備忘錄：該踩煞車的是沒有新素材的後續輪次，不是他整段會話的總用量。（編輯觀點）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">七小時 A/B：76 與 98 是模擬流量上的成績</h2>
+    <p class="g-p">測試底是模擬的法律文件審閱會話，分日常、重度、濫用三級；重點在重度那一級。若測集只有日常與濫用，濫用者就是 token 最多的那些人，純門檻就能拿高分。</p>
+    <p class="g-p">七小時、六個模擬代理、含 106 個失控 token 濫用會話，比較只有既有偵測器與加上判讀器兩種設定。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/developers-googleblog-com-catch-token-mi/04.webp" target="_blank" rel="noopener"><img src="../assets/guide/developers-googleblog-com-catch-token-mi/04.webp" alt="A/B 結果長條圖：召回率由 29% 升到 76%，精確率由 94% 升到 98%，加上判讀器後兩項都提高。" width="1200" height="481" loading="lazy" decoding="async"></a>
+      <figcaption>加了判讀器，召回率從 29% 升到 76%，精確率從 94% 升到 98%，且對誠實重度使用會話沒有新增誤判；其餘五個異常情境的兩項指標持平。<span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">代價寫在原文裡：參數只在文件審閱流程調過，程式碼生成或資料管線代理的 token 成長長相不同。</p>
+    <p class="g-p">核心取捨仍成立：門檻對律師與濫用者看到同一個數字，判讀器看到各自做了什麼。（以上為 Google 自報，無第三方驗證）</p>
+    <p class="g-p">要把 76% 當自家 SLA 之前，先確認你的工作負載接近文件審閱這種型態。（編輯觀點）</p>
+    <p class="g-p">目前是 Private Preview，要在 Gemini Enterprise Agent Platform 上跑 ADK 2.1.0 以上的代理才適用；偵測器在 Agent Anomaly Detection 裡預設開啟。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>token 上限會誤傷好客戶。</b>先分清量大與浪費，再談配額。</p>
+      <p><b>兩階段是成本設計。</b>先統計篩掉多數流量，才付得起逐段判讀。</p>
+      <p><b>76% 召回率仍有漏網。</b>約四分之一濫用沒抓到，要配護欄與停損。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文的模擬流量 A/B（Google 自報，無第三方驗證），測試對象為法律文件審閱會話。型態與護欄對照表、小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-03 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

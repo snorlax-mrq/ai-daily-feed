@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 醫療代理落地三層 · AI 每日動態檔案</title>
+<meta name="description" content="NVIDIA 醫療專場：Nesa 虛擬護理約 8,000 間病房、Radiology Partners 10 萬張 X 光平均偵測率提升逾 40%、Therna 3 週設計 RNA 藥物；三層落地與可查界線。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>醫療代理落地三層：床邊、實驗台、營運</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：NVIDIA Blog〈In Healthcare, AI Agents Head to the Bedside and the Bench〉——GTC 華盛頓特區 2026 醫療專場演講側記，含三家客戶證言</p>
+    <p class="g-meta">
+      <span>NVIDIA Blog</span>·<span>2026-12-03 發布</span>·<span>2026-12-04 收錄</span>·
+      <a href="https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>1,100 萬人</b><span>原文引述 WHO 預測：2030 年全球缺 1,100 萬衛生人力（原文連到 OUCRU 世界衛生工作者週頁）；未附統計口徑與樣本定義</span></div>
+    <div class="g-stat"><b>約 8,000 間</b><span>Nesa 虛擬護理平台部署的病房數，主要在美國（案例由 NVIDIA 轉述）</span></div>
+    <div class="g-stat"><b>逾 40%</b><span>Radiology Partners 以 10 萬張胸部 X 光回溯，10 種病灶的平均偵測率提升（自報）</span></div>
+    <div class="g-stat"><b>3 週</b><span>Therna 用代理模型替一名病嬰設計個人化 RNA 藥物，傳統流程以年計（公司自述）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">病床邊、實驗台、營運三層都已有人部署；能查的只有規模，成效數字幾乎全是自報。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>醫院裡代理落地的三層</b> — 三個位置、三種買單者（本站重繪）</figcaption>
+      <p class="x-grid-h">三格為並列，彼此沒有先後或因果（原文標題只分「床邊」與「實驗台」）</p>
+      <div class="x-grid">
+        <div class="c"><b><i>1</i>病床邊</b><small>Nesa 虛擬護理接入院、提問、出院衛教，約 8,000 間病房。Aidoc 的 aiOS 把影像危急值往前排，正為 VA 醫院的資安要求做準備。</small></div>
+        <div class="c"><b><i>2</i>實驗台</b><small>Parabricks 基因分析、cuPotential 分子動力學（最多 4 倍）、MONAI 影像（下載逾 1,300 萬次）、RFD4-Proteina 蛋白設計、CodonFM 5B 生物語言模型。</small></div>
+        <div class="c"><b><i>3</i>營運</b><small>遠端護理吃下行政問答與出院說明；下一階段把 Cosmos 推理與 Canary 語音接上 Epic，用病房活動摘要找人，例如有人下床跌倒。</small></div>
+      </div>
+      <p class="x-src">本站重繪，原文未以圖呈現此三層。第三層由 Nesa 的行政問答與 Epic 摘要歸納（編輯歸類）；原文引述對象為 NVIDIA 生命科學全球業務開發資深總監 Rory Kelleher 與三家客戶。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">床邊：補人力，也補注意力</h2>
+    <p class="g-p">床邊的兩個案例解的不是同一題：Nesa 補人力，Aidoc 補注意力。</p>
+    <p class="g-p">虛擬護理師不進病房、不碰身體，處理的是問答與文件，這也是它先落地的原因。</p>
+    <p class="g-p">Nesa 讓病人先與遠端護理師對話，處理入院、問題與出院衛教，把樓層護理師的時間還給臨床處置。</p>
+    <p class="g-p">平台約 8,000 間病房，主要在美國；UT Health San Antonio 的綜合與研究醫院每間病房都裝。</p>
+    <p class="g-p">該院一位虛擬護理師照顧約 12 位病人，樓層護理師一班負責 4 至 6 位。</p>
+    <p class="g-p">UT Health San Antonio 區域醫師網絡的資訊與價值主管 Sankary 說，病人多數時間獨自在病房，護理師想知道狀況卻顧不到；虛擬護理讓該院病人滿意度進到前 2%，也減輕 burnout 與離職。這是院方說法。</p>
+    <p class="g-p">（編輯觀點：12 對 4 至 6 是編制覆蓋量，不是療效比較；原文沒說虛擬護理師取代樓層護理師。）</p>
+    <p class="g-p">Aidoc 的全球醫療長 Ehrenfeld 是另一位講者，該公司用 aiOS 在影像裡標記疑似危急所見。</p>
+    <p class="g-p">他講的是另一種稀缺：一次 100 張掃描先到先看，第 47 張上藏著的東西可能正在傷害病人。</p>
+    <p class="g-p">原文沒給 Aidoc 的部署家數與準確率，只說正為 VA 醫院的放射科流程做資安準備。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">實驗台：五個工具，一個 3 週案例</h2>
+    <p class="g-p">Kelleher 開場先講自己：他是病人，母親死於乳癌，醫療因此是他心裡最重要的應用。</p>
+    <p class="g-p">（編輯觀點：這是情感鋪陳，不是證據。原文用「超智慧」形容的，其實是專用模型加工具鏈。）</p>
+    <p class="g-p">他的主張是通用代理不夠用，醫療需要為特定任務打造的「super agent」：設計假設、跑虛擬實驗。</p>
+    <p class="g-p">下面這五個工具本身不是代理，是代理在實驗台上要呼叫的手。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>NVIDIA 工具</th><th>職責</th><th>原文給的限定</th></tr></thead>
+        <tbody>
+          <tr><td data-l="工具"><b>Parabricks</b></td><td data-l="職責">基因體分析工具組</td><td data-l="限定">把可信開源工具做成 GPU 加速版</td></tr>
+          <tr><td data-l="工具"><b>cuPotential</b></td><td data-l="職責">分子動力學計算</td><td data-l="限定">加速最多 4 倍</td></tr>
+          <tr><td data-l="工具"><b>MONAI</b></td><td data-l="職責">醫學影像函式庫</td><td data-l="限定">下載超過 1,300 萬次</td></tr>
+          <tr><td data-l="工具"><b>RFD4-Proteina</b></td><td data-l="職責">蛋白質設計模型</td><td data-l="限定">與諾貝爾獎得主 David Baker 及華盛頓大學蛋白質設計研究所合作</td></tr>
+          <tr><td data-l="工具"><b>CodonFM 5B</b></td><td data-l="職責">BioNeMo 開放模型</td><td data-l="限定">把生物語言轉譯，用於偵測疾病與設計藥物</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">案例端是 Therna：用 NVIDIA 技術建代理模型，替一名病嬰設計個人化 RNA 藥物，3 週完成。</p>
+    <p class="g-p">執行長 Azimi 說這套做法兩、三年前不存在，個人化醫療「已經到了」。</p>
+    <p class="g-p">（編輯觀點：3 週對「數年」不是同條件比較；傳統流程含法規與製造，原文沒拆解被壓縮的是哪一段。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">哪句能查、哪句只能聽</h2>
+    <p class="g-p">這是演講側記，數字多半出自台上的客戶簡報；先分清哪些能查、哪些只是主張。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>原文說法</th><th>性質</th><th>查核點</th></tr></thead>
+        <tbody>
+          <tr><td data-l="說法"><b>2030 年缺 1,100 萬醫護</b></td><td data-l="性質">演講引述（WHO 預測）</td><td data-l="查核點">原文連到 OUCRU 頁面、該頁歸給 WHO；未附統計方法與「缺口」定義</td></tr>
+          <tr><td data-l="說法"><b>10 萬張 X 光、偵測率 +40%</b></td><td data-l="性質">客戶自報</td><td data-l="查核點">回溯性內部研究，未見對照組與同儕審查</td></tr>
+          <tr><td data-l="說法"><b>跌倒致傷少 38%</b></td><td data-l="性質">客戶自報</td><td data-l="查核點">跨照護計畫統計，未給樣本數與基準期</td></tr>
+          <tr><td data-l="說法"><b>滿意度前 2%</b></td><td data-l="性質">院方說法</td><td data-l="查核點">虛擬護理的貢獻度未量化</td></tr>
+          <tr><td data-l="說法"><b>通用代理不夠，要 super agent</b></td><td data-l="性質">演講主張</td><td data-l="查核點">未給兩者同任務的實測差距</td></tr>
+          <tr><td data-l="說法"><b>個人化醫療已經到了</b></td><td data-l="性質">現場主張</td><td data-l="查核點">單一成功案例，未含失敗或成本</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">原文把 Epic 病房摘要明確寫成 Nesa 的下一階段（next phase／plans to），不是現況；38% 少跌倒是既有照護計畫的自報數字。</p>
+    <p class="g-p">要判斷營運這一層值不值得買，得先問錯誤率、單次推論成本、出事由誰簽核。</p>
+    <p class="g-p">全篇唯一帶明確範圍的進度在 VA：Aidoc 正在處理資安要求，才把診斷模型送進聯邦醫院的放射科流程。</p>
+    <p class="g-p">這個門檻比任何百分比都值得追，因為它決定代理能不能從單院試辦走到採購。</p>
+    <p class="g-p">（編輯觀點：全篇沒有失敗案例、單次推論成本與誤判代價；三段訪談是行銷素材，不是評估報告。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>三層的買單者不同。</b>床邊買護理人力，實驗台買算力與週期。</p>
+      <p><b>成效數字全是自報。</b>40%、38%、3 週都沒有對照組。</p>
+      <p><b>super agent 是立場。</b>原文沒給它與通用代理的實測差距。</p>
+    </div>
+  </section>
+
+  <section class="g-sec"><h2 class="g-h2">同一主題的其他館藏</h2><div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Blog</span><a href="gemini-mid-conversation.html">中途改指令：追加一步，別重寫開頭</a><span class="d">2026-12-03</span></div>
+    </div></section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解 A 與兩張表為本站重繪整理，原文未給此三層圖與事實／主張對照。原文三張配圖皆為演講現場人物照，未具資訊量，故不採用。規模與成效數字為 NVIDIA、客戶與院方自報，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-04 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

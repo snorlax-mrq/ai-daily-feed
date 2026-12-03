@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理進 Eclipse：新東西是信任邊界，不是功能表 · AI 每日動態檔案</title>
+<meta name="description" content="Antigravity 擴充套件上架 Eclipse Marketplace：面板嵌進 perspective、變更走原生 Compare 編輯器逐項審查、工作區與資料夾信任控制從第一天綁住。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理進 Eclipse：新東西是信任邊界，不是功能表</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Developers Blog〈Bringing Google Antigravity to Your Eclipse IDE!〉——產品發布文，宣布 Antigravity 擴充套件上架 Eclipse Marketplace，並列出安裝與審查動線</p>
+    <p class="g-meta">
+      <span>Google Developers Blog</span>·<span>2026-12-03 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>5 個 IDE 家族先到位</b><span>8 月首波：VS Code、JetBrains（IntelliJ IDEA／PyCharm／WebStorm）、Visual Studio、Xcode、Zed；Eclipse 為之後加入（家族數為本站歸類）</span></div>
+    <div class="g-stat"><b>Cmd+Option+E</b><span>macOS 開關 Antigravity 面板的快捷鍵；Windows 與 Linux 為 Ctrl+Alt+K</span></div>
+    <div class="g-stat"><b>@terminal</b><span>在對話中拉進近期指令緩衝、exit code 與建置失敗，就地修正</span></div>
+    <div class="g-stat"><b>Compare 編輯器</b><span>代理提案走 Eclipse 原生並列比對，行內 accept／reject、單步 undo</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Antigravity 這次不是要你換編輯器，而是把自主代理塞進你原本的 Eclipse perspective，再用工作區信任與逐項審查把它圍住。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>代理被四層包住</b> — 從工作區信任到單一 diff（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>1 · Eclipse 工作區</b><small>版面、建置路徑、keybinding</small><span class="pi">信任</span></div>
+          <div class="ring-inner">擴充套件「從第一天」就受工作區與資料夾信任控制約束</div>
+        </div>
+        <div class="ring">
+          <div class="ring-lb"><b>2 · Antigravity 面板</b><small>嵌在 perspective、跟隨 IDE 主題</small><span class="pi">編排</span></div>
+          <div class="ring-inner">自主代理編排＋可互動的實作計畫，與編輯器並排</div>
+        </div>
+        <div class="ring">
+          <div class="ring-lb"><b>3 · 背景子代理沙箱</b><small>background subagent sandboxes</small><span class="pi">執行</span></div>
+          <div class="ring-inner">子代理在沙箱裡跑背景任務；原文未給沙箱的隔離細節</div>
+        </div>
+        <div class="ring ring--core">
+          <div class="ring-lb"><b>4 · 原生 Compare 編輯器</b><small>並列 diff、行內 accept／reject、單步 undo</small><span class="pi">人工</span></div>
+          <div class="ring-inner">變更要你逐項看過才落地；未存檔緩衝不被覆蓋</div>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖（原文只附一張 hero 橫幅）；原文以文字分述各部件，未給這張分層圖，也未說明第 3 層與第 4 層的介接方式。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">理由不是情懷：企業程式碼不想搬家</h2>
+    <p class="g-p">原文的定位句很直白：把自主、由 Gemini 驅動的代理帶進你每天用的工作區。8 月那一波先鋪了五個 IDE 家族，Eclipse 補的是企業市場那一格。</p>
+    <p class="g-p">開場理由則是談判籌碼：團隊花了好幾年調版面、建置路徑與 keybinding，不該為了用 AI 而丟掉。</p>
+    <p class="g-p">Eclipse 撐的是大型企業 Java 程式庫、複雜 OSGi 外掛、C/C++ 系統與關鍵雲端後端——正是最不想交給黑箱的那批程式碼。</p>
+    <p class="g-p">所以第一個設計決定是位置：面板原生嵌在 perspective 裡，與編輯器並排，顏色跟著 IDE 主題走，不另開一個外掛視窗。</p>
+    <p class="g-p">原文對「為什麼是編輯器」也給了答案：開發者日常就在裡面看程式細節、單步除錯、跑測試套件，這些脈絡不在聊天視窗。</p>
+    <p class="g-p">進來的三件事寫得很具體：自主代理編排、可互動的實作計畫、背景子代理沙箱。原文沒有提任何模型版本或計價。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">審查動線才是主介面</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>提案到落地</b> — 代理變更的審查動線（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>代理提案</b><small>代理編排、子代理在沙箱產出變更</small></div>
+        <div class="ar">›</div>
+        <div class="fn hot"><b>Compare 編輯器</b><small>Eclipse 原生並列 diff</small></div>
+        <div class="ar">›</div>
+        <div class="fn"><b>行內 accept／reject</b><small>逐項決定，可單步 undo</small></div>
+        <div class="ar">›</div>
+        <div class="fn"><b>落地</b><small>未存檔緩衝與並行編輯不被覆蓋</small></div>
+      </div>
+      <p class="x-src">本站重繪，順序依原文敘述排列，原文未給流程圖；「待審項目跨重啟保留」屬狀態保證，非流程步驟，故未畫入。</p>
+    </figure>
+    <p class="g-p">代理的提案不直接改檔，而是進 Eclipse 原生 Compare 編輯器：左右並列，行內就有 accept 與 reject，還支援單步 undo。</p>
+    <p class="g-p">值得記住的是它沒有另做一個 diff 檢視器，而是直接用 Eclipse 原生那一個：你原本就會用的 Compare 編輯器。</p>
+    <p class="g-p">原文把「不打斷手上的工作」拆成兩條保證：未存檔的 dirty buffer 不會被清掉，同時進行的編輯也不會被覆蓋。</p>
+    <p class="g-p">審查清單本身還會存活：IDE 關掉再開，尚未審完的變更仍留在那裡排隊，不必從頭重跑代理。</p>
+    <p class="g-p">（編輯觀點：把「代理直接寫檔」換成「待審 diff」，是用人的節奏換可回復性；代價是審查速度會變成新的瓶頸。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">邊界畫在哪裡</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>邊界</th><th>原文機制</th><th>原文給到的保證強度</th></tr></thead>
+        <tbody>
+          <tr><td data-l="邊界"><b>檔案存取</b></td><td data-l="原文機制">受工作區與資料夾層級的信任控制約束，原文強調「從第一天」</td><td data-l="保證">代理只在被信任的範圍內動作</td></tr>
+          <tr><td data-l="邊界"><b>背景子代理</b></td><td data-l="原文機制">子代理跑在沙箱裡（sandbox）</td><td data-l="保證">原文只寫「沙箱」，隔離強度未說明</td></tr>
+          <tr><td data-l="邊界"><b>變更落地</b></td><td data-l="原文機制">原生 Compare 編輯器並列比對＋行內 accept／reject＋單步 undo</td><td data-l="保證">每一段 diff 都要你點頭才進去</td></tr>
+          <tr><td data-l="邊界"><b>進行中的工作</b></td><td data-l="原文機制">dirty buffer 與並行編輯不覆蓋；待審項目跨重啟保留</td><td data-l="保證">手上的修改不會被代理蓋掉</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">這張表最該注意的是第二列：信任控制講得很硬，沙箱卻只有一個詞。兩者不是同一種保證，別互相代打。</p>
+    <p class="g-p">終端脈絡那條線由 @terminal 負責：近期指令緩衝、exit code 與建置失敗直接拉進對話，省掉貼 log 的往返。</p>
+    <p class="g-p">另外兩個小設計：產出的 artifact 可在專屬分頁預覽；碰到問題能從擴充套件介面一鍵送出 feedback 或 crash report。</p>
+    <p class="g-p">安裝走 Help › Eclipse Marketplace，搜尋「Google Antigravity」安裝後重啟；面板預設開在右側，可用選單或快捷鍵切換。</p>
+    <p class="g-p">登入可以是個人 Google 帳號，也可以用企業帳號接上公司的 Google Cloud 專案。</p>
+    <p class="g-p">原文沒說代理會不會自動跑測試、能不能改建置設定，也沒有任何延遲或採用率數字。對企業評估來說，這些空白比功能表更值得追問。</p>
+    <p class="g-p">（編輯推論：企業帳號綁 Cloud 專案這條，才是採購與治理真正的入口，比功能清單更能決定它進不進得了公司。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>勝負在審查動線，不在模型。</b>Compare 編輯器就是這款產品的主介面。</p>
+      <p><b>信任邊界沒有細節可查。</b>工作區控制寫得硬，沙箱只有一個詞。</p>
+      <p><b>換來的是可回復性，不是速度。</b>檔案不會被偷改，但 review 落在你身上。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Blog</span><a href="gemini-mid-conversation.html">中途改指令：追加一步，別重寫開頭</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述功能與快捷鍵出自原文，圖解 A、B 與表格分類為本站重繪整理，原文未提供機制圖。原文為產品發布文，未給任何採用率、延遲或成效數字。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-03 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

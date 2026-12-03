@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 主動式代理：不需指令，靠常駐脈絡比對 · AI 每日動態檔案</title>
+<meta name="description" content="Leave a Nest CIO George Yoshida 的 dot 在他上台前一日，主動點出簡報第 37 張的過時說明並附替代說法；集團內 2026-11-10 有 44 個啟用中的 dot。單一 CIO 經驗，無量化成效。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>主動式代理：不需指令，靠常駐脈絡比對</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 客戶案例〈How Leave a Nest’s CIO caught an outdated slide with his dot〉——一位 CIO 的使用經驗＋dot 的 Slack 訊息截圖</p>
+    <p class="g-meta">
+      <span>OpenAI</span>·<span>2026-12-02 發布</span>·<span>2026-12-04 收錄</span>·
+      <a href="https://openai.com/business/customer-stories/leave-a-nest" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>第 37 張投影片</b><span>dot 未受要求即點出的過時說明；原文未說它如何選中這一張</span></div>
+    <div class="g-stat"><b>1 MB 的落差</b><span>簡報寫「至少 1 MB」，他已在 Slack 確認「小於 1 MB 也能開」</span></div>
+    <div class="g-stat"><b>44 個啟用中的 dot</b><span>截至 2026-11-10，Leave a Nest 集團內；OpenAI 客戶案例敘述、單一客戶</span></div>
+    <div class="g-stat"><b>2025 年 5 月</b><span>Yoshida 開始用 Codex 的時間；原文未給 dot 的接取時間</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">他的 dot 沒被要求檢查簡報，卻在上台前一日點出第 37 張的過期說明——主動式代理賣的是「對撞」，不是「回答」。</p>
+
+    <h2 class="g-h2">一則沒人要求的訊息</h2>
+    <p class="g-p">2026 年 11 月，Leave a Nest 的 CIO George Yoshida 要在 Salesforce World Tour Tokyo 帶一場工作坊。</p>
+    <p class="g-p">Leave a Nest 2002 年在日本創立，由一群理工科研究生成立，自稱做的是「知識製造」。Yoshida 是創辦人之一，也兼任子公司 Leave a Nest Knowledge 社長。</p>
+    <p class="g-p">前一日，他收到一則 dot（OpenAI 的 AI agent）傳來的訊息，講的是第 37 張投影片。</p>
+    <p class="g-p">落差很具體：他曾在 Slack 與同事確認，Slack 行動版能開小於 1 MB 的 HTML 檔；簡報卻還寫「檔案至少要 1 MB」。</p>
+    <p class="g-p">dot 指出這處不一致，附上替代文字，還補了一句：如果來不及改檔，可以當場口頭更正。</p>
+    <p class="g-p">訊息裡明說「我沒有改投影片」——它停在建議，沒有動他的檔案。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/leave-a-nest-dot/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/leave-a-nest-dot/01.webp" alt="dot 傳來的日文 Slack 訊息：點名第 37 張仍寫行動版需要 1 MB 以上，附替代說法並註明資料未變更。" width="797" height="393" loading="lazy" decoding="async"></a>
+      <figcaption>原圖：dot 的日文 Slack 訊息，開頭寫「明日 16:30 的 Slack 工作坊教材」，引出第 37 張舊說明再接建議說法；圖上另有講者備忘的數字建議，原文未提。<span class="g-fig-src">圖／OpenAI 客戶案例，<a href="https://openai.com/business/customer-stories/leave-a-nest" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">（編輯推論：這裡的動作不是生成，是比對。它把「對話裡的新事實」與「文件裡的舊敘述」放在同一張桌上。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">對撞要三個前提</h2>
+    <p class="g-p">第一個是常駐的資料。他把 dot 接上 Slack、Gmail、Google Calendar 與 Salesforce，後來又給了兩台工作 Mac 的存取權。</p>
+    <p class="g-p">第二個是「這個人正在忙什麼」。原文說 dot 依他的對話與行事曆，判斷哪些事對他的工作重要。</p>
+    <p class="g-p">某天早上，dot 提醒他一則他很可能漏掉的 Slack 貼文：公司外有人在擔心資料外洩。</p>
+    <p class="g-p">他不在那個頻道，也不認識發文者。他推測是自己正在處理資安漏洞，才讓 dot 主動去搜 Slack——原文是「他認為」，不是機制說明。</p>
+    <p class="g-p">他偏好的形狀是「一則更新涵蓋多個工具」，不必自己逐一去翻，資訊量剛好。</p>
+    <p class="g-p">第三個前提最難查證：判斷「值得打擾你」。這句「剛好的資訊量」是主觀描述，原文沒給誤報率或打擾頻率。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一句舊說明到上台</b> — 事實已更新，文件沒跟上（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">Slack 對話 → Yoshida</span><span class="tr"><i>與同事確認行動版可開小於 1 MB 的 HTML；日期原文未給</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">對話的事實 → 簡報</span><span class="tr"><i>第 37 張仍寫「檔案至少要 1 MB」，兩邊沒有人對上</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">dot → Yoshida</span><span class="tr"><i>上台前一日主動發訊：指出落差、附替代文字</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">Yoshida 覆核</span><span class="tr"><i>檢視過期位置與建議更正，決定改或不改</i></span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">Yoshida → 工作坊</span><span class="tr"><i>隔日 16:30 上台；時刻出自圖上訊息</i></span></span></li>
+        <li class="side"><span class="st">05b</span><span class="body"><span class="hop">分支：來不及改檔 → 口頭更正</span><span class="tr"><i>dot 在訊息裡先備好了講法</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪，原文無此時間軸。01 的對話日期、以及它與 02 的先後，原文都未交代；05 的 16:30 出自圖上訊息，其餘依原文敘述排序。</p>
+    </figure>
+
+    <p class="g-p">（編輯推論：三個前提缺一個，同一則訊息就從「提醒」退化成通知噪音。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">球最後回到人手上</h2>
+    <p class="g-p">同一個 dot 還接了日常 IT 需求：它每天自動把員工的 ChatGPT 用量貼進 Slack。</p>
+    <p class="g-p">有人碰到個人上限就回覆申請，Yoshida 覆核後叫 dot 改額度；申請、覆核、調整可以全在同一條 thread 完成。</p>
+    <p class="g-p">員工用自己的話描述問題，dot 在 thread 裡追問釐清；任何設定變更，都要他先看過再動手。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>一條 Slack thread 跑完的調額動線</b> — 人在核准位，代理在執行位（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>dot 貼出用量</b><small>每天自動發員工的 ChatGPT 用量</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>員工回覆申請</b><small>到個人上限者在同一 thread 提出</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>dot 追問釐清</b><small>用員工自己的話問清哪裡出問題</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>Yoshida 覆核</b><small>看過提議的變更才放行</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>dot 改設定</b><small>依指示調整該員工的個人額度</small></div>
+      </div>
+      <p class="x-src">本站重繪，原文無此圖。順序取自原文敘述；「追問釐清」在原文與申請流程分段描述，本站併為同一條動線，原文未說每次都會經過這一步。</p>
+    </figure>
+
+    <p class="g-p">在這之前，他從 2025 年 5 月起就用 Codex：先讓它審內部工具的程式碼，再與開發團隊核對可能的 bug。</p>
+    <p class="g-p">現在團隊在客戶會議上直接用 Codex，把剛談定的東西當場做出來；早上他邊走邊和 dot 講話，回顧進度、排當天優先順序。</p>
+    <p class="g-p">原文留了一個誠實的邊界：「開始最難」——即使把工作交給 Codex，他仍得自己決定要做什麼、給出第一道指令。</p>
+    <p class="g-p">主動代理解決的是「發現」，不是「定方向」。他期待 dot 接手重複性的問題，讓不同專長的人把時間留給一起想新答案。</p>
+    <p class="g-p">團隊把這種工作方式叫 AFK（Away from Keyboard）。</p>
+    <p class="g-p">他在 dot 上線時就開始試用，用法後來從 Leave a Nest Knowledge 擴散到集團其他 ChatGPT Enterprise 使用者。</p>
+    <p class="g-p">範圍要說清楚：這是單一 CIO 的經驗，44 個 dot 只在自家集團內；原文沒有節省時數、錯誤率的量化。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>主動＝沒被問就發現。</b>前提是代理讀得到你的工作脈絡。</p>
+      <p><b>對撞靠資料擺在一起。</b>不是模型更聰明，是對話與文件同時在手上。</p>
+      <p><b>人留在核准位。</b>樣本只有一位 CIO，別當成普遍成效。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Blog</span><a href="gemini-mid-conversation.html">中途改指令：追加一步，別重寫開頭</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。本文為單一 CIO 的客戶案例敘述，成效無第三方驗證。圖解 A、B 為本站重繪，原文只有一張 dot 訊息截圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-04 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

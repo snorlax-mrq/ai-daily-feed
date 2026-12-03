@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 目標導向的代理改進：先綁定成果，才比較得出路徑好壞 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 為 LangSmith Engine 推出 Goals：把「內容是否被採用」這類生產成果記到 trace 上，讓代理比較有成果與沒成果的執行路徑，並持續追蹤指標變化。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>目標導向的代理改進：先綁定成果，才比較得出路徑好壞</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain Blog〈Toward goal-oriented agent improvement with LangSmith Engine〉——LangSmith Engine 新增 Goals，用生產成果回頭決定要查哪些 trace。</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-03 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>Engine Goals</b><span>用自然語言講想要的成果，Engine 反推一個能記在 trace 上的指標</span></div>
+    <div class="g-stat"><b>2 個建立入口</b><span>LangSmith 介面建立，或直接把訊息傳給 Slack 上的 Engine</span></div>
+    <div class="g-stat"><b>Content Studio</b><span>LangChain 內部設計代理，主指標＝產出內容被貼上 LinkedIn 或 X 的比例</span></div>
+    <div class="g-stat"><b>免費至年底</b><span>新 LangSmith Plus 用戶可用 Engine（原文敘述，無獨立驗證）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Engine 的改法很直接：先把「什麼叫成功」講清楚、量得到，Engine 才有一把尺，去比較有成果與沒成果的執行路徑。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">分數好看，不代表東西被用</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>兩把尺量的不是同一件事</b> — 評測對題目，目標對生產現場（本站重繪）</figcaption>
+      <div class="x-cmp">
+        <div>
+          <b>離線評測</b>
+          <p>固定任務集上比分數，擋回歸、決定能不能上線。</p>
+          <p>但分數高不等於<b>生產成果</b>：PR 少人合併、草稿被重寫。</p>
+          <p>問的是「這批題目做得對不對」。</p>
+        </div>
+        <div class="after">
+          <b>Engine Goals</b>
+          <p>先講成果，例如「內容被拿去用」「更多 PR 被合併」。</p>
+          <p>成果寫成 trace 上的<b>指標</b>，就能比有成果與沒成果的路徑。</p>
+          <p>問的是「生產現場有沒有變好」。</p>
+        </div>
+      </div>
+      <p class="x-src">本站重繪。原文沒有這張對照圖；兩欄並列，不代表先後或替代關係——原文主張兩者互補。</p>
+    </figure>
+    <p class="g-p">原文先承認離線評測的重要：擋回歸、決定能不能上線，Engine 自己的開發也靠它。</p>
+    <p class="g-p">落差在於評測比的是固定任務集的分數。原文舉例：寫程式的代理在榜單上越解越難，產出的 PR 卻很少被合併。</p>
+    <p class="g-p">另一個例子是跑銷售的代理：草稿符合評測的每一條規則，業務仍選擇重寫或丟掉。</p>
+    <p class="g-p">Goals 因此被定位成補訊號，不是換掉評測；原文列出的好處是證明影響、建議更聚焦、用明確的成功定義找解法。</p>
+    <p class="g-p">多個目標能並存，效能與成本可以同時追，不必擠在同一個分數裡。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">目標要先釘在 trace 上</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>一個 Goal 的落地路徑</b> — 從一句話到會動的指標（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>講一句目標</b><small>「讓產出的內容真的被拿去用」</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>收斂成指標</b><small>Engine 回問，挑出可量測的一項</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>查訊號在哪</b><small>trace、feedback，或用 evaluator 算</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>缺就開 PR</b><small>Engine 改程式，把成果寫成該筆 trace 的 feedback</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>分組對照</b><small>比有成果與沒成果的路徑，找分歧點</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>持續追蹤</b><small>新 trace 進來續追，指標隨改動變化</small></div>
+      </div>
+      <p class="x-src">本站依原文敘述重排；原文未以流程圖給出這六步，也未替它們編號。第 4 步的 PR 出自原文對 Content Studio 的描述。</p>
+    </figure>
+    <p class="g-p">目標用一句自然語言就夠，在 LangSmith 建立或直接傳 Slack 訊息；Engine 會回問，幫你把成果收斂成一個指標，既有建議也歸到它底下。</p>
+    <p class="g-p">它先查這個指標在 trace 或 feedback 裡有沒有，或能不能用 evaluator 算出來；沒有就自己補。</p>
+    <p class="g-p">Content Studio 是 LangChain 內部的設計代理，從 Slack 一句指令產出影片、社群圖與簡報，主目標是「產出的內容被用在行銷活動」。</p>
+    <p class="g-p">發布結果原本記在別的地方，Engine 開 PR 把它接到 trace 上，才有發布訊號可以比。</p>
+    <p class="g-p">有了訊號，它把相似請求分組，比對有發布與沒發布的執行路徑，發現經過後續編修的影片更不容易被採用，即使那些編修都成功。</p>
+    <p class="g-p">再追下去是具體病灶：像「換結尾那張投影片」這種小改，會讓整支影片重生成，先前核可的畫面與節奏一起被動到。</p>
+    <p class="g-p">使用者修幾輪就放棄。修正改成只動相關場景、沿用已核可素材，並把這類請求加進回歸資料集，上線前整份重跑：該改的有改到、無關內容沒被動到、舊案例照樣過關。</p>
+    <p class="g-p">調查途中目標還能再澄清：某個能力該不該支援、某種行為是不是刻意設計，Engine 會直接問。</p>
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/www-langchain-com-blog-goal-oriented-age/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/www-langchain-com-blog-goal-oriented-age/02.webp" alt="Content Studio 目標追蹤畫面：發布率 46%，較前一週高 9 點，曲線上標出多個修正 PR 的合併時點" width="1200" height="677" loading="lazy" decoding="async"></a>
+      <figcaption>原文截圖：Content Studio 的內容發布率 46%，較前一週高 9 點；曲線自 10/13 到 11/24，豎線標出 Engine 修正 PR 的合併時點。數據為 LangChain 自報，無第三方驗證。<span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="g-p">原文用這張追蹤圖把指標曲線與修正 PR 疊在一起，主張成果跟著改善（LangChain 自報，無第三方驗證）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">換一個目標，就換一組發現</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>三種分析手法</b> — 並列可混用，不是固定順序（本站重繪）</figcaption>
+      <p class="x-grid-h">原文舉例（非窮盡清單）</p>
+      <div class="x-grid">
+        <div class="c"><b>行為與成本</b><small>工具呼叫、延遲、回合數、token 用量，找大幅變化</small></div>
+        <div class="c"><b>使用者訊息</b><small>從對話裡找不滿意的跡象</small></div>
+        <div class="c"><b>執行路徑分群</b><small>同類請求怎麼走，含繞遠路或更貴的路線</small></div>
+      </div>
+      <p class="x-src">本站重繪。原文以編號列出這三個例子，但強調 Engine 可自行選擇與組合，不是固定順序。</p>
+    </figure>
+    <p class="g-p">原文說他們曾走到「講不清楚 Engine 到底在做什麼」：手法互相重疊，也說不出彼此的邊界，於是把已在用的手法回頭命名、編目。</p>
+    <p class="g-p">兩難是：指引太少，Engine 反覆用少數手法，視角變窄；指引太多，效率高卻看不到指令以外的機會。</p>
+    <p class="g-p">折衷是給目錄、不給步驟。Engine 自己決定何時用哪幾種，把成本、使用者訊號等視角疊在同一批 trace 上。</p>
+    <p class="g-p">目標決定看哪個角度：盯成本與盯完成率，Engine 圈出來的就是另一批問題。</p>
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/www-langchain-com-blog-goal-oriented-age/03.webp" target="_blank" rel="noopener"><img src="../assets/guide/www-langchain-com-blog-goal-oriented-age/03.webp" alt="兩張並列的分群圖：目標分別是降低代理成本與提高任務完成率，各自標出不同的問題叢集" width="1200" height="650" loading="lazy" decoding="async"></a>
+      <figcaption>原文並列的兩張分群圖：目標是「降低代理成本」與「提高任務完成率」，各自標出的問題叢集不同。<span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="g-p">目標之外的發現並沒有關掉，只是掃得比較不頻繁，用來保住關鍵建議的覆蓋。</p>
+    <p class="g-p">（編輯觀點：指標一旦選錯，代理會被有效率地帶往錯的方向；原文沒談這個風險。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先有尺，才有對照。</b>成果記在 trace 上，才比得出哪種執行路徑有用。</p>
+      <p><b>缺訊號要自己補。</b>Engine 開 PR 把成果寫成 feedback，不必等人回頭標。</p>
+      <p><b>評測與目標各管一段。</b>一個擋回歸，一個看生產；原文說互補，不是取代。</p>
+    </div>
+  </section>
+
+  <section class="g-sec"><h2 class="g-h2">同一主題的其他館藏</h2><div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Blog</span><a href="gemini-mid-conversation.html">中途改指令：追加一步，別重寫開頭</a><span class="d">2026-12-03</span></div>
+    </div></section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。圖解 A、B、C 為本站重繪，原文未以對照圖或流程圖呈現該順序；原圖截圖出自原文，截圖中的發布率為 LangChain 自報、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-04 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

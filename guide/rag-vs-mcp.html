@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 兩條抓資料路線 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 用同一份 3,000 件商品目錄、40 題測三種設定：MCP 兩模型 40/40，hybrid RAG 16/40、純向量 RAG 8–9/40；也抓到一個 schema 預設值讓 GPT-6 Luna 全目錄題掛零。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter Blog〈RAG vs MCP: Which One Should Your Agent Use?〉——自家實測文，40 題、兩顆模型、三種設定</p>
+    <p class="g-meta">
+      <span>OpenRouter Blog</span>·<span>2026-12-03 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://openrouter.ai/blog/insights/rag-vs-mcp/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>40 / 40</b><span>MCP 兩個工具在 GPT-6 Luna 與 DeepSeek V4.1 Flash 上都全對（工具是為這三種題型設計、目錄為結構化資料）</span></div>
+    <div class="g-stat"><b>16 / 40</b><span>hybrid RAG 兩種模型同分；純向量 RAG 只有 8 與 9 題</span></div>
+    <div class="g-stat"><b>第 276–2,718 名</b><span>SKU 題正確頁在 3,000 頁中的向量相似度排名，擠不進送進 reranker 的前 30</span></div>
+    <div class="g-stat"><b>0/12 → 12/12</b><span>GPT-6 Luna 全目錄題，伺服器改把 0 與空字串視同「不篩選」前後的對比</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">差別不在檢索品質，而在誰去拿資料：RAG 讓應用程式先撈一次，MCP 讓模型自己決定查幾次。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>誰在什麼時候取數</b> — 檢索一次 vs 邊問邊查（本站重繪）</figcaption>
+      <div class="x-cmp">
+        <div><b>RAG：應用程式取數</b>
+          <p>文件先切塊、嵌入成索引。每題檢索最相似片段，rerank 收斂到 5 塊，連問題一起送模型。<b>檢索只做一次。</b></p>
+        </div>
+        <div><b>MCP：模型自己取數</b>
+          <p>伺服器公告工具（名稱、說明、參數 schema）。模型挑工具、填參數，客戶端去打資料庫或 API，結果回模型，可再呼叫或作答。<b>次數不限。</b></p>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文以此差異開場，未提供對照圖。兩者為並列路線，非先後步驟。</p>
+    </figure>
+
+    <p class="g-p">原文先破一個常見誤會：兩者不競爭。RAG 決定哪些文字進提示，MCP 給模型可呼叫的工具。</p>
+    <p class="g-p">MCP 伺服器甚至可以把 RAG 索引包成一個搜尋工具，變成第三種用法。</p>
+    <p class="g-p">測試用的兩個工具：get_product 回單一商品完整紀錄（含相容品項的 SKU），find_products 篩選並排序，回傳總筆數與最多 50 列，代理最多走 8 步。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">40 題裡，RAG 掉在哪</h2>
+    <p class="g-p">測試 2026-10-22 走 OpenRouter 自家 API：虛構戶外品牌的生成目錄，3,000 件（約 34 萬 token）與 80 件（約 9 千 token）兩份。</p>
+    <p class="g-p">40 題（小目錄 37 題）分三型：16 題單點查詢、12 題兩跳（two-hop）、12 題全目錄計數或極值；兩顆模型 reasoning effort 都設 low。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>設定（3,000 件目錄）</th><th>答對（Luna／DeepSeek）</th><th>每千題成本</th><th>每題輸入 token</th><th>每題耗時</th></tr></thead>
+        <tbody>
+          <tr><td data-l="設定"><b>純向量 RAG</b></td><td data-l="答對">8 / 9</td><td data-l="成本">$0.21 / $1.43</td><td data-l="token">633 / 683</td><td data-l="耗時">7.8 秒 / 12.2 秒</td></tr>
+          <tr><td data-l="設定"><b>Hybrid RAG</b></td><td data-l="答對">16 / 16</td><td data-l="成本">$0.19 / $0.91</td><td data-l="token">638 / 688</td><td data-l="耗時">5.6 秒 / 9.9 秒</td></tr>
+          <tr><td data-l="設定"><b>MCP 兩工具</b></td><td data-l="答對">40 / 40</td><td data-l="成本">$0.18 / $0.39</td><td data-l="token">1,479 / 2,178</td><td data-l="耗時">4.1 秒 / 3.8 秒</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">原文 2026-10-22 實測，OpenRouter 自報、無第三方驗證；兩欄數字皆為 Luna／DeepSeek 順序。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>題型（題數）</th><th>純向量 RAG</th><th>Hybrid RAG</th><th>MCP 工具</th></tr></thead>
+        <tbody>
+          <tr><td data-l="題型"><b>單點查詢（16）</b></td><td data-l="向量">8 / 9</td><td data-l="Hybrid">16 / 16</td><td data-l="MCP">16 / 16</td></tr>
+          <tr><td data-l="題型"><b>兩跳（12）</b></td><td data-l="向量">0 / 0</td><td data-l="Hybrid">0 / 0</td><td data-l="MCP">12 / 12</td></tr>
+          <tr><td data-l="題型"><b>全目錄計數或極值（12）</b></td><td data-l="向量">0 / 0</td><td data-l="Hybrid">0 / 0</td><td data-l="MCP">12 / 12</td></tr>
+          <tr><td data-l="題型"><b>合計（40）</b></td><td data-l="向量">8 / 9</td><td data-l="Hybrid">16 / 16</td><td data-l="MCP">40 / 40</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">同批 2026-10-22 實測，OpenRouter 自報；每格順序為 Luna／DeepSeek。</p>
+
+    <p class="g-p">單點題靠 hybrid 就補齊；兩跳與計數在兩種 RAG 設定下全是 0 分，只有 MCP 拿到滿分。</p>
+    <p class="g-p">SKU 這種字串對嵌入模型沒有語意可匹配，正確頁在 3,000 頁裡排第 276 到 2,718 名；加 BM25 才救回單點題。</p>
+    <p class="g-p">兩跳題得讀完第一頁才知道下一步要查誰，單次檢索拿不到；計數更直接：5 個片段算不出 375 頂帳篷裡幾頂保固兩年。</p>
+    <p class="g-p">登山杖那題就是這樣解的：先找到杖、讀出相容背包的 SKU、再讀背包價格，三步才拿到答案。</p>
+    <p class="g-p">代價方向與直覺相反：agent 送出 2–3 倍輸入 token、每題平均 2.3–2.4 次模型呼叫，卻與 hybrid 同價甚至更便宜。</p>
+    <p class="g-p">原因是 RAG 每題都另付一次嵌入與一次 rerank；速度上也是 agent 快，原文認為 RAG 計時含這兩段，可解釋部分差距。</p>
+    <p class="g-p">小目錄結論相同：MCP 37/37 兩模型，每千題 $0.11（Luna）與 $0.29（DeepSeek）；向量 RAG 26/37、27/37。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">40/40 的前提，與一個 schema 引發的掛零</h2>
+    <p class="g-p">原文先自我設限：40/40 取決於工具對得上題目。目錄是結構化資料，題目若表達不進兩個工具的參數，一樣會失敗。</p>
+    <p class="g-p">第一版伺服器更值得看：所有篩選都標成可選，JSON schema 一個 required 都沒有，只有工具說明寫「可選」。</p>
+    <p class="g-p">GPT-6 Luna 把每個欄位都填滿，用 0 或空字串表示「不篩選」；伺服器當成真條件，回傳 total_matches 為 0，它照著答 0。</p>
+    <p class="g-p">真答案是 79 頂。那一輪它的全目錄題 0/12；原文另記 39 題完成 27 題，其一題兩跳撞上 socket 錯誤。</p>
+    <p class="g-p">DeepSeek V4.1 Flash 沒事：117 題裡從未送出 0 或空字串，兩個伺服器版本都拿 40/40。schema 一模一樣，差在模型怎麼填可選參數。</p>
+    <p class="g-p">修法在伺服器端：0、空字串、負數一律視為不篩選，並寫進工具說明。Luna 的全目錄題於是回到 12/12。</p>
+    <p class="g-p">工具說明與 schema 等於 prompt，每顆模型讀法不同。原文的建議是每個要跑的模型都測，並翻 log 看它實際送了什麼。</p>
+
+    <div class="g-know">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      <p><b>SDK 邊界。</b>@openrouter/mcp 只連遠端 MCP 伺服器（Streamable HTTP，可退回 SSE），本機 stdio 不支援。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">什麼時候該換路線</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>資料形狀決定路線</b> — 三分支並列，非流程（本站重繪）</figcaption>
+      <div class="x-dec">
+        <p class="q">你的問題要的是「意思」，還是「精確紀錄」？</p>
+        <div class="brs">
+          <div class="br"><span class="tag">分支 A</span><b>結構化、在 API 後面</b><small>資料庫、商品目錄：走 MCP 工具。要精確查詢、計數、篩選，或資料常變需即時讀，也歸這裡。</small></div>
+          <div class="br"><span class="tag">分支 B</span><b>非結構化文字、問語意</b><small>政策、文件、客服文章：走 RAG，而且要做 hybrid，否則 SKU 這類識別碼找不到。</small></div>
+          <div class="br"><span class="tag">分支 C</span><b>非結構化文字、要多輪查</b><small>兩者都用：把 RAG 索引包成 MCP 搜尋工具，模型才能搜、讀、再搜。</small></div>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；三分支取自原文「When to use RAG, MCP, or both」一節，原文未畫成決策圖，也未主張窮盡所有情況。</p>
+    </figure>
+    <p class="g-p">判準是資料形狀，不是模型能力。反過來說，一次語意搜尋就能命中正確段落的題目，hybrid RAG 單獨用也夠。</p>
+    <p class="g-p">原文最後一句叮嚀：不論選哪條，都要用自己有標準答案的問題，在每個打算跑的模型上量一次。</p>
+    <p class="g-p">（編輯觀點：這 40 題是為 MCP 兩工具量身設計的題型，拿它推論 MCP 全面勝出會過頭；但兩跳與計數 0 分，是單次檢索的結構限制，不是調參能救。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>40/40 是題型換來的。</b>工具對不上你的問題，一樣會掛。</p>
+      <p><b>單次檢索救不了接力題。</b>兩跳與計數在兩種 RAG 設定全是 0。</p>
+      <p><b>工具描述就是 prompt。</b>同一組 schema，兩顆模型填法不同。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Blog</span><a href="gemini-mid-conversation.html">中途改指令：追加一步，別重寫開頭</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="antigravity-eclipse.html">代理進 Eclipse：新東西是信任邊界，不是功能表</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文 2026-10-22 實測（OpenRouter 自報，無第三方驗證），圖解 A、B 為本站重繪，原文未提供此對照與決策圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-03 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

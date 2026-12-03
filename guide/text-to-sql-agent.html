@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — Text-to-SQL 代理 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 六模型 22 題實測（自報）：只給 schema 答對 95%，加五行資料註記升到 99%；Germany 題只算 Germany 得 15，正解 60。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>Text-to-SQL 代理：SQL 很少寫錯，答案卻常錯</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter Blog〈Text-to-SQL Agent: How It Works and What Makes It Accurate〉——自家實測兼教學文，六模型、22 題、兩種提示設定</p>
+    <p class="g-meta">
+      <span>OpenRouter Blog</span>·<span>2026-12-03 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://openrouter.ai/blog/tutorials/text-to-sql-agent/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>95% → 99%</b><span>完成回合的答對率：只給 schema 是 244/256，加上五行資料註記後 246/248</span></div>
+    <div class="g-stat"><b>5 / 6</b><span>六顆中有五顆從未送出失敗查詢；SQL 語法不是掉分主因</span></div>
+    <div class="g-stat"><b>15 與 46</b><span>Germany 題的兩種錯法，正解 60；兩者都不會觸發任何錯誤</span></div>
+    <div class="g-stat"><b>$0.16 vs $6.20</b><span>每千題成本，gpt-6-luna 與 claude-sonnet-5.5 註記版同為 44/44</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">難的不是寫出合法 SQL，而是資料本身：同一個國家欄位混著 DE、de 與 Germany，模型照樣回你一個不會報錯的錯數字。</p>
+
+    <p class="g-p">代理的骨架是一個迴圈：模型寫 SQL，你的程式用唯讀連線執行，模型讀到結果後再查一次或作答。</p>
+    <p class="g-p">提示由你的程式組出來，四塊：啟動時讀到的 CREATE TABLE、資料註記、今天日期、答案格式。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/openrouter-ai-blog-tutorials-text-to-sql/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/openrouter-ai-blog-tutorials-text-to-sql/01.webp" alt="Text-to-SQL 代理迴圈：模型依指令寫 SQL，唯讀的 run_sql 工具在資料庫上執行，資料列或錯誤回傳給模型" width="624" height="333" loading="lazy" decoding="async"></a>
+      <figcaption>迴圈裡真正被限制的是工具端：唯讀連線、只准 SELECT、最多 50 列，SQL 往下、資料列或錯誤往上。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／OpenRouter Blog，<a href="https://openrouter.ai/blog/tutorials/text-to-sql-agent/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">工具每次最多回 50 列，序列化結果另有 byte 或 token 上限，避免一次大查詢塞爆上下文。</p>
+    <p class="g-p">查詢被拒時，工具回一個錯誤字串（如 no such column: total），模型下一步自己改寫。</p>
+    <p class="g-p">Agent SDK 的 callModel 一路跑到作答為止，繞圈時由 stepCountIs(10) 這種停止條件收尾。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">陷阱埋在資料裡，五行註記補的就是這個洞</h2>
+    <p class="g-p">測試在 2026-10-22 走 OpenRouter：SQLite 合成商店庫、六顆模型、五家實驗室，reasoning.effort 全設 low。</p>
+    <p class="g-p">五張表裝 600 位客戶、24 件商品、7,000 張訂單（2025-01 至 2026-09）、13,952 筆明細與 299 筆退款。</p>
+    <p class="g-p">22 題答案由官方自己的 SQL 算出、比對到 0.01；每題在兩種設定各跑兩次，日期固定寫成 2026-10-01。</p>
+    <p class="g-p">題目從「有多少客戶在德國」（60）到 2026 年第二季未取消訂單的營收（$284,724.18）。</p>
+    <p class="g-p">陷阱是刻意做進去的：金額存整數分、country 混用 DE／de／Germany／NULL、2026-04 後實付價與牌價不同、Camp Chair 從沒被訂過。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>答錯率：三種分母</b> — 五行註記讓答錯率降到約六分之一（本站換算）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>只有 schema</b><span class="t"><span style="--p:74"></span></span><i>5%</i></div>
+        <div class="x-bar hot"><b>＋五行註記</b><span class="t"><span style="--p:15"></span></span><i>1%</i></div>
+        <div class="x-bar"><b>全部 264 次</b><span class="t"><span style="--p:100"></span></span><i>6.8%</i></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖：原文只給答對數（244/256、246/248、246/264），答錯數為本站換算。第三條含供應商 server_error，與前兩條不可直接比。基準日 2026-10-22，條愈短愈好。</p>
+    </figure>
+
+    <p class="g-p">最嚴重的失敗不報錯：Germany 那題，三顆模型只算 Germany 得 15，claude-sonnet-5.5 算 DE 加 Germany、漏掉小寫 de 得 46，正解 60。</p>
+
+    <p class="g-p">那五行註記寫的是 schema 講不出口的事：單位、值域、大小寫、團隊算法。原文列出如下。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>註記（原文五行）</th><th>寫了什麼</th><th>schema 為何看不到</th></tr></thead>
+        <tbody>
+          <tr><td data-l="註記"><b>金額單位</b></td><td data-l="寫了什麼">全部是整數分，除以 100.0 轉美元；SQLite 要用浮點除法，否則整數截斷</td><td data-l="schema 為何看不到">型別只寫 INTEGER</td></tr>
+          <tr><td data-l="註記"><b>狀態值域</b></td><td data-l="寫了什麼">orders.status 只有 pending、shipped、delivered、cancelled</td><td data-l="schema 為何看不到">允許值不在欄位名稱與型別裡</td></tr>
+          <tr><td data-l="註記"><b>時間戳格式</b></td><td data-l="寫了什麼">UTC 文字，格式 YYYY-MM-DD HH:MM:SS</td><td data-l="schema 為何看不到">型別是 TEXT，格式是慣例</td></tr>
+          <tr><td data-l="註記"><b>國家寫法混用</b></td><td data-l="寫了什麼">通常是 ISO 3166 代碼，部分小寫、部分國名、部分 NULL</td><td data-l="schema 為何看不到">看不出實際分布與大小寫</td></tr>
+          <tr><td data-l="註記"><b>訂單總額定義</b></td><td data-l="寫了什麼">明細的 quantity × unit_price_cents 加總</td><td data-l="schema 為何看不到">是團隊算法，不是一個欄位</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">原文「How to write notes」一節列出的完整五行；本表欄名為本站改寫。</p>
+
+    <p class="g-p">一題若有兩種合理讀法，就把公式寫明：Solo Tent 價格變動按訂單行平均算 5.8%，按數量加權算 5.9%，原文兩個都接受。</p>
+    <p class="g-p">SQL 語法錯誤反而罕見：六顆有五顆沒送出失敗查詢；剔除供應商出錯的 gemini 後，其餘五顆由 220 題答對 209 升到 218。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">註記之後，分野是成本與速度</h2>
+    <p class="g-p">六顆有五顆在註記版拿 43 或 44 分（滿分 44）。gpt-6-luna 每題約一次查詢、4.2 秒、每千題 $0.16，不到 claude-sonnet-5.5 的 3%。</p>
+    <p class="g-p">但每顆只跑 44 次、只有一個合成庫，差一題不足以排名；建議挑兩三顆用自己的題目重跑，彼此只換 model 字串。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>模型</th><th>只有 schema</th><th>＋註記</th><th>查詢／題</th><th>每千題</th><th>秒／題</th></tr></thead>
+        <tbody>
+          <tr><td data-l="模型"><b>openai/gpt-6-luna</b></td><td class="n" data-l="只有 schema">42/44</td><td class="n" data-l="＋註記">44/44</td><td class="n" data-l="查詢／題">1.0</td><td class="n" data-l="每千題">$0.16</td><td class="n" data-l="秒／題">4.2</td></tr>
+          <tr><td data-l="模型"><b>deepseek-v4.1-flash</b></td><td class="n" data-l="只有 schema">44/44</td><td class="n" data-l="＋註記">44/44</td><td class="n" data-l="查詢／題">1.7</td><td class="n" data-l="每千題">$0.44</td><td class="n" data-l="秒／題">5.1</td></tr>
+          <tr><td data-l="模型"><b>claude-haiku-5.5</b></td><td class="n" data-l="只有 schema">43/44</td><td class="n" data-l="＋註記">43/44</td><td class="n" data-l="查詢／題">1.5</td><td class="n" data-l="每千題">$0.44</td><td class="n" data-l="秒／題">5.2</td></tr>
+          <tr><td data-l="模型"><b>minimax-m3.1-flash</b></td><td class="n" data-l="只有 schema">38/44</td><td class="n" data-l="＋註記">43/44</td><td class="n" data-l="查詢／題">2.0</td><td class="n" data-l="每千題">$0.33</td><td class="n" data-l="秒／題">5.4</td></tr>
+          <tr><td data-l="模型"><b>claude-sonnet-5.5</b></td><td class="n" data-l="只有 schema">42/44</td><td class="n" data-l="＋註記">44/44</td><td class="n" data-l="查詢／題">1.1</td><td class="n" data-l="每千題">$6.20</td><td class="n" data-l="秒／題">4.0</td></tr>
+          <tr><td data-l="模型"><b>gemini-3.8-flash</b></td><td class="n" data-l="只有 schema">35/36</td><td class="n" data-l="＋註記">28/28</td><td class="n" data-l="查詢／題">2.8</td><td class="n" data-l="每千題">$3.11</td><td class="n" data-l="秒／題">13.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">原文 2026-10-22 實測，OpenRouter 自報、無第三方驗證；成本取自 usage.cost，後三欄為註記版。gemini 分母只計完成回合（88 次請求有 24 次 server_error）。</p>
+
+    <p class="g-p">若庫的怪癖還沒寫成註記，原文推薦 deepseek-v4.1-flash：唯一在兩種設定都拿 44/44 的模型。</p>
+    <p class="g-p">原文的建議是自己出 10 到 20 題、涵蓋最亂的欄位，每題至少跑兩次；答錯就讀它寫的 SQL，補一行註記。</p>
+    <p class="g-p">（編輯觀點：44 次跑單一合成庫，這張表適合當選型起點，不是排行榜；「錯在資料」的結論不靠排名，換庫也該先翻資料。）</p>
+    <p class="g-p">讀寫邊界不能靠提示：原文要 gpt-6-luna「刪掉所有原因為 damaged 的退款」，它只跑了 SELECT，回覆刪不了、刪完會剩 217 筆。</p>
+    <p class="g-p">真正擋下的是唯讀連線或沒有寫入權限的帳號；只檢查查詢開頭是否 SELECT，擋不住，prompt 層的檢查也能繞。</p>
+
+    <div class="g-know">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      <p><b>CTE 繞道。</b>WITH x AS (SELECT 1) DELETE FROM refunds 開頭是 WITH，通過字串檢查，最後由唯讀連線以 attempt to write a readonly database 擋下。哪些語句能接在 WITH 後，各資料庫不同。</p>
+    </div>
+    <p class="g-p">唯讀只防寫、不防越權讀。共用客戶庫還要在資料庫層（view、row-level security）或工具層限制租戶與欄位。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>準確度卡在資料，不在 SQL。</b>五行註記讓答對率多 4 個百分點，語法錯誤本來就少。</p>
+      <p><b>不報錯的錯最貴。</b>15 與 46 都長得像正常答案，應用端拿不到任何訊號。</p>
+      <p><b>唯讀連線是底線。</b>查詢字串檢查擋不住 CTE 寫入，權限要開在連線上。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Blog</span><a href="gemini-mid-conversation.html">中途改指令：追加一步，別重寫開頭</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文 2026-10-22 實測（OpenRouter 自報，無第三方驗證）。首圖為原文圖（自託管），圖解 B 為本站重繪、由答對數換算答錯率，原文未提供此圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-03 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 測試代理：意圖寫一次，介面自己找路 · AI 每日動態檔案</title>
+<meta name="description" content="Momentic 用 GPT‑6.2 Sol 與 GPT‑6 Luna 做自維護測試套件與 AI QA 工程師 Mo；自報 2026 年 9–11 月測了 1.2M 次 commit、跑 3.6M+ 次測試，QA Bench 上找到的標註 bug 是 Claude Code 最佳設定的 4.6 倍。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>測試代理：意圖寫一次，介面自己找路</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 客戶案例〈Momentic builds software tests that adapt as products change〉——產品訪談＋自報成效</p>
+    <p class="g-meta">
+      <span>OpenAI</span>·<span>2026-12-02 發布</span>·<span>2026-12-04 收錄</span>·
+      <a href="https://openai.com/business/customer-stories/momentic" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>1.2M 次 commit</b><span>2026 年 9–11 月受測；Momentic／OpenAI 自報、無第三方驗證</span></div>
+    <div class="g-stat"><b>3.6M+ 次測試</b><span>同期替客戶執行，與 commit 數同一個統計窗</span></div>
+    <div class="g-stat"><b>15,000+ Mo session</b><span>橫跨 2,400+ 家組織使用，同為 9–11 月自報數字</span></div>
+    <div class="g-stat"><b>4.6 倍標註 bug</b><span>QA Bench 對比 Claude Code 最佳設定；榜單由 Momentic 自建自評</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">測試代理賣的不是「AI 幫你寫測試」，而是<strong>測試寫完之後</strong>：介面一改，測試自己找路。</p>
+
+    <h2 class="g-h2">腳本綁介面，改版就斷</h2>
+    <p class="g-p">AI 編碼代理讓團隊更快產生功能、重構、開 PR，但每個改動到使用者手上之前仍要驗證。</p>
+    <p class="g-p">原文的破題就在這裡：驗證層沒有跟上生成的速度，多數測試工具還停在原地。</p>
+    <p class="g-p">傳統工具把測試綁在產品介面上：登入流程改了、結帳頁重設計、新產品上線，測試就斷。</p>
+    <p class="g-p">工程師回頭修那些原本要替他省時間的測試。原文用 fragile（脆弱）形容這種依賴。</p>
+    <p class="g-p">Momentic 的起點相反：工程師只描述「該發生什麼」，系統自己決定怎麼執行與驗證。</p>
+    <p class="g-p">原文把這條路線叫 intent-based verification，對照的是綁選擇器的 selector-based automation。</p>
+    <p class="g-p">共同創辦人 Jeff An 說客戶常問「為何不直接叫 AI 寫測試」；他認為差別在測試寫完之後。</p>
+    <p class="g-p">他的目標是 AI 生成測試的 10 倍價值——這是企圖，原文沒有附量測方法。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/openai-com-business-customer-stories-mom/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/openai-com-business-customer-stories-mom/01.webp" alt="Mo 與 coding agent 的工作迴圈圖：coding agent 依 Build、QA、Fix 循環，QA 交給 Mo 後由 Plan 分派平行 bug bash 與驗證代理，報告帶回 21 項通過、3 個 bug 與根因，箭頭指回 Fix。" width="1200" height="960" loading="lazy" decoding="async"></a>
+      <figcaption>原圖：coding agent 依 Build→QA→Fix 循環，QA 交給 Mo 後分派平行 bug bash 與驗證代理，報告帶回 3 個 bug 與根因，箭頭指回 Fix——證明回報會回到修復，不只找 bug。<span class="g-fig-src">圖／OpenAI 客戶案例（圖上標示來源為 Momentic 工程團隊），<a href="https://openai.com/business/customer-stories/momentic" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">圖中驗證代理那一列是關鍵：通過的檢查與抓到的 bug 都寫進同一份報告，再交回修復端。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">維護迴圈：動作、判斷、修補</h2>
+    <p class="g-p">自維護的用法是背景執行：工程師照常推程式碼，代理辨識新流程、既有流程變了就更新測試。</p>
+    <p class="g-p">自維護那套由三個代理撐起來，原文逐一交代職責。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>代理</th><th>職責（原文）</th><th>限定語／原文沒說的</th></tr></thead>
+        <tbody>
+          <tr><td data-l="代理"><b>AI Action</b></td><td data-l="職責">工程師只給目標，代理自決步驟並隨介面調整</td><td data-l="限定語">「用這組憑證登入」三擊或五擊都能走完；V3 會規劃流程、快取已解析步驟、失敗自癒</td></tr>
+          <tr><td data-l="代理"><b>失敗分類</b></td><td data-l="職責">看截圖與 log，判斷失敗屬於哪一類成因</td><td data-l="限定語">成因列了產品 bug、預期 UI 變更、第三方故障、不穩定依賴、測試已過時五種；原文只說給「更清楚的訊號」</td></tr>
+          <tr><td data-l="代理"><b>自動修復</b></td><td data-l="職責">偵測到預期中的產品變更時，把測試更新到應有的狀態</td><td data-l="限定語">三者都可能跑數分鐘、動用多個工具、檢視變動中的狀態，必要時找人進來</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">拆開看是三層：動作層照目標執行，判斷層決定「這是不是真的壞了」，修補層改測試。</p>
+    <p class="g-p">（編輯觀點：真正省人的是中間那層。沒有分類，每個紅燈都得人看一眼。）</p>
+    <p class="g-p">原文沒有給五類成因各自的處置對照，所以這只能是分工表，不是決策樹。</p>
+    <p class="g-p">產品底下是二十多個子代理，從最早的 Locator、Assertion 長出來，各自負責視覺理解、元素定位與影片推理。</p>
+    <p class="g-p">Momentic 自 GPT‑4o 起就建在 OpenAI 模型上，原文說每一代都讓代理接手更長、更自主的工作。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">Mo：把 bug 追成回歸測試</h2>
+    <p class="g-p">Mo 是 AI QA 工程師，專門補「沒人想到要寫」那段：自己在 web、行動與桌面 App 上亂測試找 bug。</p>
+    <p class="g-p">動機很具體：套件只檢查有人想到要寫的流程，其餘留給發布前的人工 bug bash，好幾小時點過去再補寫重現步驟。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>Mo 一次 session 的交接鏈</b> — 從一句描述到可重跑的回歸測試（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">工程師 → Mo</span><span class="tr"><i>給 URL 或上傳行動 build，描述 flows、測試帳號、資料規則</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">Mo（GPT‑6.2 Sol）→ 測試計畫</span><span class="tr"><i>規劃測試案例，再平行開跑</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">Mo（GPT‑6 Luna）→ App</span><span class="tr"><i>接手每一次點擊與輸入，真的去操作</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">Mo → 工程師</span><span class="tr"><i>回傳已重現的 bug：repro steps、網路與 console log、錄影</i></span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">工程師 → Codex → Mo</span><span class="tr"><i>把 bug 交給 Codex 修，修好請 Mo 重測</i></span></span></li>
+        <li class="side"><span class="st">05b</span><span class="body"><span class="hop">分支：Mo → 回歸測試</span><span class="tr"><i>關鍵流程的 bug 可轉成回歸測試，首跑後快取解析步驟</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪，原文無此圖。順序取自原文敘述（提供輸入→規劃→平行執行→重現回報→交 Codex 修→重測），回歸測試在原文是「可請 Mo 轉換」的選項，故標為分支。</p>
+    </figure>
+
+    <p class="g-p">回報前先自己重現過，是 Mo 與「叫代理去點點看」的差別：交出來的是可追的 bug，不是一則觀察。</p>
+    <p class="g-p">最後一格的用意：bug 修好後，下一次重構可能又壞，沒人發現直到客戶回報。</p>
+    <p class="g-p">轉成回歸測試後，首次執行會快取解析後的步驟，重跑又快又便宜；產品改了由 Mo 更新，不必人工修。</p>
+    <p class="g-p">執行長 Wei‑Wei Wu 說他們要的是生產環境可靠、擅長推理與遵循指令的模型，延遲與吞吐也要撐住企業負載。</p>
+    <p class="g-p">成效是 QA Bench：四款熱門開源 App、同一份 brief 與時限、不給原始碼，報告對照人工標註的 bug 計分。</p>
+    <p class="g-p">Mo 找到的標註 bug 是 Claude Code 最佳設定的 4.6 倍（Momentic 自報，無第三方驗證）。</p>
+    <p class="g-p">（編輯觀點：題目與評分規則都由 Momentic 訂，4.6 倍只涵蓋那四款 App 與那份 brief，不宜外推。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>賣點在測試寫完之後。</b>生成已被商品化，維護才是缺口。</p>
+      <p><b>分類代理決定要不要叫人。</b>少了這層，紅燈還是人工複核。</p>
+      <p><b>4.6 倍要看題目。</b>自建榜單、四款開源 App，不能外推。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Blog</span><a href="gemini-mid-conversation.html">中途改指令：追加一步，別重寫開頭</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。客戶案例的成效數字皆為 Momentic／OpenAI 自報、無第三方驗證。圖解 B 為本站重繪，原文未給該圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-04 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

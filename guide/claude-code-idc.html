@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — AI 寫程式的 ROI · AI 每日動態檔案</title>
+<meta name="description" content="Anthropic 委託 IDC 訪談 4 家美國企業：Claude Code 平均省 46.7% 工時（每位開發者每週 18.7 小時）、每家每年約 4,960 萬美元工時價值、遷移平均快逾 50%；全為自報與估算。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>AI 寫程式的 ROI：四家企業自報 46.7%，該信多少</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Anthropic（Claude）〈Understanding the business value of Claude Code〉——Anthropic 贊助、IDC 執行的企業價值研究摘要，訪談 4 家美國組織</p>
+    <p class="g-meta">
+      <span>Anthropic（claude.com）</span>·<span>2026-12-03 發布</span>·<span>2026-12-03 收錄</span>·
+      <a href="https://claude.com/resources/articles/understanding-the-business-value-of-claude-code" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>46.7%</b><span>IDC 訪談 4 家美國組織，工程團隊「自報」的平均工時節省；訪談在 2026 年 Q1 至 Q2 初</span></div>
+    <div class="g-stat"><b>18.7 小時</b><span>每位開發者每週的節省量，以 40 小時工時為分母，即 46.7% 的換算</span></div>
+    <div class="g-stat"><b>4,960 萬美元</b><span>IDC 估計每家企業每年的開發者工時價值；樣本平均每家 1,063 名開發者</span></div>
+    <div class="g-stat"><b>逾 50%</b><span>程式現代化與遷移專案「平均」加快的幅度，同一份 IDC 研究</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">這是委託研究，不是獨立實測：46.7% 由四家受訪企業自報，4,960 萬美元再由 IDC 換算成金額。</p>
+
+    <h2 class="g-h2">先把歸屬釘住</h2>
+    <p class="g-p">原文開頭自己寫清楚了：這份 IDC Business Value Solution Brief 由 Anthropic 贊助（sponsored），不是第三方獨立發起。</p>
+    <p class="g-p">IDC 訪談 4 家美國組織的工程主管，產業分別是金融服務、製造、醫療與專業服務；訪談在 2026 年第一季到第二季初。</p>
+    <p class="g-p">關鍵限定語藏在下一句：當時多數組織「才剛全面進生產環境幾個月」。所以這是早期採用者的自報，不是跨產業普查，也沒有對照組。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>46.7% 換算成一週工時</b> — 每位開發者 40 小時的兩段（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar hot"><b>被釋出工時</b><span class="t"><span style="--p:47"></span></span><i>18.7 小時</i></div>
+        <div class="x-bar"><b>其餘工時</b><span class="t"><span style="--p:53"></span></span><i>21.3 小時</i></div>
+      </div>
+      <p class="x-src">基準＝每位開發者每週 40 小時（原文設定），時間點為 2026 年 Q1 至 Q2 初的訪談。方向：條愈長＝該段佔一週工時比重愈大。18.7 小時為原文給定，21.3 小時為本站以 40−18.7 換算。<b>IDC 研究、Anthropic 委託，四家企業自報，無第三方驗證。</b></p>
+    </figure>
+
+    <p class="g-p">原文說，省下的時間分散在整個開發生命週期：重複性編碼、設計、除錯、測試各吃掉一部分，不是單一環節的產出提升。</p>
+    <p class="g-p">換成日曆看，18.7 小時約是每週 2.3 個工作日（編輯換算）；原文強調這筆產能是「釋出」而非消失，去處見後段。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四個數字，動詞都不一樣</h2>
+    <p class="g-p">46.7% 的動詞是「reported」（團隊自報），4,960 萬美元的動詞是「estimates」（IDC 估算）。動詞決定你能拿這個數字做什麼。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>數字</th><th>原文怎麼說</th><th>限定語與範圍</th></tr></thead>
+        <tbody>
+          <tr><td data-l="數字"><b>46.7%</b></td><td data-l="原文">使用 Claude Code 的工程團隊「自報」平均工時節省</td><td data-l="限定語">4 家美國組織的平均值，不是全產業</td></tr>
+          <tr><td data-l="數字"><b>18.7 小時</b></td><td data-l="原文">同一研究的換算：每位開發者每週</td><td data-l="限定語">分母是 40 小時工時週</td></tr>
+          <tr><td data-l="數字"><b>1,063 名</b></td><td data-l="原文">每家企業平均開發者人數</td><td data-l="限定語">金額估算的分母</td></tr>
+          <tr><td data-l="數字"><b>4,960 萬美元</b></td><td data-l="原文">IDC「估計」每家企業每年的工時價值</td><td data-l="限定語">計的是開發者工時價值，非支出淨節省</td></tr>
+          <tr><td data-l="數字"><b>逾 50%</b></td><td data-l="原文">現代化與遷移專案「平均」加快幅度</td><td data-l="限定語">只涵蓋遷移類專案，未給個別數字</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">表為本站整理，原文以段落與條列敘述，未提供此表；「原文怎麼說」欄保留原文動詞。</p>
+
+    <p class="g-p">4,960 萬美元只算開發者工時，不扣授權費與雲端成本，也不等於財務上的淨節省。</p>
+    <p class="g-p">反推回去，這個金額隱含每位開發者每小時約 48 美元的工時成本，約當年薪十萬美元的人力總成本（編輯推算，原文未列時薪假設）。</p>
+    <p class="g-p">把 18.7 小時乘上 52 週與 1,063 人，一家企業一年約釋出 103 萬小時，相當於約 500 名全職開發者的人力（編輯換算）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">省下的時間，與沒交出去的事</h2>
+    <p class="g-p">IDC 說這些企業把釋出的產能轉進待辦清單、技術債、現代化與實驗；原文沒提裁員，講的是重新分配。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>交給代理與留在人身上的</b> — 原文敘述的兩側，非流程（本站重繪）</figcaption>
+      <div class="x-cmp">
+        <div><b>交給 Claude Code</b>
+          <p>例行性 SDLC 工作：重複樣板碼、設計、除錯、測試；舊系統與陌生程式碼的上手更快、升級（escalation）變少。原文說交給它的是更多<em>例行</em>工作。</p>
+        </div>
+        <div class="after"><b>留在員工手上</b>
+          <p>產品方向、優先順序排序、合規決策，以及原文所稱「其他關鍵工作」。原文說這些企業把這幾項都留在員工手上。</p>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文只有一段敘述，未給左右對照或比例，兩側也不成對應關係。</p>
+    </figure>
+
+    <p class="g-p">原文另列出報告涵蓋的六個題目：時間如何重分配、交付流程改變（功能更快、每支應用每年發佈次數增加）、舊碼上手的升級事件變少。</p>
+    <p class="g-p">以及 DevOps、平台與 SRE 團隊省最多的地方、長期擱置的遷移為何變得可行、人類判斷還在哪裡。只有遷移那項給了比例，其餘在這篇沒數字。</p>
+    <p class="g-p">原文對「樣板碼變少」只給方向、不給比例；這也解釋了 46.7% 為何是攤在整個生命週期上，而非集中在某一兩個步驟。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">這份研究能推多遠</h2>
+    <p class="g-p">三個限制要一起看：樣本只有四家、由廠商贊助、受訪時多數才上線幾個月。方向可以參考，幅度不宜直接搬進預算。</p>
+    <p class="g-p">原文自己也留了後路：用 Claude Code analytics 的 Value 分頁、contribution metrics（beta）與 smart reports，拿自己的數字重測一次。</p>
+    <p class="g-p">原文另附完整報告與摘要兩份文件的下載連結，本篇導讀只涵蓋摘要頁的內容，細部方法論要看全文。</p>
+    <p class="g-p">（編輯觀點：委託研究最大的風險不是造假，是取樣——願意具名受訪的，通常是成效最好、也最想宣傳的那幾家。）</p>
+    <p class="g-p">（編輯觀點：46.7% 出現在導入初期，既可能是新鮮感紅利，也可能是學習曲線還沒走完；兩種偏差方向相反，這份研究分不出來。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>46.7% 是四家的自報平均。</b>樣本小、廠商委託，幅度不可移植。</p>
+      <p><b>金額靠一條時薪假設。</b>4,960 萬美元反推每小時約 48 美元。</p>
+      <p><b>交出去的是苦勞，不是判斷。</b>方向、優先順序、合規仍在人手上。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">Google Blog</span><a href="gemini-mid-conversation.html">中途改指令：追加一步，別重寫開頭</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自 Anthropic 委託 IDC 執行的研究（4 家美國組織自報、無第三方驗證），「每小時約 48 美元」為本站依原文數字推算。圖解 A、B 為本站重繪，原文僅有社群卡圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-03 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
