@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — Agent 記憶：四種設計 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 用 12 個 session、8 道題比較四種 agent 記憶設計：摘要筆記 47/48 分，每請求 639 token；全歷史 46/48 卻要 97,341 token（約 150 倍）。跨 session 計數是共同弱點。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>Agent 記憶：四種設計，便宜的那種沒輸</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter〈Agent Memory: 4 Designs Tested Across 12 Sessions〉——同一份 12 個 session 的合成對話，跑四種跨 session 記憶設計的實測教學</p>
+    <p class="g-meta">
+      <span>OpenRouter Blog</span>·<span>2026-12-04 發布</span>·<span>2026-12-05 收錄</span>·
+      <a href="https://openrouter.ai/blog/tutorials/agent-memory/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>47/48</b><span>摘要筆記、檢索、筆記＋檢索的答對數；全歷史 46/48，差距在雜訊範圍</span></div>
+    <div class="g-stat"><b>639 vs 97,341</b><span>每請求中位數 prompt token；全歷史約為摘要筆記的 150 倍</span></div>
+    <div class="g-stat"><b>22/30</b><span>「跨 session 計數」題在全部記憶跑法的答對次數，最弱的一題</span></div>
+    <div class="g-stat"><b>0/48</b><span>無記憶組的分數；模型在 API 呼叫之間什麼都不記得</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">記憶不是塞得愈多愈好：一份 250 字的摘要筆記，用不到 1% 的 token，換到與全歷史相當的分數（47 對 46）。</p>
+
+    <h2 class="g-h2">測試怎麼做的</h2>
+    <p class="g-p">OpenRouter 造了 12 個開發者與編碼助理的合成 session，每版約 34.5 萬字元，換算 9.5 萬至 13 萬 token（看 tokenizer）。</p>
+    <p class="g-p">每個 session 有 24 輪平常問答，中間埋 19 個事實、更新與干擾項；第 13 個 session 再問 8 題，每題都改寫措辭。</p>
+    <p class="g-p">干擾項刻意做得像真的：production 主機、住在里斯本的另一位同事、v1 上線日、舊的 Jest 設定、production 的部署失敗，以及兩次成功的 staging 部署。</p>
+    <p class="g-p">三款模型 Claude Haiku 5.5、GPT-6 Luna、DeepSeek V4.1 Flash，推理設 low；8 題乘 3 模型乘 2 個隨機種子，共 48 個答案。</p>
+    <p class="g-p">三款模型都走同一把 OpenRouter API，換模型只是換一個字串，避免供應商封裝差異混進結果。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>設計</th><th>機制</th><th>每請求中位 token</th><th>答對</th></tr></thead>
+        <tbody>
+          <tr><td data-l="設計"><b>無記憶</b></td><td data-l="機制">每題重開對話</td><td data-l="token">261</td><td data-l="答對">0/48</td></tr>
+          <tr><td data-l="設計"><b>全歷史</b></td><td data-l="機制">每次請求重送所有舊訊息</td><td data-l="token">97,341</td><td data-l="答對">46/48</td></tr>
+          <tr><td data-l="設計"><b>摘要筆記</b></td><td data-l="機制">每個 session 後改寫一份記憶檔，塞進下次 system prompt</td><td data-l="token">639</td><td data-l="答對">47/48</td></tr>
+          <tr><td data-l="設計"><b>檢索</b></td><td data-l="機制">嵌入舊訊息，每題取最接近的 4 則（共 27 則）</td><td data-l="token">785</td><td data-l="答對">47/48</td></tr>
+          <tr><td data-l="設計"><b>筆記＋檢索</b></td><td data-l="機制">記憶檔與檢索訊息都送</td><td data-l="token">1,163</td><td data-l="答對">47/48</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">表為本站整理，數字取自原文的結果表（48 個答案、中位數）。原文同表另列三款模型的分項分數與中位耗時，本表只取總分與 token 中位數。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">一分之差，一百五十倍的 token</h2>
+    <p class="g-p">46 與 47 的差距，在 48 個答案裡屬雜訊；真正的差距是每次請求要塞多少字進去。</p>
+    <p class="g-p">速度差別反而小：無記憶組每請求 2.4 秒，全歷史 4.9 秒，其餘三種落在 3.0 至 3.6 秒。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/openrouter-ai-blog-tutorials-agent-memor/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/openrouter-ai-blog-tutorials-agent-memor/01.webp" alt="Line chart comparing prompt token growth across 12 sessions for four agent memory designs: full history, summary notes, retrieval, and combined." width="624" height="289" loading="lazy" decoding="async"></a>
+      <figcaption>四個設計的 prompt 隨 session 增長：全歷史逐次膨脹，摘要筆記幾乎持平<span class="g-fig-src">圖／OpenRouter 部落格，<a href="https://openrouter.ai/blog/tutorials/agent-memory/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">同一組 8 題的帳單：全歷史 $0.012 至 $0.066，摘要筆記 $0.00011 至 $0.00037。</p>
+    <p class="g-p">原文提醒，在這個 prompt 規模下，成本主要取決於回答與推理長度，各設計的區間因此有重疊。</p>
+    <p class="g-p">全歷史還有隱形代價：Haiku 5.5 的 tokenizer 會把同一段歷史算成 13 萬 token，跨過 10 萬門檻後輸入價從每百萬 $0.10 漲到 $0.50。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">共同弱點：跨 session 的計數</h2>
+    <p class="g-p">最難一題是「staging 部署失敗幾次（不計 production）」，所有記憶跑法 30 次只對 22 次。</p>
+    <p class="g-p">其餘題目幾乎全對：穩定偏好、兩次更新、staging 主機、上線日與失敗原因，每個設計都答對；漏的只有計數，以及 Haiku 5.5 兩次少講 develop 分支（其中一次出現在後來的結構化設計）。</p>
+    <p class="g-p">全歷史在 seed 2 讓 GPT-6 Luna 與 DeepSeek V4.1 Flash 答成 4，把 production 那次也算進去；檢索也錯過一次。</p>
+    <p class="g-p">摘要筆記錯在另一頭：筆記寫了「有 OOM 失敗」，卻把次數弄丟，模型只好答「unknown」。</p>
+    <p class="g-p">檢索之所以對得多，是因為它送原始訊息；摘要會壓縮，數字與專有名詞是最容易被壓掉的部分。</p>
+    <p class="g-p">團隊另外試了結構化 JSON 事件日誌，反而掉到 43/48，計數只對 2/6，prompt 中位數還漲到 3,297 token。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>該記在腦裡與該記在表裡</b> — 兩類資訊，兩種存放位置（本站重繪）</figcaption>
+      <div class="x-cmp">
+        <div><b>交給模型記憶</b>
+          <p>穩定偏好（這個 repo 用 pnpm）、已更新的事實（測試框架改用 Vitest、城市改為柏林）、一次性設定（主機與埠號）。</p>
+        </div>
+        <div class="after"><b>交給資料庫</b>
+          <p>可計數的事件：部署失敗次數、客服票數、錯誤發生次數。建一張表，給 agent 一個查詢工具。</p>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文以段落陳述此分工，未給左右對照。左側例子取自原文植入的 19 個事實。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">怎麼起步</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>三種需求，三條路線</b> — 由簡到繁（本站整理）</figcaption>
+      <div class="x-dec">
+        <p class="q">你的 agent 要跨 session 記住什麼？</p>
+        <div class="brs">
+          <div class="br"><span class="tag">偏好與規則</span><b>先做摘要筆記</b><small>每個 session 後改寫一份檔案，指示「舊事實直接取代、不要並存」，並設字數上限</small></div>
+          <div class="br"><span class="tag">舊對話的原始細節</span><b>筆記＋檢索</b><small>主機名稱、日期、錯誤訊息這種字串，摘要可能漏掉；檢索要標上 session 編號</small></div>
+          <div class="br"><span class="tag">跨 session 計數</span><b>事件寫進資料庫</b><small>由自己的程式記錄，再給 agent 查詢工具；別指望模型自己數</small></div>
+        </div>
+      </div>
+      <p class="x-src">本站整理；原文的建議順序是「先摘要筆記，需要精確細節再加檢索」，資料庫那條寫在計數段。原文未畫成決策圖。</p>
+    </figure>
+
+    <p class="g-p">字數上限要真的檢查：原文要求 250 個單字以內，實際產出落在 170 至 340 字，模型會超寫。</p>
+    <p class="g-p">寫筆記可以交給便宜模型：GPT-6 Luna 每 session 約 $0.0013，12 個 session 的總花費約等於第 13 次全歷史請求（原文未測「大模型跑 agent、小模型寫筆記」的拆分設定）。</p>
+    <p class="g-p">原文也提醒，檢索回來的舊訊息要當成不可信的使用者資料，與 system 指示明確隔開，避免舊的工具輸出被當成指令執行。</p>
+    <p class="g-p">另一條路是每次執行後存下 ConversationState 以便續跑；但原文說明那保存的是完整訊息，跨 session 記憶仍得另外做筆記。</p>
+    <p class="g-p">拆分設定的效果原文沒測，若要走這條路，先在自己的 session 上比對筆記品質再上線。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>摘要筆記先上。</b>47/48 的分數，只要全歷史 1% 的 token。</p>
+      <p><b>計數別交給模型。</b>30 次錯 8 次，寫進資料表才穩。</p>
+      <p><b>檢索補的是字串。</b>主機、日期、錯誤碼，摘要可能漏掉。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="coding-agent-cost.html">編碼代理帳單：換模型差 55 倍，換代理不到 2 倍</a><span class="d">2026-12-04</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；數字出自 OpenRouter 自建的 12 個合成 session 與 48 個答案，屬小樣本實測，非跨客戶統計。圖解 A、B 為本站重繪／整理，原文僅有 prompt 成長曲線一張。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-05 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

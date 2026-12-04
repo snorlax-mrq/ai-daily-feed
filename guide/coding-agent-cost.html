@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 換模型差 55 倍 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 統計 30 天 CLI 代理用量：Claude Code 44.69 兆 token 居專用代理之首（22.3%）；同一個 10–49 輪 session 的中位成本，從 Opus 5.5 的 $1.331 換到 GPT-6 Luna 的 $0.024，約 55 倍。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>編碼代理帳單：換模型差 55 倍，換代理不到 2 倍</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter〈AI Coding Agents Ranked by Real Usage and Cost〉——用平台 30 天流量與 session 成本資料集，替 CLI 編碼代理排名</p>
+    <p class="g-meta">
+      <span>OpenRouter Blog</span>·<span>2026-12-04 發布</span>·<span>2026-12-05 收錄</span>·
+      <a href="https://openrouter.ai/blog/insights/ai-coding-agents/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>44.69 兆</b><span>Claude Code 30 天 token 量，占 CLI 代理 22.3%，較前 30 天 +74%</span></div>
+    <div class="g-stat"><b>48.6%</b><span>Hermes Agent 與 Claude Code 合計，占 CLI 代理 200 兆 token 的占比</span></div>
+    <div class="g-stat"><b>$1.331 → $0.024</b><span>同一個 10–49 輪 session，Opus 5.5 換 GPT-6 Luna 的中位成本，約 55 倍</span></div>
+    <div class="g-stat"><b>0.90 倍</b><span>Hermes Agent 同模型 session 成本中位數，相對 Claude Code（38 個共同模型）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">代理決定你用哪個工具，模型決定月底帳單——兩者對成本的影響差了一個量級。</p>
+
+    <h2 class="g-h2">先用 token 量看誰真的在被用</h2>
+    <p class="g-p">統計窗口是 2026 年 10 月 4 日到 11 月 2 日，只計走 OpenRouter 的 CLI 代理流量，全體約 200 兆 token。</p>
+    <p class="g-p">專用編碼代理第一是 Anthropic 的 Claude Code：44.69 兆 token、占 22.3%，比前一個 30 天成長 74%。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>專用編碼代理的 token 占比</b> — 前五名，窗口 2026-10-04 至 11-02（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar hot"><b>Claude Code</b><span class="t"><span style="--p:100"></span></span><i>22.3%</i></div>
+        <div class="x-bar"><b>Kilo Code</b><span class="t"><span style="--p:53"></span></span><i>11.8%</i></div>
+        <div class="x-bar"><b>pi</b><span class="t"><span style="--p:37"></span></span><i>8.3%</i></div>
+        <div class="x-bar"><b>Codex</b><span class="t"><span style="--p:30"></span></span><i>6.6%</i></div>
+        <div class="x-bar"><b>Cline</b><span class="t"><span style="--p:25"></span></span><i>5.6%</i></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文另有長條圖。占比以 CLI 代理總 token 為分母，方向：條愈長＝占比愈高。Cline 是前十唯一衰退者（-37%），其餘四家皆成長（+74%／+24%／+58%／+50%）。</p>
+    </figure>
+
+    <p class="g-p">榜上其餘專用代理依序是 Kilo Code 23.59 兆（11.8%，+24%）、pi 16.58 兆（8.3%，+58%）、Codex 13.20 兆（6.6%，+50%）、Cline 11.13 兆（5.6%，-37%）。</p>
+    <p class="g-p">這是 token 量的排名：工具多、話多的代理會自動排前面，衡量的是採用度而非完成的工作量（編輯觀察）。</p>
+    <p class="g-p">把通用代理算進來，冠軍換人：Nous Research 的 Hermes Agent 以 52.54 兆 token、26.3% 居總量第一，30 天只成長 4%。</p>
+    <p class="g-p">它跨 session 保留記憶、會把工作寫成可重用 skill，內建 40 多種工具（網頁搜尋、瀏覽器自動化、子代理）。</p>
+    <p class="g-p">再往後是 Cursor（1.25 兆，第 13 名）、Goose、Qwen Code、Crush 與 Aider；OpenCode 沒擠進這 83 個代理的名單。</p>
+    <p class="g-p">原文推測它的流量有相當比例不是編碼工作，所以這個 token 量要讀成「通用代理的總量」。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帳單幾乎由模型決定</h2>
+    <p class="g-p">同一模型下，四個有公布數據的代理差距有限：Hermes Agent 是 Claude Code 的 0.90 倍、Codex 1.08 倍、Kilo Code 1.26 倍。</p>
+    <p class="g-p">三個對照組的共同模型數不同：Hermes 38 個、Codex 11 個、Kilo 19 個；每個格子至少要 200 個 session、50 位使用者才公布。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/openrouter-ai-blog-insights-ai-coding-ag/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/openrouter-ai-blog-insights-ai-coding-ag/01.webp" alt="Chart comparing median session cost across coding agents running the same model." width="624" height="352" loading="lazy" decoding="async"></a>
+      <figcaption>同模型下多數列的代理成本相當（0.90–1.26 倍），換到貴的模型就跳一個量級；少數列差到 1.8–4 倍（編輯觀察）<span class="g-fig-src">圖／OpenRouter 部落格，<a href="https://openrouter.ai/blog/insights/ai-coding-agents/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">換模型是另一個量級：Claude Code 的 10 至 49 輪 session，Opus 5.5 中位數 $1.331，GPT-6 Luna 只要 $0.024。</p>
+    <p class="g-p">50 輪以上更明顯：Opus 5.5 在三個代理約 $8.4 至 $9.0，GPT-6 Luna 全落在 $0.200 到 $0.262。</p>
+    <p class="g-p">長 session 更貴的原因不難懂：每一輪都要重送對話與檔案脈絡，輪數愈多，重複計費的部分愈厚。</p>
+    <p class="g-p">少數例外值得記：長 session 搭 GLM 5.3，Codex 是 $0.452，另三家要 $1.252 以上；Haiku 5.5 在 Kilo Code 則是 $0.118，約 Hermes Agent 的四倍。</p>
+    <p class="g-p">換句話說，同一列裡四個代理通常只差幾成，往下換一列就是幾十倍——這正是原文那句「模型決定大半成本」的意思。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">這份榜單不能回答什麼</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>限制</th><th>影響</th></tr></thead>
+        <tbody>
+          <tr><td data-l="限制"><b>只算 OpenRouter 流量</b></td><td data-l="影響">Claude Code 綁 Anthropic 訂閱、Cursor 用自己的模型，都不在統計內</td></tr>
+          <tr><td data-l="限制"><b>各家 tokenizer 不同</b></td><td data-l="影響">跨供應商的 token 數不能精確對比</td></tr>
+          <tr><td data-l="限制"><b>沒有同題對照</b></td><td data-l="影響">只排名採用度與成本，不代表程式碼品質</td></tr>
+          <tr><td data-l="限制"><b>只含模型推論費</b></td><td data-l="影響">網路搜尋、檔案工具等額外費用未計入</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">表為本站整理，四點均出自原文「How we ranked them」與方法說明；原文未做成表。</p>
+
+    <p class="g-p">成本資料另有門檻：排除自帶金鑰流量與被封鎖帳號，每位使用者最多計 5 個 session，且只算模型推論。</p>
+    <p class="g-p">（編輯觀點：這份榜單由同時提供代理執行服務的 OpenRouter 發布，採用度與成本都對它有利；但底層資料集公開可查，方法也寫得夠細，可自行覆核。）</p>
+    <p class="g-p">榜單本身會更新：用量資料隨流量滾動，成本資料每週刷新，原文表示每月重算一次排名。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">挑選時看什麼</h2>
+    <p class="g-p">整個 repo 的終端工作，先看 Claude Code——它有 44 個模型的 session 成本資料，是專用代理裡可選模型較多的一個（原文最多的是 Hermes Agent，121 個）。</p>
+    <p class="g-p">想要一個通用代理兼著寫程式，Hermes Agent 是同模型下最便宜的（0.90 倍），代價是它的流量混了非編碼工作。</p>
+    <p class="g-p">預算導向就挑 GPT-6 Luna 或 DeepSeek V4.1 Flash：10 至 49 輪 session 在任一代理都落在 $0.023 至 $0.036，差不到 1.6 倍。</p>
+    <p class="g-p">原文也提供 Ori Harness，用一個指令就能把七個代理接到同一組模型上，方便做這種對照。</p>
+    <p class="g-p">原文最後的建議最實在：找兩三個候選模型，在自己 repo 的真實任務上跑一次，比看榜單準。</p>
+    <p class="g-p">若團隊走的是訂閱制（例如 Claude Code 綁 Anthropic 訂閱），這張成本表不適用，得改看官方用量報表。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>前二名不是同類。</b>Claude Code 是專用編碼代理，Hermes Agent 是通用代理。</p>
+      <p><b>成本差在模型。</b>同一個代理換模型，可以差約 55 倍。</p>
+      <p><b>榜單不比品質。</b>選型要拿自己的 repo 實測，別看排名下單。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="agent-memory-designs.html">Agent 記憶：四種設計，便宜的那種沒輸</a><span class="d">2026-12-04</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="token-misuse-detection.html">代理帳單防守：token 上限誤傷的正是好客戶</a><span class="d">2026-12-03</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="rag-vs-mcp.html">兩條抓資料路線：RAG 檢索一次，MCP 邊問邊查</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；用量數字出自 OpenRouter 公開的 app rankings（窗口 2026-10-04 至 11-02）；成本數字出自 session-cost 資料集（窗口至 2026-11-01），僅涵蓋該平台流量。圖解 A 為本站重繪，原文長條圖涵蓋範圍略有不同。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-05 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

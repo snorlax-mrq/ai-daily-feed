@@ -33,10 +33,10 @@
       <h2 class="co-tab">OpenAI</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">治理與政策</i><i class="chip chip--topic">企業導入案例</i></div>
           <h3 class="item-title"><a href="https://openai.com/index/expanding-ai-access-california-government" target="_blank" rel="noopener">Expanding AI access for California’s public servants<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.</p>
-          
+          <ul class="item-points"><li>OpenAI for Government 與加州州政府簽署全州協議，讓州與地方機關員工使用 OpenAI 工具，服務約 4,000 萬名加州居民。</li><li>符合資格的加州機關可用 ChatGPT Enterprise，免每人月費的平台費，用量費用再打五折。</li><li>官方舉例的效益包括加速政府申請案件處理、讓公共計畫資訊更易取得，以及協助公務員審閱複雜文件與管理預算。</li><li>此協議延續既有的 OneGov 2.0 計畫，把 AI 使用權擴及聯邦、州、地方與部落政府；文中並引用明尼蘇達州語言學家把翻譯工作從數週縮到 48 小時內的案例。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -45,10 +45,10 @@
       <h2 class="co-tab">Google Research</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">研究與科學</i></div>
           <h3 class="item-title"><a href="https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/" target="_blank" rel="noopener">Commitment tuning: Training reasoning models without annotated rationales<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">General Science</p>
-          
+          <ul class="item-points"><li>Google 提出以 Tsallis q-logarithm 建構的 JQlosses 損失族，用單一參數「commitment（q）」把 SFT 與 RLVR 統一成同一條光譜的兩端（q=0 為 RLVR，q=1 為邊緣化推理軌跡的答案似然）。</li><li>光譜上每一點的梯度方向相同，差別只在逐例縮放係數：模型目前愈不可能答對的題目，梯度被放大的倍數愈大（例如成功率 10⁻⁹ 時放大約十億倍）。</li><li>由此解釋了「為何一定要先 SFT 再 RL」：高 commitment 能快速脫離冷啟動但會記住雜訊，低 commitment 耐雜訊卻逃不出冷啟動，順序反過來會兩頭落空。</li><li>單階段演算法 GARL 只靠問答對訓練：Qwen 3 0.6B 在 q≤0.5 時完全無法起步，q=0.75 以上在 FinQA、HotPotQA、MuSiQue 三項基準都能逃出冷啟動。</li><li>在 FinQA 注入 20% 錯標答案下，q=1 的 pass@1 相對掉 29%（21.9→15.6），q=0.75 最多只掉 3%；與有提示詞與獎勵塑形的 GRPO 相比，多數投票準確率仍領先 1.5 至 29.7 分。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -57,16 +57,16 @@
       <h2 class="co-tab">Qwen (Alibaba)</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-03</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-03</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">開源</i></div>
           <h3 class="item-title"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" target="_blank" rel="noopener">Qwen4-35B-A3B-FP8<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Hugging Face 新模型（累計下載 10）</p>
-          
+          <ul class="item-points"><li>Qwen 同步釋出 Qwen4-35B-A3B 的 FP8 量化版本，權重與設定檔同樣採 Hugging Face Transformers 格式。</li><li>FP8 版本目的是降低記憶體占用與部署門檻，讓 35B 總參數的稀疏模型更容易在單機多卡環境服務。</li><li>與原版相同，相容 Transformers、vLLM、SGLang、TokenSpeed 等推論框架，可直接替換使用。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-03</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-03</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">開源</i></div>
           <h3 class="item-title"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Qwen4-35B-A3B<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Hugging Face 新模型（累計下載 12）</p>
-          
+          <ul class="item-points"><li>阿里 Qwen 在 Hugging Face 釋出 Qwen4-35B-A3B 開放權重，為總參數 35B、每次推論僅啟用 3B 的稀疏 MoE 模型，相容 Transformers、vLLM、SGLang 與 TokenSpeed。</li><li>Qwen4 架構結合線性注意力與稀疏注意力，宣稱在長序列情境有更快推論與大幅縮小的 KV cache，原生支援 100 萬 token 上下文，並以 n-gram embeddings 在不增加算力下提升品質。</li><li>這是旗艦 Qwen4-Max（主打長跨度 agentic 應用）之後，把同架構與訓練技法下放到開放模型系列的第一步。</li><li>官方託管服務 Qwen Cloud 以 qwen4-35b-a3b 名稱提供，並附內建工具等生產功能；社群先前已用 Qwen4 架構在本地自架場景做出大量應用。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -75,10 +75,10 @@
       <h2 class="co-tab">Meta Engineering</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">產品與功能</i></div>
           <h3 class="item-title"><a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" target="_blank" rel="noopener">Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Meta Long Memory Search Modeling is Meta’s machine learning (ML) technology that leverages longer user engagement history to improve ads recommendations and deliver value to people and our advertisers. This modeling appr</p>
-          
+          <ul class="item-points"><li>Meta 工程團隊發表 Long Memory Search Modeling，把 LLM 的 RAG 手法搬到廣告推薦：將使用者互動史視為可索引的文件集合，只取一小段相關脈絡餵給模型。</li><li>相對於預設的 LastN（只保留最近 N 筆事件或天數、對所有人套同一截止點），新方法能納入季節性購物習慣、興趣漂移等長期訊號。</li><li>上線後在 Facebook 動態消息與 Reels 帶來點閱率 +1%、轉換率 +1.2% 的提升，且算力效率比線性擴充歷史長度好 5 至 10 倍。</li><li>文中指出擴充歷史長度有三大挑戰：如何挑出最相關的互動、如何控制成本、以及如何在模型規模（如以 LLM 規模訓練的 GEM）變大時仍餵得進足夠歷史。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -87,16 +87,16 @@
       <h2 class="co-tab">NVIDIA</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-03</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-03</span><i class="chip chip--topic">硬體與基礎設施</i></div>
           <h3 class="item-title"><a href="https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/" target="_blank" rel="noopener">NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing. “I s</p>
-          
+          <ul class="item-points"><li>NVIDIA 網路事業資深副總裁 Gilad Shainer 在 GTC 華盛頓場表示，從伺服器、CPU、GPU、LPU 到 DPU、NIC、交換器「就是一台電腦」，網路是把伺服器農場變成超級電腦的黏著組織。</li><li>NVIDIA 目前以五張網路分工：NVLink 做 scale-up（現連接 72 顆 GPU，計畫擴到 1,000 顆以上）、Spectrum-X 乙太網路與 InfiniBand 做 scale-out、Spectrum-XGS 做跨資料中心、BlueField DPU 做 context scale 儲存層、並以 scale-in 取代傳統前端網路。</li><li>Shainer 透露可能還會有「第六張網路」，同時以多平面（multi-plane）拓撲在擴大規模之際減少交換器數量。</li><li>光學 interconnect 目前吃掉近 10% 運算電力，NVIDIA 以共同封裝光學（co-packaged optics）把光引擎與交換晶片放進同一封裝來降低功耗，並計畫在三月 OFC 展示新光模組。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-03</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-03</span><i class="chip chip--topic">硬體與基礎設施</i></div>
           <h3 class="item-title"><a href="https://blogs.nvidia.com/blog/grid-data-centers/" target="_blank" rel="noopener">Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a</p>
-          
+          <ul class="item-points"><li>NVIDIA 超智慧工廠副總裁 Warren Barkley 與 SI 基礎設施副總裁 Vladimir Troy 在 GTC 華盛頓場談 DSX 平台：傳統資料中心像電燈開關只能全開全關，下一代要像調光器，隨電網壓力調節。</li><li>兩人估計，若資料中心每年僅在 0.5% 時間（約 44 小時）降載，美國電網可釋出約 100 GW 容量，相當於 50 座胡佛水壩或 100 座核電機組。</li><li>彈性不等於犧牲產能：以鳳凰城夏日傍晚為例，可先把部分推論降速、把訓練移到深夜，必要時用現場電池與自備發電補位。</li><li>NVIDIA 聖塔克拉拉的 Eos 資料中心展示可依請求降載後，電力公司 Silicon Valley Power 透過 FLIP 方案把供電容量從約 9 MW 提高到 11 MW（+25%），讓原本閒置的 1,000 顆 GPU 得以投入工作。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -105,10 +105,10 @@
       <h2 class="co-tab">AMD</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-03</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-03</span><i class="chip chip--topic">硬體與基礎設施</i></div>
           <h3 class="item-title"><a href="https://www.amd.com/en/blogs/2026/Collecting_Logs_for_the_AMD_Manageability_Solution.html" target="_blank" rel="noopener">Collecting Logs for the AMD Manageability Solution<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>AMD 發布技術指南，整理 AMD 可管理性方案（Manageability Solution）各類記錄檔的位置與用途，目標是讓第一次支援請求就帶齊除錯證據。</li><li>被管理的 PC 上由 AIM-T Management Service（AMS）負責，程式安裝在 C:\Program Files\AMD\AIM-T Management Service\，資料與記錄寫在 C:\ProgramData\AMD\ 下的 AIM-T/AMS 子資料夾（名稱隨版本而異）。</li><li>開機、凍結或韌體階段問題要看主機板 BIOS 的 postcode 顯示值；更深入硬體探測追蹤需與 AMD 一起升級處理，不建議自行擷取。</li><li>AMD Cloud Manageability Service（ACMS）跑在客戶自己的伺服器（Ubuntu 24.04 LTS 或 Windows Server 2022），記錄位於該主機的安裝／工作目錄，Linux 設定在 /etc/acms，終端端沒有獨立的 ACMS client log。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -117,28 +117,28 @@
       <h2 class="co-tab">OpenRouter</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
-          <h3 class="item-title"><a href="https://openrouter.ai/blog/tutorials/agent-memory/" target="_blank" rel="noopener">Agent Memory: 4 Designs Tested Across 12 Sessions<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">智能代理</i><i class="chip chip--topic">開發者工具</i></div>
+          <h3 class="item-title"><a href="https://openrouter.ai/blog/tutorials/agent-memory/" target="_blank" rel="noopener">Agent Memory: 4 Designs Tested Across 12 Sessions<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/agent-memory-designs.html">導讀</a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 教學</p>
-          
+          <ul class="item-points"><li>OpenRouter 用 12 個合成 session、19 個植入事實與干擾項，在三款模型上比較五種設定（無記憶、全歷史、摘要筆記、檢索、筆記＋檢索）。</li><li>摘要筆記、檢索、筆記＋檢索各答對 47/48，全歷史 46/48；但全歷史每次請求的中位數是 97,341 token，摘要筆記只有 639 token（不到 1%）。</li><li>最難的是「跨 session 計數」：所有記憶跑法中 30 次只有 22 次答對；加裝結構化 JSON 事件日誌反而掉到 43/48，建議把可計數事件寫進資料庫、給 agent 查詢工具。</li><li>成本上，摘要筆記每組問題 $0.00011–0.00037，全歷史 $0.012–0.066 且隨 session 增加而成長；建議先從摘要筆記起步，需要精確舊資訊時再加檢索。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
-          <h3 class="item-title"><a href="https://openrouter.ai/blog/insights/ai-coding-agents/" target="_blank" rel="noopener">AI Coding Agents Ranked by Real Usage and Cost<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">智能代理</i><i class="chip chip--topic">開發者工具</i></div>
+          <h3 class="item-title"><a href="https://openrouter.ai/blog/insights/ai-coding-agents/" target="_blank" rel="noopener">AI Coding Agents Ranked by Real Usage and Cost<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/coding-agent-cost.html">導讀</a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 洞察分析</p>
-          
+          <ul class="item-points"><li>OpenRouter 統計 2026-10-04 至 11-02 的 CLI 代理 token 用量：Claude Code 以 44.69 兆 token（占 CLI 代理 22.3%）居專用編碼代理之首，較前 30 天成長 74%。</li><li>通用型 Hermes Agent 以 52.54 兆 token 拿下總量第一，與 Claude Code 合計占 200 兆 token 的 48.6%；其餘依序為 Kilo Code（23.59 兆）、pi（16.58 兆）、Codex（13.20 兆）。</li><li>成本取決於模型而非代理：Claude Code 的 10 至 49 輪 session，從 Claude Opus 5.5 換成 GPT-6 Luna，中位數由 $1.331 降到 $0.024，相差約 55 倍。</li><li>同一模型下四個有公布數據的代理差距不大：Hermes Agent 為 Claude Code 的 0.90 倍、Codex 1.08 倍、Kilo Code 1.26 倍。</li><li>資料僅涵蓋走 OpenRouter 的流量，且未做同題品質對比；作者建議在自己 repo 上用 2 至 3 個候選模型實測後再決定。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">開發者工具</i><i class="chip chip--topic">產品與功能</i></div>
           <h3 class="item-title"><a href="https://openrouter.ai/blog/tutorials/llm-cost-per-customer/" target="_blank" rel="noopener">Track and Cap LLM Cost per Customer (With Real Numbers)<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 教學</p>
-          
+          <ul class="item-points"><li>OpenRouter 以三個模擬客戶各發 10 次請求實測：最貴客戶的成本是最便宜客戶的 225 倍（$0.693814 對 $0.0030792），單看請求數完全看不出差異。</li><li>作法是把穩定的客戶 ID 放進 API 的 user 欄位，並直接記錄每次回應的 usage.cost，而不是用 token 數推估費用。</li><li>對帳時比對 generation 記錄與 Broadcast：測試中 30 筆請求在報表追上後全部吻合。</li><li>額度控管方面，共用一把 API key 的客戶要在應用層自己做限制；各自持有 key 時可用每把 key 的花費上限——實測 $0.02 上限在第 15 次請求被擋，另一把則累積到 $0.067792 才在下一筆被拒。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">資安與漏洞</i></div>
           <h3 class="item-title"><a href="https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/" target="_blank" rel="noopener">OpenRouter&#39;s approach to post-quantum cryptography<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 公告</p>
-          
+          <ul class="item-points"><li>OpenRouter 與 Stripe 回應 NSA 及多家科技公司呼籲加速轉向後量子密碼（PQC）的建議，強調這是前瞻性研究而非正在發生的攻擊，目前沒有資料或系統受影響的跡象。</li><li>對外服務已預設支援混合式後量子金鑰交換 X25519MLKEM768：TLS 1.3 客戶端若有提供即自動使用，否則回退到傳統金鑰交換，使用者無需改動整合。</li><li>內部服務間流量多數已採後量子金鑰交換並持續擴大；靜態資料（如 BYOK 供應商 API key）以 256 位元對稱加密保護，金鑰本身再以 AES-256 加密，對已知量子攻擊具抵抗力。</li><li>官方目前不建議使用者因此輪換 API key，但重申金鑰衛生：只放伺服器端、每應用／環境一把、設額度與到期日、停用即刪除。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -152,7 +152,7 @@
 <footer class="foot"><div class="foot-in">
   <p class="foot-src">資料來源：OpenAI · Anthropic · Google DeepMind · Google Research · Google Blog · xAI · Meta AI · DeepSeek · Mistral · NVIDIA · AMD · OpenRouter · LangChain · Unsloth — 僅收錄官方第一手公告。</p>
   <p class="foot-md">原始資料：<a href="../md/2026-12-05.md" target="_blank" rel="noopener">2026-12-05.md</a></p>
-  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-05 07:01 (UTC+8)</p>
+  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-05 07:09 (UTC+8)</p>
 </div></footer>
 <script src="../assets/site.js" defer></script>
 </body>
