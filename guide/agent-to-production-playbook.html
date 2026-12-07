@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理上線：五階段 playbook，卡點都在代理之外 · AI 每日動態檔案</title>
+<meta name="description" content="Anthropic FDE 團隊的五階段 13 步 agent 上線 playbook：兩道排序關卡、四桶只有一桶進建置、shadow mode，以及設計階段就鎖定的驗收門檻。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理上線：五階段 playbook，卡點都在代理之外</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Claude（Anthropic）〈How Anthropic's engineers turn ideas into AI agents〉——FDE 團隊在客戶現場跑出來的導入方法論，五階段 13 步</p>
+    <p class="g-meta">
+      <span>Claude（Anthropic）</span>·<span>2026-12-07 發布</span>·<span>2026-12-08 收錄</span>·
+      <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>5 階段</b><span>13 步，從點子到上線再到維運</span></div>
+    <div class="g-stat"><b>2 道關卡</b><span>是否 agent-shaped（技術＋商業）、是否 ready to build</span></div>
+    <div class="g-stat"><b>4 桶</b><span>排序結果，只有一桶進下一階段</span></div>
+    <div class="g-stat"><b>數十～數百</b><span>企業待收斂的 agent use case 提案量</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">FDE 的做法不是先動手建，而是先用兩道關卡把 backlog 砍到值得做的少數幾件：<strong>原型幾天就能做出，上線的長尾卻落在代理之外的系統存取、專家驗收與合規簽核</strong>。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>五階段與兩道關卡</b> — 主鏈是階段，關卡是分支</figcaption>
+      <div class="x-flow">
+        <div class="fn hot"><b>1 排序</b><small>兩道關卡；分支：未過即出列</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>2 探索與設計</b><small>ARD、架構、平台、驗收條件</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>3 建置與驗證</b><small>原型→eval→hillclimb→shadow</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>4 上線</b><small>依證據做 go/no-go 與簽核</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>5 維持（Sustain）</b><small>推廣、減覆核、指名 owner</small></div>
+      </div>
+      <p class="x-src">本站重繪（原文 Figure 1 以 13 步迴圈呈現，本圖收攏為五階段）；<b>分支不等於階段</b>：階段 1 未過關卡者轉入 Delay／Redirect／Backlog 三桶，不沿主鏈前進。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">第一階段：兩道關卡，四桶只放一桶過關</h2>
+    <p class="g-p">我們服務的企業手上常有數十到數百個 agent use case 提案，FDE 的第一件事是收斂，不是開工。</p>
+    <p class="g-p">每個 use case 過兩道檢查：是否 agent-shaped（同看技術與商業），以及是否 ready to build。</p>
+    <p class="g-p">兩個答案把案子分進四桶；只有 Build 那一桶會被指派專屬團隊，進第二階段。</p>
+    <p class="g-p">技術面問步數是否跨系統、是否需要判斷、有無 SOP 可駕馭、輸出可否檢核；商業面問可量測成果、量與頻率、容錯與補償控制、一年後是否仍值得。</p>
+    <p class="g-p">動手前先排除更簡單的方案：既有 Claude 產品、ML 模型做預測、OR solver 做最佳化、確定性流程寫程式、單次分類或摘要用一次 API 呼叫。</p>
+    <p class="g-p">原文點名最常見的失敗，是替一件「規則寫下來就完全確定」的工作建 agent；真實流程多為混合，要逐步判。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/agent-to-production-playbook/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/agent-to-production-playbook/01.webp" alt="原文 Figure 2：候選 use case 先過「是否 agent-shaped」關卡，過了再問「是否 ready to build」，四條路分別是 Build（續往探索與設計）、Delay（留待缺口補齊）、Redirect（改用其他工具）與 Backlog" width="1200" height="868" loading="lazy" decoding="async"></a>
+      <figcaption>關卡的實際走法：agent-shaped 沒過但建置條件到位，走 <b>Redirect</b>（改用 Claude Code、Cowork 等工具）；兩頭都沒到位走 <b>Backlog</b>；過了卻卡在建置要件上是 <b>Delay</b>。四條路只有 <b>Build</b> 進下一階段。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Claude（Anthropic），<a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">第二階段之後：原型幾天，上線慢在建置之外</h2>
+    <p class="g-p">ready to build 看的是建置要件：系統與環境、流程知識、生產資料讀取、人、安全與合規。</p>
+    <p class="g-p">原文指出排程風險大多落在這張清單；存取申請、環境開通、架構與安全審查建議第一天就起跑，因為它們卡在其他團隊手上。</p>
+    <p class="g-p">第二階段讓探索與設計並行：用深度訪談把現況流程逐步記下來，同時記 baseline——量、週期、錯誤率。</p>
+    <p class="g-p">產出物是 ARD（Agent Requirement Document）：範圍、護欄、評測標準、權限與治理；第一天先開草稿，空白處就是訪談議程。</p>
+    <p class="g-p">平台設計含 MCP server、runtime 與周邊基礎設施；原文建議一個企業或事業群共用一套，而不是每個 use case 各建一套。</p>
+    <p class="g-p">第三階段用 shadow mode：在真實案件上與現行團隊並行跑，輸出不落地，SME 用同一份 rubric 對兩邊評分。</p>
+    <p class="g-p">shadow 期抓到的錯直接進 golden dataset，hillclimb 繼續，順便量成本與延遲，並暴露測試環境看不到的整合問題。</p>
+    <p class="g-p">驗收門檻要在設計階段就與簽核者書面議定，生產測試前鎖定；會移動的門檻是上線延誤的常見原因。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/agent-to-production-playbook/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/agent-to-production-playbook/02.webp" alt="原文 Figure 5：左側「看到結果才訂門檻」讓目標線高於 agent 成果且不斷上移，每次達標就被送回 hillclimb；右側「設計階段議定門檻」則讓上線只是一個 go／no-go 決定" width="1200" height="787" loading="lazy" decoding="async"></a>
+      <figcaption>同一條驗收線，訂的時間不同結果就不同：左邊的門檻跟著結果跑，右邊的門檻釘在設計階段，階段四只剩 <b>go/no-go</b>。原文補一句界線——門檻是上線的閘門，不是天花板。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Claude（Anthropic），<a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">卡關清單：症狀對得回哪一步</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>卡關原因</th><th>原文症狀</th><th>playbook 對應步驟</th></tr></thead>
+        <tbody>
+          <tr><td data-l="卡關原因"><b>資料存取缺口</b></td><td data-l="原文症狀">來源系統與 API 沒點名、憑證與網路路徑沒確認</td><td data-l="對應">步驟 1 的 ready to build 關卡要求逐項「到位或有明確日期」；存取申請第一天起跑</td></tr>
+          <tr><td data-l="卡關原因"><b>沒有像生產的測試環境</b></td><td data-l="原文症狀">MCP server 與生產環境後期才被卡住</td><td data-l="對應">同一關卡要求鏡像生產的測試環境；步驟 9 部署後先跑 smoke test</td></tr>
+          <tr><td data-l="卡關原因"><b>驗收門檻一直移動</b></td><td data-l="原文症狀">看到結果才補邊角案例，達標又被退回重爬</td><td data-l="對應">步驟 5 設計驗收條件：開工前書面議定，生產測試前鎖定</td></tr>
+          <tr><td data-l="卡關原因"><b>上線前一週才第一次資安審查</b></td><td data-l="原文症狀">審查沒與建置並行，go-live 前一週才第一次審查</td><td data-l="對應">關卡先確認審查路徑並與建置並行；步驟 5 寫定可讀可寫的權限（entitlements）</td></tr>
+          <tr><td data-l="卡關原因"><b>專家時間排不進來</b></td><td data-l="原文症狀">SOP 沒寫下來或已過時，判斷只存在資深同仁腦裡</td><td data-l="對應">關卡要求 SME 有每週專屬時間；步驟 2 用 ARD 草稿的空白帶議程</td></tr>
+          <tr><td data-l="卡關原因"><b>沒人拍板、營運沒接手</b></td><td data-l="原文症狀">go/no-go 卡住；沒有 owner、rollback 觸發條件與受訓團隊</td><td data-l="對應">步驟 11 連證據一起記錄決策；步驟 12 規劃上線與 cutover；步驟 13 上線前指名 owner</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">表格為本站依原文列出的 setback 與失敗模式整理，對應步號見原文 01–13；原文未給此對照表。</p>
+    <p class="g-p">階段四應該近乎機械：標準第二階段已議定、證據第三階段已備齊，簽核只是確認自己訂的門檻。</p>
+    <p class="g-p">階段五沒有結束日：先從 shadow 表現最好的案件類型擴散，人工覆核再隨信任度減量。</p>
+    <p class="g-p">owner 通常是技術 lead 加 SME lead，負責讓 runbook、eval 套件、prompt 與 rollback 程序保持可用。</p>
+    <p class="g-p">維運工作有兩件：對上線輸出抽樣 QA、每次改動（含模型升級）跑回歸 eval，並對漂移與每案成本設警報。</p>
+    <p class="g-p">流程改了要同步改 agent 指令，SME 在專案裡的判斷也要回寫 SOP，兩邊才不會各說各話。</p>
+    <p class="g-p">原文結尾的判斷很直白：建置很少是最慢的一段，環境設定、系統存取、專家可用性、範圍定義與簽核才是。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先證明它不是更簡單的東西。</b>預測、最佳化、確定流程，各有更便宜的工具。</p>
+      <p><b>門檻在設計階段鎖定。</b>移動的驗收標準，就是無限迴圈的 hillclimb。</p>
+      <p><b>把最慢的一段前置。</b>存取、環境、審查第一天起跑，別等上線前一週。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="ticketing-agents.html">工單系統：agent 工程卡住的，多半是溝通</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Meta Engineering</span><a href="meta-asea.html">推論容量最佳化：代理找得快，驗證才是瓶頸</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="health-agent-simulation.html">代理評測：每則回覆都像對的，體驗卻在幾週後壞掉</a><span class="d">2026-12-07</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-08 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

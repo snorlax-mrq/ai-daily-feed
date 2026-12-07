@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 工單系統：agent 工程卡住的，多半是溝通 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 導讀：用「誰開單、誰關單」四象限說明工單系統為何對 agent 異常有效——人開單→agent 關單解 evals/specs、agent 開單→人關單解 async HITL、agent→agent 解長時程狀態。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>工單系統：agent 工程卡住的，多半是溝通</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain Blog〈The unreasonable effectiveness of ticketing systems for agents〉——論述文章，用客服、自家 GTM agent、Factory workstreams 三個實例分節舉例</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-07 發布</span>·<span>2026-12-08 收錄</span>·
+      <a href="https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents" target="_blank" rel="noopener">閱讀官方原文</a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>4 象限</b><span>誰開單 × 誰關單</span></div>
+    <div class="g-stat"><b>4 個難題</b><span>原文點名的 agent 工程問題</span></div>
+    <div class="g-stat"><b>3 組實例</b><span>客服、GTM agent、Factory</span></div>
+    <div class="g-stat"><b>0 個數字</b><span>全篇無量化數據（圖上 13 封 email 出自原圖截圖）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">原文主張：工單系統（ticketing system）不是行政遺跡，而是人與 agent、agent 與 agent 之間的溝通協定；用「誰開單、誰關單」四格，就能對上它解掉哪個難題。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/ticketing-agents/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/ticketing-agents/01.webp" alt="原文四象限圖：橫軸是誰做單（Humans／Agents），縱軸是誰開單（Humans／Agents）；人→人為基準線，人→agent 標「Solves: Evals/specs」，agent→人標「Async HITL」，agent→agent 標「Long-horizon state」" width="1200" height="480" loading="lazy" decoding="async"></a>
+      <figcaption>原文的四象限：縱軸誰開單、橫軸誰做單。人→人寫的是 baseline（human alignment），另外三格各自標了它解掉的問題：evals/specs、async HITL、long-horizon state。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="x-src" style="margin-top:8px">對照原文正文：agent 對 agent 那段說解掉兩個難題（長時程狀態、agent 對 agent 溝通），圖上該象限只標了前者。</p>
+
+    <p class="g-p">原文的出發點很樸素：溝通是人類公司裡最難的事，也是跟 agent 合作最難的事；工單原本就是為公司內部的人類溝通而演化出來的。</p>
+    <p class="g-p">四格的讀法是「換掉一端」：人對人是基準線，換掉做單或開單那端，解掉的難題就跟著換（編輯整理）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">人開單、agent 關單：把「做完了」變成可量的指標</h2>
+    <p class="g-p">原文先把話講白：Linear、Jira、IT 服務台、客服這類系統之所以流行，是因為它們能組織、溝通、追蹤工作。</p>
+    <p class="g-p">這段想法部分來自作者與 Databricks 的 Ali Ghodsi 的對話，主題是怎麼讓企業採用 AI。</p>
+    <p class="g-p">企業靠大量內部流程運轉，這些流程各家自訂、最適合被 agent 接手；但從哪裡下手並不顯然。</p>
+    <p class="g-p">原文的關鍵句是：<em>「想自動化某件事，就為它開一張單，做完再關掉。」</em></p>
+    <p class="g-p">原文把適用條件說得很具體：大量相似、彼此獨立、人容易列舉也容易驗證的任務；客服是它點名的例子。</p>
+    <p class="g-p">能看出哪些單做完了，就量得到成果、對得上 ROI，也得到一個可以對著爬坡的指標（原文用 hill climb）——原文說這解掉 evals/specs。</p>
+    <p class="g-p">客服先跑起來，部分是因為工單系統本來就在那裡，插進 agent 很容易；但原文補一句：你不必有舊系統，自己開一套也行。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四格對照：三種用法各解掉一個工程問題</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>用法</th><th>原文說的「最適合」</th><th>解掉的難題</th><th>原文實例</th></tr></thead>
+        <tbody>
+          <tr><td data-l="用法"><b>人→人</b></td><td data-l="最適合">協調人類團隊（圖上標 baseline：human alignment）</td><td data-l="難題">—</td><td data-l="實例">Jira、Linear、Zendesk／IT 服務台</td></tr>
+          <tr><td data-l="用法"><b>人開單→agent 關單</b></td><td data-l="最適合">大量相似、獨立、人列得出來也驗得完的任務</td><td data-l="難題">evals/specs</td><td data-l="實例">客服（原文稱「顯而易見的例子」）</td></tr>
+          <tr><td data-l="用法"><b>agent 開單→人關單</b></td><td data-l="最適合">主動、一直在跑，但敏感動作要人批准</td><td data-l="難題">async human-in-the-loop</td><td data-l="實例">LangChain 內部 GTM agent</td></tr>
+          <tr><td data-l="用法"><b>agent 開單→agent 關單</b></td><td data-l="最適合">自主、長時程、常自己生 subagent</td><td data-l="難題">長時程狀態、agent 對 agent 溝通</td><td data-l="實例">Factory workstreams</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">第三欄的對應出自原文，不是編輯歸類（編輯整理）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">agent 開單、人關單：把「卡在人身上」變成清單</h2>
+    <p class="g-p">原文這段來自 LangChain 內部 GTM 工程團隊：他們有一個 GTM agent，幫業務做陌生開發、回覆詢問、盯住客戶動態。</p>
+    <p class="g-p">它是主動、常駐的 agent，但原文強調「並非真正自主」：寄 email、發 LinkedIn 訊息這類敏感或重要動作，仍要人進迴圈。</p>
+    <p class="g-p">agent 一直在背景跑，就得有辦法把「我需要你幫忙或批准」講出來；他們的做法是工單，每位業務有一個看板。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/ticketing-agents/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/ticketing-agents/02.webp" alt="LangChain GTM agent 的任務看板截圖：Emails 分類下 13 筆任務，每列為 Approve email to…或 Reply to…，操作為 Review & send 與 Answer in Gmail" width="703" height="285" loading="lazy" decoding="async"></a>
+      <figcaption>GTM agent 的任務看板：13 封 email 等人處理，每一列就是 agent 卡在業務身上的那件事，動作是「審閱並寄出」或「去 Gmail 回覆」——這是 agent 開單、人關單的實際介面。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">原文的結論：最適合主動、一直在跑、會卡在人身上的 agent，它解掉的是 async human-in-the-loop（非同步的人類介入）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">agent 開單、agent 關單：subagent 也需要自己的帳本</h2>
+    <p class="g-p">原文這段的靈感來自與 Factory 的 Eno Reyes 的 fireside chat。Factory 新推的 workstreams 讓 agent 驅動長時程、自主的目標，過程中常自己生出 subagent。</p>
+    <p class="g-p">難題是「都在 context 裡做」行不通：agent 和 subagent 的一堆工作需要一個地方組織、追蹤。</p>
+    <p class="g-p">Factory 的做法是給 agent 一套自己的工單系統：往前走就開單，開給自己也開給 subagent；這些單主要給 agent 系統自己看，不是給人看的。</p>
+    <p class="g-p">原文說這格解掉兩個難題：長時程狀態，與 agent 對 agent 溝通。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 · <b>象限是會移動的</b> — 原文描述的演進方向（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>agent 開單、人關單</b><small>前幾張由人做，agent 邊看邊學</small></div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="fn"><b>agent 從中學習</b><small>原文只說「learns from there」，未說學什麼</small></div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="fn hot"><b>agent 開單、agent 關單</b><small>開始自己關掉自己的單，走進 agent 對 agent</small></div>
+      </div>
+      <p class="x-src">本站重繪：原文只說 GTM agent 團隊「想走向」這個方向（人先做前幾張、agent 從中學習、之後自己關單），未給時程或成效；原文也強調用法會流動。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先問誰開單、誰關單。</b>象限決定解的是哪個工程難題，不是挑工具。</p>
+      <p><b>工單的價值在狀態，不在流程。</b>有「做完了」的紀錄，才量得到 ROI 與爬坡指標。</p>
+      <p><b>人和 agent 的分界會移動。</b>原文的目標是人做幾張後交棒，象限不是終身職。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Meta Engineering</span><a href="meta-asea.html">推論容量最佳化：代理找得快，驗證才是瓶頸</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="health-agent-simulation.html">代理評測：每則回覆都像對的，體驗卻在幾週後壞掉</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Claude（Anthropic）</span><a href="agent-to-production-playbook.html">代理上線：五階段 playbook，卡點都在代理之外</a><span class="d">2026-12-07</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。原文出自 LangChain 廠商部落格、結尾推銷自家 LangSmith，全篇無量化數據，四象限切法屬作者主張；四象限與任務看板為原圖，演進流程圖為本站重繪。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-08 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

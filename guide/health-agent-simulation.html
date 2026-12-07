@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理評測：每則回覆都像對的，體驗卻在幾週後壞掉 · AI 每日動態檔案</title>
+<meta name="description" content="Google 以縱向模擬評測 Health Coach：正式 agent 程式碼不動，只換虛擬時鐘與隔離資料庫，讓 LLM 模擬使用者連續過數週生活，再以資訊屏障與產品指引判分。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理評測：每則回覆都像對的，體驗卻在幾週後壞掉</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Developers Blog〈Longitudinal simulations for evaluating AI health agents〉——Google 工程團隊的評測方法</p>
+    <p class="g-meta">
+      <span>Google Developers Blog</span>·<span>2026-12-07 發布</span>·<span>2026-12-08 收錄</span>·
+      <a href="https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>5 小時</b><span>Zoey 熬夜那週的每晚睡眠，教練只看到 6 點同步的那筆</span></div>
+    <div class="g-stat"><b>幾分鐘</b><span>跑完一整週互動；虛擬時鐘不空等安靜時段</span></div>
+    <div class="g-stat"><b>每步快照</b><span>第 40 天出現壞回覆，可回載前一步測修補</span></div>
+    <div class="g-stat"><b>數百→數千</b><span>單週與多月一次模擬的感測同步、工具呼叫、對話輪</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600"><strong>縱向模擬＝把正式環境的 Health Coach 放進一個會過生活的模擬世界，連續照顧同一個人數週，再回頭評整段，而不是評一句回覆。</strong></p>
+
+    <h2 class="g-h2">骨架：跑的是正式程式碼，換掉的是時鐘</h2>
+    <p class="g-p">原文條件很硬：要抓到真的 bug，就得跑真的 agent；跟模擬使用者對話的是線上服務同一份程式碼。</p>
+    <p class="g-p">prompt、記憶系統、工具全部保留；只把系統時鐘換成虛擬時鐘，讀寫改指向隔離測試資料庫。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/health-agent-simulation/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/health-agent-simulation/01.webp" alt="原文圖 1：模擬迴圈——模擬使用者與正式環境 Health Coach 之間由虛擬時鐘在事件之間跳轉，每步存快照，餵給除錯檢視與判分 agent" width="1200" height="645" loading="lazy" decoding="async"></a>
+      <figcaption>骨架全在這張：兩個主體（模擬使用者、正式 agent）之間由<b>虛擬時鐘</b>在事件之間跳轉，計畫、log 與記憶寫進測試資料庫，<b>每步存快照</b>；模擬結束後才輪到 judge——它不讀程式碼，只判歷史並指名出問題的那兩輪。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">虛擬時鐘不空等安靜時段，直接跳到下一個會發生的事：手錶同步、教練發訊、使用者回話，並補上跳過時段的感測資料，一整週互動幾分鐘跑完。</p>
+    <p class="g-p">每步都留整份快照：第 40 天冒出壞回覆，回載前一步測修補，不必重跑那 40 天。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">單輪評測問不到的</h2>
+    <p class="g-p">典型測試只給教練一則訊息或一段短對話，然後評那句回覆。它判斷得出通知寫得好不好，判斷不出兩週內怎麼落地。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>要回答的問題</th><th>傳統單輪評測</th><th>縱向模擬</th></tr></thead>
+        <tbody>
+          <tr><td data-l="要回答的問題"><b>這則通知寫得好不好</b></td><td data-l="傳統單輪評測">能：一則訊息、一段短對話就能評</td><td data-l="縱向模擬">能，而且看得到後續幾週怎麼落地</td></tr>
+          <tr><td data-l="要回答的問題"><b>兩週後她還開 app 嗎</b></td><td data-l="傳統單輪評測">不能：單次介入無從判斷</td><td data-l="縱向模擬">能：模擬使用者依身心狀態續練或關通知</td></tr>
+          <tr><td data-l="要回答的問題"><b>教練還記得五天前的約定嗎</b></td><td data-l="傳統單輪評測">不能：看不到跨日記憶</td><td data-l="縱向模擬">能：跨日比對相關輪，並核對工具真的跑了</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理，原文未給此對照；全篇無跑分。</p>
+    <p class="g-p">真人研究能補缺口，但稀有、要跑數週，也不能保證有人剛好過上 Zoey 那種一週。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">屏障：沒講、沒同步就看不到</h2>
+    <p class="g-p">教練與模擬使用者之間隔著嚴格資訊屏障：使用者沒在聊天講、手錶沒同步，教練就看不到心情、行程與計畫。</p>
+    <p class="g-p">Zoey 熬夜那週，教練只拿到手錶 6 點同步的三件事：短睡眠、較高的靜止心率、較低的心率變異。手錶不知道原因，教練也不知道。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>通道</th><th>教練看到的</th><th>教練看不到的</th></tr></thead>
+        <tbody>
+          <tr><td data-l="通道"><b>聊天訊息</b></td><td data-l="教練看到的">使用者主動說出口的狀況</td><td data-l="教練看不到的">沒說出口的疲累原因與心情</td></tr>
+          <tr><td data-l="通道"><b>手錶同步</b></td><td data-l="教練看到的">6 點那次同步的睡眠長度、靜止心率、心率變異</td><td data-l="教練看不到的">那晚為什麼只睡五小時</td></tr>
+          <tr><td data-l="通道"><b>生活事件排程</b></td><td data-l="教練看到的">只有睡眠、步數等感測上的變化</td><td data-l="教練看不到的">排程本身：比賽週、跨時區旅行、流感</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理自原文（含原圖圖說）；原文未給此對照表格。教練從未看見排定的生活事件。</p>
+    <p class="g-p">模擬使用者由 LLM 依 persona 扮演：他是誰、怎麼睡與練、想被怎麼帶。質疑每個心率數字的老手，跟只想被告知今天做什麼的新手，要的教練不同。</p>
+    <p class="g-p">要評數週，人也得跟著變：身心狀態在程式碼裡依運動科學與心理學研究推進，每天給模型一段「現在感覺如何」的短註記。</p>
+    <p class="g-p">新手被推太猛會真的累垮，老手在工作崩掉的月份會沉默；這才是被判分的時刻——教練有沒有察覺並收手。</p>
+    <p class="g-p">生活事件可用自然語言排入：第 3 週的馬拉松、跨時區旅行、流感、忙碌期，再讓模擬使用者即興過平常日子。</p>
+    <p class="g-p">原文的例子：從日本回來兩週沒登錄跑步，但每天走 18,000 步。教練該當休息後回歸，還是把走路算成訓練？</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">不讀完每份 log 也能判分</h2>
+    <p class="g-p">單週模擬就有數百次感測同步、工具呼叫與對話輪，多月數千。整份塞進一個 prompt 會失敗：例行日淹掉壞掉的輪，也爆掉 context。</p>
+    <p class="g-p">原文不壓成一個 1–5 分，而是用團隊對齊功能的英文產品指引當判準：PM 與工程師寫的短 Markdown，寫明期待、常見陷阱、該先查哪些資料。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/health-agent-simulation/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/health-agent-simulation/02.webp" alt="原文圖 4：judge 從精簡輪次索引挑出相關對話，對照產品指引 Markdown，在無後見之明切點前比對工具呼叫，再把引用具體輪次的發現寫成 bug 報告" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>判分怎麼做到「不讀完」：judge 在精簡輪次索引裡跳過例行同步，只拉出相關對話前後的完整 log，配上產品指引，另有一輪專門檢查模擬使用者本身有沒有出錯。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">judge 打包成 agent skill，原文在 Antigravity 裡跑。</p>
+    <p class="g-p">三條界線讓它誠實：不讀產品原始碼，只評使用者體驗與工具真的跑了什麼；評週二的回覆只用截至週二的資料。</p>
+    <p class="g-p">每個 finding 都要引用確切訊息與工具呼叫：教練說「已把這週的計畫縮到只排兩次跑步」卻沒呼叫改計畫的工具，就標記承諾與儲存不符。</p>
+    <p class="g-p">原文的 bug 讀起來都像好回覆，病灶在跨日記憶：使用者說過咖啡因 1 點截止、9 到 11 點上床，五天後問怎麼放鬆，教練仍給 11:30 上床的建議。</p>
+    <p class="g-p">反向也一樣：流感停練一週，就被記成「不要結構化訓練」，康復後還不再提。記得太少與太多，症狀一樣。</p>
+    <p class="g-p">原文自陳限制：persona 偶爾自相矛盾，程式碼追蹤的狀態只能近似真實作息；不必完美，只要真到能暴露教練隨時間壞掉。</p>
+    <p class="g-p">所有例子與 persona 都是測試環境的合成模擬，非真實使用者個資。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>評測的時間尺度就是產品品質。</b>兩週後的行為，單輪打分永遠問不到。</p>
+      <p><b>模擬要測真的 agent 才有意義。</b>換時鐘與資料庫，不換程式碼。</p>
+      <p><b>屏障決定你測到什麼。</b>教練看不見的，正是它得自己推論的地方。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="ticketing-agents.html">工單系統：agent 工程卡住的，多半是溝通</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Meta Engineering</span><a href="meta-asea.html">推論容量最佳化：代理找得快，驗證才是瓶頸</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Claude（Anthropic）</span><a href="agent-to-production-playbook.html">代理上線：五階段 playbook，卡點都在代理之外</a><span class="d">2026-12-07</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）。圖為原文圖 1、圖 4；兩張表格為本站整理，並已標明原文未給該對照。原文全篇無量化跑分。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-08 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 內部代理平台：接上既有 harness，兩天改完一季權限 · AI 每日動態檔案</title>
+<meta name="description" content="OpenAI 客戶案例導讀：Sierra 透過 Codex app server 接上既有 agent harness，一週跑起內部平台 Pinecone、三個月逾九成員工在用，RBAC 大改兩天完成 80 項權限。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>內部代理平台：接上既有 harness，兩天改完一季權限</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 客戶案例〈Sierra completes 3 months of work in 2 days with Codex〉——由 OpenAI 撰寫的客戶案例，引述工程師 Allen Chen 自述，無第三方驗證</p>
+    <p class="g-meta">
+      <span>OpenAI（客戶案例）</span>·<span>2026-12-04 發布</span>·<span>2026-12-08 收錄</span>·
+      <a href="https://openai.com/business/customer-stories/sierra-internal-ai-codex" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>超過 90%</b><span>上線三個月時使用 Pinecone 的員工占比（Sierra 自報）</span></div>
+    <div class="g-stat"><b>1 週</b><span>用 Codex app server 跑起端到端雲端代理（Sierra 自報）</span></div>
+    <div class="g-stat"><b>2 天</b><span>RBAC 全面改版；對照值是 Allen 估計的「至少一季」（Sierra 自報）</span></div>
+    <div class="g-stat"><b>80 項</b><span>那兩天改版的權限數；同批還含申請與管理工具、測試、全公司 rollout（Sierra 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Sierra 的省力點不在模型：把內部平台 Pinecone 直接接到既有的 Codex agent harness 上，再把 RBAC 大改拆給子代理並行開 PR、由 orchestrator 逐支驗證。</p>
+
+    <h2 class="g-h2">不重造 harness，先找接縫</h2>
+    <p class="g-p">Sierra 本業是替 DIRECTV、Rocket Mortgage 這類企業做客服代理；Pinecone 則是把同一套代理技術搬回自家員工身上。</p>
+    <p class="g-p">Sierra 早年就為客戶打造過 agent harness，深知成本。Allen Chen 說，這層軟體往往要整支團隊做上好幾個月。</p>
+    <p class="g-p">所以 AI Acceleration 團隊不重寫，改用既有 harness，把產能留給 Sierra 專屬功能：內外部資料隔離、測試與評估工具。</p>
+    <p class="g-p">接法走 Codex app server：Pinecone 靠它管理工具、MCP 連線與 skills，起停 thread、開 side thread，還能中途 steering。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>三層各管一件事</b> — Pinecone 是產品層、app server 當接縫、harness 管模型（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>1 · Pinecone</b><small>Sierra 自建產品層：員工任務、內外資料隔離、測試與評估工具</small><span class="pi">內部平台</span></div>
+          <div class="ring ring--core">
+            <div class="ring-lb"><b>2 · Codex app server</b><small>接縫：工具、MCP、skills、thread 起停、side thread、steering</small><span class="pi">app server</span></div>
+            <div class="ring-inner"><b>3 · Codex agent harness → 模型</b><br>harness＝模型周邊的軟體，決定它怎麼用工具、怎麼把任務做完</div>
+          </div>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，原文未給這張圖；原文只寫「Pinecone 透過 Codex app server 接上 Codex 的 agent harness」，三層職責均出自原文，圖中包覆僅示意接法。</p>
+    </figure>
+
+    <p class="g-p">原文說團隊用「約兩天」摸清大部分沙箱與產品，一週內跑起端到端雲端代理，之後改用自己的 Pinecone 加速開發。（OpenAI 客戶案例敘述，無第三方驗證）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">員工拿它做什麼</h2>
+    <p class="g-p">三個月內採用率破九成，橫跨 go-to-market、HR、財務與代理開發等團隊。（Sierra 自報）</p>
+    <p class="g-p">這個數字只有一個截面：原文沒給每日活躍、使用頻率或留存曲線，也沒說 Pinecone 跑在哪個模型上。</p>
+    <p class="g-p">場景很雜：內部產品與資料問答、會議記錄與議程、程式碼審查與 Slack 追蹤，還有 open enrollment（員工投保）。</p>
+    <p class="g-p">採用一廣，功能與穩定度請求跟著來。Pinecone 成了日常營運必需品，權限就得跟上；Allen 說，整間公司現在都靠它。</p>
+    <p class="g-p">平台也回過頭加速自己：跑起來之後，團隊用它推進 Pinecone 的後續功能。</p>
+    <p class="g-p">（編輯推論）場景也透露路線：問答、會議、程式碼審查都接，Pinecone 走的是通用助理，不是單一流程自動化。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">RBAC：人指路，代理跑腿</h2>
+    <p class="g-p">權限要對，得先定義角色與權限、逐一套到相關位置、給員工申請入口、再給管理員後台——整個平台都得動。</p>
+    <p class="g-p">Allen 估計不用 Codex 至少要一季。光是重構產品、人工核對有沒有漏，就可能先吃掉數週，還沒算程式碼改動。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>兩天改版的分工</b> — 人核准計畫，子代理平行開 PR，orchestrator 逐支驗（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li class="side"><span class="st">旁支</span><span class="body"><span class="hop">旁支：採用 → Allen</span><span class="tr"><i>功能與穩定度請求湧入，權限跟不上</i></span></span></li>
+        <li><span class="st">01</span><span class="body"><span class="hop">Allen → Pinecone／Codex</span><span class="tr"><i>畫架構圖、排出數百步計畫；核准後才動手</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">Codex → 子代理</span><span class="tr"><i>把計畫拆成工作，平行產出 pull request</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">PR → orchestrator</span><span class="tr"><i>在 Sierra 開發環境中逐支驗證</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">orchestrator → 開發環境</span><span class="tr"><i>用瀏覽器工具實際點過每個 PR</i></span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">orchestrator → Allen</span><span class="tr"><i>回傳測試矩陣，列出驗過哪些情境</i></span></span></li>
+        <li><span class="st">06</span><span class="body"><span class="hop">Allen → 全公司</span><span class="tr"><i>80 項權限、申請與管理工具、測試、rollout</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪；原文只以規劃、實作、驗證三步敘述，本站展開成六個交接點，並把「採用」列為旁支，未新增順序。</p>
+    </figure>
+
+    <p class="g-p">兩天做完的範圍是 80 項權限、大幅程式碼改動、申請與管理工具、測試，以及全公司 rollout。（Sierra 自報）</p>
+    <p class="g-p">分工才是重點：架構圖與數百步計畫先由 Allen 核准，之後才交給子代理並行開 PR。</p>
+    <p class="g-p">驗證也外包給代理：Codex orchestrator 用瀏覽器工具在開發環境逐支點過 PR，回傳一張測試矩陣。（OpenAI 客戶案例敘述，無第三方驗證）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">五個數字，各自的限定語</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>數字</th><th>指的是什麼</th><th>限定語與歸屬</th></tr></thead>
+        <tbody>
+          <tr><td data-l="數字"><b>超過 90%</b></td><td data-l="指的是什麼">上線三個月時使用 Pinecone 的員工占比</td><td data-l="限定語">原文寫 more than 90% of Sierra，範圍是全公司；Sierra 自報</td></tr>
+          <tr><td data-l="數字"><b>1 週</b></td><td data-l="指的是什麼">用 Codex app server 跑起端到端雲端代理</td><td data-l="限定語">前段另花「約兩天」摸清大部分沙箱與產品；Sierra 自報，無第三方驗証</td></tr>
+          <tr><td data-l="數字"><b>2 天</b></td><td data-l="指的是什麼">RBAC 全面改版；Allen 指揮 Codex 完成，PR 由子代理平行產出</td><td data-l="限定語">Allen 自述的單人指揮實作，非全公司平均或團隊工時；Sierra 自報</td></tr>
+          <tr><td data-l="數字"><b>至少一季</b></td><td data-l="指的是什麼">不用 Codex 的替代情境工期</td><td data-l="限定語">Allen 的估計而非實測（原文另寫 estimated 3 months），無第三方驗証；含重構與人工核對，光核對就可能數週</td></tr>
+          <tr><td data-l="數字"><b>80 項</b></td><td data-l="指的是什麼">那兩天改版的權限數</td><td data-l="限定語">原文只給絕對數，未給權限總數或占比；Sierra 自報</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">讀法只有一條：左欄是被比較的數字，右欄說它是誰說的、怎麼限定。（編輯觀點：客戶案例沒有獨立量測，數字旁的「自報」不能省。）</p>
+    <p class="g-p">原文標題的「三個月的工作、兩天做完」，對應的就是表中第 4 列與第 3 列：一季的估計，對上兩天的實作。</p>
+    <p class="g-p">原文沒給 token 成本、PR 退件率或驗證耗時，兩天裡有多少時間在等代理跑，讀者無從判斷。</p>
+    <p class="g-p">（編輯推論）兩個數字都建立在同一件事上：Sierra 早就懂 harness 長什麼樣；沒這層背景的團隊，兩天改完 RBAC 未必複製得來。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>能借就別造。</b>harness 是數月級投資，Sierra 接 app server，一週就有端到端代理。</p>
+      <p><b>省下的是審查工時。</b>子代理並行開 PR，靠瀏覽器實測與測試矩陣收尾。</p>
+      <p><b>別把自報當基準。</b>一季對兩天，是估計對單人實作，無第三方驗證。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="ticketing-agents.html">工單系統：agent 工程卡住的，多半是溝通</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Meta Engineering</span><a href="meta-asea.html">推論容量最佳化：代理找得快，驗證才是瓶頸</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="health-agent-simulation.html">代理評測：每則回覆都像對的，體驗卻在幾週後壞掉</a><span class="d">2026-12-07</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；成效數字均出自 OpenAI 客戶案例中 Sierra 的自述，無第三方驗證。原文只有客戶 logo 與社群圖卡、無機制圖，圖解 A／B 與表格為本站重繪整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-08 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

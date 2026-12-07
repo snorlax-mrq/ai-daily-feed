@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 開源模型：一次生成一整塊文字，agent 迴圈每步變短 · AI 每日動態檔案</title>
+<meta name="description" content="NVIDIA 在 NeurIPS 2026 釋出的開源模型與工具：Nemotron-Labs-Sigma 每趟生成超過 16 個 token，Nemotron-Cascade 逐域串接訓練拿下最佳論文（NVIDIA 自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>開源模型：一次生成一整塊文字，agent 迴圈每步變短</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：NVIDIA Blog〈NVIDIA Open Models Invite Researchers to Break Ground Across Fields〉——NeurIPS 2026 現場的模型與工具總覽，作者 Ming-Yu Liu</p>
+    <p class="g-meta">
+      <span>NVIDIA Blog</span>·<span>2026-12-07 發布</span>·<span>2026-12-08 收錄</span>·
+      <a href="https://blogs.nvidia.com/blog/neurips-open-models-research/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>16+ token</b><span>Sigma 每趟生成量，限數學推理與程式題</span></div>
+    <div class="g-stat"><b>14B</b><span>Cascade 在 coding benchmark 勝過教師（NVIDIA 自報）</span></div>
+    <div class="g-stat"><b>逾 4 萬次</b><span>模型家族釋出兩週的下載量（NVIDIA 自報）</span></div>
+    <div class="g-stat"><b>288 篇</b><span>至少，實體 AI 論文回報用到 NVIDIA 技術</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">NVIDIA 在 NeurIPS 2026 打的是開源牌：<strong>文字改成整塊生成、訓練改成逐域串接</strong>——前者替 agent 的長迴圈省每步等待，後者換的是模型品質。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>逐字接龍 vs 整塊生成</b> — 兩種輸出方式，不是新舊版本的先後</figcaption>
+      <div class="x-cmp">
+        <div><b>既有：逐字接龍</b><p>一次寫一個 word piece，<b>每個字都要等前一個字</b>。</p><p>agent 的思考、寫碼、工具呼叫都得排隊等輸出。</p></div>
+        <div class="after"><b>Sigma：整塊生成</b><p>一次寫一整塊，<b>從雜訊逐步銳化</b>成文字，做法像影像生成器畫圖。</p><p>數學推理與程式題上，每趟超過 16 個 token（NVIDIA 自報）。</p></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文以段落敘述兩者，未給這張並列對照。「16 tokens per pass」的量測範圍限數學推理與程式。</p>
+    </figure>
+
+    <p class="g-p">場合也值得記：這是 Sigma 的首次實機示範，與最佳論文、NeMo User Sim 的工作坊同週在會議期間發布（後者在巴黎衛星場）。</p>
+    <p class="g-p">Sigma 的出身同樣要緊：原文稱它是第一個建在 Nemotron 模型、資料集與工具上並公開釋出的 8B 級模型，權重放在 Hugging Face。</p>
+    <p class="g-p">原文沒給延遲數字，只給每趟生成量與一條推論：生成變快，agent 每步就變短，任務更早完成、多試幾條解法（NVIDIA 自報）。</p>
+    <p class="g-p">這個推論在 agent 場景才成立——每步都卡在模型輸出的長迴圈，才吃得到整塊生成的好處（編輯推論：原文未比較非 agent 工作負載）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">訓練改成逐域串接，不把能力混在一次 run</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>逐域串接訓練</b> — 一次只練一個域，前段接給下一段</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">域 1 → 域 2</span><span class="tr"><i>收斂一個域就換下一個，資料不混著跑</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">域 2 → 域 3</span><span class="tr"><i>帶著前段權重繼續練，論文稱少見掉技能</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">串接完成 → 釋出</span><span class="tr"><i>14B 模型交付，模型與訓練資料上 Hugging Face</i></span></span></li>
+        <li class="side"><span class="st">對照</span><span class="body"><span class="hop">旁支：原做法</span><span class="tr"><i>所有域混在一次 run，原文說這樣調參更難</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪；原文只說「一次一個領域」並以這篇最佳論文為例，未給實際領域數與順序。第 03 步是交付點，不是另一個訓練階段。</p>
+    </figure>
+
+    <p class="g-p">逐域串接的價值在排程，不在模型結構（編輯推論）：每個階段只有一件事要收斂，混合訓練時互相拉扯的問題就被避開。</p>
+    <p class="g-p">原文談的全是訓練排程，沒有提到任何架構改動——最佳論文的貢獻在流程，不在模型長相。</p>
+    <p class="g-p">論文還觀察到反向效果——部分領域在後段訓練中比前一階段更好（原文只陳述觀察，未說這是得獎原因）。</p>
+    <p class="g-p">成績單要連歸屬一起讀：14B 版在 coding benchmark 勝過教師 DeepSeek-R1-0528，2025 國際資訊奧林匹亞達銀牌水準（NVIDIA 自報）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同場釋出清單：模型、工具、資料集</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>專案</th><th>它做什麼</th><th>限定語／備註</th><th>釋出方式</th></tr></thead>
+        <tbody>
+          <tr><td data-l="專案"><b>Nemotron-Labs-Sigma</b></td><td data-l="它做什麼">整塊文字生成</td><td data-l="限定語／備註">8B 級；首個建在 Nemotron 模型、資料集與工具上的開源模型</td><td data-l="釋出方式">Hugging Face</td></tr>
+          <tr><td data-l="專案"><b>Nemotron-Cascade</b></td><td data-l="它做什麼">逐域串接訓練的推理模型家族</td><td data-l="限定語／備註">14B 勝教師 DeepSeek-R1-0528；IOI 2025 銀牌水準</td><td data-l="釋出方式">模型與訓練資料在 Hugging Face</td></tr>
+          <tr><td data-l="專案"><b>NeMo User Sim</b></td><td data-l="它做什麼">用模擬使用者測 agent，先踩錯再上線</td><td data-l="限定語／備註">開源框架，建在 Nemotron-Personas 上；工作坊在巴黎衛星場</td><td data-l="釋出方式">開源框架</td></tr>
+          <tr><td data-l="專案"><b>Cosmos＋PhyProbe</b></td><td data-l="它做什麼">合成資料生成＋物理合規評分</td><td data-l="限定語／備註">評分與人類判斷高度一致（NVIDIA 自報）</td><td data-l="釋出方式">開放下載，recipes 與訓練工具在 GitHub</td></tr>
+          <tr><td data-l="專案"><b>STRATA</b></td><td data-l="它做什麼">整顆行星的大氣模擬</td><td data-l="限定語／備註">24 小時全球、約 5 公里、能耗約少 50 倍；與 LBNL、PNNL 合作</td><td data-l="釋出方式">程式碼、權重與三個訓練資料集公開</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">測 agent 那一格最容易漏看：NeMo User Sim 用模擬使用者先踩錯，讓錯誤在真使用者之前出現，工作坊排在巴黎衛星場。</p>
+    <p class="g-p">原文說「至少 288 篇<em>實體 AI</em> 論文」回報用到 NVIDIA 技術（含 GPU），不是全會 288 篇。</p>
+    <p class="g-p">論文議程的廣度也給出座標：醫學研究、高效推理、3D 視覺與世界模型都在名單裡。</p>
+    <p class="g-p">這頁的框架是原文開場那句：研究者最懂自家領域的老問題，缺的是能自行擁有、改得動的模型。</p>
+    <p class="g-p">NVIDIA 研究者自己的議程是逾 150 篇論文、演講與工作坊；大會 12 月 12 日在雪梨閉幕，另有亞特蘭大與巴黎衛星場。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">實體 AI：四個開源項目，榜單全是自家列舉</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>並列四項</b> — 互不排序，原文未給先後</figcaption>
+      <div class="x-grid">
+        <div class="c"><b>Alpamayo 2 Edge</b><small>2B 視覺語言動作模型，工業車輛、人形、四足；原文稱在 INSIGHT-Bench、VSI-Bench、VLNVerse 第一</small></div>
+        <div class="c"><b>GR00T 2</b><small>開放世界動作模型，多步人形操作、跨機體；原文稱在 RoboDojo、RoboCasa365、G1 Factory 第一；原文寫「will join them soon」，尚未上架</small></div>
+        <div class="c"><b>Halos SAFE</b><small>自駕安全評測：Scenario Transfer 重現險境、Safety Reasoner 解釋不當操作、Data Science 估風險</small></div>
+        <div class="c"><b>Cosmos／WorldTrace</b><small>合成資料與世界模型；WorldTrace 免訓練，讓長模擬中回頭看同一場景不會走樣</small></div>
+      </div>
+      <p class="x-src">本站整理；原文以條列陳述，未給排序或優劣。三個「第一」只給榜單名稱，沒有分數與評測日期。</p>
+    </figure>
+    <p class="g-p">實體 AI 的老問題是資料：系統要看得懂環境、預測結果、上線前確認安全，但真實世界訓練資料不夠，Cosmos 用大規模合成資料補。</p>
+    <p class="g-p">合成資料的風險是學到不合物理的影片；PhyProbe 就是篩片那一關，辨識哪些生成的影片在物理上值得學（NVIDIA 自報其評分與人類一致）。</p>
+    <p class="g-p">原文的分工也清楚：Cosmos 補資料的量、PhyProbe 篩資料的質；WorldTrace 另外解長模擬的場景記憶。</p>
+    <p class="g-p">四個名次要連著讀：榜單由 NVIDIA 自己挑，「第一」沒有分數、沒有評測日期，也沒有第三方複核。</p>
+    <p class="g-p">氣候那條線的數字更硬：STRATA 模擬全行星大氣，用約 50 倍少的能耗產出穩定的 24 小時全球模擬，解析度約 5 公里。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>整塊生成是輸出方式的改變。</b>省的是每一步的等待，不是參數量。</p>
+      <p><b>逐域串接值得抄。</b>掉技能少、還能勝過教師，關鍵在資料別混著調。</p>
+      <p><b>逾四萬次下載不等於可用。</b>原文沒有延遲與第三方評測數字。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="ticketing-agents.html">工單系統：agent 工程卡住的，多半是溝通</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Meta Engineering</span><a href="meta-asea.html">推論容量最佳化：代理找得快，驗證才是瓶頸</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="health-agent-simulation.html">代理評測：每則回覆都像對的，體驗卻在幾週後壞掉</a><span class="d">2026-12-07</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；NVIDIA 部落格屬廠商自報，文中成效、榜單與下載量均無第三方驗證；圖解 A／B／C 為本站重繪，原文未提供可用機制圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-08 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

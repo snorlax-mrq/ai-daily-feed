@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 推論容量最佳化：代理找得快，驗證才是瓶頸 · AI 每日動態檔案</title>
+<meta name="description" content="Meta ASEA 導讀：頂層編排代理接手廣告推論叢集的容量最佳化，頭四個月貢獻約三分之二的效率目標（Meta 自報），核心洞見是驗證而非發現成了瓶頸。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>推論容量最佳化：代理找得快，驗證才是瓶頸</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Meta Engineering〈From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta〉——工程部落格，由 ASEA 作者群自述架構與上線成效</p>
+    <p class="g-meta">
+      <span>Meta Engineering</span>·<span>2026-12-07 發布</span>·<span>2026-12-08 收錄</span>·
+      <a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>約 ⅔</b><span>頭四個月對容量效率目標的貢獻（Meta 自報）</span></div>
+    <div class="g-stat"><b>2 倍</b><span>單請求運算量，部署規模（serving footprint）約略相同（Meta 自報）</span></div>
+    <div class="g-stat"><b>7 項</b><span>子代理涵蓋的控制面最佳化</span></div>
+    <div class="g-stat"><b>&lt;25%</b><span>案例模型用掉的延遲預算（Meta 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">ASEA 是 Meta 廣告推論叢集的頂層編排代理：持續找出被浪費的容量、備齊證據、草擬變更，但<strong>每個提案都要工程師核准才進生產</strong>。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/meta-asea/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/meta-asea/01.webp" alt="ASEA agentic harness 分層圖：入口（modeling 工程師、efficiency 工程師、排程掃描）向下進入 Layer 3 代理編排，再往下是 Layer 2 domain skills 與 Layer 1 共用資料層；輸出為子代理發現、附證據的草案、人工審核、生產 canary，虛線把結果摺回 domain skills" width="1200" height="1119" loading="lazy" decoding="async"></a>
+      <figcaption>分層 harness：入口（兩類工程師＋排程掃描）→ <b>Layer 3</b> 編排與受限權限子代理 → <b>Layer 2</b> domain skills（查什麼、怎麼判、何時別動）→ <b>Layer 1</b> 共用資料層；出口為發現 → 附證據草案 → 工程師審核 → 生產 canary，綠虛線把結果摺回 skills。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Meta Engineering，<a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" target="_blank" rel="noopener">原文 Figure 2</a></span></figcaption>
+    </figure>
+    <p class="x-src">原圖只畫四個子代理（autoscaling、load balancing、deployment retirement、regression detection）；正文另列流量路由、容器尺寸、容量估算、部署拓樸共七個面向。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">效率為什麼會自己漂走</h2>
+    <p class="g-p">推論叢集必須留餘裕吸收尖峰。原文的目標不是消滅閒置，而是分清「必要餘裕」與「已不需要的容量」——這條界線會隨模型、硬體、流量移動。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>漂移成因</th><th>原文機制</th><th>落在哪個控制面</th></tr></thead>
+        <tbody>
+          <tr><td data-l="漂移成因"><b>限制資源換手</b></td><td data-l="原文機制">模型架構改變，讓原本加速器受限的部署變成 CPU 受限；scaling policy 若仍追加速器使用率，就偵測不到真正上限，必須重校準</td><td data-l="控制面">autoscaling（負載指標與門檻）</td></tr>
+          <tr><td data-l="漂移成因"><b>縮容視窗過長</b></td><td data-l="原文機制">視窗太長，尖峰過後容量仍留在原地；案例把六小時縮到一小時，讓容量跟著需求下滑</td><td data-l="控制面">autoscaling（scale-down window）</td></tr>
+          <tr><td data-l="漂移成因"><b>路由不均</b></td><td data-l="原文機制">部署要為最忙的 replica 備容量，平均使用率安全不代表夠用；平衡只重分配、不減少工作量，效率來自削掉熱尾（原文示意值：p95 由 80% 降到 60%）</td><td data-l="控制面">load balancing（訊號）</td></tr>
+          <tr><td data-l="漂移成因"><b>閒置部署</b></td><td data-l="原文機制">部署活得比實驗久，沒流量仍佔著資源；退役要雙遙測一致、多週近零、且仍持有 replica，新建的排除</td><td data-l="控制面">deployment retirement（退役）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">這些浪費是逐步累積的，所以原文把它定義成持續最佳化問題。保守預設是主因：為最吃餘裕的模型調的參數，會讓其他模型長期佔著多餘容量。</p>
+    <p class="g-p">判定「必要餘裕」靠壓測：自動壓測把主機打滿、找出限制資源，門檻才有證據可設；縮容視窗則用歷史流量抓長短。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">代理只接管「重複找證據」，判斷寫進技能</h2>
+    <p class="g-p">原文挑這題給代理，靠三個特徵：讀取密集、模式化可平行、可驗證。其中可驗證最關鍵——<em>結果檢查不了，工作就不能安全外包</em>。</p>
+    <p class="g-p">它與既有自動化並行而非取代：腳本跑遙測、壓測、健康檢查，代理把結果兜起來，用 domain skills 判讀。例子很具體：compute 使用率低不代表該縮容，若瓶頸是記憶體頻寬，縮了反而做錯。</p>
+    <p class="g-p">閒置判定同理：缺流量只是訊號，不是證明——流量記錄可能抽樣、也可能漏掉某些請求路徑，所以退役要兩路遙測互相印證。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">驗證才是瓶頸：曝光分階，哨兵獨立</h2>
+    <p class="g-p">頭四個月 ASEA 貢獻約三分之二的容量效率目標；另有團隊在約略相同的部署規模（serving footprint）上，上線單次請求運算量兩倍的模型（皆 Meta 自報，無第三方驗證）。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/meta-asea/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/meta-asea/02.webp" alt="原文的生產驗證階梯圖：Stage 1 一模型一區域、Stage 2 一模型全區域、Stage 3 更大 fleet slice、最後核准上線；任一階段失敗即停止擴張並回滾，底部註明健康檢查、隔離、自動回滾、全域停止" width="1200" height="701" loading="lazy" decoding="async"></a>
+      <figcaption>原文標為「規劃中」的驗證系統：Stage 1 一模型一區域 → Stage 2 全區域 → Stage 3 更大 fleet slice → 核准上線（附證據）；任一階段失敗即停止擴張並回滾，底部為健康檢查、隔離、自動回滾、全域停止。階段與門檻為示意（原圖說已聲明）。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Meta Engineering，<a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" target="_blank" rel="noopener">原文 Figure 6</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">原文把獨立性寫成原則：驗證系統而不是提案代理當哨兵，它管曝光上限、排程、健康檢查與回滾；代理不得自己定義安全關卡，也不得自己判定成功。</p>
+    <p class="g-p">現況是大部分測試仍靠人工：挑 canary 目標、觸發、盯盤、必要時回滾都由工程師手動，多組人還可能同時對同一部署做互相衝突的測試。原文稱這是系統最佳化的最大瓶頸。</p>
+    <p class="g-p">（編輯觀點：代理的價值不在更聰明的建議，而在把同一套調查鋪到整個 fleet 並平行跑；卡點因此從「誰有空查」變成「誰能驗」。）</p>
+    <p class="g-p">案例佐證這個順序：ASEA 的分析顯示該模型只用掉不到 25% 延遲預算，團隊因此用批次合併（換來小幅延遲）加模型專屬 autoscaling，把需求容量砍約一半（相對未優化的天真部署）——延遲換容量，且仍留在預算內。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">邊界：自報數字與新的治理問題</h2>
+    <p class="g-p">（編輯觀點：三分之二與兩倍都是 Meta 內部指標，原文未給分母、基準期與機櫃定義，外部無從複核，只能當方向。）</p>
+    <p class="g-p">（編輯觀點：domain skills 把「何時不要動」寫成規則，等於把資深工程師的判斷變成可累積資產；隨之而來的新問題是——誰有權改這些技能。）</p>
+    <p class="g-p">原文也自陳缺口：排除條件與負面結果目前靠人補寫，驗證結果回寫技能的回饋迴路還沒閉上。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>代理的規模上限是驗證能力。</b>找機會比證明安全快，瓶頸就移到驗證端。</p>
+      <p><b>別讓提案者自己當裁判。</b>驗證與代理分離，才有全域煞車。</p>
+      <p><b>把「不要動」寫進技能。</b>排除條件比寫死的門檻值耐久。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="ticketing-agents.html">工單系統：agent 工程卡住的，多半是溝通</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="health-agent-simulation.html">代理評測：每則回覆都像對的，體驗卻在幾週後壞掉</a><span class="d">2026-12-07</span></div>
+      <div class="g-relrow"><span class="s">Claude（Anthropic）</span><a href="agent-to-production-playbook.html">代理上線：五階段 playbook，卡點都在代理之外</a><span class="d">2026-12-07</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。原文為 Meta 自報成效，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-08 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

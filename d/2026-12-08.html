@@ -33,16 +33,16 @@
       <h2 class="co-tab">OpenAI</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-05</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-05</span><i class="chip chip--topic">資安與漏洞</i><i class="chip chip--topic">治理與政策</i></div>
           <h3 class="item-title"><a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener">Joint statement from OpenAI and Anthropic on recent advances in cryptography<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.</p>
-          
+          <ul class="item-points"><li>OpenAI 與 Anthropic 的同一份聯合聲明（OpenAI 站上版本）：研究人員在測試未發布模型時分別發現既有公開加密的弱點，問題出在底層數學且一直存在。</li><li>官方定調：不影響 NIST 後量子標準、不是立即的公眾威脅；已通報美國政府並依政府 12 月 2 日公告的節奏協調揭露。</li><li>兩家把自身系統的後量子遷移時程從數年後提前到 2027 上半年，關鍵系統會更早完成，並支持 NSA 提出的遷移步驟。</li><li>安全措施與 Anthropic 版本一致：限制發現的存取、收緊最強模型的安全防護、不公開方法與時程，並強化商用與內部模型避免協助產生的新攻擊。</li><li>重複出現的論點是「提前找到弱點讓防守方有時間行動」，這也是兩家持續測試自家模型密碼能力的原因。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
-          <h3 class="item-title"><a href="https://openai.com/business/customer-stories/sierra-internal-ai-codex" target="_blank" rel="noopener">Sierra completes 3 months of work in 2 days with Codex<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">智能代理</i><i class="chip chip--topic">開發者工具</i></div>
+          <h3 class="item-title"><a href="https://openai.com/business/customer-stories/sierra-internal-ai-codex" target="_blank" rel="noopener">Sierra completes 3 months of work in 2 days with Codex<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/sierra-codex.html">導讀</a></h3>
           <p class="item-sum">Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.</p>
-          
+          <ul class="item-points"><li>Sierra 以自家的 AI 平台 Pinecone 服務內部員工（找答案、準備會議、送 code），並用 Codex 同時建平台與執行員工任務；上線三個月內超過九成員工在用。</li><li>Sierra 早期為客戶自建過 agent harness（管理工具呼叫與任務執行的外殼），深知那要整支團隊花數個月；這次改為透過 Codex app server 接上既有 harness，兩天摸清沙箱與產品、一週就讓端到端雲端代理跑起來。</li><li>隨著使用量上升，Pinecone 需要角色權限控管（RBAC）：Allen Chen 估計不用 Codex 至少要一季，實際用 Codex 兩天完成 80 項權限、申請與管理工具、測試與全公司 rollout。</li><li>流程是人負責規劃與核准，Codex 把工作拆給子代理並行產出 pull request，再由 Codex orchestrator 用瀏覽器工具在開發環境逐支驗證，最後回傳含測試矩陣的報告。</li><li>Pinecone 也用於產生會議紀錄與議程、追蹤 code review 與 Slack 訊息，成為日常營運的基礎設施，因此權限與可靠性必須跟上成長速度。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -51,10 +51,10 @@
       <h2 class="co-tab">Anthropic</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-05</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-05</span><i class="chip chip--topic">資安與漏洞</i><i class="chip chip--topic">治理與政策</i></div>
           <h3 class="item-title"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Joint statement from Anthropic and OpenAI on recent advances in cryptography<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">We&#39;re publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government&#39;s call to mov</p>
-          
+          <ul class="item-points"><li>Anthropic 與 OpenAI 聯合聲明：兩家研究人員在測試未發布模型時，各自獨立發現某些保護網際網路的加密法存在弱點，弱點在數學本身、一直存在，並非模型造成。</li><li>這些發現不影響 NIST 的後量子標準，也不是對公眾的立即威脅；兩家已即時通報美國政府並密切合作決定揭露內容與時機，政府也在 12 月 2 日的公告中提及。</li><li>兩家支持政府呼籲加速遷移到後量子密碼（基於不同數學原理，不共享同樣弱點），並把自家系統遷移時程從數年後大幅提前到 2027 上半年，關鍵系統更早完成。</li><li>因應措施包括限制該批發現的存取、加強最有能力模型的安全防護、不公開方法與確切發現時程，並加嚴商用與內部模型的防護，避免被用來開發對常見加密的新攻擊。</li><li>文中引用圖靈獎密碼學家 Shafi Goldwasser 的觀點：系統靠反覆被嘗試破解而建立信任，放慢合法研究並不能阻止對手做出一樣的發現。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -63,10 +63,10 @@
       <h2 class="co-tab">Claude (Resources)</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-07</span></div>
-          <h3 class="item-title"><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener">How Anthropic&#39;s engineers turn ideas into AI agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-07</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener">How Anthropic&#39;s engineers turn ideas into AI agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/agent-to-production-playbook.html">導讀</a></h3>
           <p class="item-sum">The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.</p>
-          
+          <ul class="item-points"><li>Anthropic 前線部署工程（FDE）團隊公開企業 agent 上線方法論：五個階段、13 個步驟，從優先排序、探索設計、建置與評測、上線，到後續擴散。</li><li>第一階段用兩道檢查關卡篩選 use case：先問「這件事是否 agent-shaped」（技術與商業雙視角），再問「是否準備好可以建」，結果分成四桶，只有一桶進入下一階段。</li><li>文中提醒先排除更簡單的方案：既有產品能用就用、預測用 ML 模型、最佳化用 OR solver、完全確定性的流程寫程式、單次分類或摘要用一次 API 呼叫；常見失敗是把規則寫清楚後其實完全確定性的工作硬做成 agent。</li><li>他們觀察到原型幾天就能做出來，但進正式環境的時間多半花在 agent 周邊：系統讀寫權限、領域專家驗收產出、風險與合規簽核；沒有方法論時容易在 go-live 前一週才做第一次安全審查。</li><li>第三階段的關鍵做法是先在生產環境以 shadow mode 與現行團隊並行跑，用證據累積到足以做 go/no-go 決策，而不是在 demo 環境憑感覺驗收。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -75,10 +75,10 @@
       <h2 class="co-tab">Google Developers</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-07</span></div>
-          <h3 class="item-title"><a href="https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/" target="_blank" rel="noopener">Longitudinal simulations for evaluating AI health agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-07</span><i class="chip chip--topic">醫療健康</i><i class="chip chip--topic">智能代理</i><i class="chip chip--topic">研究與科學</i></div>
+          <h3 class="item-title"><a href="https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/" target="_blank" rel="noopener">Longitudinal simulations for evaluating AI health agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/health-agent-simulation.html">導讀</a></h3>
           <p class="item-sum">This post explores an evaluation framework for personal AI health agents that runs unmodified production code across simulated weeks and months using virtual clocks and stateful simulated users. Developers can leverage c</p>
-          
+          <ul class="item-points"><li>Google 提出縱向模擬評測法：讓正式環境的 Health Coach 程式碼（prompt、記憶系統、工具全保留）與模擬使用者互動數週，只把系統時鐘換成虛擬時鐘、讀寫導向隔離的測試資料庫。</li><li>虛擬時鐘讓模擬會直接跳到下一個事件（手錶同步、教練訊息、使用者回覆），一週的互動幾分鐘就能跑完，並補上跳過時段的感測數據。</li><li>教練與模擬使用者之間有嚴格資訊屏障：使用者沒在對話提到、手錶沒同步的資訊，教練一概看不到；例如熬夜那週，教練只看到 6 點同步的短睡眠、較高靜止心率與較低心率變異。</li><li>模擬使用者由 LLM 依 persona 扮演，並用運動科學與心理學研究的程式碼模擬身心狀態，使「初學者被操過頭會疲倦、馬拉松跑者在忙月會沉默」成為可評分的行為，而不是靠使用者自己說明。</li><li>每一步都存快照，第 40 天出現壞回覆時可回載當時狀態測修補，不必重跑整段；團隊也能用自然語言描述生活事件（比賽週、跨時區旅行、流感）排進時間軸做針對性測試。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -87,10 +87,10 @@
       <h2 class="co-tab">Meta Engineering</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-07</span></div>
-          <h3 class="item-title"><a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" target="_blank" rel="noopener">From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-07</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">智能代理</i><i class="chip chip--topic">硬體與基礎設施</i></div>
+          <h3 class="item-title"><a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" target="_blank" rel="noopener">From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/meta-asea.html">導讀</a></h3>
           <p class="item-sum">We’re introducing the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent that coordinates capacity optimization in Meta’s ads inference fleet. ASEA empowers engineers to scale inference optimization fas</p>
-          
+          <ul class="item-points"><li>Meta 建立 Ads Serving Efficiency Agent（ASEA），是統籌推論叢集最佳化的頂層 orchestration agent，協調多個專責子代理處理 autoscaling、負載平衡、閒置部署退役、流量路由、容器尺寸、容量估算與部署拓樸。</li><li>子代理共用資料層，並以 domain skills 把工程師的判斷規則、排除條件與安全護欄寫成可執行的知識，避免代理自行發明調參邏輯。</li><li>上線頭四個月，ASEA 貢獻了廣告推論服務容量效率目標的約三分之二；也協助一個團隊在機櫃規模幾乎不變的前提下，上線單次請求運算量兩倍的模型。</li><li>Meta 點出推論叢集效率會隨模型、硬體、流量演化而漂移：架構改變可能讓原本 GPU-bound 的部署變成 CPU-bound，若 autoscaling 政策還在追 GPU 使用率就會失準，因此這是持續性最佳化而非一次性設定。</li><li>最重要的教訓是「代理找效率比我們證明它安全還快」——驗證而不是發現成了新瓶頸；目前每個變更仍由工程師審核、每次 rollout 都有人監看。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -99,10 +99,10 @@
       <h2 class="co-tab">NVIDIA</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-07</span></div>
-          <h3 class="item-title"><a href="https://blogs.nvidia.com/blog/neurips-open-models-research/" target="_blank" rel="noopener">NVIDIA Open Models Invite Researchers to Break Ground Across Fields<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-07</span><i class="chip chip--topic">開源</i><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://blogs.nvidia.com/blog/neurips-open-models-research/" target="_blank" rel="noopener">NVIDIA Open Models Invite Researchers to Break Ground Across Fields<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/nvidia-open-models-neurips.html">導讀</a></h3>
           <p class="item-sum">Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA is equipping researchers with open models they can own and</p>
-          
+          <ul class="item-points"><li>NVIDIA 在雪梨登場的 NeurIPS 2026（展期至 12 月 12 日，另有亞特蘭大與巴黎衛星場）發表一系列可自行擁有的開放模型與工具，主打代理與物理 AI 兩條線。</li><li>Nemotron-Labs-Sigma 首次現場示範「整塊生成」：不像既有模型逐字接龍，而是從雜訊出發一次生成一段文字再逐步銳化（類似影像生成），在數學推理與程式任務上每次可寫出 16 個以上 token。</li><li>Nemotron-Cascade 拿下 NeurIPS 最佳論文：改採逐領域串接訓練而非混合所有領域一次訓練，結果模型很少遺忘前期技能、甚至能在後期變強；14B 學生模型在程式基準上勝過教師 DeepSeek-R1-0528，並在 2025 國際資訊奧林匹亞達到銀牌水準。</li><li>模型家族與訓練資料都開放在 Hugging Face，發布兩週下載已超過 4 萬次；NVIDIA 另以 NeMo User Sim（基於 Nemotron-Personas）在模擬使用者上測試代理安全與效率。</li><li>物理 AI 方面，大會至少有 288 篇論文使用 NVIDIA 技術；STRATA 讓科學家以更高能源效率模擬大氣，Cosmos 平台搭配 PhyProbe 則替生成的物理影片打分、挑出值得學習的資料。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -111,16 +111,16 @@
       <h2 class="co-tab">AMD</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">硬體與基礎設施</i></div>
           <h3 class="item-title"><a href="https://www.amd.com/en/blogs/2026/increasing-inference-capacity-with-pebble-and-amd.html" target="_blank" rel="noopener">Increasing Inference Capacity with Pebble and AMD<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>AMD 引述 Pebble 的第三方測試：Pebble Sonar 會先剖析模型、硬體與流量，找出更省電的 GPU 功耗設定，把省下的電力額度換成更多推論副本。</li><li>在 8 張 AMD Instinct MI350X 的節點上，調降每卡功耗上限並多開一張 GPU 後，整體吞吐平均提升 17%，回報的叢集功耗僅平均增加 0.6%。</li><li>單卡最高功耗不代表整體吞吐最高：單獨調降功耗上限會讓吞吐掉約 2% 到 5%，但在選定功耗上限下多開一張 GPU 後，增益足以抵銷甚至超過這個損失。</li><li>測試設定關鍵在 TP1：每張 MI350X 的 288GB HBM3E 足以完整放下一份 gpt-oss-120b 副本，因此多開一張 GPU 就等於多一個獨立服務副本。</li><li>實驗涵蓋 9 組工作負載與併發組合（1K 輸入／8K 輸出、8K／1K、1K／1K），以 vLLM 服務並用 Kubernetes 編排，功耗掃描範圍為每卡 750W 至 1000W。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-04</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-04</span><i class="chip chip--topic">硬體與基礎設施</i><i class="chip chip--topic">開源</i><i class="chip chip--topic">模型發布</i></div>
           <h3 class="item-title"><a href="https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html" target="_blank" rel="noopener">Run Qwen4 35B A3B on AMD Ryzen™ AI Max Agentic PCs and Radeon™ GPUs<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>AMD 宣布 Qwen4 35B A3B 上市首日（Day 0）即支援，使用者可在 AMD PC 與工作站本地執行這款最新 Qwen 模型。</li><li>模型結構為 35B 多模態 MoE（每 token 啟用 3B 參數），另有 21B 參數放在 n-gram embeddings；原生 context window 達一百萬 token，量化版可跑在單張 GPU 上，可用 context 取決於載入模型後剩餘記憶體。</li><li>執行路徑走 llama.cpp 等開放框架，Ryzen AI Max 處理器或單張 32GB Radeon AI PRO R9700 工作站皆可；也可透過 LM Studio、Unsloth Desktop、Lemonade 等生態夥伴取用。</li><li>AMD 硬體早期實測：Ryzen AI Max PRO 395 上達 92 tokens／秒、單張 Radeon AI PRO R9700 達 191 tokens／秒（Linux 與 Windows 以 hrx-loom 0.3.0 測得，官方稱效能後續還會改善）。</li><li>長文件場景靠 LM Studio 的 llama.cpp runtime 載入量化模型，讓本地端一次處理原本得分段閱讀的資料，例如追查技術報告中的某個發現，或請模型用工具驗算。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -129,22 +129,22 @@
       <h2 class="co-tab">OpenRouter</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-07</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-07</span><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/" target="_blank" rel="noopener">AI Video Generation API Pricing per Second: 28 Models Compared<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 洞察分析</p>
-          
+          <ul class="item-points"><li>OpenRouter 以 2026-11-18 的目錄價格比較 28 個有公開定價的文生影音模型，並實際花 10.48 美元生成 28 段影片（涵蓋 11 個模型）做品質對照。</li><li>480p 標準價以 HeyGen Video 與 Grok Imagine Video 1.5 Lite 同為 0.02 美元／秒最低；HeyGen 另有符合條件的 5 折促銷，讓 5 秒短片實付 0.05 美元（等於每秒 0.01 美元）。</li><li>Generation 成本要跟驗收標準一起看：Kling v3.0 Standard 動作最自然但實際計費超過四秒估價；Grok Lite 高解析度版本出現多顆飛盤、物件消失等瑕疵，不過那是獨立生成，不能證明是解析度造成。</li><li>Seedance 的價格是 token 計費換算成每秒（24fps）的等值，其中 Seedance 2.5 Flash 的換算無法確認，只能當估算值；Gemini Omni 的價格已含音訊，文字 token 費用還要外加。</li><li>結論是低單價不等於低成本：若產出需要重生成，便宜方案的實際成本可能高於單價較高但一次過關的模型。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-07</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-07</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://openrouter.ai/blog/insights/deepseek-vs-claude/" target="_blank" rel="noopener">DeepSeek vs Claude: Price, Quality and Real Usage Compared<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 洞察分析</p>
-          
+          <ul class="item-points"><li>OpenRouter 以 10 至 49 回合的真實 Claude Code session 統計中位成本：DeepSeek V4.1 Flash 1017 為 0.027 美元、Claude Haiku 5.5 為 0.043、Sonnet 5.5 為 0.53、Opus 5.5 為 1.33 美元。</li><li>Artificial Analysis Intelligence Index 上 Claude 5.5 全系列勝過兩款 DeepSeek：Opus 5.5 為 59.1、Sonnet 5.5 為 54.5，DeepSeek V4.1 Flash 1017 僅 28.6。</li><li>建議分工：規格明確的例行代理工作交 DeepSeek V4.1 Flash 1017；規格模糊、需要硬推理的交 Sonnet 5.5 或 Opus 5.5。</li><li>DeepSeek V4.1 Flash 是 OpenRouter 上用量最大的模型，2026-10-05 至 11-03 吃掉 27.6% 的 token；11-24 時該模型在平台上多達 35 個端點，輸入價從每百萬 token 0.02 到 0.33 美元不等。</li><li>五款模型在兩次 ledger 任務的 10 個隱藏測試全部過關，說明「規格寫得夠清楚時」便宜模型就能勝任，價差主要買的是模糊情境下的推理能力。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-07</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-07</span><i class="chip chip--topic">開發者工具</i><i class="chip chip--topic">研究與科學</i></div>
           <h3 class="item-title"><a href="https://openrouter.ai/blog/tutorials/rag-evaluation/" target="_blank" rel="noopener">How to Evaluate a RAG Pipeline<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 教學</p>
-          
+          <ul class="item-points"><li>OpenRouter 自建一份虛構雲端供應商文件（30 個服務、每服務 3 頁，外加 10 頁舊版 legacy 頁面），切成 309 個段落 chunk，再出 215 題答案已知的題目：140 題簡單查找、10 題版本陷阱、30 題只給錯誤碼、20 題需算術、15 題文件答不出（正解 NOT_FOUND）。</li><li>測試涵蓋 4 個檢索模型、4 個 reranker、3 個聊天模型；檢索把正確段落放進前 5 名的比率為 97%–99.5%，漏掉的題目全部是只報錯誤碼的那一類。</li><li>reranker 把正確段落推到第一名的比率從 86.5% 升到 97%–99%；但 Cohere 的 reranker 每題成本是「寫答案」的 24 到 78 倍，mongodb/rerank-3 則比 DeepSeek 或 Haiku 的回答還便宜。</li><li>11 個錯答裡只有 3 個是檢索沒抓到，其餘 8 個都是正確段落在 prompt 內、模型卻答錯——通常是回覆格式導致（例如該回錯誤碼卻改寫成句子）。</li><li>方法論重點：問答題有精確答案（數字、錯誤碼）時不必叫 LLM 當評審，寫支短腳本就能判分，比 Ragas 之類的 judge-based 評測便宜且可重現。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -153,10 +153,10 @@
       <h2 class="co-tab">LangChain</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-07</span></div>
-          <h3 class="item-title"><a href="https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents" target="_blank" rel="noopener">The unreasonable effectiveness of ticketing systems for agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-07</span><i class="chip chip--topic">智能代理</i><i class="chip chip--topic">開發者工具</i></div>
+          <h3 class="item-title"><a href="https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents" target="_blank" rel="noopener">The unreasonable effectiveness of ticketing systems for agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/ticketing-agents.html">導讀</a></h3>
           <p class="item-sum">Harrison Chase on why ticketing systems work so well for agents, depending on whether humans or agents create the tickets and who does them.</p>
-          
+          <ul class="item-points"><li>LangChain 共同創辦人 Harrison Chase 主張：ticket 系統（Linear、Jira、IT help desk）是 agent 對人、agent 對 agent 的通訊層，能同時解決 eval／規格、長時程狀態、非同步人類介入三個公認最難的代理工程問題。</li><li>他把用法拆成「誰開票、誰關票」兩軸：人開票／agent 關票最適合大量相似且可獨立驗證的任務（客服是現成例子），做法源自 Databricks 的 Ali Ghodsi 那句「想自動化什麼，就開一張票，做完就關掉」。</li><li>agent 開票／人關票對應主動、常駐但非全自主的 agent：LangChain 內部 GTM agent 替業務跑外呼與回信，遇到寄信、發 LinkedIn 訊息等敏感動作就在 ticket 儀表板等人批准。</li><li>agent 開票／agent 關票對應長時程自主 agent：Factory 的 workstreams 讓主 agent 與子代理各自開票追蹤工作，避免所有狀態都塞在 context 裡。</li><li>作者強調 ticket 本身就是 ROI 度量：完成的票可直接換算成「做了多少事」，成為 hill climbing 的指標，比憑感覺調整 prompt 更可驗證。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -170,7 +170,7 @@
 <footer class="foot"><div class="foot-in">
   <p class="foot-src">資料來源：OpenAI · Anthropic · Google DeepMind · Google Research · Google Blog · xAI · Meta AI · DeepSeek · Mistral · NVIDIA · AMD · OpenRouter · LangChain · Unsloth — 僅收錄官方第一手公告。</p>
   <p class="foot-md">原始資料：<a href="../md/2026-12-08.md" target="_blank" rel="noopener">2026-12-08.md</a></p>
-  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-08 07:00 (UTC+8)</p>
+  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-08 07:13 (UTC+8)</p>
 </div></footer>
 <script src="../assets/site.js" defer></script>
 </body>
