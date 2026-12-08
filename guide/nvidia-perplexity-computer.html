@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — NVIDIA Perplexity Computer 導讀：agent 從雲端延伸到本機 · AI 每日動態檔案</title>
+<meta name="description" content="Perplexity Computer 把 agent 從雲端延伸到 DGX Spark／RTX Spark；NVIDIA 內部試辦逾 200 萬個 session、平均每次 15 個代理動作（NVIDIA 自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>智能代理：雲端吃吞吐、本機換隱私，agent 雙軌落地</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：NVIDIA 部落格產品＋客戶案例文：Perplexity Computer 以 NVIDIA 加速運算與 Nemotron 開源模型，把 agent 從雲端帶到本機，並附 NVIDIA 內部試辦數據。</p>
+    <p class="g-meta">
+      <span>NVIDIA</span>·<span>2026-12-08 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>超過 200 萬個 session</b><span>NVIDIA 內部試辦的總量，平均每次 15 個 agent 動作（NVIDIA 自報，未給統計期間）</span></div>
+    <div class="g-stat"><b>四天內數千人註冊</b><span>全球內部開放後辦混合式 kickoff 的成果；原文只寫「數千」，未給確切數字（NVIDIA 自報）</span></div>
+    <div class="g-stat"><b>一小時以上 → 數分鐘</b><span>每週策略報告的產出時間壓縮；原文未給樣本數與量測方式（NVIDIA 自報）</span></div>
+    <div class="g-stat"><b>95% → 99%</b><span>零售商品 listing 比對準確率的前後值；原文未說明對照組怎麼設（NVIDIA 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Perplexity Computer 把 agent 從雲端延伸到 DGX Spark／RTX Spark：雲端賣吞吐、本機賣隱私，NVIDIA 用它把內部研究與報表自動化。</p>
+
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">一套平台，三段職責</h2>
+    <p class="g-p">這是這則新聞的骨架：同一個 agent 平台，不是「雲端版」加「地端版」兩套產品。差別只在工作跑到哪一台機器。</p>
+    <p class="g-p">原文把企業導入拆成三層：生成答案、決定工作在哪裡跑、控制 agent 能碰到什麼。三層各有對應元件，不是同一件事換包裝。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>三層分工</b> — 雲端換吞吐、本機換隱私、邊界換合規</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>層</th><th>跑什麼</th><th>模型／元件</th><th>原文限定語</th></tr></thead>
+          <tbody>
+            <tr><td class="grp" data-l="層">雲端層<br>NVIDIA GPU</td><td data-l="跑什麼">搜尋引擎、即時網頁索引、Perplexity API Platform；複雜企業查詢要同時跨多個模型路由</td><td data-l="模型／元件">Nemotron 3.5 Super VL、Nemotron 3 Ultra，整合進 Perplexity Search 做動態路由</td><td data-l="原文限定語">以 NVIDIA Dynamo、FlashInfer 與自訂 CuTeDSL kernel 最佳化，換的是 token 吞吐與成本效率</td></tr>
+            <tr><td class="grp" data-l="層">本機層<br>DGX Spark／RTX Spark／RTX 顯卡</td><td data-l="跑什麼">Portable Computer 直接跑在機器上，敏感工作留在地端</td><td data-l="模型／元件">Nemotron 3.5 Bolt 負責本機 agent orchestration；Nemotron 3.5 ASR 接語音提示</td><td data-l="原文限定語">零邊際成本推論、資料完全私有；範圍更大的研究才向上呈到雲端模型（原文稱 hybrid escalation）</td></tr>
+            <tr><td class="grp" data-l="層">存取邊界<br>Windows</td><td data-l="跑什麼">OpenShell secure runtime 圈出隔離 sandbox，管住檔案系統與網路存取</td><td data-l="模型／元件">原文未指定模型，只寫政策治理</td><td data-l="原文限定語">要讓 agent 碰企業系統時安全、可稽核、合規；未給效能或額外延遲數字</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-src">本站整理，原文未給此對照。原文用一句話交代三層（生成答案／決定在哪跑／控制可存取什麼），欄位歸納為編輯整理，層與層是並列而非先後。</p>
+    </figure>
+
+    <p class="g-p">雲端層是 Perplexity 本業：搜尋引擎、即時網頁索引與 API Platform 都跑在 NVIDIA GPU 上。</p>
+    <p class="g-p">加速靠軟體疊出來——Dynamo、FlashInfer 加自訂 CuTeDSL kernel，買到的是 token 吞吐與成本效率。</p>
+    <p class="g-p">這是能同時把複雜企業查詢轉給多個模型的入場券（編輯觀點：吞吐不夠，多模型路由只會變成排隊）。</p>
+    <p class="g-p">本機層換的是另一種貨幣：Portable Computer 直接跑在 DGX Spark、RTX Spark 與 RTX 顯卡上，敏感工作不必出門。</p>
+    <p class="g-p">原文給的兩個好處是零邊際成本推論與資料完全私有；範圍更大的研究才需要 escalate 回雲端。</p>
+    <p class="g-p">（編輯觀點：企業在意的是敏感工作不出門，Perplexity 在意的是查詢仍要夠快；這兩件事被拆給不同的機器與模型。）</p>
+    <p class="g-p">第三層最容易被略過，卻常是企業採購的門檻：OpenShell 在 Windows 上替 Portable Computer 加上隔離 sandbox。</p>
+    <p class="g-p">（編輯觀點：沒有這層，本機 agent 讀得到檔案也連得到網路，法遵那關就過不去。）原文未給它的額外負載或延遲。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">Nemotron 不是一個模型，是分工</h2>
+    <p class="g-p">同一套 stack 裡，雲端與本機吃的是不同型號。這點比「用 NVIDIA 晶片」更值得記：模型按位置挑。</p>
+    <p class="g-p">雲端這邊是 Nemotron 3.5 Super VL 與 Nemotron 3 Ultra，已整合進 Perplexity Search。</p>
+    <p class="g-p">職責寫得具體：進階推理、有效推論，以及把每個任務路由到對的模型——路由發生在模型層，不只是基礎設施的事。</p>
+    <p class="g-p">本機這邊由 Nemotron 3.5 Bolt 負責 agent 的 orchestration，Nemotron 3.5 ASR 接手語音輸入。</p>
+    <p class="g-p">合起來的場景很窄但很硬：對著私有程式庫與文件口述提示，資料全程不離開裝置。</p>
+    <p class="g-p">對企業的意義是 orchestration 不再必然外送：誰決定下一步、用哪個模型，都可以留在自己的機器上。</p>
+    <p class="g-p">生態位置也交代了：Perplexity 是 Nemotron Coalition 成員，並參與預計推出的 Nemotron 4 家族（NVIDIA GTC 華盛頓特區場宣布）。</p>
+    <p class="g-p">（編輯觀點：這種「同一家族分兩地」的設計，比單一旗艦模型更接近企業採購的實際問法。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">NVIDIA 自己當第一個客戶</h2>
+    <p class="g-p">這篇最有價值的是自測：導入範圍是全球內部，不是對外產品發布，成效數字由賣方自己提供。</p>
+    <p class="g-p">導入單位橫跨全球現場營運、GeForce 業務規劃、自駕工程與 IT，不限於研究部門。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>四類工作流</b> — 原文並列舉例，未給排序或占比</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>現場與高階策略</b><small>把內部情境接上外部研究，壓縮每週策略報告的產出流程</small></div>
+        <div class="c"><b><i>②</i>法遵</b><small>cookie 合規檢查自動化；原文未說抽檢比例</small></div>
+        <div class="c"><b><i>③</i>營運行政</b><small>起草年度考核、離線完成費用報銷</small></div>
+        <div class="c"><b><i>④</i>素材再製</b><small>用既有資料生成 all-hands 影片與簡報</small></div>
+      </div>
+      <p class="x-src">本站整理自原文段落，非原文圖。四類為並列關係，無先後；原文未給各類的使用量或成效。</p>
+    </figure>
+
+    <p class="g-p">原文只給成效、不給樣本數與量測方式；95% 到 99% 也沒交代對照組，這種區間要保守讀（編輯註）。</p>
+    <p class="g-p">可複製的是工作流形狀：先把內部知識接上外部研究，再把重複的多步流程寫成可重跑的自動化。</p>
+    <p class="g-p">原文沒交代的是分母：多少員工、統計多久、每次動作平均花多少 token，以及 DGX Spark 上實際跑多大的模型。</p>
+    <p class="g-p">還有一層關係要記得：NVIDIA 在此同時是晶片與模型供應商，也是實際導入使用的客戶（原文未說明是否付費），讀成效時兩邊都算利益相關。</p>
+    <p class="g-p">（編輯推論：強調 session 數與「每次幾個動作」，是因為那才是 agent 平台真正被用起來、也真正算錢的單位。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>賣點是分層，不是單一模型。</b>雲端換吞吐、本機換隱私，共用同一個 agent 平台。</p>
+      <p><b>成效數字都要標歸屬。</b>200 萬 session、四天數千註冊皆為 NVIDIA 自報的內部試辦。</p>
+      <p><b>OpenShell 才是採購門檻。</b>沒有存取邊界，本機 agent 進不了法遵場景。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

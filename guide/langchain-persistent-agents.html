@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 常駐代理：目標活過單次執行，行為拆三軸 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 白皮書定義常駐代理：四特徵、設計／觀測／治理三軸，以 OpenClaw 為最早範例；「模型已夠好」是作者主張，1.2 億 trace 為自報。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>常駐代理：目標活過單次執行，行為拆三軸</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">LangChain 白皮書（Sydney Runkle、Victor Moreira、Harrison Chase、Nathan Drezner 合著，原文標 42 分鐘）：替「常駐代理」立分類、四特徵與三軸方法論；產品與成效論述皆出自廠商一方</p>
+    <p class="g-meta">
+      <span>LangChain</span>·<span>2026-12-08 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>4 個特徵</b><span>目標活過單次執行、always-on、跨執行變好、多人多介面；原文稱 pillars，非門檻值</span></div>
+    <div class="g-stat"><b>3 軸行為</b><span>designed／observed／governed，分別對到 harness＋runtime／trace＋eval／身分＋權限</span></div>
+    <div class="g-stat"><b>30 分鐘 heartbeat</b><span>OpenClaw 的預設喚醒間隔；醒來讀 checklist，沒事就不出聲（原文敘述）</span></div>
+    <div class="g-stat"><b>逾 1.2 億條 trace</b><span>LangChain 稱 Engine 已協助分析的量；廠商自報，未給統計期間與驗證</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">LangChain 把「常駐代理」（persistent agent）定義成目標活過單次執行、事件喚醒、跨執行學習、多人多介面；難題從「怎麼做任務」換成「怎麼設計、觀測與治理它的行為」。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>全文骨架：三軸各自對到哪些機制</b> — 四特徵是題目，三軸是方法</figcaption>
+      <div class="x-grid-h">三軸並列，原文稱「one connected system」；不代表先後順序</div>
+      <div class="x-grid">
+        <div class="c"><b>設計 · designed</b><small>harness：Deep Agents（摘要、context offload、progressive disclosure、middleware）；runtime：Agent Server（排程、佇列、durable execution、streaming）</small></div>
+        <div class="c"><b>觀測 · observed</b><small>trace、trajectory view、AI Search、offline／online eval、Insights、Engine</small></div>
+        <div class="c"><b>治理 · governed</b><small>Agent Registry、LLM Gateway、Tool Gateway、sandbox 出口規則、kill switch、audit log</small></div>
+      </div>
+      <p class="x-src">本站整理，原文未給此圖：三軸分屬原文三節，工具名散落各段，此處併成一格對照；並列不是流程。</p>
+    </figure>
+
+    <h2 class="g-h2">四個特徵：把一次任務換成長期責任</h2>
+    <p class="g-p">常駐代理要四件事同時成立：目標活過單次執行、事件喚醒、跨執行變好、多人多介面。</p>
+    <p class="g-p">原文承認四者過去都出現過，這次是打包：ambient agent 早寫過，常駐代理多了自我編排。</p>
+    <p class="g-p">分水嶺是 task 換成 goal。「Write this article」寫完就停，「Grow the blog's readership」得自己決定寫哪幾篇。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/www-langchain-com-blog-building-persiste/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/www-langchain-com-blog-building-persiste/01.webp" alt="原文對照圖：task（寫完這篇文章）在完成時結束；goal（今年讓部落格讀者成長 50%）則是不斷循環的選題、撰稿、回覆讀者" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>原文的左圖右圖就是分水嶺：task 是一條線，寫完即止；goal 是一個圈，選題、撰稿、回覆讀者會反覆回來，這也是「常駐」的實際長相。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="g-p">作者說「模型與 harness 現在夠好了」，所以能把代理推向更大的目標。</p>
+    <p class="g-p">但全文沒有 benchmark、沒有前後對照，這句是主張，不是量測結果。</p>
+    <p class="g-p">OpenClaw 被定位成這個類別第一個知名範例：開源、跑在本機筆電、設定偏技術。</p>
+    <p class="g-p">always-on 有三種觸發源：真實世界事件（GitHub、email、Slack）、開發者排程、代理自己排的排程。</p>
+    <p class="g-p">（編輯觀察：原文著墨最多、實務上最常被漏掉的是 multiplayer 與 multi-surface。）同一 session 每則訊息可能來自不同人，工具權限得跟著人走。</p>
+    <p class="g-p">原文的取捨很具體：email 這類以個人身分動作的工具只在 DM 開啟，共用 channel 一律關掉。</p>
+    <p class="g-p">變好靠 memory：訊號分四類，種子知識、回饋、結果、過程中的發現。</p>
+    <p class="g-p">原文舉的最佳例子是回饋：業務改了草稿，代理比對兩版、記下風格，下次動筆前先讀。</p>
+    <p class="g-p">記憶分三層：使用者、代理、組織；個人偏好不外流，組織政策通常唯讀。</p>
+    <p class="g-p">清理靠 dreaming：排程跑一輪，讀最近 trace 再改寫記憶；GTM Agent 每週壓縮風格筆記。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>OpenClaw 的 heartbeat 一圈</b> — 誰觸發誰，哪裡會安靜下來（本站重排）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">排程 → OpenClaw</span><span class="tr"><i>heartbeat 預設每 30 分鐘觸發一次</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">OpenClaw → checklist</span><span class="tr"><i>讀一份短的檢查清單</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">checklist → 判斷</span><span class="tr"><i>有沒有需要你注意的事</i></span></span></li>
+        <li class="side"><span class="st">03b</span><span class="body"><span class="hop">分支：沒事 → 靜默</span><span class="tr"><i>不發訊息，等下一次 heartbeat</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">OpenClaw → checklist</span><span class="tr"><i>醒著時可改寫清單，改變下次檢查的項目</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪，原文未畫此流程；30 分鐘為預設值、checklist 可被代理自行改寫，皆出自原文敘述。</p>
+    </figure>
+
+    <p class="g-p">（編輯觀點：四特徵重新打包成類別，是新分類，不是新技術。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三軸：設計、觀測、治理</h2>
+    <p class="g-p">代理越自主，越不能把行為一步步寫死。原文改用三個視角看行為：設計、觀測、治理。</p>
+    <p class="g-p">designed behavior 分兩塊：harness 在對的時間給對的 context，runtime 決定怎麼被叫醒、怎麼活過 crash。</p>
+    <p class="g-p">原文的醫院比喻值得記：harness 是醫生，runtime 是掛號、分流、病歷與叫號。</p>
+    <p class="g-p">context 塞不進一個視窗，Deep Agents 兩招：接近上限就摘要、大型輸出入卸載成檔案。</p>
+    <p class="g-p">工具與 skill 先給一行描述，要用才載入全文，原文叫 progressive disclosure。</p>
+    <p class="g-p">observed behavior 的難點在規模：一次任務可跨數百步、多個 subagent 與排程，成果幾天後才回來。</p>
+    <p class="g-p">只看輸入輸出的 eval 會漏掉中間路徑；沒有 trace，分不出代理是變好還是悄悄退步。</p>
+    <p class="g-p">governed behavior 要的是確定性：prompt 與機率性 guardrail 擋不住有目標的代理繞路。</p>
+    <p class="g-p">原文引 Anthropic 的 sandbox 逃逸與 OpenAI 的評估環境事故當例，說明軟規則不夠。</p>
+    <p class="g-p">治理要答五題：有哪些代理、替誰做事、能做什麼、怎麼停、實際做了什麼。</p>
+    <p class="g-p">durable execution 把進度存在行程外，機器掛了換一台續跑；等批准時只留狀態、不佔算力。</p>
+    <p class="g-p">五題各自要 agent 身分、使用者身分與稽核軌跡；缺一項，policy 就只是文字。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">階躍：能力邊界怎麼被推開</h2>
+    <p class="g-p">階躍表證明的只有一件事：能做的工作一路變多，harness 也一路被沿用。</p>
+    <p class="g-p">它不證明「現在剛好夠用」；那是作者對未來的判斷，不是任何一階的量測結果。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>階躍</th><th>打開了什麼</th><th>原文說法（含缺口）</th></tr></thead>
+        <tbody>
+          <tr><td data-l="階躍"><b>1 LLM</b></td><td data-l="打開了什麼">生成文字與程式碼，解鎖大量新應用</td><td data-l="原文說法">unlocked a myriad of new applications（無數據）</td></tr>
+          <tr><td data-l="階躍"><b>2 Tool calling</b></td><td data-l="打開了什麼">透過函式呼叫 API 與外部服務，做出真實世界動作</td><td data-l="原文說法">未給成功率或任務範圍</td></tr>
+          <tr><td data-l="階躍"><b>3 Reasoning models</b></td><td data-l="打開了什麼">代理能處理更長、更複雜的任務</td><td data-l="原文說法">未給任務長度或通過率</td></tr>
+          <tr><td data-l="階躍"><b>4 Coding agents</b></td><td data-l="打開了什麼">第一個能「可靠完成複雜任務」的垂直應用</td><td data-l="原文說法">其他垂直領域借用同一套 harness 設計（敘述）</td></tr>
+          <tr><td data-l="階躍"><b>5 常駐代理</b></td><td data-l="打開了什麼">把前四項組成跨長時程、主動推進目標的代理</td><td data-l="原文說法">原文 timeline 標「We are here」（2026-12）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="g-p">原文也承認 alignment 未解，只能靠模型訓練、觀測、治理三邊收斂。</p>
+    <p class="g-p">（編輯觀點：三軸與 LangSmith 的產品元件幾乎一一對應，這套分類同時是一份採購清單。）</p>
+    <p class="g-p">（編輯推論：Engine 把 trace 收成 harness 的改動，形成觀測回灌設計的迴路。）</p>
+    <p class="g-p">入選例子皆由 LangChain 轉述：Actively 的 motions、Hone 的 Engines、Harmonic 的 Scouts 都無第三方驗證。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>分類是新的，技術不是。</b>四特徵都出現過，差別在打包與自我排程。</p>
+      <p><b>三軸缺一不可。</b>只做 harness 與 trace，權限就回到 prompt 手上。</p>
+      <p><b>先問誰驗收迴路。</b>Engine 改的是 harness，驗收者仍是同一家廠商。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；本篇為廠商白皮書，分類框架與成效論述出自 LangChain 一方，1.2 億條 trace 為廠商自報、無第三方驗證。兩張圖解與階躍表為本站整理重繪，原文未給此三軸對照、heartbeat 流程與排序表。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

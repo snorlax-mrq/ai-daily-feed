@@ -33,22 +33,22 @@
       <h2 class="co-tab">OpenAI</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">資安與漏洞</i></div>
           <h3 class="item-title"><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">Scaling a coordinated response to critical vulnerabilities<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.</p>
-          
+          <ul class="item-points"><li>背景：AI 讓研究員更快挖出用了幾十年的老軟體漏洞，壓力轉到負責保護客戶的一方；OpenAI 用 Codex 與前沿模型把「通報—追查影響範圍—測試緩解」串成一套協調流程。</li><li>案例：Searchlight Cyber 研究團隊的 Adam Kues 用 Codex 與 OpenAI 的 Daybreak 模型，在 Windows 上的 .NET 找到名為 NemesIIS 的漏洞鏈，涉及 Microsoft Exchange Server 與 SharePoint Server 共用的軟體。</li><li>影響差異：在實測的 Exchange 上可不經登入直接遠端執行任意程式碼（RCE），同樣的鏈在 SharePoint 上則需要具備新增／編輯網站內容權限的帳號——對同時維運兩套系統的資安團隊來說，這決定了修補優先序與防護方式。</li><li>流程價值：Codex 直接分析兩邊的 binary，並在自有的受控環境獨立驗證；OpenAI 與 Searchlight Cyber 共同通報 Microsoft 與美國 CISA，並在官方修補開發期間用 Codex 在 lab 設計、測試臨時防護措施。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank" rel="noopener">Perplexity builds and secures AI search with Codex and Daybreak<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.</p>
-          
+          <ul class="item-points"><li>Perplexity 的 Computer 代理統籌 GPT-6 Astra 與 GPT-6 Sol 等模型，目標是讓使用者「get to done」，處理可能橫跨數小時到數天的長時程工作，從寫軟體到產文件。</li><li>工程團隊把寫碼、寫測試、程式審查與 PR 安全影響分析都交給 Codex；企業與基礎設施工程副總 Nate Kupp 說，團隊正把「整個端到端軟體工程生命週期」越交越多給 coding agent。</li><li>工作型態也變了：工程師主要在整批遠端開發機上跑 Codex，甚至用手機或在 Slack 觸發工作，讓 Codex 直接吐出 pull request。</li><li>資安方面以 Cyber 模型與 Daybreak 平台做大範圍安全檢視，Kupp 形容價值在「跨系統連連看」——單一系統看不出問題，多個系統合看才會浮現該處理的線索。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">企業導入案例</i></div>
           <h3 class="item-title"><a href="https://openai.com/index/millennium-expands-openai-access" target="_blank" rel="noopener">Millennium expands access to OpenAI models and expertise<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.</p>
-          
+          <ul class="item-points"><li>全球另類投資機構 Millennium 與 OpenAI 簽多年協議，擴大 ChatGPT、Codex 以及 OpenAI 專業人力的使用與協作。</li><li>OpenAI 稱協議簽在大幅採用之際：GPT-6 Astra、GPT-6.2 Sol 在金融機構、銀行與對沖基金的採用正在加速。</li><li>Millennium 屬早期採用者，投資、技術與營運團隊已把模型用在研究與分析等複雜流程；OpenAI 的應用 AI 工程師將繼續與其技術與業務主管找新的落地場景。</li><li>此案讓 OpenAI 的金融客戶名單再加上 JPMorgan Chase、Synchrony Bank、Morgan Stanley、Evercore、Customers Bank 等機構。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -57,22 +57,22 @@
       <h2 class="co-tab">Claude (Resources)</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
-          <h3 class="item-title"><a href="https://claude.com/resources/articles/claude-tag-generally-available-in-slack" target="_blank" rel="noopener">Claude Tag is now generally available in Slack<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://claude.com/resources/articles/claude-tag-generally-available-in-slack" target="_blank" rel="noopener">Claude Tag is now generally available in Slack<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/claude-tag-slack.html">導讀</a></h3>
           <p class="item-sum">Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
-          
+          <ul class="item-points"><li>Claude Tag 在 Slack 正式 GA：把 @Claude 邀進頻道後，它會理解對話與討論串脈絡，自行判斷要不要接話或接手工作，不必有人先解釋背景。</li><li>規模與行為：每週已有逾 100 國、2 萬個組織使用；約五分之四的事件調查是在沒人標記它的情況下自己開始查，接到警報通常一分鐘內回覆。</li><li>新增能力：使用者可讓 Claude 用個人 connector、可加入群組 DM；管理員可在 Slack Connect 頻道開啟；Enterprise 另有委派管理與 Claude Tag API（beta）。</li><li>實例：Carvana 用它串起「Slack 警報→調查→PR→人工審查→解決」，零售科學頻道的警報量下降 56%；Anthropic 自家某新服務約 44 個測試停擺，Claude 追到是當天早上打開的 feature flag，團隊回退後確認錯誤率回到基準。</li><li>治理：Claude 一開始對外部系統毫無存取權，每個 connector 由管理員決定哪些頻道能共用；也能把頻道設成「僅在被 @ 時回應」。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">日期未標</span></div>
-          <h3 class="item-title"><a href="https://claude.com/resources/articles/workload-authorization-grant" target="_blank" rel="noopener">Workload Authorization Grant: an open standard for secure agent access<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">日期未標</span><i class="chip chip--topic">資安與漏洞</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://claude.com/resources/articles/workload-authorization-grant" target="_blank" rel="noopener">Workload Authorization Grant: an open standard for secure agent access<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/workload-authorization-grant.html">導讀</a></h3>
           
-          
+          <ul class="item-points"><li>問題：現行授權假設每個請求背後都有人。當代理替團隊或組織工作時，往往共用一把 API key 或服務帳號，結果系統分不出是哪個代理在呼叫、代理拿到的權限往往超過所需、要切斷單一代理就得換掉所有人的金鑰。</li><li>機制：WAG 讓每個代理從所屬平台（如 Claude Tag、Claude Managed Agents）取得短效憑證，向目標系統的授權伺服器換取存取權杖；沒有共用金鑰，存取範圍限縮在該代理的權限內，撤銷也不影響其他部署。</li><li>生態支援：Datadog 與 PostHog 的 MCP 伺服器已支援；代理式身分供應商 Defakto 已支援、Okta 建置中；CVS Health 用它把 Claude Managed Agents 建的代理接到內部 MCP 伺服器，納入參考架構後各團隊不必再逐個手工設定。</li><li>標準化：以 OAuth 為基礎，由 Anthropic、Defakto、Okta、OpenAI、Ping Identity 的工程師共同起草，已提交為 IETF draft，任何代理平台、MCP 伺服器或身分供應商都能採用。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">企業導入案例</i></div>
           <h3 class="item-title"><a href="https://claude.com/resources/articles/intuit-quickbooks-in-claude" target="_blank" rel="noopener">Bringing QuickBooks Financial Platform into Claude<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they&#39;re saved.</p>
-          
+          <ul class="item-points"><li>Anthropic 與 Intuit 推出兩個外掛：QuickBooks in Claude 讓小型企業主請 Claude 分類交易、對帳、管帳單、草擬逾期催款；Intuit Accountant Suite（美國 beta）讓會計師在同一處管理所有客戶帳務，並套用各自事務所的執業準則。</li><li>關鍵差異：既有 QuickBooks connector 只能看報表、發票與薪資查詢，新外掛首次開放總帳的讀寫——Intuit 也是第一次讓客戶透過 AI 夥伴直接操作總帳，且動作會記回 QuickBooks。</li><li>控制權在人：Claude 提出變更、使用者核准後才寫回；每筆變更都有可追溯 ID 連回那次對話，帳仍留在 QuickBooks，外掛可隨時斷開。</li><li>採用數據：自然流量下已有逾 85,000 家企業用過、其中 80% 是回訪者；從 Claude 開始用 QuickBooks 的新客戶中，62% 在第一週就接上銀行帳戶，累計完成逾 12 萬次對帳。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -81,10 +81,10 @@
       <h2 class="co-tab">Google DeepMind</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">模型發布</i></div>
           <h3 class="item-title"><a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener">Nano Banana 3 brings precise creative control to your images<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>DeepMind 稱 Nano Banana 3 是歷來最精準的圖像模型，直接回應過去一年使用者最在意的四件事：更細緻的控制、透明背景、可靠的角色一致性、高品質的多輪編輯。</li><li>物件級編輯：靠空間理解，用點選、塗鴉或文字描述就能抓出單一物件的像素邊界，其餘場景完全不動；可把影像拆成獨立圖層，換掉海報標題而不破壞版面、移動商品後光線自動重算、用 hex 色碼精準換色、匯出透明背景的去背 logo。</li><li>多輪一致性：跨多輪提示維持角色、光線與版面一致，並支援最高 8K 放大。</li><li>上線通路：今日起在 Gemini app、Google Flow、Google AI Studio 與 Gemini API 推出，並透過 Adobe、Figma 等創作工具提供，各產品實際可用功能略有差異。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -93,10 +93,10 @@
       <h2 class="co-tab">Google Research</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">研究與科學</i></div>
           <h3 class="item-title"><a href="https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/" target="_blank" rel="noopener">Global models, local rivers: our flood forecasting pilot with the WMO<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Climate &amp; Sustainability</p>
-          
+          <ul class="item-points"><li>Google Research 與世界氣象組織（WMO）及捷克、奈及利亞、烏拉圭、越南的國家氣象水文機構合作三年，把全球機器學習洪水預報放進實際作業流程對照評估。</li><li>模型是 LSTM 神經網路，在約 15,000 個公開流域（面積從 2 平方公里到逾 400 萬平方公里）上訓練，結合全球氣象資料與集水區的地理、地球物理特徵，因此能預報沒有流量紀錄的無測站河段；先前已在 Nature 證實可有效預報到一週後。</li><li>規模：Google Flood Hub 已在 150 國提供河川洪水預報，覆蓋 20 億人；四個試辦夥伴共提供 279 個水文站的歷史流量紀錄用於檢驗。</li><li>缺口仍在：WMO 2026 全球現況報告指出，距聯合國 2027 年「Early Warnings for All」目標只剩一年，約三成國家仍缺乏多重災害早期預警系統。</li><li>重點不是取代地方系統：在水文站密集、有長期紀錄與專職團隊的國家，全球 ML 預報可輔助國家模型；在覆蓋不足的地區才是補位的主力。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -105,16 +105,16 @@
       <h2 class="co-tab">Google Blog (AI)</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">產品與功能</i></div>
           <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/products/gemini-notebook/comic/" target="_blank" rel="noopener">Create comics with Gemini Notebook.<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Turn your notes into comics with Google&#39;s Gemini Notebook and the Nano Banana 3 model. Customize styles and see how to create your own.</p>
-          
+          <ul class="item-points"><li>Gemini Notebook（網頁與 Android／iOS）的 Studio 面板新增「Comic」功能，用最新的 Nano Banana 3 圖像模型把筆記、研究與資料來源變成分格漫畫。</li><li>可先選視覺風格、語言、版型與長度，再一鍵生成；要調整就打開漫畫用「Revise」修改。</li><li>官方建議手機上用直向模式閱讀，可順暢地逐頁滑動。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">產品與功能</i></div>
           <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/" target="_blank" rel="noopener">Introducing Nano Banana 3 and a fresh new image experience in Gemini<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Announcing Nano Banana 3 in the Gemini app, bringing style packs and precision editing controls to your visual workflows.</p>
-          
+          <ul class="item-points"><li>Gemini app 隨 Nano Banana 3 一起改版圖像體驗：新的圖庫提供現成樣板，也可上傳參考圖或存下常用色彩與字體，建立可重複套用的自訂風格。</li><li>生成量放大：一次最多可產 4 張圖（Google AI Pro 與 Ultra 訂閱者 10 張），方便並排比較版面、角度與創意方向。</li><li>編輯器會辨識畫布上的個別物件，可只改特定元素，並精準控制顏色、文字與透明背景，適合做活動邀請、傳單與社群圖。</li><li>誠信標示：生成的圖都帶 SynthID 浮水印與 C2PA 憑證，方便驗證內容來源。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -123,28 +123,28 @@
       <h2 class="co-tab">Google Developers</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">醫療健康</i><i class="chip chip--topic">開源</i></div>
           <h3 class="item-title"><a href="https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/" target="_blank" rel="noopener">Bringing Health AI to the Edge with MedGemma 2<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">MedGemma 2 E4B is now available for Google AI Edge, enabling developers to run multimodal, tool-enabled health AI models 100% offline with mixed-precision INT4 quantization (~4–5 GB active RAM). Developers can quickly pr</p>
-          
+          <ul class="item-points"><li>MedGemma 2 E4B 登上 Google AI Edge，可在 100% 離線的手機或筆電上執行多步驟、可呼叫工具的健康 AI 工作流程；前代 MedGemma 已被下載逾 1,000 萬次。</li><li>資源門檻：混合精度後訓練量化（PTQ，4/8 bit）後，推論只需約 4–5 GB 可用記憶體，可裝進 8 GB 以上的獨立 GPU，或總記憶體 12 GB 以上的手機與筆電（留餘裕給系統與 App）。</li><li>適用場景：連線間歇或完全沒有的偏鄉診所、全球南方的社區健康作業、資源受限的醫院環境。</li><li>檢索式落地：AI Edge Gallery 新增全離線的 Biosafety Docs Demo，用 EmbeddingGemma 2 在本機索引參考文件、回答時附可查核的引用；因為 grounding 發生在檢索時，文件更新只要重新索引，不必改 App 邏輯或重訓模型。</li><li>工具鏈：可用 LiteRT-LM 直接試玩預先轉好的 .litertlm，或自行微調、量化並轉換自訂 MedGemma 2 模型。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">硬體與基礎設施</i><i class="chip chip--topic">研究與科學</i></div>
           <h3 class="item-title"><a href="https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/" target="_blank" rel="noopener">Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">This post explores how to optimize Splash Attention on Ironwood (TPU v7x) using standard JAX primitives and targeted XLA compiler co-design instead of custom low-level kernels. By leveraging declarative layout constraint</p>
-          
+          <ul class="item-points"><li>背景：要在 TPU 上榨出最高效能，傳統得寫 Pallas 之類的低階 kernel，直接控制 HBM 與 VMEM 間的搬移、tile 大小與 DMA 排程；但注意力變體越來越多（非對稱頭維度、GQA、滑動窗或區塊稀疏遮罩、logit soft cap），維護成本極高。</li><li>做法：改用標準 JAX 原語（jnp.einsum、lax.fori_loop、lax.dynamic_slice）實作 Splash Attention，再用宣告式控制引導編譯器——with_layout_constraint 指定張量佈局、must_fuse_call 劃出融合邊界、buffering_level 調非同步 VMEM 緩衝層級、output_window_bounds 與 kernel_window_bounds 控 tile。</li><li>成果：初版在 128 頭 MHA 設定上只有專用 kernel 的 0.36 倍；經迴圈重構與編譯器協同設計後，某些設定跑到專用 kernel 的 1.10 倍（2,691 微秒對 2,954 微秒）。</li><li>規模化驗證：擴大到 20 組基準設定、針對長序列消除瓶頸後，整體幾何平均為專用 kernel 的 1.15 倍——用可攜的高生產力寫法拿到不輸手寫 kernel 的效能。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
-          <h3 class="item-title"><a href="https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/" target="_blank" rel="noopener">Securing machine-to-machine access to Gemini Enterprise agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">資安與漏洞</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/" target="_blank" rel="noopener">Securing machine-to-machine access to Gemini Enterprise agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/gemini-enterprise-m2m.html">導讀</a></h3>
           <p class="item-sum">This post explains how to secure machine-to-machine access to Gemini Enterprise agents using a two-layer Cloud IAM architecture to enforce least-privilege isolation. It outlines three keyless authentication patterns—Dire</p>
-          
+          <ul class="item-points"><li>問題：企業 AI 從「人在聊天窗」走向背景自動執行（IT 工單、CI/CD、Cloud Run、跨雲 orchestrator）後，一個 Gemini Enterprise app 內常同時有 IT、財務、人資、法務的專門代理；UI 無法為機器身分逐代理配權限，團隊只好開 All users、給大範圍專案角色，或匯出靜態服務帳號金鑰。</li><li>架構：把敏感代理的分享範圍設為 Restricted，機器呼叫就必須通過兩層獨立的 Cloud IAM 檢查——第一層是專案層的 API 閘門（Discovery Engine User，只決定能否打到端點與計入配額），第二層是代理自身的 IAM policy（Agent User）。</li><li>效果：獲授權的機器人能呼叫指定受限代理，呼叫同一個 app 內其他受限代理則直接回 403，做到同一 app 內的代理隔離。</li><li>實作提醒：第二層目前為 Preview，更新 policy 會整份取代，務必保留回傳的 version、etag 與既有綁定（範例 repo 附處理腳本）。</li><li>文中給出三種可直接部署驗證的生產級無金鑰（keyless）M2M 認證模式，並在 GitHub repo 用 IT Incident Lookup（Vertex AI Agent Engine）與 Finance Expense Policy（低程式碼原生代理）兩個受限代理實測隔離。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">開發者工具</i><i class="chip chip--topic">硬體與基礎設施</i></div>
           <h3 class="item-title"><a href="https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/" target="_blank" rel="noopener">On-device structured decisions in Google AI Edge Gallery<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Discover how to run single-pass, on-device structured decisions (Boolean, Choice, and Score) in milliseconds using ML Kit and MediaPipe Tasks. Explore real-time AI Dino Run and Photo Check interactive showcases in Google</p>
-          
+          <ul class="item-points"><li>概念：不再逐 token 解碼自由文字或 JSON，而是讓模型單次前向就針對預先定義的選項評分（Boolean、Choice、Score 三類），毫秒級、離線、零 token 雲端成本。</li><li>兩套堆疊：Android 走 ML Kit GenAI Decisions API（Alpha），由 AICore 托管共享的 Gemini Nano（基於 Gemma 4），APK 不帶模型權重、自動用 NPU／TPU 加速；跨平台走 MediaPipe Decision Maker，支援 iOS、macOS、Windows、Linux 與 Web，用 .litertlm 小模型（含 EmbeddingGemma 2、Gemma 4）評分文字、影像與音訊。</li><li>效能與可解釋性：單次評分比多 token 生成快 3.8 到 5.5 倍、能耗少一半以上；每次輸出都給校準後的選項機率、連續評分與 0 到 1 的標準化信心值，方便拿來當 UI 閘門。</li><li>展示：Decision Lab 的 AI Dino Run 是 60 FPS 遊戲，模型單次前向為 Jump、Duck、Sprint、Wait 四個動作評分；Photo Check 則一次比對整份以白話描述的證件照／識別證／收據規則，全部通過才自動拍攝，照片留在裝置上。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -153,16 +153,16 @@
       <h2 class="co-tab">NVIDIA</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
-          <h3 class="item-title"><a href="https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/" target="_blank" rel="noopener">Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">智能代理</i><i class="chip chip--topic">硬體與基礎設施</i></div>
+          <h3 class="item-title"><a href="https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/" target="_blank" rel="noopener">Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/nvidia-perplexity-computer.html">導讀</a></h3>
           <p class="item-sum">Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps team</p>
-          
+          <ul class="item-points"><li>雲端層：Perplexity 的搜尋引擎、即時網頁索引與 API 平台跑在 NVIDIA GPU 上，以 Dynamo、FlashInfer 與自訂 CuTeDSL kernel 優化，換取多模型同時路由所需的吞吐與成本效率。</li><li>本機層：Perplexity Portable Computer 可直接跑在 DGX Spark 與 RTX Spark 上，以 Nemotron 3.5 Bolt 做本機代理編排、Nemotron 3.5 ASR 支援語音下指令，推論零邊際成本且資料不離機，需要更大範圍研究時再混合升級到雲端模型。</li><li>模型分工：Nemotron 3.5 Super VL 與 Nemotron 3 Ultra 已整合進 Perplexity Search 做多模型編排與動態路由；Perplexity 是 Nemotron Coalition 成員，也是 NVIDIA Nemotron 4 家族的貢獻者。</li><li>企業落地：NVIDIA 內部先試辦、跑了超過 200 萬個 session、平均每次 15 個代理動作，之後辦混合式啟動活動、全面開放，四天內就有數千人註冊。</li><li>安全邊界：Windows 上的 Portable Computer 採 OpenShell 安全執行環境，用沙箱隔離與政策治理把代理能做的事框住。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-07</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-07</span><i class="chip chip--topic">硬體與基礎設施</i><i class="chip chip--topic">治理與政策</i></div>
           <h3 class="item-title"><a href="https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/" target="_blank" rel="noopener">American Manufacturing Needs You, NVIDIA’s Suppliers Say<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a factory before the first construction shovel hits the dirt. Robotic</p>
-          
+          <ul class="item-points"><li>場合：NVIDIA 實體 AI 模擬副總 Rev Lebaredian 於 12 月 2 日 GTC 華盛頓場，與 Amkor、Corning、Micron Technology、Rockwell Automation 四家供應商對談美國再工業化。</li><li>論點：過去幾十年技術前沿多在軟體與知識工作，這一波有實體形態；Lebaredian 主張用「我們正在製造的超智慧」回頭改造製造，而不是沿用舊工法。</li><li>投資與人力：Micron 已宣布逾 2,500 億美元投資、最多六座新記憶體廠、在美創造逾 9 萬個工作；但半導體產業協會估 2030 年前將缺 6.7 萬名人力，Corning 代表也認為缺工是關鍵瓶頸。</li><li>能源是更難的一關：Amkor 資深副總 Kevin Kan 指出，蓋一座晶圓廠或封裝廠只要 2 到 3 年，但要新增發電與輸電容量得花 8 到 10 年。</li><li>自動化的價值：Rockwell 認為過去不可能自動化的複雜製程現在能自動化，讓原本在美國不具經濟效益的新產能變得可行。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -171,22 +171,22 @@
       <h2 class="co-tab">OpenRouter</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">資安與漏洞</i></div>
           <h3 class="item-title"><a href="https://openrouter.ai/blog/tutorials/llm-api-key-leaked/" target="_blank" rel="noopener">LLM API Key Leaked? What to Do Now<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 教學</p>
-          
+          <ul class="item-points"><li>風險本體：外洩的 key 只要沒被停用、刪除、到期或被額度上限擋下，任何人都能拿它送推論並記在你帳上；官方文件寫得很直白：「沒有上限的 key，會讓外洩金鑰或失控代理花光你整個餘額，包含自動加值。」</li><li>處置順序：先停用（可回復，封存則是永久且要輸入 archive 確認）→ 用 Activity 頁依 key 篩選並匯出花費紀錄 → 建新 key 並設額度（limit／limit_reset）與到期日（expires_at）→ 更新環境變數 → 最後設最長存活期與工作區預算，並稽核其他金鑰。</li><li>錯誤碼判讀：剩餘額度遮不住請求回 HTTP 402、額度用盡回 403、停用或刪除回 401（與不存在的金鑰相同），可用來確認舊 key 真的失效。</li><li>預設值與前例：註冊時配發的 key 有 100 美元額度、180 天到期；2026-10-21 資安事件後，Railway 也要求使用者停用任何可能外洩的 OpenRouter key，並改用新 key 重新部署。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://openrouter.ai/blog/tutorials/llm-refusal-fallback/" target="_blank" rel="noopener">LLM Refusal: How to Detect It and Fall Back to Another Model<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 教學</p>
-          
+          <ul class="item-points"><li>核心發現：拒答不一定變成 API 錯誤。20 個 prompt × 5 個模型 × 各 3 次的 300 次請求中，32 次拒答全部是 HTTP 200 加 finish_reason: stop，沒有結構化拒答旗標，因此以錯誤為條件的 fallback 一次都不會觸發。</li><li>偵測方法比較：便宜的分類器抓到 31／32，但有 2 次誤報；片語正則抓到 30 次，卻誤標 10 個其實可接受的回覆。順序上應先檢查 finish_reason: content_filter 與 message.refusal 等結構化欄位，再判斷文字內容。</li><li>陷阱：空回覆不一定是拒答——推理模型可能把 token 預算花光卻沒產出答案，這種情況要另外處理。</li><li>重試策略：可重試時應從「實際作答那個模型之後」的模型繼續，而不是重送整條鏈；若拒答反映的是合理的政策限制，就不該重試。</li><li>成本：兩次 60 題的 fallback 測試分別有 6 題與 11 題需要換模型；加上分類檢查讓總成本增加約 140%，重試則增加約 429%。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://openrouter.ai/blog/tutorials/semantic-caching/" target="_blank" rel="noopener">Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 教學</p>
-          
+          <ul class="item-points"><li>常見做法：把問題轉成 embedding，與快取問題比餘弦相似度，超過門檻（例如 0.8、0.9）就回傳舊答案，省下一次主模型呼叫。</li><li>風險實測：2026-11-19 用 180 題虛構產品的客服題（刻意包含「長得像但答案該不同」的題目）測四個 embedding 模型，假相似題與真正的改寫句分數完全重疊，沒有任何門檻能乾淨分開；把門檻收到不會答錯時，100 題只能命中 5 到 27 題。</li><li>解法：在送出快取答案前，先問一個便宜模型一題是非題「這個答案適用嗎」（相似度 0.6 以上才問）。加上這道檢查後，四組設定共送出 340 次快取答案、零錯誤，100 題可命中 58 到 60 題，每次檢查成本不到千分之一美分。</li><li>何時值得做：只有主模型很貴時才划算——每次命中約省下一次 Claude Sonnet 5.5（0.0032 美元）的幾乎全部成本，但對 GPT-6 Luna（約 0.0001 美元）幾乎沒差；另外應先開 Response Caching 處理完全相同的重複請求（測試中約 0.3 秒回覆）。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -195,10 +195,10 @@
       <h2 class="co-tab">LangChain</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-08</span></div>
-          <h3 class="item-title"><a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">Building Persistent Agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-08</span><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">Building Persistent Agents<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/langchain-persistent-agents.html">導讀</a></h3>
           <p class="item-sum">Persistent agents work toward goals, stay always on, improve over time, and span teams and tools. Learn how to design, observe, and govern their behavior.</p>
-          
+          <ul class="item-points"><li>LangChain 提出「常駐代理」（persistent agents）分類，四個特徵：目標活得比任何單次執行久、always-on 且事件發生就醒來接續、從過去執行中學習愈做愈好、跨人跨團隊與多介面協作。</li><li>三軸行為模型：設計行為（用管 context 的 harness 與可靠的 runtime 基礎設施，讓代理自己推進而不必把每步寫死）、觀測行為（多數工作在看不見的地方發生，得靠 trace、eval 與代理輔助分析判斷是否變好）、治理行為（它代表誰能做什麼，必須以確定性方式強制執行）。</li><li>演進脈絡：ChatGPT 之後的四次階躍是文字與程式生成、工具呼叫、推理模型、coding agent；coding agent 是第一個能可靠完成複雜任務的垂直應用，其他領域正在借用同一套 harness 設計。</li><li>例子：開源的 OpenClaw 是最早廣為人知的常駐個人代理，在本機筆電執行、設定偏技術向；文中也用「部落格讀者成長 50%」這類目標說明常駐代理的目標如何跨越單次執行。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -212,7 +212,7 @@
 <footer class="foot"><div class="foot-in">
   <p class="foot-src">資料來源：OpenAI · Anthropic · Google DeepMind · Google Research · Google Blog · xAI · Meta AI · DeepSeek · Mistral · NVIDIA · AMD · OpenRouter · LangChain · Unsloth — 僅收錄官方第一手公告。</p>
   <p class="foot-md">原始資料：<a href="../md/2026-12-09.md" target="_blank" rel="noopener">2026-12-09.md</a></p>
-  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-09 07:01 (UTC+8)</p>
+  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-09 07:14 (UTC+8)</p>
 </div></footer>
 <script src="../assets/site.js" defer></script>
 </body>

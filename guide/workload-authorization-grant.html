@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — WAG：每個 agent 一把短效憑證，取代共用 API key · AI 每日動態檔案</title>
+<meta name="description" content="Anthropic 共同起草的 WAG 以 OAuth 為底，讓每個 agent 從平台領短效憑證取代共用 API key：Datadog、PostHog 的 MCP server 已支援，Defakto 已支援、Okta 建置中，草案已提交 IETF。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>Agent 存取權：每個 agent 一把憑證，撤銷不必換全公司的 key</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Anthropic 產品公告，介紹以 OAuth 為基礎的 agent 憑證標準 WAG——流程、支援廠商與 beta 範圍</p>
+    <p class="g-meta">
+      <span>Anthropic (Claude)</span>·<span>2026-12-08 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://claude.com/resources/articles/workload-authorization-grant" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>5 家</b><span>IETF draft 共同作者：Anthropic、Defakto、Okta、OpenAI、Ping Identity；仍是 draft，非標準</span></div>
+    <div class="g-stat"><b>公開 beta／私人 beta</b><span>WAG 在 Claude Tag 是公開 beta、Claude Managed Agents 是私人 beta（含自託管）；Claude Tag 本身已 GA</span></div>
+    <div class="g-stat"><b>Datadog、PostHog</b><span>原文稱兩家的 MCP server「已支援」WAG；未給上線日期或覆蓋範圍</span></div>
+    <div class="g-stat"><b>CVS Health</b><span>原文唯一具名企業採用者，把 WAG 納入其支援的參考架構</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">以 OAuth 為底，讓每個 agent 從平台領一把短效憑證；目標系統驗過平台，才發 access token。</p>
+
+    <p class="g-p">現行授權的預設假設是：每個請求背後有一個人。</p>
+    <p class="g-p">agent 替單一個人工作時，借用那個人的登入還說得通；代表團隊或組織時就不成立。</p>
+    <p class="g-p">此時它通常退回共用 API key 或 service account，一把沒有歸屬的鑰匙。</p>
+    <p class="g-p">當 agent 開始長跑、開始跨系統，這個假設的破口就變成營運問題。</p>
+    <p class="g-p">每個系統各自發一把 key，代表團隊的 agent 一多，同一組憑證就被更多東西共用。</p>
+    <p class="g-p">WAG 要處理的正是這件事：讓每個 agent 有自己的憑證，而不是共用一把萬能鑰匙。</p>
+    <p class="g-p">問題不只在金鑰外洩，更在金鑰無法指認是誰在用。</p>
+    <p class="g-p">它不另立協定，而是沿用企業已經在用的 OAuth。</p>
+    <p class="g-p">平台簽發、目標系統的授權伺服器查核，兩邊各自守住一半的信任。</p>
+    <p class="g-p">原文對結果的描述很精簡：沒有共用 key，存取範圍就是該 agent 的權限。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>五步交接，一次查核</b> — 誰簽發、誰驗證、誰發 token（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">Agent 平台 → agent</span><span class="tr">簽發短效 WAG；Claude Managed Agents 由 credential vault 發出</span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">agent → 目標系統的授權伺服器</span><span class="tr">出示 WAG，請求存取</span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">授權伺服器 → agent 平台</span><span class="tr">查簽發者是否為可信平台</span></span></li>
+        <li class="side"><span class="st">03b</span><span class="body"><span class="hop">分支：授權伺服器 → 企業 IdP</span><span class="tr">只信任自家 IdP，不必逐一信任每個 agent 平台</span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">授權伺服器 → agent</span><span class="tr">核發 access token，權限限定該 agent</span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">agent → MCP server</span><span class="tr">帶 token 呼叫工具，請求可歸屬到單一 agent</span></span></li>
+      </ul>
+      <p class="x-src">本站重繪：同一流程原文已有一張圖（見下），此處改寫為文字序列並補上 03b 旁支；該旁支在原文圖中寫作「Its own or an IdP」。</p>
+    </figure>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/claude-com-resources-articles-workload-a/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/claude-com-resources-articles-workload-a/01.webp" alt="原文流程圖：Agent 平台簽發 WAG 給 agent，agent 出示給授權伺服器，伺服器回 access token，agent 帶 token 呼叫系統或 MCP server；虛線標示設定一次即可，授權伺服器可為自家或企業 IdP" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>原文的權威版流程：四個箭頭就是一次取用，虛線那條只設定一次——授權伺服器信任平台的簽章金鑰，之後每個 agent 各自換 token。<b>Its own or an IdP</b> 指的是授權伺服器可以是系統自家的，也可以交給企業 IdP。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Anthropic，<a href="https://claude.com/resources/articles/workload-authorization-grant" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">差別在憑證由平台短效簽發，而不是一組常駐的設定值。</p>
+    <p class="g-p">短效加上平台簽發，憑證的壽命與來源都可追溯，這是共用 key 給不了的。</p>
+    <p class="g-p">（編輯觀點：流程真正產出的不是 token，而是可歸屬的稽核紀錄。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三件事決定差別</h2>
+    <p class="g-p">原文沒給 WAG 與共用 key 的延遲或成本數字，差別集中在歸屬、範圍與撤銷。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>面向</th><th>共用 API key／service account</th><th>WAG（每 agent 一把）</th></tr></thead>
+        <tbody>
+          <tr><td data-l="面向"><b>誰在呼叫</b></td><td data-l="共用">系統只看到一個 key，分不出是哪個 agent</td><td data-l="WAG">每個請求綁定單一 agent，可跨系統追蹤</td></tr>
+          <tr><td data-l="面向"><b>權限範圍</b></td><td data-l="共用">原文：agent 常拿到超出所需的存取</td><td data-l="WAG">限縮在該 agent 的權限內</td></tr>
+          <tr><td data-l="面向"><b>撤銷成本</b></td><td data-l="共用">切掉一個 agent，等於換掉所有 agent 的 key</td><td data-l="WAG">撤銷一把憑證，其他部署不受影響</td></tr>
+          <tr><td data-l="面向"><b>憑證來源</b></td><td data-l="共用">共用同一把 API key 或同一個 service account</td><td data-l="WAG">平台簽發，agent 不必存放 API key</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">憑證來源那一列常被忽略：Claude Managed Agents 從 credential vault 發，agent 設定裡就不必存 key。</p>
+    <p class="x-src">本站整理；兩案對照依原文三段問題陳述重排，原文未提供此表。</p>
+
+    <p class="g-p">撤銷那一列才是企業真正在意的：共用 key 下，停用一個 agent 是一次全體換鑰。</p>
+    <p class="g-p">WAG 下，撤銷一把憑證不影響其他部署，原文的措辭是 easily revoked。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三方到位，狀態各自不同</h2>
+    <p class="g-p">WAG 是開放標準，原文設想三種採用者：agent 平台、MCP server 與 IdP（身分提供者）。</p>
+    <p class="g-p">分工是：平台負責簽發，MCP server 負責接受，IdP 在中間替企業收斂信任。</p>
+    <p class="g-p">對 MCP server 開發者，這代表不必為每個 agent 平台各做一套驗證。</p>
+    <p class="g-p">原文對 IdP 的說明是關鍵：server 只要信任公司的 IdP，不必逐一信任每個 agent 平台。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>角色</th><th>原文點名的對象</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="角色"><b>Agent 平台</b></td><td data-l="對象">Claude Tag、Claude Managed Agents</td><td data-l="限定">前者公開 beta；後者私人 beta，含自託管</td></tr>
+          <tr><td data-l="角色"><b>MCP server</b></td><td data-l="對象">Datadog、PostHog</td><td data-l="限定">原文稱「已支援」，未給上線日期</td></tr>
+          <tr><td data-l="角色"><b>IdP</b></td><td data-l="對象">Defakto、Okta</td><td data-l="限定">Defakto 現在就支援；Okta 建置中</td></tr>
+          <tr><td data-l="角色"><b>企業採用</b></td><td data-l="對象">CVS Health</td><td data-l="限定">接內部 MCP server，已納入其支援的參考架構</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；支援狀態與措辭均依原文，未經第三方驗證。</p>
+
+    <p class="g-p">IdP 這一列要讀清楚：Defakto 是現在就支援，Okta 是建置中，兩者不是同一種狀態。</p>
+    <p class="g-p">Claude 這邊也分兩級：Claude Tag 公開 beta，Claude Managed Agents 私人 beta，含自託管。</p>
+    <p class="g-p">Datadog 自家的 agent 就跑在 Claude Managed Agents 上，用 WAG 登入自家 MCP server。</p>
+    <p class="g-p">Claude Tag 的用法是管理員用 federated agent access 指定哪些 Slack channel 能觸達某系統。</p>
+    <p class="g-p">CVS Health 的做法值得看：納入支援的參考架構後，團隊不必等管理員逐一開設 agent。</p>
+    <p class="g-p">這也是原文給企業最具體的一句話：規模化靠架構，不靠管理員的手。</p>
+    <p class="g-p">WAG 目前的身分是 IETF draft，由 Anthropic、Defakto、Okta、OpenAI 與 Ping Identity 的工程師共同起草。</p>
+    <p class="g-p">它建立在 OAuth 之上，但草案不等於標準；原文沒有給標準化時程。</p>
+    <p class="g-p">想採用的人，原文指了三條路：讀規格、追 GitHub 上的進展、替 MCP server 加協議擴充。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>共用 key 是規模化的天花板。</b>分不出誰在呼叫，撤銷與稽核都無從談起。</p>
+      <p><b>現在是可試，不是可依賴。</b>公開 beta 只到 Claude Tag，Okta 仍在建置。</p>
+      <p><b>看草案作者名單再決定投入。</b>OpenAI、Okta、Ping 都在列，份量高於單家公告。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；WAG 供應狀態依原文所述 beta 範圍，IETF draft 尚未成為標準。圖解與表格為本站重繪、本站整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

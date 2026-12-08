@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 智能代理：@Claude 進頻道，自己判斷何時接話 · AI 每日動態檔案</title>
+<meta name="description" content="Claude Tag 在 Slack 正式 GA：@Claude 進 channel 自己判斷接話，每週 2 萬組織、100+ 國家使用；Carvana 警報量降 56%（自報），Anthropic 測試停擺追到 feature flag。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>智能代理：@Claude 進頻道，自己判斷何時接話</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">Anthropic 官方產品公告：Claude Tag 結束 6 月起的 beta，在 Slack 正式 GA；使用量與成效皆為 Anthropic 自述或客戶自報，無第三方驗證</p>
+    <p class="g-meta">
+      <span>Anthropic (Claude)</span>·<span>2026-12-08 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://claude.com/resources/articles/claude-tag-generally-available-in-slack" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>20,000+ 組織 · 100+ 國家</b><span>每週使用 Claude Tag 的規模；原文未給活躍使用者數（Anthropic 自述）</span></div>
+    <div class="g-stat"><b>約 4/5 事件調查</b><span>由 Claude 自行開始，過程中沒有人標記它（原文 about four in five）</span></div>
+    <div class="g-stat"><b>1 分鐘內回覆</b><span>接起 alert 後的回覆時間，原文用 typically，非保證值</span></div>
+    <div class="g-stat"><b>56% 警報量降幅</b><span>Carvana 零售科學 channel 的數字，客戶自報、無獨立驗證；基準期間未公布</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Claude Tag 讓 agent 住進 Slack channel：不必在 thread 被點名，它自己判斷該不該接話，主打 on-call 第一線調查。</p>
+
+    <h2 class="g-h2">判斷權在它手上</h2>
+    <p class="g-p">依據三件事：channel 最近訊息、它為該 channel 存的筆記、團隊用嘴給的指令。</p>
+    <p class="g-p">thread 與 channel 都在範圍內：它讀得到上下文，不必有人先解釋前情。</p>
+    <p class="g-p">筆記是關鍵。成員可直接更正，它靠修正吸收「你們這隊怎麼做事」，久了才敢在未標記時插話。</p>
+    <p class="g-p">不想被自來，把 channel 設成 Only when @-mentioned；guest 與 Slack Connect channel 預設關閉。</p>
+    <p class="g-p">指令不用寫設定檔，用講的：在 thread 交代它扮什麼角色、回報要長什麼樣，它就照著做。</p>
+    <p class="g-p">GA 後舞台變大：成員可用自己的 personal connector 發自己的請求，也能把它拉進 group DM。</p>
+    <p class="g-p">admin 可讓它在 Slack Connect channel 生效；Enterprise 另有 delegated administration 與 beta 中的 Claude Tag API，用來管它的存取。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>接話決策的三層</b> — 判斷在上、記憶在中、權限在下</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>接話判斷</b><small>channel 最近訊息＋團隊指令</small><span class="pi">Only when @-mentioned</span></div>
+          <div class="ring">
+            <div class="ring-lb"><b>channel 筆記</b><small>每 channel 一份，成員可修正</small></div>
+            <div class="ring">
+              <div class="ring-lb"><b>connector 權限</b><small>admin 決定哪些 channel 共用</small></div>
+              <div class="ring-inner"><b>沙箱</b> — Claude 起始無外部系統存取權；admin 加的憑證不進 Anthropic 代管的 channel session</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，原文未給此圖：三層是並列的三個條件（接話判斷、channel 筆記、connector 權限），散在原文「怎麼決定接話」與「權限治理」兩段；同心只是版面安排，不代表誰包住誰。</p>
+    </figure>
+
+    <p class="g-p">由外往內讀：能不能開口先看判斷，判斷靠筆記，而筆記之外它能碰什麼，卡在 connector。</p>
+    <p class="g-p">換句話說，敢插話是行為設計，不是權限設計；兩者原文分開講，混在一起讀會誤判風險。</p>
+    <p class="g-p">同一個 workspace 可以分角色：on-call channel 當調查員、客服 channel 當查數助手，差別在給它的指令與已接上的 connector。</p>
+    <p class="g-p">（編輯推論：筆記留在 channel 裡，等於把個人 prompt 變成團隊資產。）</p>
+    <p class="g-p">（編輯觀點：委派管理與 API 是給資安與 IT 的門票；缺這層，大企業不會放 agent 進公開 channel。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">on-call 第一線：現在多半不靠人喊</h2>
+    <p class="g-p">不少團隊把它設成第一線：on-call alert、bug 回報、客服請求進 channel，它自己去查。</p>
+    <p class="g-p">設定只做一次：把它指向要盯的 alert，之後它自己在 channel 看著，不必每次重新交代。</p>
+    <p class="g-p">Carvana 工程與分析 SVP Alex Devkar 說，團隊用它把生產 alert 一路推到調查、PR、人工審查、最後解決。</p>
+    <p class="g-p">Anthropic 自家也有一例：新服務約 44 個測試突然停跑，它追到當天早上開啟的 feature flag；回退後錯誤率回到基線。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>從 alert 到解決</b> — 球在主體之間怎麼傳（本站重排）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">監控 → channel</span><span class="tr"><i>alert 貼進 channel，無需任何人標記</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">Claude → 工具</span><span class="tr"><i>用已連的 connector 自行調查根因</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">Claude → GitHub</span><span class="tr"><i>回一則 draft PR，說明改了什麼</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">人 → PR</span><span class="tr"><i>人工審查；permission checker 可先攔下動作</i></span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">→ 解決</span><span class="tr"><i>修復落地，處理的是反覆出現的根因</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪，原文未給此流程圖；順序取自 Carvana 引述的「alert→調查→PR→人工審查→解決」，第 04 步的權限檢查為原文另一段補入。</p>
+    </figure>
+
+    <p class="g-p">這條鏈的價值不在省步驟，而在把人類放在審查而非起跑：調查自動，判斷仍留人。</p>
+    <p class="g-p">這一例的重點不只找到 flag，還在回退後確認錯誤率回到基線：它會自己驗收結論。</p>
+    <p class="g-p">調查用的是你已接上的工具，權限不因自動化放大；能查多深，取決於 admin 給了哪些 connector。</p>
+    <p class="g-p">接上 GitHub 就能回 draft PR；接上 Snowflake 就能用白話問資料、拿回查詢與圖表。</p>
+    <p class="g-p">客服請求同理：使用者用白話問，取回的是查詢與圖表，中間不必排隊等分析師。</p>
+    <p class="g-p">（編輯推論：調查自動化、審查留人，等於把 on-call 的重心從找原因移到判對錯。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">權限、計價、還不能用的地方</h2>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>存取面</th><th>誰決定</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="存取面"><b>connector 憑證</b></td><td data-l="誰決定">admin</td><td data-l="原文">某服務在 connectors 分頁存的第一組憑證，套用到整個 Slack</td></tr>
+          <tr><td data-l="存取面"><b>channel 共用</b></td><td data-l="誰決定">admin</td><td data-l="原文">admin 選哪些 channel 共用它加的 connector；Claude 起始無任何外部系統存取權</td></tr>
+          <tr><td data-l="存取面"><b>個人帳號</b></td><td data-l="誰決定">成員本人</td><td data-l="原文">calendar、drive、CRM 自己接；用它做的動作記在該成員名下</td></tr>
+          <tr><td data-l="存取面"><b>稽核</b></td><td data-l="誰決定">service account</td><td data-l="原文">Claude 可用自己的 service account 工作，會出現在各工具 audit log</td></tr>
+          <tr><td data-l="存取面"><b>公開 channel 搜尋</b></td><td data-l="誰決定">Owner</td><td data-l="原文">預設可搜自己不在的公開 channel；不含 private channel，Owner 可收窄</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="g-p">編輯觀點：預設值偏寬——「不在的公開 channel 也能搜」，治理要靠 Owner 主動收。</p>
+    <p class="g-p">限制誰能叫它：Owner 可限制配對 workspace 內誰能標記 Claude，guest 與 Slack Connect channel 要 admin 開才生效。</p>
+    <p class="g-p">channel 內的 permission checker 會在動作發生前標記或擋下，這是最後一道人手閘門。</p>
+    <p class="g-p">sandbox 那條要記住：代管的 channel session 在沙箱跑，admin 加的憑證不會被放進去。</p>
+    <p class="g-p">開通要三件事：Owner 配對 workspace、開 Claude Tag、設 spend limit；Team 方案得先買 usage credits。</p>
+    <p class="g-p">限額分兩層：組織總額與 per-channel；原文附的產品截圖，就是某個 channel 逼近上限。</p>
+    <p class="g-p">（編輯觀點：有 zero data retention 或 CMEK 的組織直接出局，金融與醫療導入前先問資安。）</p>
+    <p class="g-p">計價沒有 per-seat：channel 與 group DM 按用量、受 spend limit 管；1:1 DM 記在連線帳號的 seat，不佔限額。</p>
+    <p class="g-p">Team 與 Enterprise 才有。zero data retention、CMEK、HIPAA 設定、data residency 都不支援，也不在 BAA 範圍。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>判斷力來自 channel 筆記。</b>筆記沒人修正，自發接話只是噪音。</p>
+      <p><b>自發接話是行為，權限才是邊界。</b>筆記可更正，憑證一存就是全 Slack。</p>
+      <p><b>算成本看 1:1 DM。</b>走 seat、不佔 spend limit，最容易漏算。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；2 萬組織、100+ 國家、約 4/5 事件與 1 分鐘回覆皆出自原文（Anthropic 自述），56% 為 Carvana 自報，未經第三方驗證。兩張圖解為本站重繪，原文僅有產品截圖、未給流程或分層圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

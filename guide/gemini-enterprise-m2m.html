@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — M2M 安全：兩道 IAM 關卡，捷徑比漏洞更危險 · AI 每日動態檔案</title>
+<meta name="description" content="Gemini Enterprise 機器身分呼叫：敏感 agent 設 Restricted，請求過專案層 Discovery Engine User 與逐 agent 的 Agent User 兩道 IAM，同 app 未授權即 403。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>M2M 安全：兩道 IAM 關卡，捷徑比漏洞更危險</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Cloud 開發者部落格技術文，用兩層 Cloud IAM 加 keyless 身分限制機器呼叫範圍，並給三種認證模式與範例 repo</p>
+    <p class="g-meta">
+      <span>Google Developers</span>·<span>2026-12-08 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>2 道</b><span>Layer 1 專案層 Discovery Engine User，加 Layer 2 逐 agent 的 Agent User；兩次獨立判定</span></div>
+    <div class="g-stat"><b>403</b><span>只被授權一顆 restricted agent 的 token，呼叫同 app 內另一顆 restricted agent 一律被拒</span></div>
+    <div class="g-stat"><b>Preview</b><span>Layer 2 的 getIamPolicy／setIamPolicy 授權流程，原文標明目前仍在 Preview</span></div>
+    <div class="g-stat"><b>3 種 keyless</b><span>SA＋ADC、Direct WIF、WIF＋SA 冒用；全篇不含匯出的靜態 JSON key</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">把敏感 agent 設為 Restricted，機器呼叫就得連過兩道獨立 IAM；隔離不必拿自動化來換。</p>
+
+    <p class="g-p">企業 AI 的起點是聊天窗：每個請求背後有一個人的身分。</p>
+    <p class="g-p">真正的規模化發生在 agent 移到背景之後——請求由系統發出，背後沒有人。</p>
+    <p class="g-p">聊天窗裡權限跟著人走；背景執行時，權限得跟著 workload 走。</p>
+    <p class="g-p">（編輯觀點：等於把「誰有權限」的判斷，從人資系統搬到 IAM。）</p>
+    <p class="g-p">觸發源是 IT 工單流程、CI/CD、Cloud Run 服務，或跨雲的 orchestrator agent。</p>
+    <p class="g-p">問題立刻出現：怎麼限制每個 workload 的 blast radius？</p>
+    <p class="g-p">一個 Gemini Enterprise app 常同時掛著 IT、財務、人資、法務的專用 agent。</p>
+    <p class="g-p">它們共用同一個 app 的分享邊界，而 UI 又不給機器身分逐 agent 權限，這正是隔離需求的來源。</p>
+    <p class="g-p">事件分診 bot 不該因為「住在同一個 app」就能查薪資或補償 agent。</p>
+    <p class="g-p">但 Gemini Enterprise 的 UI 不給機器身分逐 agent 的權限設定。</p>
+    <p class="g-p">於是團隊退回三條捷徑：開給 All users、給專案層大角色、匯出靜態 SA key。</p>
+    <p class="g-p">（編輯推論：拆成多個 app 也能隔離，但成本轉移到 app 邊界與權限複製。）</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>兩道關卡，一顆 agent 一道門</b> — 誰包住誰：專案閘門在外、agent 政策在內（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>L1 · 專案 API 閘門</b><small>能到端點、能把用量計入配額</small><span class="pi">roles/discoveryengine.user</span></div>
+          <div class="ring">
+            <div class="ring-lb"><b>L2 · 逐 agent IAM</b><small>每顆 agent 自帶 policy，只放行被列名者</small><span class="pi">agentUser</span></div>
+            <div class="ring-inner"><b>IT Incident Lookup Agent ✓</b> — 同一把 token，放行</div>
+            <div class="ring-inner" style="margin-top:6px"><b>Finance Expense Agent ✗</b> — 同 app、同 token，回 403</div>
+          </div>
+        </div>
+      </div>
+      <p class="x-src">本站重繪：原文 figure-1 已畫兩層 IAM（見下），此處改以巢狀呈現，並補上「同 app 兩顆 agent 一放一擋」的結果；該並列原文未給。</p>
+    </figure>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/developers-googleblog-com-securing-machi/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/developers-googleblog-com-securing-machi/01.webp" alt="原文 figure 1：兩層 Cloud IAM——專案層的 API 閘門與逐 agent 的 IAM policy，機器呼叫者要同時通過兩者才能觸達受限 agent" width="1200" height="522" loading="lazy" decoding="async"></a>
+      <figcaption>原文的兩層版本：外層是專案 API 閘門、內層是單一 agent 的 policy，兩者獨立檢查——少了任何一層，403 就不是設計出來的邊界。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">兩道關卡，與三條走錯的路</h2>
+    <p class="g-p">正確順序是先設定、後授權：敏感 agent 的分享範圍先設 Restricted，兩道檢查才有對象。</p>
+    <p class="g-p">順序顛倒就變成先開門、再想門鎖；權限一旦全面開放，補救只能重設範圍。</p>
+    <p class="g-p">Layer 1 給在專案上，角色是 Discovery Engine User，作用是把呼叫者放進端點與配額。</p>
+    <p class="g-p">Layer 2 給在單一 agent 自己的 policy 上，角色是 Agent User；這條路目前是 Preview。</p>
+    <p class="g-p">兩道要獨立，因為它們管不同的事：L1 管進不進得了門、算誰的配額，L2 管這顆 agent 認不認你。</p>
+    <p class="g-p">分享範圍在 UI 改，逐 agent 的 member 只能走 API（編輯觀察：多數團隊卡住的就是這一步）。</p>
+    <p class="g-p">原文用同一個 app 的兩顆 restricted agent 示範：一顆是跑在 Vertex AI Agent Engine 的 IT Incident Lookup。</p>
+    <p class="g-p">另一顆是低碼的 Finance Expense Policy Agent；同一把 token 打前者成功、打後者被拒。</p>
+    <p class="g-p">403 不是故障，是設計：目標 agent 為 restricted、呼叫者又不在其 policy 時才發生。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>走錯的路</th><th>實際拿到什麼</th><th>穿透或代價</th></tr></thead>
+        <tbody>
+          <tr><td data-l="走錯的路"><b>分享範圍改成 All users</b></td><td data-l="拿到什麼">任何呼叫者都看得到這顆 agent</td><td data-l="穿透或代價">Restricted 被取消，Layer 2 就算留著也無對象可擋</td></tr>
+          <tr><td data-l="走錯的路"><b>專案層給 editor／admin</b></td><td data-l="拿到什麼">沿用既有的專案大角色</td><td data-l="穿透或代價">原文：這類角色繞過 restricted sharing，對 app 內每顆 agent 都成立</td></tr>
+          <tr><td data-l="走錯的路"><b>匯出靜態 Service Account key</b></td><td data-l="拿到什麼">一把長期 JSON 憑證</td><td data-l="穿透或代價">隔離未必破，但憑證可外流、無法歸屬到單一 workload</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；三條走法出自原文對現況的描述；第二列理由出自原文 Layer 1 段落，第一、三列為本站推論、未實測。</p>
+
+    <p class="g-p">第一列最常被當成「先能跑再說」：開放之後兩道檢查都還在，但已經沒有東西要保護。</p>
+    <p class="g-p">第二列才是原文明確點名的禁區——broad project editor 或 admin 會跨過 restricted sharing。</p>
+    <p class="g-p">第三列不破壞隔離，它破壞歸屬：洩了一把靜態 key，你不知道該停哪個 workload。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三種 keyless 模式，差在誰拿 token</h2>
+    <p class="g-p">呼叫者跑在哪裡，決定兩件事：短效 token 從哪來，以及 Layer 2 要綁哪個身分。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>模式</th><th>呼叫者與 token 來源</th><th>Layer 2 綁定對象</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="模式"><b>1 直用 Google 身分</b></td><td data-l="來源">GCP 內（Cloud Run、GKE、Cloud Workflows）：專用 SA，ADC 自 metadata server 取短效 token</td><td data-l="綁定">該 Service Account</td><td data-l="限定">本機測試改用 SA 冒用，需 Service Account Token Creator</td></tr>
+          <tr><td data-l="模式"><b>2 Direct WIF</b></td><td data-l="來源">GCP 外（Entra ID、ServiceNow、AWS、GitHub Actions）：外部 OIDC／AWS 憑證到 STS 換 token，不必建 SA</td><td data-l="綁定">單一 bot 的 subject，或 department 屬性群組</td><td data-l="限定">聯邦 token 無原生專案，請求必帶配額專案標頭</td></tr>
+          <tr><td data-l="模式"><b>3 WIF ＋ SA 冒用</b></td><td data-l="來源">同上，再用 IAM Credentials API 換 SA token，或改用產生的 credential 設定檔</td><td data-l="綁定">財務屬性群組背後的 SA</td><td data-l="限定">效期可設到 15 分鐘，STS 預設為 1 小時</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；模式順序與限定語依原文，Pattern 3 的 15 分鐘是原文舉例，非預設值。</p>
+
+    <p class="g-p">三種模式的共同點是 token 短效、免金鑰；差別只在 Layer 2 那一行 member 寫誰。</p>
+    <p class="g-p">原文的預設建議也照這個軸線：跑在 GCP 內用 Pattern 1，外部一律先看 Pattern 2。</p>
+    <p class="g-p">Pattern 1 的關鍵是 SA 專用：一個 workload 一支，外洩時只賠一個。</p>
+    <p class="g-p">Pattern 2 完全不需要建立或管理 Service Account，適合外部 SaaS 與 CI；代價是配額要自己指定專案。</p>
+    <p class="g-p">它的兩級綁定值得記：綁 subject 是單一 bot，綁 attribute 是整個部門一起放行。</p>
+    <p class="g-p">Pattern 3 給偏好 SA 身分的治理團隊：跨 pool 共用一筆綁定、效期更短、稽核日誌統一記在 SA 信箱。</p>
+    <p class="g-p">代價是多一支 SA 要養；好處是非財務部門的 bot 在 SA token 簽出前就被擋下。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">寫回 policy 的地雷，與呼叫那一行</h2>
+    <p class="g-p">Layer 2 的授權是「讀、加、寫回」三步，管理員用 getIamPolicy 與 setIamPolicy。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>授權寫回三步</b> — setIamPolicy 是整份取代，不是追加（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>getIamPolicy</b><small>讀回 policy version、etag 與既有 binding</small></div>
+        <div class="ar">→</div>
+        <div class="fn"><b>只加一個 member</b><small>把機器 principal 加進 agentUser 名單</small></div>
+        <div class="ar">→</div>
+        <div class="fn hot"><b>setIamPolicy</b><small>帶回 version、etag、所有既有 binding</small></div>
+      </div>
+      <p class="x-src">本站重繪；原文以 curl 範例呈現，未畫流程圖。原文稱寫入仍在 Preview。</p>
+    </figure>
+
+    <p class="g-p">漏掉 etag 與 version，等於把別人剛寫的變更蓋掉；漏掉既有 binding，等於順手刪了 agentOwner。</p>
+    <p class="g-p">原文附 helper script 處理這件事；自己刻 curl 的人最容易漏這一步。</p>
+    <p class="g-p">原文的 policy 範例走 v1alpha 路徑，這是 Preview 的技術線索，不是筆誤。</p>
+    <p class="g-p">兩道到位後，每顆自訂 agent（ADK、A2A、Workflow Builder 皆同）都有內建 A2A 端點。</p>
+    <p class="g-p">該端點可 headless 直接執行，沒有互動確認提示——這也是風險集中處，權限只能靠 IAM 守住。</p>
+    <p class="g-p">範例 repo 另附驗證腳本與 ADK、Workflow Builder 樣本，可重跑。</p>
+    <p class="g-p">Layer 2 是逐 agent 一份 policy（授權寫回的流程目前為 Preview）；agent 一多，人工寫回就成了瓶頸（編輯觀察），這也是要腳本化的理由。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先 Restricted，再談授權。</b>沒設範圍，兩道 IAM 都只是裝飾。</p>
+      <p><b>broad 專案角色是後門。</b>editor／admin 直接繞過 restricted sharing。</p>
+      <p><b>Layer 2 還在 Preview。</b>可先照範例驗證，別當成已定案的自動化基座。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與表格為本站重繪、本站整理。Layer 2 授權流程於原文標示為 Preview，Pattern 3 的 15 分鐘效期亦為原文舉例。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
