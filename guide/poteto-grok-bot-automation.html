@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 自動化不必會寫程式：先定目標，再教 bot 自己改流程 · AI 每日動態檔案</title>
+<meta name="description" content="Grok Bot 團隊成員 lauren（@poteto）把自動化拆成「目標＋流程」：先把目標往上問一層到營收或成本，再把六項隱性知識教給 bot，最後用 routine 接上觸發條件與回饋管道。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E4%BA%BA%E7%89%A9%E8%A7%80%E9%BB%9E" class="day-catalog">人物觀點</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E4%BA%BA%E7%89%A9%E8%A7%80%E9%BB%9E">人物觀點</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>自動化不必會寫程式：先定目標，再教 bot 自己改流程</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：X Article，Grok Bot 團隊成員 lauren（@poteto）寫給非技術讀者的自動化教學——含可直接複製的提示語，產品推廣語氣明顯（作者自述）</p>
+    <p class="g-meta">
+      <span>X @poteto（lauren）</span>·<span>2026-11-18 發布（UTC）</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://x.com/poteto/status/2123159537016533493" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>2 個部件</b><span>原文的定義：自動化＝目標＋流程；「填表單、寄 email」只是流程的一步</span></div>
+    <div class="g-stat"><b>6 項交棒清單</b><span>步驟、注意事項、工具、驗收方式、資訊來源、回饋來源</span></div>
+    <div class="g-stat"><b>3 類起跑條件</b><span>routine 通常的三種觸發：收到 email、收到訊息、固定排程（原文舉例，未窮盡）</span></div>
+    <div class="g-stat"><b>4 筆時間紀錄</b><span>汽車維修例：到店、接觸服務人員、交鑰匙、開工與完工——用來算出等多久</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">作者認為門檻不在技術，而在有沒有把目標講到能驗收；步驟只是手段，甚至可以讓 bot 重排。</p>
+
+    <p class="g-p">原文把自動化減到兩個部件：想要的結果（目標）與達到它的步驟（流程）。機器或程式只是加上去的第三件事。</p>
+    <p class="g-p">烤蘋果派是原文的例子：派是目標，備料、組裝、烘烤、放涼是流程。自動化則是想辦法讓另一個主體替你走完流程。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>目標、流程、執行三層</b> — 回饋從執行回到流程（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>1 · 目標</b><small>為什麼要做這件事</small><span class="pi">營收↑ ／ 成本↓</span></div>
+          <div class="ring">
+            <div class="ring-lb"><b>2 · 流程</b><small>你平常怎麼做，bot 可以重排</small><span class="pi">六項交棒清單</span></div>
+            <div class="ring--core ring">
+              <div class="ring-lb"><b>3 · 執行</b><small>bot 用自己的電腦動手</small><span class="pi">滑鼠／瀏覽器／會議</span></div>
+              <div class="ring-inner"><b>觸發條件（routine）</b>：通常是收信、收到訊息，或固定排程</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>回饋路徑</b>：bot 自己盯 email、社群與 Google／Yelp 評論，回過頭提出流程改進</span></div>
+      <p class="x-src">本站重繪；原文以文字分節陳述目標、流程、routine 與回饋，未給此層級圖，也未說三者有先後強制順序或包含關係。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">最常見的錯：把流程當成目標</h2>
+    <p class="g-p">原文點名一個反覆出現的誤解：把既有 SOP 當成目標本身。填完表單、寄出 email 都只是一步。</p>
+    <p class="g-p">原文建議在動手前先往上問一層：這條流程為什麼存在？對公司是增加營收（成交、做新功能），還是降低成本（例如只訂剛好的庫存量）？</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>容易誤認的目標</th><th>往上問一層</th><th>原文的判準</th></tr></thead>
+        <tbody>
+          <tr><td data-l="容易誤認的目標"><b>填完那張表單</b></td><td data-l="往上問一層">這張單替公司賺到或省下什麼</td><td data-l="判準">原文用兩個問句檢查：增加營收，還是降低成本（未說其他目標不算）</td></tr>
+          <tr><td data-l="容易誤認的目標"><b>寄出通知信</b></td><td data-l="往上問一層">對方真的收到、事情真的成立嗎</td><td data-l="判準">寄信是流程的一步，不等於做完</td></tr>
+          <tr><td data-l="容易誤認的目標"><b>沿用現有 SOP</b></td><td data-l="往上問一層">bot 可能有更省步驟的做法</td><td data-l="判準">別太執著特定流程，它是手段不是目的</td></tr>
+          <tr><td data-l="容易誤認的目標"><b>目標講不清楚</b></td><td data-l="往上問一層">請 bot 反問到目標講清楚為止</td><td data-l="判準">原文提示語：請你問我問題、訪談到我滿意的目標</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；前三列對應原文「目標與流程」與「從目標開始」兩節的例子，第四列出自原文的訪談提示語。</p>
+
+    <p class="g-p">（編輯觀點：原文把目標限定在營收與成本，是商業情境的判準；它自己舉的個人目標如存買房基金、準備週會簡報，並不在這兩類裡。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">交棒前要講清楚的六件事</h2>
+    <p class="g-p">目標定了，接著是把你腦中那套流程外化。原文建議直接語音口述、想到哪講到哪，不必先整理。</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>要講的</th><th>原文的例子</th><th>為什麼要講</th></tr></thead>
+        <tbody>
+          <tr><td data-l="要講的"><b>步驟</b></td><td data-l="原文的例子">你平常的順序</td><td data-l="為什麼要講">bot 才能照做或提出更省的做法</td></tr>
+          <tr><td data-l="要講的"><b>注意事項</b></td><td data-l="原文的例子">哪些服務較久、誰能做哪個工作、預約之間留多少緩衝</td><td data-l="為什麼要講">這些你覺得理所當然，bot 完全沒有</td></tr>
+          <tr><td data-l="要講的"><b>工具</b></td><td data-l="原文的例子">你實際在用的 app 與系統</td><td data-l="為什麼要講">決定 bot 要接哪幾個系統</td></tr>
+          <tr><td data-l="要講的"><b>驗收方式</b></td><td data-l="原文的例子">預約要存對、客人要收到確認，不是寄出信就算完成</td><td data-l="為什麼要講">沒有驗收定義，bot 不知道何時該停</td></tr>
+          <tr><td data-l="要講的"><b>資訊來源</b></td><td data-l="原文的例子">email、Slack／Teams、工單、某個 app 或網站</td><td data-l="為什麼要講">去哪裡取得資料，決定它能不能自己開始</td></tr>
+          <tr><td data-l="要講的"><b>回饋來源</b></td><td data-l="原文的例子">客人評論、同事回饋</td><td data-l="為什麼要講">下一節自我改進的燃料就在這裡</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；六項出自原文的條列，例子逐項對應，第三欄是編輯補的理由——原文只寫「告訴它：」，未稱這六項非講不可，也未給優先順序。</p>
+
+    <p class="g-p">還有一類衝突要明講：email 與預約系統顯示不同時間時，bot 該信哪一個。原文把這個問題丟回來，要你先指定。</p>
+    <p class="g-p">進行中的案子也要交代：還在等資料的那筆要讓 bot 記住，之後接回來，別又建一筆重複預約。</p>
+    <p class="g-p">做法是先給幾個真實案例、包含出錯的例子，問 bot 會怎麼處理，再回饋修正。也可以直接問它「我還漏講了什麼」。</p>
+    <p class="g-p">（編輯觀點：把「訪談自己」外包給 bot 是這篇最實用的一招，但它同時也讓 bot 定義了問題邊界，漏掉的風險沒有消失。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">讓 bot 自己找改進，再交給 routine 起跑</h2>
+    <p class="g-p">自我改進的前提是把回饋管道接給 bot。原文的汽車維修例：客人抱怨等太久，bot 若讀得到評論與當天紀錄，就能回推是哪一段卡住。</p>
+    <p class="g-p">要能量測就得先有資料。原文列了 4 筆要記的時間（最後一筆含開工與完工）——到店、能接觸到服務人員、交出鑰匙、開工與完工——用這些時間點就能算出等了多久；它說 bot 也能幫你造一個記錄用的小工具。</p>
+    <p class="g-p">跨系統對資料靠穩定 ID：客戶編號、email、訂單號、料號、條碼、員工編號。同一組 ID 貫穿所有工具，bot 才拼得出全貌。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>routine 的三種起跑條件</b> — 並列選項，不是先後步驟（本站整理）</figcaption>
+      <div class="x-grid">
+        <div class="c"><b>收到 email</b><small>例如詢問信、訂單通知</small></div>
+        <div class="c"><b>收到訊息</b><small>Slack／Teams 之類的對話</small></div>
+        <div class="c"><b>固定排程</b><small>每週一次、或每隔一天</small></div>
+      </div>
+      <p class="x-src">本站整理；原文寫「通常是某種觸發，例如 email 或 Slack／Teams 訊息，或固定排程」，未窮盡所有觸發方式，也未給排程建議。</p>
+    </figure>
+
+    <p class="g-p">沒有 routine，bot 只在你開口時才動作。原文的說法很直接：想省掉自己，就得把起跑條件也交出去，否則你還是瓶頸。</p>
+    <p class="g-p">（編輯觀點：原文宣稱「bot 真的能做你在電腦上能做的任何事」，但全文沒有成功率、例外率，也沒有出錯後誰收拾的說明。能做不等於能可靠做完。）</p>
+    <p class="g-p">文末把方法論打包成一個現成 bot：作者說她把所知的自動化做法都教給了 Dr Eggbot，安裝後可請它直接替你設計 bot。</p>
+    <p class="g-p">（編輯觀點：這是作者替自家 bot 打的推薦，「高品質」沒有任何評測依據；原文也沒說 bot 設計失敗時怎麼退回。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先寫目標，再寫步驟。</b>表單與 email 只是手段，往上一層才有驗收標準。</p>
+      <p><b>隱性知識要外化。</b>信任順序、完成定義、等回覆中的案子，都得明講。</p>
+      <p><b>沒有觸發條件，就沒有自動化。</b>routine 沒設，bot 只是等你按鈕的工具。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；架構圖與觸發條件圖為本站重繪／整理，原文未給此圖；產品功能與作者做法出自 Grok Bot 團隊成員自述，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
