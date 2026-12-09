@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 圖式工作流程：把商業規則從模型手裡拿回來 · AI 每日動態檔案</title>
+<meta name="description" content="ADK for Kotlin 2.0 把圖式工作流程帶進 JVM：萬物皆節點、JoinNode 屏障、逐節點重試與 requestInput 人工簽核；Spring Boot 範例用確定性節點強制 30 天退款窗口，政策留在程式碼。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>圖式工作流程：把商業規則從模型手裡拿回來</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Developers Blog 產品發布——ADK for Kotlin 2.0 用 Kotlin DSL 宣告圖式工作流程，附三張官方流程圖與可執行範例。</p>
+    <p class="g-meta">
+      <span>Google Developers Blog</span>·<span>2026-12-09 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>26 個範例</b><span>官方工作流程樣本，每一個都有 1:1 的 Java 互通版本</span></div>
+    <div class="g-stat"><b>0.7 門檻</b><span>Binary 分類節點的機率門檻（範例值）；Choice 則負責多路分流</span></div>
+    <div class="g-stat"><b>30 天</b><span>Spring Boot 範例把退款窗口寫成確定性節點，模型改不動</span></div>
+    <div class="g-stat"><b>5 次／1 秒</b><span>RetryConfig 範例：每個節點上限 5 次嘗試、初始延遲 1 秒</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">階層式多代理適合開放式委派；生產服務要的是模型繞不過的規則、能並行再匯流的圖，以及可暫停等人簽核的節點。</p>
+
+    <h2 class="g-h2">為什麼生產環境要圖，不是放手讓模型挑</h2>
+    <p class="g-p">原文的對照很直接：階層式多代理讓 LLM 決定下一個叫誰，適合開放式委派。</p>
+    <p class="g-p">圖式編排與 ADK Python 是同一套，差別在寫法貼齊 Kotlin 與 coroutine。</p>
+    <p class="g-p">適用場景有兩個：企業後端服務（Kotlin 或 Java），以及 Android 上的混合式行動體驗。</p>
+    <p class="g-p">1.0 帶來多代理編排與 Android 端上擴充；2.0 新增圖式工作流程，並一併納入 1.x 期間落地的雙向即時串流與更多模型。</p>
+    <p class="g-p">2.0 也一併納入環境與 MCP 工具組：受控的檔案 I/O、指令執行，與外部的工具伺服器都走同一套設定。</p>
+    <p class="g-p">生產服務要的則是明確保證：商業規則模型繞不過去、分支並行後匯流、重試有上限、關鍵處有人簽核。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>生產環境要的四項保證</b> — 四項並列，不是先後步驟（本站重繪）</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>01</i>確定性規則</b><small>商業規則寫成節點，模型繞不過</small></div>
+        <div class="c"><b><i>02</i>並行 fan-out／fan-in</b><small>分支同時跑，再於 JoinNode 匯流</small></div>
+        <div class="c"><b><i>03</i>有界重試</b><small>逐節點逾時與指數退避</small></div>
+        <div class="c"><b><i>04</i>人工核准點</b><small>requestInput 暫停，等人簽核</small></div>
+      </div>
+      <p class="x-src">本站重繪；原文以一句話並列這四項保證，未給順序、優先級或彼此依賴關係，也未與階層式多代理做量化對照。</p>
+    </figure>
+
+    <p class="g-p">Android 端另有 ML Kit GenAI 的代理 API，內部包著 ADK Kotlin，走的是較高階的簡化路徑。</p>
+    <p class="g-p">（編輯觀點：四項保證屬設計主張，這是發布文而非評測；原文沒有給圖式與階層式在成功率上的比較。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">萬物皆節點：代理、函式、工具、子圖同一張圖</h2>
+    <p class="g-p">ADK for Kotlin 2.0 的答案是「萬物皆節點」：LlmAgent 繼承 Node，Workflow 本身也是一個 Node。</p>
+    <p class="g-p">Kotlin 函式、工具（BaseTool.asNode）、巢狀子流程都能混進同一張圖，最後交給 Runner 執行。</p>
+    <p class="g-p">DSL 有兩種寫法：fluent 串接與 infix 中綴，團隊看哪種順眼就用哪種。</p>
+    <p class="g-p">node&lt;In, Out&gt; 建構器把 suspending lambda 包成有型別的步驟，輸出直接接下一步輸入，不必靠 session state 搬中間值。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/adk-kotlin-graph/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/adk-kotlin-graph/01.webp" alt="原圖流程圖：客服分流工作流程。START 經 process_input 函式節點到 triage 分類節點，依 billing、technical、general 三路分流；technical 再進入 is_urgent 二元分類，分別導向 page_oncall 與 eng_queue" width="1200" height="670" loading="lazy" decoding="async"></a>
+      <figcaption>同一張圖上藍色是 LLM 代理、綠色是 Kotlin 函式、黃色是分類節點：分流條件寫在圖上，不靠模型讀完文字再猜。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">ClassifierNode 把「解析模型自由文字」這件事收掉：Choice 是多路選擇，Binary 是帶門檻的機率判斷。</p>
+    <p class="g-p">分類結果寫進 answerKey 指定的位置，接下來的 route 直接依它分岔，不必再解析文字。</p>
+    <p class="g-p">範例先問這張客服單該給哪一隊，技術類再過一次緊急度分類，決定叫 on-call 或進工程佇列。</p>
+    <p class="g-p">整張圖丟進 App(appName, rootNode) 就能在 Runner 上跑，呼叫方式與單一代理的 runAsync 一樣。</p>
+    <p class="g-p">型別不只為了好看：schema 由建構器推導，中間值也不必先塞進 session state 再取回。</p>
+    <p class="g-p">執行全程走 coroutine、非阻塞，節點可 emit 串流進度，最終仍回傳有型別的輸出。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">並行、匯流、迴圈與人工簽核都畫在圖上</h2>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/adk-kotlin-graph/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/adk-kotlin-graph/02.webp" alt="原圖流程圖：訂單處理工作流程分三階段。第一階段三條分支並行（兩個巢狀子流程 fraud_check、inventory 與 creditCheck）在 riskJoin 匯流；第二階段風控決策分岔，recheck 路線回到 assessRisk 形成迴圈，最後收斂到收據步驟" width="1200" height="670" loading="lazy" decoding="async"></a>
+      <figcaption>三段式：三條分支在 riskJoin 等齊才往下，風控決策再分岔，recheck 迴圈回到評估節點，最後收斂成寄收據。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">範例把兩個巢狀子流程（fraudCheck、inventory）連同 creditCheck 一起 fan-out，靠 JoinNode 當屏障等三條都到。</p>
+    <p class="g-p">兩個巢狀子流程各自是一張完整的圖，被當成節點塞回母圖——這就是「Workflow 也是 Node」的實際用法。</p>
+    <p class="g-p">同一條路由可以掛多個入口：anyOf 讓 manual_review 與 high_value 同時走財務與法遵兩條複核。</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>機制</th><th>原語</th><th>原文的用法</th></tr></thead>
+        <tbody>
+          <tr><td data-l="機制"><b>並行匯流</b></td><td data-l="原語">joinTo／JoinNode</td><td data-l="用法">三條分支到齊才進 riskJoin；兩條複核到齊才進 reviewJoin</td></tr>
+          <tr><td data-l="機制"><b>有界重試</b></td><td data-l="原語">NodeConfig</td><td data-l="用法">逐節點宣告逾時與指數退避；範例最多 5 次、初始延遲 1 秒</td></tr>
+          <tr><td data-l="機制"><b>人工關卡</b></td><td data-l="原語">requestInput</td><td data-l="用法">暫停等人核准、退回或補意見，答案回來從 checkpoint 重水化</td></tr>
+          <tr><td data-l="機制"><b>迴圈</b></td><td data-l="原語">route ＋ otherwise</td><td data-l="用法">approved 走 chargeCard、recheck 回到 assessRisk 重評，其餘走 otherwise 取消</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；原語與用法對應原文的 OrderProcessingInfixWorkflow 與 RetryWorkflow 範例，數值為範例值，不是建議值。</p>
+
+    <p class="g-p">其他範例還有 ResearchWorkflow（並行搜尋加有界複核迴圈）與 ParallelWorkerWorkflow（對動態清單做並行 map）。</p>
+    <p class="g-p">圖也能在 Dev UI 直接看：AdkDevServer 會渲染互動式工作流程圖，並匯出 OpenTelemetry span。</p>
+    <p class="g-p">Java 專案另有對應寫法：FunctionNodes、PublisherRunner 搭配 CompletableFutureSessionService。</p>
+    <p class="g-p">Spring Boot 範例把分工講清楚：代理抽出結構化訂單資料，Kotlin 節點查訂單並強制 30 天退款窗口。</p>
+    <p class="g-p">同一支服務同時開 JSON 與 SSE 兩個端點，後者用 Kotlin Flow 串流節點進度。</p>
+    <p class="g-p">（編輯觀點：「政策留在程式碼、語言交給 LLM」是這篇最可轉移的一句，其餘多半屬於版本清單。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>圖是為了保證，不是為了好看。</b>模型繞不過的規則，只能寫進節點。</p>
+      <p><b>並行一定要有屏障。</b>三條分支在 JoinNode 等齊，風控才不會讀到半套資料。</p>
+      <p><b>人工關卡要能重水化。</b>requestInput 暫停後從 checkpoint 續跑，長流程才接得上。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="async-tools.html">把「等」移出關鍵路徑：async tools 讓工具結果晚點到</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter（openrouter.ai）</span><a href="claude-skills.html">技能按需載入：描述文字就是路由，寫不好等於沒裝</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Google（blog.google）</span><a href="gemini-agent-business.html">代理進到工作入口：Gemini agent 全球開放，模型可混搭</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；「四項保證」圖為本站重繪，原文僅以一句話並列、未給排序；程式碼與數值出自原文範例。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

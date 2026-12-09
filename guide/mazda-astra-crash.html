@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 準則變成技能：Astra 自己迭代 crash can，模擬中吸能近兩倍 · AI 每日動態檔案</title>
+<meta name="description" content="Mazda 與 OpenAI 把設計與模擬準則寫成 Codex skills，讓 Astra 在 Siemens NX 改形狀、HyperMesh 切網格、跑碰撞模擬、判讀折疊後再改：數十次迭代後，模擬中吸能近兩倍、重量更輕、峰值力不變。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>準則變成技能：Astra 自己迭代 crash can，模擬中吸能近兩倍（對比矩形坯料）</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 客戶案例，記錄與 Mazda 空力與碰撞安全團隊的工程協作；成效為模擬結果，數字出自 OpenAI 敘述、無第三方驗證</p>
+    <p class="g-meta">
+      <span>OpenAI</span>·<span>2026-12-09 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://openai.com/index/mazda-openai-automotive-design-astra" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>近 2 倍吸能</b><span>模擬中對比矩形坯料；重量更輕、傳出的峰值力相同</span></div>
+    <div class="g-stat"><b>12.8%</b><span>face upper 局部總壓虧損降幅（對量產件；約 24 小時測數十個設計）</span></div>
+    <div class="g-stat"><b>4 隊 × 4 代理</b><span>2017 Mazda CX-5 整車風阻；OpenFOAM 估計降 9.3%</span></div>
+    <div class="g-stat"><b>0.95%</b><span>代理模型預測風阻的平均誤差（400 車訓練）；零樣本為 5.7%</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Mazda 沒有把工程判斷交給模型猜，而是先寫成準則、再變成 Codex skills；Astra 拿這套技能在既有 CAD 與網格工具裡自己跑迴圈。</p>
+
+    <p class="g-p">題目是一個 crash can：位在保桿後方、撞擊時靠皺縮吸收能量的零件，起點只是一塊矩形坯料。</p>
+    <p class="g-p">目標有兩個：吸收的能量愈多愈好，同時把傳給車身其餘部分的峰值力壓在指定上限以下。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>crash can 的自主迭代迴圈</b> — 準則進、幾何出，判讀完再回第 2 步（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>1 準則</b><small>Mazda 的設計與模擬準則寫成 Codex skills</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>2 改形狀</b><small>在 Siemens NX 探索不同 crash can 幾何</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>3 切網格</b><small>HyperMesh 把模型切成小單元（meshing）</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>4 碰撞模擬</b><small>跑複雜碰撞計算，看吸能與峰值力</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>5 判讀折疊</b><small>分析零件怎麼折，決定改三維形狀的哪裡</small></div>
+        <span class="ar" aria-hidden="true">↺</span>
+        <div class="fn hot"><b>下一輪</b><small>回到第 2 步，形狀改完再切網格</small></div>
+      </div>
+      <p class="x-src">本站重繪；原文以一段文字敘述這個迴圈（另附碰撞模擬的示意畫面），未給流程圖，也未說一輪要跑幾次模擬或收斂條件。</p>
+    </figure>
+
+    <p class="g-p">第 5 步是整段的關鍵：它判讀的不是分數，而是零件在模擬中折疊的方式。</p>
+    <p class="g-p">折疊形態決定下一步改哪裡、怎麼改，因此同一個迴圈可以一直往下收斂，而不是亂槍打鳥。</p>
+    <p class="g-p">數十次迭代後，模擬中的設計吸能接近矩形坯料的兩倍，重量更輕，峰值力與坯料相同（same peak force）。</p>
+    <p class="g-p">Astra 在既有的 CAD、網格與求解器裡工作，不是另開一套黑箱流程；真正要換的是準則的寫法。</p>
+    <p class="g-p">（編輯觀點：三項指標同時不退讓才是這段的價值；但全部止於模擬，原文沒有實體撞擊或台架驗證的數字。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">局部變好，整車不一定跟著好</h2>
+    <p class="g-p">同一套方法搬到空力：對象是 face upper，連接水箱護罩與引擎蓋的板件。</p>
+    <p class="g-p">氣流翻過車頭時會脫離表面，產生亂流與能量損失，最後變成風阻；比較指標是局部的總壓虧損。</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>量測範圍</th><th>誰跑什麼</th><th>結果</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="量測範圍"><b>車頭局部</b></td><td data-l="誰跑什麼">Astra 跑 OpenFOAM</td><td data-l="結果">局部總壓虧損比量產件低 <b>12.8%</b></td><td data-l="原文限定語">約 24 小時內測數十個設計，另附視覺化與報告</td></tr>
+          <tr><td data-l="量測範圍"><b>整車</b></td><td data-l="誰跑什麼">Mazda 跑 STAR-CCM+</td><td data-l="結果">車頭獲益仍成立，整車總風阻反而上升</td><td data-l="原文限定語">鼻尖氣流繞向車側、在車尾捲起破壞尾流，車尾增加超過車頭獲益</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；原文以文字敘述兩次模擬，未給對照表，也未把 12.8% 換算成整車風阻。局部指標不是風阻本身。</p>
+
+    <p class="g-p">這個反轉把題目從零件級推到整車級：幾十個零件會互相作用，單看一件的成績沒有意義。</p>
+    <p class="g-p">（編輯推論：局部指標好用是因為算得快，但它只代理了部分物理；這裡正是「指標達標、目標沒達標」的實例。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四隊代理並行，再讓代理模型接手</h2>
+    <p class="g-p">整車題目交給代理團隊：四隊、每隊四個代理（每個代理由 OpenAI 內部模型驅動），各隊由一個 lead 帶三個代理探索車上不同區域，目標都是降低整車風阻。</p>
+    <p class="g-p">代理能做三件事：改幾何並延伸別隊的好設計、跑模擬估整車風阻與檢查限制、透過共用留言板分享設計與觀測。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/mazda-astra-crash/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/mazda-astra-crash/01.webp" alt="OpenAI 手繪風格流程圖：左側一台原車分出三隊，Team 1 抬高鼻尖（Rake the nose）、Team 2 抬高後底板（Raise the rear floor）、Team 3 收窄車頂後段（Taper the rear roof），各自進入第二步模擬設計，右側收斂到最小化目標函數；下方位於共用記憶板列出原車風阻係數 0.410，三隊結果分別 0.358、0.354、0.356，並註記各自的取捨" width="1200" height="825" loading="lazy" decoding="async"></a>
+      <figcaption>三隊各改一處、各自模擬，再把結果與風阻係數放進共用記憶板：原車 0.410，三隊 0.358／0.354／0.356。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／OpenAI，<a href="https://openai.com/index/mazda-openai-automotive-design-astra" target="_blank" rel="noopener">原文</a>；圖中列三隊，正文寫四隊各四代理</span></figcaption>
+    </figure>
+
+    <p class="g-p">原文的例子是接力：一隊加長尾翼並重塑車尾轉角，另一隊複製後結合自己的車頭與車輪部位改動。</p>
+    <p class="g-p">接著測另一種尾翼形狀、比較結果，再挑較有希望的一版跑更久的 OpenFOAM，估出比原 CX-5 低 9.3% 的風阻。</p>
+    <p class="g-p">並行之後瓶頸換人：模擬時間變成上限，原文因此轉向代理模型（surrogate，用過去模擬資料近似結果）。</p>
+    <p class="g-p">方向很清楚：設計產生變快、變便宜之後，代價就轉移到「怎麼評估這些設計」。</p>
+    <p class="g-p">在 DrivAerML（500 台幾何變體的高精度 CFD）上，Astra 預測風阻的平均誤差從零樣本 5.7% 降到 67 車訓練的 1.14%、400 車的 0.95%，勝過 NVIDIA DoMINO。</p>
+    <p class="g-p">用自建的代理模型，它四小時內跑了 1,200 多次設計搜尋，找到預測整車風阻降 8% 的版本。</p>
+    <p class="g-p">（編輯觀點：原文自己點出風險——代理可能找到「騙過近似模型」的形狀；所以真正的瓶頸是判斷何時該回去跑高精度模擬。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>準則才是資產。</b>把工程判斷寫成技能，代理才不會亂試。</p>
+      <p><b>判讀要看機制。</b>讀折疊形態，比讀單一分數更能指出下一步。</p>
+      <p><b>指標只管它量的範圍。</b>車頭局部降 12.8%，整車風阻照樣上升。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-kotlin-graph.html">圖式工作流程：把商業規則從模型手裡拿回來</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="async-tools.html">把「等」移出關鍵路徑：async tools 讓工具結果晚點到</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter（openrouter.ai）</span><a href="claude-skills.html">技能按需載入：描述文字就是路由，寫不好等於沒裝</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；迭代迴圈圖與量測範圍對照為本站重繪／整理，原文未給此圖。所有成效均為模擬結果，出自 OpenAI 敘述、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

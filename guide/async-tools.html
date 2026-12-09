@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 把「等」移出關鍵路徑：async tools 讓工具結果晚點到 · AI 每日動態檔案</title>
+<meta name="description" content="async tools 在 Messages API 正式可用、Claude Managed Agents 公測：應用先回「結果稍後送達」，Claude 改做別的工作；限 Opus 4.8 以後模型，五個平臺中兩個只給 Messages API。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>把「等」移出關鍵路徑：async tools 讓工具結果晚點到</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Claude 官方產品公告，說明 async tools 的機制、適合的工作負載與各平臺可用範圍（產品發布文，無效能數據）</p>
+    <p class="g-meta">
+      <span>Anthropic（claude.com）</span>·<span>2026-12-09 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://claude.com/resources/articles/async-tools" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>Messages API 正式可用</b><span>async tools 即日起 GA；Claude Managed Agents 裡仍是 public beta</span></div>
+    <div class="g-stat"><b>Opus 4.8 以後</b><span>原文寫明的模型下限，更舊的模型不在支援範圍</span></div>
+    <div class="g-stat"><b>20 分鐘</b><span>原文例子：測試套件在跑，Claude 同時寫不相關的 release notes</span></div>
+    <div class="g-stat"><b>5 個平臺、2 種範圍</b><span>3 個平臺兩種入口都有；Google 自管版與 Microsoft Foundry 只有 Messages API</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">工具呼叫不再堵住整個回合：應用先回一句「結果稍後送達」，Claude 就去做別的事。這是 API／應用層的改動，不是模型變快（編輯解讀：原文未用 protocol 一字）。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>同步與非同步兩條時間軸</b> — 同一句「跑測試＋寫 release notes」，等在哪裡（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">同 01</span><span class="body"><span class="hop">同步：Claude → 應用</span><span class="tr"><i>請求執行工具，應用跑 20 分鐘測試套件</i></span></span></li>
+        <li><span class="st">同 02</span><span class="body"><span class="hop">同步：Claude</span><span class="tr"><i>等結果，這一回合不能往下走</i></span></span></li>
+        <li><span class="st">同 03</span><span class="body"><span class="hop">同步：應用 → Claude</span><span class="tr"><i>20 分鐘後才把結果送回來</i></span></span></li>
+        <li><span class="st">同 04</span><span class="body"><span class="hop">同步：Claude</span><span class="tr"><i>這才有空動筆寫 release notes</i></span></span></li>
+        <li class="side"><span class="st">分支</span><span class="body"><span class="hop">改走非同步：應用 → Claude</span><span class="tr"><i>先宣告「結果稍後送達」，呼叫照樣送出</i></span></span></li>
+        <li class="side"><span class="st">非 02</span><span class="body"><span class="hop">非同步：Claude</span><span class="tr"><i>測試在跑，同時寫完 release notes</i></span></span></li>
+        <li class="side"><span class="st">非 03</span><span class="body"><span class="hop">非同步：應用 → Claude</span><span class="tr"><i>測試結束，補送結果</i></span></span></li>
+        <li class="side"><span class="st">非 04</span><span class="body"><span class="hop">非同步：Claude</span><span class="tr"><i>回頭看失敗案例，決定下一步</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪；原文只給一段文字例子（20 分鐘測試套件＋不相關的 release notes），未畫時序圖、未給編號順序。上半是現況、下半是改用 async tools 後，兩條時間軸互斥，不是先後步驟。</p>
+    </figure>
+
+    <p class="g-p">原文的對照很直白：沒有 async tools 時，Claude 每一次工具呼叫都要等到結果才繼續；有了它，等待被搬離關鍵路徑。</p>
+    <p class="g-p">原文用 unrelated 形容測試與 release notes 這兩件事（原文未說刻意挑選）；兩件事若有依賴，這個手法就沒有空間。</p>
+    <p class="g-p">（編輯觀點：這裡真正被改掉的不是延遲長度，而是延遲的位置。工具一樣慢，只是慢的部分不再佔住模型的那一回合。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">誰適合用：三類工作，一個前提</h2>
+    <p class="g-p">原文點名三類適合的工作負載：跑測試、分析大型資料集、跨大量文件搜尋。</p>
+    <p class="g-p">（編輯觀察：這三類通常可預期但很長）呼叫送出去之後，模型在那段時間只能空轉。</p>
+    <p class="g-p">前提寫得很清楚——「只要 Claude 在工具跑的時候還有別的事可做」。下一步若非得等這個結果，非同步幫不上忙。</p>
+    <p class="g-p">導入成本看起來很低：既有工具定義不必重寫，逐次呼叫自行決定哪些結果晚點送。</p>
+    <p class="g-p">（編輯觀點：適用清單短，是因為真正的限制不是工具有多長，而是這段時間有沒有可插隊的工作。）</p>
+    <p class="g-p">Claude Managed Agents 的開法不同：建 session 時把 async tools 打開，代理與子代理在工具跑的時候繼續工作，也能回你的訊息。</p>
+    <p class="g-p">（編輯推論：子代理一起背景跑，等於把排程收進產品，不必自己養一層執行器。）</p>
+    <p class="g-p">（編輯推論：API 是逐呼叫決定，Managed Agents 是整個 session 決定，兩者粒度不同，混用時要想清楚哪一層管狀態。）</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>平臺</th><th>Messages API</th><th>Claude Managed Agents</th></tr></thead>
+        <tbody>
+          <tr><td data-l="平臺"><b>Claude Platform</b></td><td data-l="Messages API">有</td><td data-l="Managed Agents">有</td></tr>
+          <tr><td data-l="平臺"><b>Claude Platform on AWS</b></td><td data-l="Messages API">有</td><td data-l="Managed Agents">有</td></tr>
+          <tr><td data-l="平臺"><b>Claude Models on Google Cloud（Anthropic 管理）</b></td><td data-l="Messages API">有</td><td data-l="Managed Agents">有</td></tr>
+          <tr><td data-l="平臺"><b>Claude Models on Google Cloud（Google 管理）</b></td><td data-l="Messages API">有</td><td data-l="Managed Agents">無，原文寫 only in the Messages API</td></tr>
+          <tr><td data-l="平臺"><b>Microsoft Foundry</b></td><td data-l="Messages API">有</td><td data-l="Managed Agents">無，原文寫 only in the Messages API</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；原文以一段文字列舉五個平臺，未給表格，也未說明缺口何時補上。模型下限同為 Opus 4.8。</p>
+    <p class="g-p">原文沒有教怎麼挑第一個試點。編輯上的建議是：找一次呼叫就超過數分鐘、而且後面還有別的工作的流程。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">代價：狀態跑到你身上</h2>
+    <p class="g-p">非同步把「還沒回來的呼叫」變成應用要保管的東西：哪一筆在跑、回來要對回哪個上下文，都是你的責任。</p>
+    <p class="g-p">實作上第一個決定是邊界：哪些呼叫允許晚回、哪些非得同回合拿到。原文把這個判斷留給每一次呼叫。</p>
+    <p class="g-p">原文沒有交代逾時、失敗、結果順序顛倒時怎麼辦，也沒有任何延遲或吞吐數字；20 分鐘只是舉例。</p>
+    <p class="g-p">Managed Agents 仍在 public beta，原文沒給轉正式的時間表，也沒說 beta 期間行為會不會變。</p>
+    <p class="g-p">（編輯觀點：對已經自己做平行工具呼叫的框架，這件事的價值在於把排程搬進模型回合內，減少一層「等所有結果再繼續」的膠水。）</p>
+    <p class="g-p">反過來說，若工作流程本來就是一步步相依，開非同步只多一層狀態管理，不會變快。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>重點在位置，不在速度。</b>等待搬離關鍵路徑，工具本身沒有變快。</p>
+      <p><b>先確認「還有別的事可做」。</b>下一步若綁在這筆結果上，非同步無效。</p>
+      <p><b>狀態管理是你的帳。</b>逐呼叫或整 session，先決定誰記未完成的呼叫。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-kotlin-graph.html">圖式工作流程：把商業規則從模型手裡拿回來</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter（openrouter.ai）</span><a href="claude-skills.html">技能按需載入：描述文字就是路由，寫不好等於沒裝</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Google（blog.google）</span><a href="gemini-agent-business.html">代理進到工作入口：Gemini agent 全球開放，模型可混搭</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；時序圖與平臺表為本站重繪／整理，原文未給此圖表；功能與支援範圍出自 Anthropic 官方公告，原文未提供任何效能數據。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

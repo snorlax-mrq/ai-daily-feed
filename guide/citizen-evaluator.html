@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 公民評估者：只給建構工具，養出的是公民建構者 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 提出「公民評估者」：只給 SME 建構工具、沒有評估流程，養出的是 citizen builder；解法是分工——SME 定義「好」，工程師轉成評估器與資料集；Chime 的 Jade 以 9.5 百萬會員規模示範。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>公民評估者：只給建構工具，養出的是公民建構者</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain 部落格論述文，提出「Citizen Evaluator」角色並主張它是 Citizen Developer 計畫缺的另一半；含 Chime 案例，工具段落指向 LangSmith 自家功能</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-04 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://www.langchain.com/blog/citizen-evaluator-developer" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>3 個人物環</b><span>Agentic Operating Model 依「與 agent 開發的距離」分環，SME 落在 Ring 3（原文框架）</span></div>
+    <div class="g-stat"><b>9.5 百萬會員</b><span>Chime 是美國消費金融科技公司（fintech），Jade 建在 Deep Agents 上（原文敘述，無第三方驗證）</span></div>
+    <div class="g-stat"><b>4 種評估者介面</b><span>訪談拆準則、自訂標註 UI、語音評 trace、非工程師讀得懂的 trace</span></div>
+    <div class="g-stat"><b>3 節要求</b><span>分工、UX、隱性回饋——原文寫「兩項要求」，實際列了三節</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">建構工具的普及養出一批 citizen builder；LangChain 主張要先補「標註 trace → 評估資料集」這半邊，SME 才真的進得了改進迴圈。</p>
+
+    <p class="g-p">原文把評估定義成兩件事：先講清楚什麼行為可欲、什麼不可欲，再觀察 agent 在測試或生產中符合到什麼程度。</p>
+    <p class="g-p">這個角色叫公民評估者（Citizen Evaluator）。原文說它是公民開發者缺的另一半，理由寫在建構之後。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>ALDC 迴圈</b> — 建構只是四步裡的第一步（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>建構</b><small>做出可用的 agent</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>部署</b><small>進到真實使用場景</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>監控＋持續評估</b><small>真實使用才會露出邊角案例</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>重構或調校</b><small>修完再回到評估</small></div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>迴圈</b>：重構後重新部署，評估不會停</span></div>
+      <p class="x-src">本站重繪；原文以段落描述 ALDC（Agent Development Lifecycle）並連到另一篇文章，本文未給圖、未替四步編號，也未說順序不可調整。</p>
+    </figure>
+
+    <p class="g-p">原文的判準很硬：只發無程式碼建構工具、不給測試與監控，產出的是公民建構者，不是公民開發者。</p>
+    <p class="g-p">差別在「開發」預設了系統性改進：模型換代、場景多出一個邊角，沒有評估就沒有下一次修正的依據。</p>
+    <p class="g-p">原文的說法更直接：跑得完這個迴圈的團隊，通常才分得出哪些 agent 有價值、哪些最後被丟掉。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">SME 在第三環，斷在建構與評估是兩套工具</h2>
+    <p class="g-p">Agentic Operating Model 依「與 agent 開發的距離」把組織分成三環：前兩環是技術與工程角色，第三環是不寫程式的建構者與使用者。</p>
+    <p class="g-p">原文的假設合理：第三環是端使用者、有領域知識，也講得出 agent 好不好。實務上卻在中途斷掉。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/citizen-evaluator/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/citizen-evaluator/01.webp" alt="原文三環圖：內環 Ring 1 平台工程師（enabling team，掌管基礎設施、治理、原語與模式），中環 Ring 2 agent 工程師（領域 agent 團隊，在平台上建置），外環 Ring 3 非技術建構者（SME、營運、行銷、客服，改善品質或做 no-code）" width="1200" height="600" loading="lazy" decoding="async"></a>
+      <figcaption>三環由內而外：平台工程師提供基礎設施與治理，agent 工程師在其上建領域代理，<b>SME 在最外環</b>；原文文字另外把資料科學家、AI／ML 工程師併入前兩環。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/citizen-evaluator-developer" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">斷點一：建構工具與評估工具是兩套。非技術建構者要修深一點的問題，往往只能改 prompt 或 skill。</p>
+    <p class="g-p">斷點二：反過來，agent 與平台工程師被派去替自己不是專家的領域寫評估。</p>
+    <p class="g-p">代價是沒有誤差分析與風險評估——看不到 agent 偏離「好」的位置，就無從修起。</p>
+    <p class="g-p">原文補了一條前提：評估需要可觀測性。看不到 agent 與使用者實際做了什麼，人工與模型輔助的評估都少一半訊號。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">分工：SME 定義「好」，工程師轉成評估器</h2>
+    <p class="g-p">原文的第一項要求是分工，不是加工具。SME 說清楚什麼是好，工程師把定義轉成 evaluator 與資料集，兩邊都不越界。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>角色</th><th>產出</th><th>Chime 的做法（原文）</th></tr></thead>
+        <tbody>
+          <tr><td data-l="角色"><b>合規／法務 SME</b></td><td data-l="產出">本體、分類法、資源清單</td><td data-l="Chime 的做法">先把專業整理成自己習慣的抽象，再對工程師產的樣例給回饋</td></tr>
+          <tr><td data-l="角色"><b>工程師</b></td><td data-l="產出">樣例、資料集、實驗</td><td data-l="Chime 的做法">生成樣例放進 LangSmith Annotation Queue，用 SDK 跑實驗</td></tr>
+          <tr><td data-l="角色"><b>評估資產</b></td><td data-l="產出">skills、prompts、evaluators、回歸資料集</td><td data-l="Chime 的做法">比對哪一組 agent 設定最貼近 SME 的指引</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；三列對應原文 Chime 段落的敘述順序，原文未給表格。</p>
+
+    <p class="g-p">Chime 是 9.5 百萬會員的美國消費金融科技公司（fintech），Jade 是建在 Deep Agents 上的常駐財務副駕（原文敘述）。</p>
+    <p class="g-p">原文認為合規與法務才是判斷 Jade 是否合規的人，不是寫它的工程師——這是把評估權交回領域專家的理由。</p>
+    <p class="g-p">工具缺口有四種補法：讓 agent 訪談 SME 把好壞拆成準則、可自訂的標註介面、把語音評論轉成分數、把 trace 排成非工程師跟得上的樣子。</p>
+    <p class="g-p">（編輯觀點：第三節「隱性回饋」在原文自成一段、還標了 Requirement 3，與開頭的「兩項要求」對不上；導讀照實列出三節。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">UX 與隱性訊號：回饋要在工作現場收</h2>
+    <p class="g-p">原文不看好執行完的按讚／倒讚：既不具體、量也少。它要的是明確回饋與隱性訊號兩類。</p>
+    <p class="g-p">明確回饋的做法是把它放進既有流程：LangChain 自家的 GTM Agent 住在 Slack，回饋收在人工審核的檢查點上。</p>
+    <p class="g-p">業務改過的草稿會被留下當訊號，不必多一步操作——這是原文說的「不加延遲與步驟」。</p>
+    <p class="g-p">沒有自然停頓的流程，就得靠自訂標註介面補，原文因此做了 Custom Apps。</p>
+    <p class="g-p">隱性訊號則是回訪率、中途放棄率、執行中取消率，全從 trace 的互動中繼資料來。</p>
+    <p class="g-p">原文說這些訊號與 eval 分數掛在同一條 trace 上，存放在為大量巢狀 trace 設計的 SmithDB，Insights 與 Engine 才吃得到。</p>
+    <p class="g-p">（編輯觀點：全文沒有數字支撐「回饋變多、品質變好」，Chime 與 GTM Agent 都是敘述性案例，沒有前後對照。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>沒有評估流程，只有公民建構者。</b>建構工具發下去不等於開發能力。</p>
+      <p><b>SME 定義「好」，工程師做評估器。</b>任一邊越界，兩邊都做不深。</p>
+      <p><b>回饋要長在工作現場。</b>離開流程只剩手動標註，原文說那很沒效率。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-kotlin-graph.html">圖式工作流程：把商業規則從模型手裡拿回來</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="async-tools.html">把「等」移出關鍵路徑：async tools 讓工具結果晚點到</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter（openrouter.ai）</span><a href="claude-skills.html">技能按需載入：描述文字就是路由，寫不好等於沒裝</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；ALDC 流程圖為本站重繪，原文未給該圖；三環圖為原文圖。Chime 案例與產品功能出自 LangChain 自述，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

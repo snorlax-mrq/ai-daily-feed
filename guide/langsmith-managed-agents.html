@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 常駐代理：四項特質加一項治理，靠 runtime 撐起來 · AI 每日動態檔案</title>
+<meta name="description" content="LangSmith Managed Agents 把 Deep Agents harness 與 Agent Server 打包：記憶、排程、驗證內建；部署可選 Cloud、BYOC 或自架，Studio 用自然語言草擬再匯出程式碼。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>常駐代理：四項特質加一項治理，靠 runtime 撐起來</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain 產品發布文，宣布 LangSmith Managed Agents——把 Deep Agents harness 與 LangSmith Agent Server 綁成一包，含 Studio 草擬、匯出程式碼與三種部署選項（廠商自述）</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-09 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://www.langchain.com/blog/langsmith-managed-agents" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>4＋1 項要求</b><span>目標導向、always-on、自我學習、多人多場景；治理另用一句補上（原文未編號）</span></div>
+    <div class="g-stat"><b>3 種部署</b><span>LangSmith Cloud、BYOC 私有雲、自架；BYOC 與自架可決定 trace 存哪</span></div>
+    <div class="g-stat"><b>2 種起手</b><span>Studio 用自然語言草擬設定，或 mda CLI 的檔案專案</span></div>
+    <div class="g-stat"><b>1 檔＝1 能力</b><span>schedules／channels／memory 各放一個檔，部署即生效</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Managed Agents 賣的不是模型，是「睡著也在跑」的執行環境：持久狀態、排程、人工中斷點與權限邊界，逐項對應到基礎設施。</p>
+
+    <p class="g-p">原文從行為切入：agent 的用處在能主動決定何時、如何動手，而不是等人下指令。</p>
+    <p class="g-p">開場點名 Meta 的 Muse、Grok Bot、Instinct 這類助理：接目標、背景執行、自我改進、跨多個介面。</p>
+    <p class="g-p">企業要的版本通常不是個人助理，而是不想花幾個月自建 harness 與執行環境的團隊。</p>
+    <p class="g-p">這類常駐代理（原文用 persistent agents）要四項特質，外加一項治理要求（見下表）。</p>
+    <p class="g-p">「長時間」不只是跑得久，還要跨過中斷與審批等待：人在中間按下同意，執行得接得回去。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>能力</th><th>原文給的基礎設施</th></tr></thead>
+        <tbody>
+          <tr><td data-l="能力"><b>目標導向</b></td><td data-l="基礎設施">隔離沙箱、非同步子代理、可續的 thread 與人工中斷點</td></tr>
+          <tr><td data-l="能力"><b>Always-on</b></td><td data-l="基礎設施">持久執行與狀態、排程與觸發、閒置縮容、crash recovery、執行中轉向</td></tr>
+          <tr><td data-l="能力"><b>自我學習</b></td><td data-l="基礎設施">記憶以使用者與 agent 為範圍、dreaming、Engine 依目標改進</td></tr>
+          <tr><td data-l="能力"><b>多人多場景</b></td><td data-l="基礎設施">使用者級驗證與記憶、channel 轉接器、webhook</td></tr>
+          <tr><td data-l="能力"><b>治理</b></td><td data-l="基礎設施">model／tool gateway、egress 控制、kill switch、稽核日誌、agent registry</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；原文先列四項特質、再補一句治理要求，逐項對應如上。原文未給此表格、未編號，也未說各項能否獨立選用。</p>
+
+    <p class="g-p">原文自家在用三個：GTM Agent 盯新線索並寫外寄信、Robin（前身 Open SWE）起草並審 pull request、LangSmith Engine 讀 trace 提改進。</p>
+    <p class="g-p">原文另有一張觸發圖：外部事件、開發者設的排程、agent 自己建的排程，都會叫醒 agent。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">打包的邊界：harness 管規劃，Server 管存活</h2>
+    <p class="g-p">原文的組成很單純：Deep Agents 是為長任務設計的 harness，Agent Server 負責喚醒與存進度，記憶、排程、驗證內建。</p>
+    <p class="g-p">原文的定位句很直白：你專心寫業務邏輯，基礎設施交給 LangSmith。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/langsmith-managed-agents/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/langsmith-managed-agents/01.webp" alt="原文架構圖：使用者從 Slack、GitHub、Linear 或 web app 進來，經 channels、Run API 與觸發、佇列與轉向送入 LangSmith Agent Server；Server 內含 durable execution 與 Deep Agents harness，右側接 memory（Context Hub）、connections（工具的 OAuth）與 sandboxes；結果經串流與執行控制回到 web app" width="1200" height="628" loading="lazy" decoding="async"></a>
+      <figcaption>入口是 channels，核心是 Agent Server 的持久執行；<b>記憶、連線授權、沙箱掛在 Agent Server 之外，但仍在 Managed Agents 這一包內</b>（原文圖說：bundles… with channels, memory, connections and sandboxes），串流再把更新送回前端。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/langsmith-managed-agents" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">記憶分兩個範圍：使用者一份、agent 一份，同一個 agent 對不同的人記得不同的事。</p>
+    <p class="g-p">新增能力的粒度是檔案：schedules 資料夾放檔就有週期執行，channels 放檔就接 Slack 或 webhook，memory 檔開持久記憶。</p>
+    <p class="g-p">反過來，自己做的話每一項都得另外站一套服務來營運——這是原文拿來對比的自建成本。</p>
+    <p class="g-p">（編輯觀點：這句話低估了單一服務的維運彈性。把這五類能力綁進一個平台，換來的是設定簡單，代價是退出成本。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">Studio 草擬、匯出程式碼、三種部署</h2>
+    <p class="g-p">Studio 讓你用一句話描述 agent，系統草擬 instructions、模型、connections 與 channels；逐步檢視後儲存即部署。</p>
+    <p class="g-p">原文的例子是專案管理 agent：每週讀 Linear，把出貨、阻塞與負責人貼到 Slack；被追問時回到對應 issue。</p>
+    <p class="g-p">測試管道是 LangSmith、Slack，或 Gmail／Outlook 信箱；每次執行都有 trace。</p>
+    <p class="g-p">上線後的使用面也是三處：LangSmith 對話、Slack 與 email，以及自有產品裡的 Agent API。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/langsmith-managed-agents/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/langsmith-managed-agents/02.webp" alt="原文流程圖：左側 Build 有兩條路，Studio 用對話描述，或匯出成含檔案與自訂工具的程式專案；兩條都進 Managed Agents，內含 Deep Agents harness 與 LangSmith Agent Server；右側 Use 分三處使用：LangSmith 對話、Slack 與 email、自有產品裡的 Agent API" width="1200" height="492" loading="lazy" decoding="async"></a>
+      <figcaption>兩條建構路徑匯進同一層執行環境，再分送到三個使用介面；<b>Studio 的產物可匯出成程式專案</b>，不是兩套東西。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/langsmith-managed-agents" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">匯出不是重寫：專案從既有設定起步，工程師接手時不必從零重建。</p>
+    <p class="g-p">匯出後是完整專案，可用 Python 或 TypeScript 加工具、middleware、channel，再用 mda CLI 部署。</p>
+    <p class="g-p">行為主要寫在 instructions.md 與 skills/ 資料夾，部署時版控進 Context Hub；改 skill 或指令不必重新部署程式碼。</p>
+    <p class="g-p">工程師仍以原始碼為準，兩邊同時改純文字檔時有防衝突機制，但原文沒說做法。</p>
+    <p class="g-p">部署三選一：Cloud 最快；BYOC 與自架則由團隊決定 agent 跑哪、trace 存哪、密鑰怎麼管。</p>
+    <p class="g-p">治理的邊界在執行期：model 與 tool gateway 決定 agent 碰得到哪個模型與工具，不是提示語說了算。</p>
+    <p class="g-p">沙箱能連哪些主機由 egress allowlist 限制，同樣在執行時強制。</p>
+    <p class="g-p">模型可自選供應商；敏感動作可用原文說的「確定性 guardrail」擋下。</p>
+    <p class="g-p">（編輯觀點：原文說幾分鐘就能從原型到部署、可無痛散布到整個組織，這些是廠商自述，沒有部署時間或失敗率的量測。）</p>
+    <p class="g-p">（編輯觀點：全文沒有定價、併發上限、trace 保留期與閒置縮容的計費方式；企業採購時，這四項比功能清單更關鍵。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>門檻在 runtime，不在模型。</b>持久狀態、排程、人工中斷點，換模型不會消失。</p>
+      <p><b>檔案即能力。</b>schedules、channels、memory 各一個檔，改設定不必重部署。</p>
+      <p><b>治理要落在執行層。</b>egress 與 kill switch 是硬邊界，寫在指令裡的不算。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-kotlin-graph.html">圖式工作流程：把商業規則從模型手裡拿回來</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="async-tools.html">把「等」移出關鍵路徑：async tools 讓工具結果晚點到</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter（openrouter.ai）</span><a href="claude-skills.html">技能按需載入：描述文字就是路由，寫不好等於沒裝</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；兩張圖為原文圖，能力對照表為本站整理。產品功能、部署選項與促銷條件出自 LangChain 發布文自述，無第三方驗證；免費 LangSmith Plus 的期限原文寫「到 2026 年底」。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 子代理省錢帳：先問便宜模型能不能獨立做完 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 2026-11-19 實測：Sonnet 5.5 把讀頁外包給 Haiku 5.5 後主模型輸入少 88%、每題成本降 77%，但時間約翻倍；Haiku 5.5 自己做也 10/10、只花 $0.0044。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>子代理省錢帳：先問便宜模型能不能獨立做完</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter 技術教學，用自家 Subagent server tool 跑四個設定的成本對照，含可複製的 Responses API 範例（廠商自報，每組 3 次執行）</p>
+    <p class="g-meta">
+      <span>OpenRouter Blog</span>·<span>2026-12-09 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://openrouter.ai/blog/tutorials/subagents/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>少 88%</b><span>主模型讀的輸入 token：33,791 → 4,118（Haiku 5.5 worker，2026-11-19 實測）</span></div>
+    <div class="g-stat"><b>降 77%</b><span>每題成本 $0.087 → $0.020；換 DeepSeek worker 為 80%（自報）</span></div>
+    <div class="g-stat"><b>約 2 倍時間</b><span>約 7 秒變約 14 秒，orchestrator 要等每個 worker</span></div>
+    <div class="g-stat"><b>$0.0044</b><span>Haiku 5.5 單獨做完同樣 10 題：10/10、約 6 秒</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">把讀頁外包給便宜 worker 確實省 token 與錢；但同一組測試裡，便宜模型自己做完更便宜——加 orchestrator 之前先驗這一題。</p>
+
+    <p class="g-p">原文的定義：subagent 是主 agent（orchestrator）發起的第二次模型呼叫，worker 在自己的 context 裡做完一件小事，只回答案。</p>
+    <p class="g-p">值得外包的是「不需要大模型」的工作，例如讀一頁、抽出指定事實。主模型留著規劃與寫最終答案。</p>
+    <p class="g-p">省錢的機制有兩個：原始頁面不進主對話，主模型 context 保持小；大部分 token 跑在便宜模型上。</p>
+    <p class="g-p">原文把它做成 server tool：任何支援 tool calling 的 OpenRouter 模型都能在請求中交辦。</p>
+    <p class="g-p">代價也寫在同一段：worker 看不到主對話，每次交辦都要重寫完整任務描述，而且每次交辦都是多一次模型呼叫。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/subagents-cost/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/subagents-cost/01.webp" alt="原文對照圖：左邊單一 agent 由主模型自己抓五頁，主模型 context 要容納每一頁、共 29,535 token，全按主模型價格計費；右邊 orchestrator 每頁發一個任務給 worker，worker 在自己的 context 讀，只回事實，orchestrator 的 context 是任務加答案 5,140 至 7,147 token" width="1200" height="512" loading="lazy" decoding="async"></a>
+      <figcaption>左邊主模型自己讀五頁、context 塞進每一頁；右邊只收任務與答案。<b>這是 11/4 的示意跑</b>（29,535 對 5,140–7,147），11/19 正式測試數字見下表。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／OpenRouter Blog，<a href="https://openrouter.ai/blog/tutorials/subagents/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">回傳的只有 worker 最後那段文字，它讀到的原文不會跟著回主模型——這是省 token 的另一半。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四個設定的帳：省的是主模型的閱讀</h2>
+    <p class="g-p">測試是五頁 OpenRouter 文件、10 題有標準答案的問題（例如 subagent 的 max_tool_calls 範圍 1–25），由腳本評分。</p>
+    <p class="g-p">四個設定各跑 3 次，全部走 Responses API 與 openrouter:web_fetch，引擎指定 openrouter。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>設定</th><th>答對</th><th>主模型輸入 token</th><th>每題成本</th><th>時間</th></tr></thead>
+        <tbody>
+          <tr><td data-l="設定"><b>Sonnet 5.5 單獨</b></td><td data-l="答對">10/10</td><td data-l="主模型輸入 token">33,791</td><td data-l="每題成本">$0.087（$0.086–0.088）</td><td data-l="時間">6.8 秒（6.6–7.1）</td></tr>
+          <tr><td data-l="設定"><b>Sonnet＋Haiku 5.5 worker</b></td><td data-l="答對">10/10</td><td data-l="主模型輸入 token">4,118（4,077–4,198）</td><td data-l="每題成本">$0.020（$0.018–0.022）</td><td data-l="時間">14.4 秒（12.8–17.5）</td></tr>
+          <tr><td data-l="設定"><b>Sonnet＋DeepSeek V4.1 Flash worker</b></td><td data-l="答對">10/10</td><td data-l="主模型輸入 token">4,193（4,138–4,253）</td><td data-l="每題成本">$0.017（$0.016–0.018）</td><td data-l="時間">13.7 秒（12.9–14.7）</td></tr>
+          <tr><td data-l="設定"><b>Haiku 5.5 單獨</b></td><td data-l="答對">10/10</td><td data-l="主模型輸入 token">33,791</td><td data-l="每題成本">$0.0044（$0.0043–0.0045）</td><td data-l="時間">6.3 秒（6.1–6.4）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">2026-11-19 實測，每組 3 次平均、括號為區間；輸入 token 單價 Sonnet $2、Haiku $0.10、DeepSeek V4.1 Flash $0.30（每百萬）。成本取 usage.cost，含 worker；主模型輸入 token 為該設定主模型讀到的量（第 2、3 列是 orchestrator，第 4 列是 Haiku 本身）。數據為 OpenRouter 自報，無第三方驗證。</p>
+
+    <p class="g-p">worker 換哪個便宜模型差別不大：剩下的錢主要是 orchestrator 自己寫任務與寫答案。</p>
+    <p class="g-p">Haiku 組的 $0.020 裡，Sonnet 佔 $0.015；Haiku worker 每題 $0.0045，DeepSeek worker $0.0032。</p>
+    <p class="g-p">第四列的 token 與第一列相同（33,791），差別只在單價：Haiku 每百萬 $0.10、Sonnet $2。</p>
+    <p class="g-p">真正便宜的答案在第四列：Haiku 5.5 單獨也 10/10，比 Sonnet 加 Haiku worker 便宜約 4.5 倍、也更快。</p>
+    <p class="g-p">原文的結論就是這句：加 orchestrator 之前，先測小模型自己過不過得了你的題目。</p>
+    <p class="g-p">它給的適用條件很具體：主模型得夠大才撐得起規劃與難推理，底下又有大量閱讀要擋在 context 外。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">成本藏在 worker 讀了多少</h2>
+    <p class="g-p">原文自曝一次踩雷：worker 指向一般文件網址時，web_fetch 回傳整頁 HTML，約 250,000 token，一題就 $0.17；10 題一次問還回 400 錯誤。</p>
+    <p class="g-p">同一頁的 Markdown 版（網址加 .md）讀起來不到 $0.001，測試因此全用 .md 網址。</p>
+    <p class="g-p">上限要一起設：max_content_tokens 截斷過長頁面、max_uses 限抓幾頁、max_completion_tokens 限輸出、max_tool_calls 限工具步數（1–25）。</p>
+    <p class="g-p">原文還試了不寫指令：Sonnet 每次照樣交辦、也從不自己去抓頁，但把 10 題與 5 個網址一次丟給同一個 worker。</p>
+    <p class="g-p">三次都 10/10，平均 $0.016、15.0 秒。所以指令改的是「怎麼切」，不是「要不要交辦」。</p>
+    <p class="g-p">延遲那筆帳也要算：Sonnet 單獨 6.6–7.1 秒，交辦後 12.8–17.5 秒。要人等答案時，先問這個等待值不值。</p>
+    <p class="g-p">串流也要改：worker 執行時只送 heartbeat 註解，前端得撐得住空段。API 目前是 beta，原文明說可能變動。</p>
+    <p class="g-p">要接上很簡單：tools 陣列放一項 openrouter:subagent，parameters.model 指定 worker；不填就沿用外層請求的模型。</p>
+    <p class="g-p">worker 的 tools 只能放 OpenRouter 的 server tools，塞 client 端 function tool 會回 400；inherit_functions 可開放自己的函式，原文標為實驗性。</p>
+    <p class="g-p">原文的範例腳本用 Sonnet 當 orchestrator、Haiku 當 worker，兩題正確、花 $0.0068。</p>
+    <p class="g-p">原文另外區隔：Claude Code 也有自己的 subagent 功能，各自帶指令與工具、開新 context、只回摘要給主對話，那是另一套機制。</p>
+    <p class="g-p">收尾建議是同一任務跑三種：現況、加便宜 subagent、便宜模型單獨，取答對且時間可接受裡最便宜的那個。</p>
+    <p class="g-p">（編輯觀點：一組題目、每組 3 次，變異不小——14.4 秒那組區間從 12.8 到 17.5。成本結論比延遲結論可靠。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先測便宜模型獨立做完。</b>Haiku 5.5 同樣 10/10，比加 worker 便宜約 4.5 倍。</p>
+      <p><b>交辦換來延遲。</b>約 7 秒變約 14 秒，有人等答案時先算這筆。</p>
+      <p><b>看住 worker 讀的量。</b>一頁 HTML 約 25 萬 token，一題就吃掉 $0.17。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-kotlin-graph.html">圖式工作流程：把商業規則從模型手裡拿回來</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="async-tools.html">把「等」移出關鍵路徑：async tools 讓工具結果晚點到</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter（openrouter.ai）</span><a href="claude-skills.html">技能按需載入：描述文字就是路由，寫不好等於沒裝</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；成本對照表與圖說為本站整理，對照圖為原文圖。所有 token、成本與時間數字出自 OpenRouter 2026-11-19 的單一閱讀任務測試（每組 3 次），屬廠商自報、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

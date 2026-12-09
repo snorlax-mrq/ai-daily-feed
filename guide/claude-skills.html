@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 技能按需載入：描述文字就是路由，寫不好等於沒裝 · AI 每日動態檔案</title>
+<meta name="description" content="Claude Skills 的三階段按需載入機制，加上 OpenRouter 的 180 次跑測：20 技能庫按需載入省下 91–94% 輸入 token，但描述砍成「Billing helper.」後 DeepSeek V4.1 Flash 五次全載錯技能。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>技能按需載入：描述文字就是路由，寫不好等於沒裝</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter 部落格的技術實測——用自家 Agent SDK 載入器，在三個模型上跑 180 次，比較不給技能、按需載入技能、把 20 個技能全塞進提示詞三種條件。</p>
+    <p class="g-meta">
+      <span>OpenRouter（openrouter.ai）</span>·<span>2026-12-09 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://openrouter.ai/blog/insights/what-are-claude-skills/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>91–94%</b><span>釋出說明任務省下的輸入 token：20 技能按需載入對比全部塞進系統提示（180 次跑測）</span></div>
+    <div class="g-stat"><b>29–48 token／技能</b><span>名字與描述常駐提示詞的成本；Anthropic 官方說法約 100 token，OpenRouter 量到更低</span></div>
+    <div class="g-stat"><b>5／5 載錯</b><span>描述砍成「Billing helper.」後，DeepSeek V4.1 Flash 五跑全載到別的技能、答對 0 次</span></div>
+    <div class="g-stat"><b>180 次</b><span>3 個模型 × 3 種條件 × 4 個任務，每個組合各跑 5 次</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">技能不是提示詞模板，而是三階段按需載入的資料夾：模型平時只看得到名字與一句描述，因此那句描述就是路由。</p>
+
+    <h2 class="g-h2">三階段：只有名字常駐，其餘等命中</h2>
+    <p class="g-p">把這些指示全貼進系統提示的代價是：使用者問別的事，那些 token 照樣每一次都要送。</p>
+    <p class="g-p">技能是一個資料夾，根目錄放 SKILL.md：YAML 前置欄位寫 name 與 description，步驟寫在下面的 Markdown 本文，另可放 scripts、references、assets。</p>
+    <p class="g-p">開場只把每個技能的名字與描述送進系統提示；請求命中描述，才讀那份 SKILL.md 本文；步驟指到哪個檔案，才開哪個。</p>
+    <p class="g-p">規範也把兩個欄位定死了：name 最多 64 個小寫字母、數字與連字號，且要與資料夾同名；description 上限 1,024 字元。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/claude-skills/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/claude-skills/01.webp" alt="原圖：技能三階段載入示意。第一階段每次請求都送名字與描述，第二階段請求命中才載入 SKILL.md 本文，第三階段依步驟指涉讀取 references 與腳本" width="1200" height="430" loading="lazy" decoding="async"></a>
+      <figcaption>三階段的界線就是成本界線：常駐只有名字與描述，本文與附件都等請求命中才進 context。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／openrouter.ai，<a href="https://openrouter.ai/blog/insights/what-are-claude-skills/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>階段</th><th>進來什麼</th><th>原文的 token 說法</th></tr></thead>
+        <tbody>
+          <tr><td data-l="階段"><b>1 每次請求</b></td><td data-l="進來什麼">名稱與描述</td><td data-l="token 說法">Anthropic 說約 100 token／技能；OpenRouter 量到約 29–48</td></tr>
+          <tr><td data-l="階段"><b>2 命中描述</b></td><td data-l="進來什麼">SKILL.md 本文</td><td data-l="token 說法">Anthropic 說低於 5,000 token；Claude Code 只讀一次，之後留在對話裡</td></tr>
+          <tr><td data-l="階段"><b>3 步驟指到檔案</b></td><td data-l="進來什麼">references／scripts</td><td data-l="token 說法">參考檔讀了才進 context；腳本走 bash，只有輸出進來，程式碼不進</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；三階段的描述出自原文「How do Claude skills work?」一節，token 數字分屬 Anthropic 官方說法與 OpenRouter 自家量測。</p>
+
+    <p class="g-p">發票技能示範了第三階段的省法：SKU 代碼與稅率表放在兩份參考檔，本文只留四個步驟。</p>
+    <p class="g-p">Claude Code 還能再加一手：前置欄位寫 disable-model-invocation: true，描述就退出 context，改由你自己用 /名稱 觸發。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">180 次跑測：省下的是沒被叫到的技能</h2>
+    <p class="g-p">原文挑了三個模型、三種條件（不給技能、按需載入、20 份全塞進提示詞），各跑四個任務五次。</p>
+    <p class="g-p">四個任務是釋出說明、事件摘要、發票 JSON，外加一題不需要技能的控制題：TCP 與 UDP 的差別。</p>
+    <p class="g-p">這三個模型是原文從公開排行榜資料集挑的高用量模型（2026-10-27 到 11-02）。</p>
+    <p class="g-p">技能庫是刻意做的：20 個裡 17 個是約 1,200 字的填充技能，只有 3 個是不能靠猜的團隊規則。</p>
+    <p class="g-p">不給技能時三個模型全部 0／15；按需載入 42／45 次內容正確，全塞進提示詞則是 45／45。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/claude-skills/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/claude-skills/02.webp" alt="原圖長條圖：寫一份釋出說明的輸入 token 中位數。Claude Sonnet 5.5 為 148、3,867、41,103；GPT-6 Luna 為 105、1,907、30,222；DeepSeek V4.1 Flash 為 127、2,656、30,327，依序是不給技能、按需載入、全部塞進提示詞" width="1200" height="560" loading="lazy" decoding="async"></a>
+      <figcaption>同一份釋出說明，按需載入的輸入 token 不到全塞版本的十分之一；原文給的節省幅度是 91–94%。<span class="fig-zoom-hint">（點看原尺寸）</span><span class="g-fig-src">圖／openrouter.ai，<a href="https://openrouter.ai/blog/insights/what-are-claude-skills/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">代價仍然存在：連不需要技能的控制題，按需載入也多花約 700 到 1,600 token，因為描述與工具定義照樣常駐。</p>
+    <p class="g-p">算錢要記得快取。Sonnet 跑一次釋出說明，全塞 0.0835 美元、按需 0.0095 美元（2026-11-03 價）；但原文自承沒送 cache_control，差距因此偏大。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">描述即路由：兩個字就毀掉一個技能</h2>
+    <p class="g-p">原文先把需求改寫成不含關鍵詞的說法，例如「Harbor Labs 買 3 席、一堂導入，該收多少」，三個模型 30／30 仍載對技能。</p>
+    <p class="g-p">接著只把發票技能的描述砍成「Billing helper.」，其餘 19 個技能原封不動，結果立刻分家。</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>描述版本</th><th>Sonnet 5.5</th><th>GPT-6 Luna</th><th>DeepSeek V4.1 Flash</th></tr></thead>
+        <tbody>
+          <tr><td data-l="描述版本"><b>原描述</b><br>點名輸出與觸發時機</td><td data-l="Sonnet 5.5">10／10 載對</td><td data-l="GPT-6 Luna">10／10 載對</td><td data-l="DeepSeek">10／10 載對</td></tr>
+          <tr><td data-l="描述版本"><b>Billing helper.</b><br>只留兩個字</td><td data-l="Sonnet 5.5">5／5 載對且答對</td><td data-l="GPT-6 Luna">4／5 載對；一次載到 pricing-quotes</td><td data-l="DeepSeek">0／5；五跑全載 pricing-quotes，還去讀不存在的檔案</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；兩列分別對應原文「描述沒問題」與「描述被砍短」兩組跑測，數字皆為原文所述；原描述組跨兩種問法、每模型各 5 次。</p>
+
+    <p class="g-p">規範文件自己也給了反例：它舉的壞描述就是一句「Helps with PDFs.」。</p>
+    <p class="g-p">原文的結論很直白：技能若要跑在多個模型上，描述得寫到最弱的那個也挑得對。</p>
+    <p class="g-p">發票任務順便示範第三階段：每個模型都去讀 schema 與稅率兩份參考檔，花三次模型呼叫，輸入 token 中位數 3,031 到 6,199。</p>
+    <p class="g-p">按需載入還有第二種外溢：Sonnet 15 次內容正確裡有 8 次在輸出前先寫算式；DeepSeek 有 3 次在釋出說明末行後補註，註解裡還用了被禁的字。</p>
+    <p class="g-p">技能本身是純檔案：Claude Code、Cursor、Codex、Gemini CLI 都讀同一套資料夾格式。</p>
+    <p class="g-p">要在自家 agent 複製這套載入，原文用兩個工具實作：Skill 回傳 SKILL.md，read_skill_file 回傳附件。</p>
+    <p class="g-p">（編輯觀點：模糊描述常被當成風格問題，這組對照顯示它是路由問題——便宜的模型沒有本錢靠常識補位。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>名字與描述既是常駐成本，也是路由。</b>20 個技能等於每次提問先付 29–48 token 乘以 20。</p>
+      <p><b>描述要寫「做什麼＋何時用」。</b>原文砍成兩個字，弱模型五次全載錯。</p>
+      <p><b>按需載入的代價是外溢文字。</b>輸出前後多寫的段落，解析程式要另外擋。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-kotlin-graph.html">圖式工作流程：把商業規則從模型手裡拿回來</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="async-tools.html">把「等」移出關鍵路徑：async tools 讓工具結果晚點到</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Google（blog.google）</span><a href="gemini-agent-business.html">代理進到工作入口：Gemini agent 全球開放，模型可混搭</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；數字出自 OpenRouter 自家 180 次跑測（原文自報，無第三方驗證），載入器為 OpenRouter 自建、非 Claude 內建 runtime。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

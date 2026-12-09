@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理進到工作入口：Gemini agent 全球開放，模型可混搭 · AI 每日動態檔案</title>
+<meta name="description" content="Gemini agent 向全球企業開放：進 Workspace 與 Gmail AI Inbox、串 Jira／M365／Salesforce／ServiceNow／Slack、以 BigQuery 等資料所在處為依據（資料不搬檔），可自訂 minis 同事代理，管理員也能混用 Anthropic 與 OpenAI 模型。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理進到工作入口：Gemini agent 全球開放，模型可混搭</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google 官方部落格（Google 與 Alphabet 執行長 Sundar Pichai 署名），宣布 Gemini agent 向全球企業開放與四項新能力；產品宣傳文，成效數字皆為 Google 自報</p>
+    <p class="g-meta">
+      <span>Google（blog.google）</span>·<span>2026-12-09 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>近九成 Fortune 100</b><span>原文寫 uses Gemini（Google 自報，未給調查方法）</span></div>
+    <div class="g-stat"><b>1 億+ 席位</b><span>所有 AI 服務已售出的知識工作席次（Google 自報）</span></div>
+    <div class="g-stat"><b>+35%／−30%</b><span>四週內程式提交增、回滾減；Google 自家工程師用 Antigravity（Google 自報）</span></div>
+    <div class="g-stat"><b>近 4 倍準確</b><span>Knowledge Catalog 預覽；延遲最多降 33%、token 最多省 75%（Google 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">這次開放的重點不是更聰明的模型，而是把代理放到檔案、信件與工單旁邊——順便把「用哪一家的模型」變成管理員的選項。</p>
+
+    <p class="g-p">原文把企業轉向的判準說得很直白：使用者要的不再是「知道」，而是「代我做」。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>從 Workspace 入口到可換模型</b> — 四層責任，誰包住誰（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>1 · 入口</b><small>工作發生的地方</small><span class="pi">Workspace／web／行動版</span></div>
+          <div class="ring">
+            <div class="ring-lb"><b>2 · 代理</b><small>通用代理＋同事代理</small><span class="pi">minis 預覽</span></div>
+            <div class="ring">
+              <div class="ring-lb"><b>3 · 連接</b><small>記錄系統與其他雲</small><span class="pi">Jira／M365／Salesforce／ServiceNow／Slack</span></div>
+              <div class="ring ring--core">
+                <div class="ring-lb"><b>4 · 依據與模型</b><small>資料在原處、模型可換</small><span class="pi">BigQuery／Knowledge Catalog</span></div>
+                <div class="ring-inner"><b>資料不動、模型可換</b>：Knowledge Catalog 只讓代理看到授權紀錄；模型可選 Gemini 4 家族，或由管理員加入 Claude Opus 5.5／Sonnet 5.5 與 OpenAI 模型（OpenAI 模型下週進 preview）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="x-src">本站重繪；原文以四個小標分述入口、資料、minis 與模型選擇，未給層級圖，也未說四層之間有強制包含關係。</p>
+    </figure>
+
+    <p class="g-p">入口是最具體的一步：Gemini agent 直接進 Google Workspace，包括 Gmail 的 AI Inbox；按一次就開跑多步工作。</p>
+    <p class="g-p">原文舉的例子是起草回覆、把資料拉進 Sheets、協調行程——原文在句末加 with your permission。</p>
+    <p class="g-p">原文強調資料留在原地：直接連 BigQuery、業務應用與其他雲，不必搬檔，也不必付額外傳輸費。</p>
+    <p class="g-p">跟十月先給少數客戶的版本相比，原文只說「新增能力＋全球開放」，沒有功能差異表。</p>
+    <p class="g-p">（編輯觀點：原文沒寫哪些方案、哪些地區先開，席次怎麼算也沒交代，導入前仍得問業務。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">哪些今天能用，哪些還在預覽</h2>
+        <p class="g-p">這篇公告把「今天可用」與「preview」混在同一篇公告裡，讀的時候要拆開看。</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>能力</th><th>狀態</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="能力"><b>Workspace 內建、Gmail AI Inbox</b></td><td data-l="狀態">今日全球開放</td><td data-l="原文限定語">web 與行動版；一鍵啟動多步工作</td></tr>
+          <tr><td data-l="能力"><b>Jira、Microsoft 365、Salesforce、ServiceNow、Slack 連接</b></td><td data-l="狀態">今日</td><td data-l="原文限定語">原文寫 connects directly，另加 and more</td></tr>
+          <tr><td data-l="能力"><b>純語言查 Databricks、Snowflake</b></td><td data-l="狀態">preview</td><td data-l="原文限定語">In preview today</td></tr>
+          <tr><td data-l="能力"><b>Knowledge Catalog</b></td><td data-l="狀態">preview</td><td data-l="原文限定語">預設開啟，代理只看得到授權紀錄</td></tr>
+          <tr><td data-l="能力"><b>minis 同事代理</b></td><td data-l="狀態">preview</td><td data-l="原文限定語">不需自訂程式碼；分個人與團隊兩種</td></tr>
+          <tr><td data-l="能力"><b>Claude Opus 5.5、Sonnet 5.5</b></td><td data-l="狀態">今日可選</td><td data-l="原文限定語">由管理員決定是否加入</td></tr>
+          <tr><td data-l="能力"><b>OpenAI 模型</b></td><td data-l="狀態">preview</td><td data-l="原文限定語">下週陸續進到 Gemini agent</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；原文分四段敘述，未給狀態表。「今日」指原文發布日 2026-12-09。</p>
+
+    <p class="g-p">minis 是這次最像產品的東西：把重複的協調工作交給一個有名字、有身分的代理。</p>
+    <p class="g-p">原文說個人 mini 是工作流的私有延伸，團隊 mini 有自己的 Workspace 帳號，能跨團隊協作。</p>
+    <p class="g-p">（編輯推論：有自己的身分與席位，就等於要處理授權、離職回收與稽核；原文只用一句話帶過。）</p>
+    <p class="g-p">同時宣布 20 多個開放標準夥伴整合，並把 Salesforce Data 360、Slack、Tableau 帶進企業版 Gemini。</p>
+    <p class="g-p">（編輯觀點：這張表七列有四列還在 preview，採購前得分清哪些是承諾、哪些是展示。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">數字很漂亮，但都是自報</h2>
+    <p class="g-p">原文的成效段落沒有給基準：35% 與 30% 是 Google 自家工程師、四週、在 Antigravity 內用 Gemini 4 的結果。</p>
+    <p class="g-p">近 4 倍準確、延遲最多降 33%、token 最多省 75% 綁在 Knowledge Catalog 上，且是 preview 狀態。</p>
+    <p class="g-p">（編輯觀點：三組數字都沒有第三方驗證，也沒有對照組說明；當成方向訊號可以，當成採購依據不行。）</p>
+    <p class="g-p">開頭那段還有兩個自報數字：Neon 達到 100 兆 token 的速度比前代模型快 50%，Antigravity 日活躍使用者增逾 60%。</p>
+    <p class="g-p">原文另有 10 億人使用 Gemini app 的說法，但那是消費端，與企業導入是兩件事。</p>
+    <p class="g-p">客戶段落同樣只有敘事：Deloitte 與 Pyl.Tech 把跨 Outlook、HubSpot、Drive 的上市（go-to-market）與提案流程從數天變數分鐘或過夜。</p>
+    <p class="g-p">Logitech 把 minis 當新同事，給它們收件匣與群聊席位；AirAsia Next 花數天接上 BigQuery、程式庫與 Workspace。</p>
+    <p class="g-p">（編輯觀點：「數天」與「數分鐘」都沒有量測方法；這類案例證明的是流程跑得通，不是效率提升幾倍。）</p>
+    <p class="g-p">至於「唯一同時提供三家閉源前沿模型的超大規模雲商」，要等 OpenAI 模型正式可用（原文 once live）才成立。</p>
+    <p class="g-p">（編輯觀點：把對手的模型放進自家代理，換到的是平台黏著度；企業拿到的是單一入口，不是三家模型各自最強的一面。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>位置比能力重要。</b>代理進到 Gmail 與工單旁邊，才有機會被日常使用。</p>
+      <p><b>先查 preview 清單。</b>minis 與 Knowledge Catalog 都還沒正式可用。</p>
+      <p><b>自報數字看方向。</b>三組成效都沒有對照組，先當訊號。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-kotlin-graph.html">圖式工作流程：把商業規則從模型手裡拿回來</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="async-tools.html">把「等」移出關鍵路徑：async tools 讓工具結果晚點到</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter（openrouter.ai）</span><a href="claude-skills.html">技能按需載入：描述文字就是路由，寫不好等於沒裝</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；分層圖與狀態表為本站重繪／整理，原文未給此圖表。文中所有成效數字均為 Google 自報、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

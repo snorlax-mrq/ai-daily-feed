@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 拆掉護欄：昨天的最佳實踐，是今天的反模式 · AI 每日動態檔案</title>
+<meta name="description" content="harness 反模式清單：驗證儀式讓每張工單成本升約 23%、逐次工具呼叫審查升約 89%；Claude Code 對新模型砍掉逾 80% system prompt 而編碼評測無退步。另附 claude-api 技能的 prompt-audit 與 harness-audit 用法。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>拆掉護欄：昨天的最佳實踐，是今天的反模式</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：claude.dev 部落格方法論文章——列出讓前沿模型綁手綁腳的 harness 反模式，並附 claude-api 技能裡的兩支審查指令。</p>
+    <p class="g-meta">
+      <span>claude.dev（Claude 團隊部落格）</span>·<span>2026-12-08 發布</span>·<span>2026-12-09 收錄</span>·
+      <a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>約 23%</b><span>加一句「退款或升級後再查一次」，每張工單成本升約 23%、效能無提升（44 張工單平均，自報）</span></div>
+    <div class="g-stat"><b>約 89%</b><span>讓審查模型逐次檢查工具呼叫，每張工單成本升約 89%，準確率沒變好（自報）</span></div>
+    <div class="g-stat"><b>逾 80%</b><span>Claude Code 對 Opus 5／Fable 5 砍掉的 system prompt 比例，編碼評測無可測退步（原文自述）</span></div>
+    <div class="g-stat"><b>0.8 點</b><span>八個反模式經 audit 修掉：成本降約 23%，準確率 99.1%→99.9%（自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">harness 工程過去靠加規則補模型短板；模型變強之後，同樣的規則往往只加成本，不加分數。</p>
+
+    <h2 class="g-h2">清單：多數條目都標了價格</h2>
+    <p class="g-p">這些補丁原本都有理由：較早的模型會沒檢查就宣告完成，所以要人提醒它複查。</p>
+    <p class="g-p">兩條補丁結局相同：Opus 4.6 先把評估器從各階段收成一次完工檢查，Opus 5 起模型自己就會複查。</p>
+    <p class="g-p">原文的分類很清楚：這些補丁修的是舊模型缺的能力，而新模型已經自己會了。</p>
+    <p class="g-p">最貴的一條是逐次審查：每張工單成本升約 89%，準確率卻沒有變好。</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>反模式</th><th>原文測到的代價</th><th>原文的處方</th></tr></thead>
+        <tbody>
+          <tr><td data-l="反模式"><b>驗證儀式</b></td><td data-l="代價">每張工單約 +23%（1.59¢→1.95¢），效能無提升</td><td data-l="處方">移除「double-check your work」類指令</td></tr>
+          <tr><td data-l="反模式"><b>逐次工具呼叫審查</b></td><td data-l="代價">每張工單約 +89%（1.81¢→3.42¢），準確率沒變好</td><td data-l="處方">只留完工檢查：/goal、dynamic workflows</td></tr>
+          <tr><td data-l="反模式"><b>強制委派專家</b></td><td data-l="代價">每張工單約 +55%（1.63¢→2.52¢）</td><td data-l="處方">讓專家「可用」而非「必用」</td></tr>
+          <tr><td data-l="反模式"><b>思考指令與 think 工具</b></td><td data-l="代價">原文未給成本數字，僅述：Opus 5.5 下要求寫出推理，可能導致請求被拒</td><td data-l="處方">交給內建的交錯思考</td></tr>
+          <tr><td data-l="反模式"><b>固定步驟與規則</b></td><td data-l="代價">沒有可測收益：砍逾 80% system prompt，編碼評測無退步</td><td data-l="處方">給目標、理由與完成標準，不規定步驟</td></tr>
+          <tr><td data-l="反模式"><b>過小的 token 預算</b></td><td data-l="代價">6,000 token 下末段工單只解 41%，40,000 為 100%</td><td data-l="處方">顯示真實上限；預算不足會讓它提早收工</td></tr>
+          <tr><td data-l="反模式"><b>催辦字眼</b></td><td data-l="代價">「每張都特別小心」成本約 +11%（1.59¢→1.77¢）</td><td data-l="處方">改用 effort 參數控制力度</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；成本數字出自原文的玩具客服工單 benchmark（toy support-desk benchmark），原文自報、無第三方驗證；原文的限定語是「約」。</p>
+
+    <p class="g-p">驗證儀式與逐次審查是同一種形狀：多做一次沒有價值的動作，然後為它付錢。</p>
+    <p class="g-p">（編輯觀點：benchmark 是玩具規模、反模式由作者自己植入，這些百分比示範性大於普遍性。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一條規則，換模型就從助力變負債</h2>
+    <p class="g-p">原文的機制解釋不長：模型自己會檢查工作、也更能撐長流程，補丁於是只剩成本。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/agent-harness-audit/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/agent-harness-audit/01.webp" alt="原圖概念曲線：縱軸是效能、橫軸是 harness 結構量。新模型的曲線峰值更高且位置更靠左，舊模型峰值較低且靠右；同一條 harness 落在新模型曲線的下降段，標註 same harness, now over-constraining" width="1200" height="481" loading="lazy" decoding="async"></a>
+      <figcaption>結構量的甜蜜點隨模型移動：新模型曲線更高、峰值更靠左，於是舊模型剛好的同一條 harness 變成過度約束。<span class="fig-zoom-hint">（點看原尺寸）</span><span class="g-fig-src">圖／claude.dev，<a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">最具體的案例是註解規則：舊 prompt 一律要求預設不寫註解，新 prompt 改成對齊周邊的註解密度、命名與慣例。</p>
+    <p class="g-p">理由是前者在寫下時就決定對錯，遇到滿是 docstring 的專案反而出錯；後者把判斷留在現場。</p>
+    <p class="g-p">窄工具也有同樣的翻轉：對弱模型是扶手，對強模型是天花板，因為能做的事由作者預先決定。</p>
+    <p class="g-p">費馬最後定理的形式化也走同一條路：第一次用 Prove2Me 管拆分與追蹤，後來換成 git 與 SQL 資料庫等通用工具。</p>
+    <p class="g-p">那一輪 1,000 個 agent 共用一批表，30 小時累計 36,612 次寫、311,734 次讀，notes 最忙。</p>
+    <p class="g-p">團隊完成得更快，輸出 token 只用三分之一——工具變通用，協調方式由模型自己長出來。</p>
+    <p class="g-p">資源訊號則是另一類：Opus 5.5 對已用時間很敏感，看到時鐘就會自己配速，讓更多子代理並行。</p>
+    <p class="g-p">委派也一樣：原文說在多個企業部署裡，單一代理用技能管 context 常勝過預先編好的專家小組。</p>
+    <p class="g-p">（編輯觀點：這是最難複製的一段，成果綁在特定模型版本與內部研究設定上，不能當成通用保證。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">自己查：先量再刪，兩支指令</h2>
+    <p class="g-p">這套判準已寫進 claude-api 技能，harness-audit 掃 harness 程式碼，prompt-audit 掃指令、工具描述與技能。</p>
+    <p class="g-p">Claude Code 裡用 /doctor prompt-audit 審 CLAUDE.md；自建 harness 則在專案目錄跑 /claude-api 版本。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/agent-harness-audit/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/agent-harness-audit/02.webp" alt="原圖兩張長條圖：左圖每張工單成本由反模式狀態的 2.23 美分降到 audit 後的 1.72 美分，標註 -23%；右圖準確率由 99.1% 升到 99.9%，標註 +0.8 points" width="1200" height="438" loading="lazy" decoding="async"></a>
+      <figcaption>八個反模式逐一植入再跑對應 audit：成本 2.23¢→1.72¢（約 −23%），準確率 99.1%→99.9%（+0.8 點）。<span class="fig-zoom-hint">（點看原尺寸）</span><span class="g-fig-src">圖／claude.dev，<a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">最容易被忽略的是催辦字眼：IMPORTANT、MUST、CRITICAL 現在只是未校準的用力訊號。</p>
+    <p class="g-p">原文自己標了警語：反模式是他們種的，結果只算示意；換到自家 harness 要先跑 eval，再比分數與成本。</p>
+    <p class="g-p">量測方式也要看清：圖上每根長條是五個提示類與三個 harness 類反模式的平均，各自植入、各自量。</p>
+    <p class="g-p">它還建議在無人值守的 harness 加一個回報工具：缺檔、憑證失效、工具無聲失敗，都讓模型講出來。</p>
+    <p class="g-p">（編輯觀點：這篇最有用的不是清單本身，而是「先量再刪」的順序——沒跑 eval 就照著刪，等於把運氣當方法。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>規則會過期。</b>模型換代就重跑 audit，昨天的補丁可能是今天的天花板。</p>
+      <p><b>驗證收在完工點。</b>逐次審查最貴：+89% 成本，準確率沒動。</p>
+      <p><b>先量再刪。</b>沒有前後 eval，刪規則與加規則一樣盲目。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-kotlin-graph.html">圖式工作流程：把商業規則從模型手裡拿回來</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="async-tools.html">把「等」移出關鍵路徑：async tools 讓工具結果晚點到</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter（openrouter.ai）</span><a href="claude-skills.html">技能按需載入：描述文字就是路由，寫不好等於沒裝</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；成本與準確率數字出自 claude.dev 自家玩具客服 benchmark（原文自報、無第三方驗證），反模式為作者自行植入，原文稱結果僅供示意。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-09 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
