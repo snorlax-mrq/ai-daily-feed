@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 同一份 manifest 跑兩地：AX 把代理環境寫成宣告 · AI 每日動態檔案</title>
+<meta name="description" content="Google 開源 AX（Agent Executor）：把 AI 代理拆成 Workspace、Gateway、Task 三份 YAML，同一份宣告可從筆電的 kind 叢集原樣搬到 GKE，免去沙箱、金鑰、網路規則各設一套。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>同一份 manifest 跑兩地：AX 把代理環境寫成宣告</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google 開發者部落格教學，示範用開源專案 AX 把編碼代理從本地 kind 叢集搬到 GKE（工具教學，無效能數據）</p>
+    <p class="g-meta">
+      <span>Google Developers Blog</span>·<span>2026-12-10 發布</span>·<span>2026-12-11 收錄</span>·
+      <a href="https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>3 份 manifest</b><span>Workspace、Gateway、Task；以類似 kubectl 的 CLI 套用</span></div>
+    <div class="g-stat"><b>5 個物件</b><span>本地模式在 kind 叢集建出；文中明列 Workspace、Gateway、兩個 Task，另含存金鑰的 Secret</span></div>
+    <div class="g-stat"><b>0 次重設</b><span>同一份宣告在筆電與 GKE 都成立，沙箱、金鑰、網路規則不必各寫一套</span></div>
+    <div class="g-stat"><b>金鑰不入沙箱</b><span>真實 API key 放 K8s Secret，由 Gateway 在出口替換標頭</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">痛點講得很準：代理在筆電上好好的，一搬上叢集就壞——壞的不是模型，是沙箱、檔案、網路規則、金鑰與機器大小全變了。</p>
+
+    <p class="g-p">AX（Agent Executor）是開源控制平面，建在 Agent Substrate 上，把上述四類元件變成可宣告的 primitive。</p>
+    <p class="g-p">它不發明新概念：工作負載描述成 YAML，用 CLI 套用，形狀刻意貼近 kubectl。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>Task 由什麼組成</b> — 三份 manifest 的組成關係（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>Task</b><small>一次可攜的執行</small><span class="pi">goal + 狀態</span></div>
+          <div class="ring-inner"><b>Workspace</b> — 起始環境：映像、資源上限、setup 指令；跑一次後快照，每個 Task 拿自己的副本</div>
+          <div class="ring-inner" style="margin-top:10px"><b>Gateway</b> — 沙箱能連哪些主機；出口代理替換憑證標頭</div>
+        </div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>回饋路徑</b>：Task 結束→看輸出與 /workspace/.ax/sessions/ 日誌→回頭修 manifest</span></div>
+      <p class="x-src">本站重繪，依原文三份 YAML 整理；Workspace 與 Gateway 在 Task 內是並列關係，原文未畫組成圖。</p>
+    </figure>
+
+    <p class="g-p">前一篇在算 GKE 節點池要多大；這篇接著解「同一件事寫兩次」。</p>
+    <p class="g-p">每開一個代理，團隊得備四樣東西：沙箱、備妥的環境、能連到哪裡、生命週期。多數人筆電與叢集各做一套。</p>
+    <p class="g-p">Workspace 的設計省時間：setup 只在建立快照時跑一次，之後每個任務都從快照長出來。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三份 YAML 各自決定什麼</h2>
+    <p class="g-p">原文用一個「修壞掉的測試」的迷你專案走完全程，剛好把三個原語的職責切乾淨。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>manifest</th><th>決定什麼</th><th>搬家後變的是</th></tr></thead>
+        <tbody>
+          <tr><td data-l="manifest"><b>Workspace</b></td><td data-l="決定什麼">映像、CPU／記憶體上限、setup 指令與起始檔案；profile 與 Task 相同才會沿用快照</td><td data-l="搬家後變的是">只有跑在哪個叢集，內容不變</td></tr>
+          <tr><td data-l="manifest"><b>Gateway</b></td><td data-l="決定什麼">允許連出的主機白名單；其他主機一律失敗；可把 Secret 裡的憑證注入指定標頭</td><td data-l="搬家後變的是">Secret 存放位置由叢集決定，規則不變</td></tr>
+          <tr><td data-l="manifest"><b>Task</b></td><td data-l="決定什麼">把映像、Workspace、Gateway 與 goal 綁成一次有狀態的沙箱執行</td><td data-l="搬家後變的是">排到哪個節點、多大機器</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">整理自原文三份 YAML 範例（workspace.yaml、gateway.yaml、task-agent.yaml）；「搬家後變的是」一欄為本站依原文推論，非原文明述。</p>
+
+    <p class="g-p">範例的起始碼有個 bug：word_count 只按單一空格切字，遇到 Tab 或連兩個空格就數錯。</p>
+    <p class="g-p">Workspace 的 setup 會先在起始點 commit 並打上 start 標籤，代理的改動因此能以 diff 呈現，即使它自己也 commit 過。</p>
+    <p class="g-p">金鑰處理是這套設計最值得抄的一段：沙箱裡只放佔位符，真實 key 由出口代理換上。</p>
+    <p class="g-p">一條出口規則就夠，因為映像裡已內建 agy，任務啟動時不下載任何東西；要裝套件或抓程式碼，就得再加明確規則。</p>
+    <p class="g-p">因此外洩風險從「代理會不會把 key 印出來」降級成「代理能不能繞過 Gateway」。</p>
+    <p class="g-p">Task 的 goal 是一段文字；env 裡的 GEMINI_API_KEY 只是佔位符，真 key 由 Gateway 在出口換上。</p>
+    <p class="g-p">debug 旗標原文標明僅供本地開發；兩個 Task 共用同一個 Workspace 與 Gateway，但各有自己的沙箱與檔案副本。</p>
+    <p class="g-p">Task 的狀態判定也跟直覺不同：AX 追的是沙箱狀態，不是指令結束碼，所以指令跑完 Task 仍可能是 Running。</p>
+    <p class="g-p">結果得由指令自己記錄——這一點沒處理好，管線會一直等到逾時。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">上線前先問：沙箱到底看得到什麼</h2>
+    <p class="g-p">對團隊的含義是：代理的執行環境也能進 code review，跟應用程式一起改、一起回滾。</p>
+    <p class="g-p">原文放了一個不跑代理的 probe Task：只顯示沙箱實際可見的內容，用來對照 manifest 的宣告。</p>
+    <p class="g-p">這比讀 YAML 可靠——宣告寫得漂亮，掛載與網路仍可能與你想的不同。</p>
+    <p class="g-p">除錯要記住一個限制：ax describe 目前不會顯示被 Gateway 拒絕的請求。</p>
+    <p class="g-p">任務卡住時，得去看 Task 輸出與 /workspace/.ax/sessions/ 下的代理日誌。</p>
+    <p class="g-p">本地模式用 kind（Kubernetes in Docker）起叢集，收工時用 ax local delete 清掉。</p>
+    <p class="g-p">原文假設讀者已懂 GKE 基礎，並把節點池大小的算法留給前一篇。</p>
+    <p class="g-p">它的自我定位也很清楚：AX 是控制平面，只管把工作負載放進沙箱、給環境與出口，不管代理怎麼思考。</p>
+    <p class="g-p">（編輯觀點：這是典型的「宣告式」紅利與代價——環境可複製，但錯誤訊息被抽象掉一層。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>把環境當設定管。</b>搬機會壞，通常是設定漂移，不是代理不行。</p>
+      <p><b>金鑰留在沙箱外。</b>白名單加出口替換，比要求模型不外洩可靠。</p>
+      <p><b>先跑 probe 再上線。</b>沙箱實際可見範圍，要用探測確認而非相信宣告。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="duet-waitlist.html">主動代理上線：Duet 少問三分之一，換你多放手</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">Google（blog.google）</span><a href="gemini-connected-apps.html">70 個連結 App：Gemini 把雜事收進一個對話</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="astra-cryoem.html">代理自己做 cryo-EM：1.5 Å 與少一半時間</a><span class="d">2026-12-10</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-11 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

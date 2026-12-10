@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理自己做 cryo-EM：1.5 Å 與少一半時間 · AI 每日動態檔案</title>
+<meta name="description" content="OpenAI 與 Ligo Biosciences 建 CryoAnalysisBench（100 項 cryo-EM 任務）；GPT-6.2 Astra 不靠 RELION、Coot，apoferritin 達 1.50 Å、20S 蛋白酶 2.03 Å，逾 80% 複合體主鏈 Cα lDDT ≥ 0.85。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理自己做 cryo-EM：1.5 Å 與少一半時間</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 研究部落格，公布與 Ligo Biosciences 合建的 CryoAnalysisBench 與 GPT-6.2 Astra 的實測結果（廠商自建評測）</p>
+    <p class="g-meta">
+      <span>OpenAI</span>·<span>2026-12-10 發布</span>·<span>2026-12-11 收錄</span>·
+      <a href="https://openai.com/index/reconstructing-molecular-structures-with-ai" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>1.50 Å</b><span>apoferritin 重建解析度；20S 蛋白酶 2.03 Å、β-半乳糖苷酶 1.76 Å</span></div>
+    <div class="g-stat"><b>80%+</b><span>複合體中主鏈與已發表結構貼合（Cα lDDT ≥ 0.85）的比率</span></div>
+    <div class="g-stat"><b>約一半</b><span>沒有 RELION 等專用工具時，地圖重建平均耗時約減半</span></div>
+    <div class="g-stat"><b>100 項</b><span>CryoAnalysisBench 任務數；樣本 40 kDa 至 3.4 MDa，含整顆腺病毒</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">這篇的重點不是「AI 也會算結構」，而是「它自己寫了計算軟體」，而且寫得比叫它用現成工具更快、更準。</p>
+
+    <p class="g-p">cryo-EM 的瓶頸一直不是拍照，而是拍照之後：從 TB 級雜訊影像裡挑粒子、定對稱、反覆修圖，專家要做上數週。</p>
+    <p class="g-p">Astra 走的是代理路線：看中間結果、決定下一步、需要工具就自己寫。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>它自己接起的流程</b> — 原文以敘述交代，非原文圖（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">原始影片 → 動態修正</span><span class="tr"><i>處理數千段原始影片；無 RELION 時自寫 GPU 版動態修正</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">粒子挑選與分類</span><span class="tr"><i>自行判斷留哪些粒子、套哪種對稱</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">密度圖精修</span><span class="tr"><i>反覆看中間結果，決定是否再修一輪</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">原子模型建構</span><span class="tr"><i>把蛋白鏈放進密度圖並檢查幾何；不用 Coot</i></span></span></li>
+        <li class="side"><span class="st">03b</span><span class="body"><span class="hop">分支：有／無專用工具</span><span class="tr"><i>有 RELION 時叫用它；沒有時自寫替代品——兩條路都測過</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪；原文用一段敘述與成效圖呈現，未給此編號順序。分支 03b 是實驗設計的兩組條件，不是流程中的必要步驟。</p>
+    </figure>
+
+    <p class="g-p">所有範例都在標準 Codex harness 裡跑：沒有網路、沒有專用套件，成績不是靠外部外掛堆出來的。</p>
+    <p class="g-p">替代方案是它自己寫的 GPU 原生軟體——動態修正、分類、精修都自己來。</p>
+    <p class="g-p">「沒有工具反而快一半」是這篇最反直覺的一句：限制反而逼出 GPU 原生的自寫流程。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">成績：三個標準樣本誤差在 0.1 Å 內</h2>
+    <p class="g-p">原文比的是修正後 half-map 解析度對上已發表（deposited）解析度，並列出五個目標。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>樣本</th><th>Astra 解析度</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="樣本"><b>apoferritin</b></td><td data-l="Astra 解析度">1.50 Å</td><td data-l="原文限定語">三個標準樣本之一，與已發表值差在 0.1 Å 內</td></tr>
+          <tr><td data-l="樣本"><b>β-半乳糖苷酶</b></td><td data-l="Astra 解析度">1.76 Å</td><td data-l="原文限定語">同上</td></tr>
+          <tr><td data-l="樣本"><b>20S 蛋白酶</b></td><td data-l="Astra 解析度">2.03 Å</td><td data-l="原文限定語">同上；端到端數小時完成</td></tr>
+          <tr><td data-l="樣本"><b>流感血凝素三聚體（150 kDa）</b></td><td data-l="Astra 解析度">3.17 Å</td><td data-l="原文限定語">原文歸為「更具挑戰」的目標</td></tr>
+          <tr><td data-l="樣本"><b>亞硝酸還原酶（110 kDa）</b></td><td data-l="Astra 解析度">3.09 Å</td><td data-l="原文限定語">同上</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">數據為 OpenAI 自建評測、標準 Codex harness、無網路、無專用工具下產生；未經第三方重現。</p>
+
+    <p class="g-p">原文另放一張對照圖：同樣的地圖任務、同樣沒有 RELION，把 Astra 與同家族 GPT-6.2 Sol 的解析度擺在一起比。</p>
+    <p class="g-p">20S 蛋白酶那條軌跡是原文主打的例子：從原始影片一路到 2.2 Å 的圖，每一步的程式碼都是它自己寫的。</p>
+    <p class="g-p">評分方式也講清楚了：reward 取修正後 half-map 解析度（FSC 0.143），再對上已發表值，同時記錄耗時。</p>
+    <p class="g-p">建模端也不只「能放進密度圖」：huntingtin–HAP40 與 SPT–ORM1 的模型，立體碰撞比已發表結構更少、MolProbity 分數更好。</p>
+    <p class="g-p">原文沒給的是成本：用了多少 token、多少 GPU 小時、對照專家的實際工時，全篇都沒有列。</p>
+    <p class="g-p">（編輯觀點：這類「比 deposit 更好」的比較要看樣本數；原文只舉兩例，不足以推論全面勝過專家。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">評測怎麼擋住自己人：容器、無網路、專家對照</h2>
+    <p class="g-p">每項任務給指令、資料與工具清單，代理在隔離容器裡自主做完，沒有網路。</p>
+    <p class="g-p">評分基準是專家產出的結構，不是模型自己的輸出——這是這份 benchmark 最基本的可信度來源。</p>
+    <p class="g-p">100 項拆成：地圖重建 50、模型建構 30、端到端 10、局部解析度改善 10。</p>
+    <p class="g-p">難度刻意拉開：涵蓋所有 point-group 對稱類別、40 kDa 到 3.4 MDa，含膜蛋白、病毒、核糖體、澱粉樣纖維。</p>
+    <p class="g-p">除了上面那批，樣本裡還有一整顆腺病毒；原文強調難度取決於大小、對稱與構形異質性。</p>
+    <p class="g-p">原文的大背景是：cryo-EM 解出的結構量在 2000 至 2025 年快速成長，靠的是顯微鏡、樣品製備與資料處理的進步。</p>
+    <p class="g-p">建模那端是另一種任務：給密度圖與蛋白序列，把鏈放進圖裡、再檢查幾何是否合理。</p>
+    <p class="g-p">原文的定位寫得保守——前沿代理在 cryo-EM「接近實用」，不是取代專家。</p>
+    <p class="g-p">原文也自曝失敗模式：早期做錯的判斷會一路拖累後續分析，這是它認為下一步要修的地方。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>會寫工具才是分水嶺。</b>沒有 RELION 反而快一半，代表能力在方法層而非介面層。</p>
+      <p><b>強項集中在簡單複合體。</b>原文自承專家級表現在較容易的目標上。</p>
+      <p><b>早期判斷錯就一路錯。</b>要上生產線，得先解決回頭檢查中間結果的機制。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="duet-waitlist.html">主動代理上線：Duet 少問三分之一，換你多放手</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">Google（blog.google）</span><a href="gemini-connected-apps.html">70 個連結 App：Gemini 把雜事收進一個對話</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="ax-kubernetes.html">同一份 manifest 跑兩地：AX 把代理環境寫成宣告</a><span class="d">2026-12-10</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。benchmark 由 OpenAI 與 Ligo Biosciences 自建，未經第三方重現。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-11 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 主動代理上線：Duet 少問三分之一，換你多放手 · AI 每日動態檔案</title>
+<meta name="description" content="Claude Duet 結束研究預覽、取消候補，對 Pro/Max/Ultra/Team 開放（EEA、英國、瑞士除外）。預設 Opus 5.5、雲端自帶瀏覽器、早晨 brief，開頭三類工作前詢問次數少約三分之一，付款與刪除仍須批准。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>主動代理上線：Duet 少問三分之一，換你多放手</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Anthropic 產品文章，說明 Claude Duet 走出研究預覽後的可用範圍、四項改進與安全邊界（廠商敘述，成效無第三方驗證）</p>
+    <p class="g-meta">
+      <span>Anthropic（claude.com）</span>·<span>2026-12-10 發布</span>·<span>2026-12-11 收錄</span>·
+      <a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>少約三分之一</b><span>開始寄信、行事曆、文件類工作前的詢問次數（Anthropic 敘述，無第三方驗證）</span></div>
+    <div class="g-stat"><b>15,000+</b><span>Claude Marketplace 的連接器與外掛；沒有連接器的網站改用自家遠端瀏覽器</span></div>
+    <div class="g-stat"><b>Opus 5.5</b><span>Duet 預設模型；用量與 Claude、Claude Code 共用同一方案額度</span></div>
+    <div class="g-stat"><b>3 地除外</b><span>對 Pro/Max/Ultra/Team 開放；EEA、英國、瑞士仍未支援</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Duet 的賣點不是「會做更多」，而是「知道什麼時候閉嘴」：它把確認從每個動作前，搬到真正的風險前。</p>
+
+    <p class="g-p">它是一個獨立 App：iOS、Android、Mac 與網頁版，企業方案另走私下 beta 申請。</p>
+    <p class="g-p">定位也很清楚——不是聊天視窗，而是整天盯著你已連結的信箱、行事曆與頻道，主動找事做。</p>
+    <p class="g-p">Duet 在雲端有自己的電腦與瀏覽器，關掉筆電它照樣跑，完成後才通知你。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一天的四個節點</b> — 誰先開口、誰按送出（本站重排自原文描述）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">早晨：Duet → 你</span><span class="tr"><i>簡短 brief：當日優先事項、夜間更新、會議準備</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">白天：Duet → 已連結工具</span><span class="tr"><i>白天持續檢查已連結的信箱、行事曆與頻道，只在需要你時才出聲</i></span></span></li>
+        <li class="side"><span class="st">02b</span><span class="body"><span class="hop">旁支：你自訂的通知規則</span><span class="tr"><i>例：某個 Slack 頻道的更新直接貼，不必先問</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">動作前：分類器 → 你</span><span class="tr"><i>付款、刪除等高風險動作前，先給你看要做什麼，並附建議</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">收尾：Tasks 分頁 → 你</span><span class="tr"><i>進行中、已存與歷史任務集中一處，可隨時接手</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重排，非原文圖；原文以段落描述，未給此編號順序。第 02b 步為條件分支，非固定流程。</p>
+    </figure>
+
+    <p class="g-p">它繼承你 Claude 帳號既有的記憶、skills、外掛與已連結 App，第一句話就有工作上下文。</p>
+    <p class="g-p">沒有連接器的網站，改用它在雲端的遠端瀏覽器；也可在 Mac 上選擇開啟 computer use，或授權唯讀的檔案存取。</p>
+    <p class="g-p">早晨 brief 的內容原文寫得具體：今天要讀的提案、通話對象是誰、最近討論的摘要。</p>
+    <p class="g-p">它也會提前抓出行事曆衝突，例如會議排在前往機場的路上，然後問你要不要改。</p>
+    <p class="g-p">節點 03 是全篇的關鍵：Duet 會讀、會起草、會排流程，但送出前停手。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四項改進：從「列步驟」到「做完再交你審」</h2>
+    <p class="g-p">官方把研究預覽收到的回饋整理成四件事，每一項都在調整同一個平衡：主動與打擾之間。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>面向</th><th>研究預覽時</th><th>現在</th></tr></thead>
+        <tbody>
+          <tr><td data-l="面向"><b>完成度</b></td><td data-l="研究預覽時">把工作拆成步驟清單交回給你</td><td data-l="現在">自己做完更多步驟，再交你審閱</td></tr>
+          <tr><td data-l="面向"><b>打擾頻率</b></td><td data-l="研究預覽時">偶爾提不需要你管的事、例行任務也反覆要批准</td><td data-l="現在">開頭三類工作前詢問少約三分之一，需要決定時附建議</td></tr>
+          <tr><td data-l="面向"><b>產品整合</b></td><td data-l="研究預覽時">獨立 App，與 Claude Code、專案各自為政</td><td data-l="現在">可從 App 開專案與 Claude Code session，免每次權限卡（Auto 模式逐項檢查）</td></tr>
+          <tr><td data-l="面向"><b>可見度</b></td><td data-l="研究預覽時">看不到它怎麼操作網站，登入類任務會卡住</td><td data-l="現在">可看它的瀏覽器、隨時接手，登入或付款後再交回</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">資料來自原文「What we learned and improved」一節；「少約三分之一」為官方敘述，未給樣本數與測量方式。</p>
+
+    <p class="g-p">原文自己列了預覽期最常被抱怨的兩件事：偶爾提不需要你管的事，以及對例行任務反覆要批准。</p>
+    <p class="g-p">改法分兩邊：少問，以及問的時候附上建議，讓你一眼就能決定。</p>
+    <p class="g-p">訊息變短也變準：它在送出 brief 與提醒前花更多時間推理，並會等你對話告一段落再開口。</p>
+    <p class="g-p">登入那條改了體驗：合格國家可用 1Password 已存的帳密，官方說瀏覽器與安全表單設計上看不到你的憑證。</p>
+    <p class="g-p">你也能下「站規」——例如允許它固定在某頻道貼進度，把重複的批准省下來。</p>
+    <p class="g-p">（編輯觀點：批准次數減少是雙面刃；官方同時承認仍在調「什麼時候該吵你」，這條得靠自己的容忍度調。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">邊界：誰決定什麼</h2>
+    <p class="g-p">原文的界線可以收成兩層，這也是判斷它能不能進你的工作流的實際依據。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>層級</th><th>例子</th><th>誰決定</th></tr></thead>
+        <tbody>
+          <tr><td data-l="層級"><b>自己做</b></td><td data-l="例子">讀信、起草、整理會議準備、跑背景任務</td><td data-l="誰決定">Duet；完成或需審閱時通知</td></tr>
+          <tr><td data-l="層級"><b>要你批准</b></td><td data-l="例子">寄出訊息、付款、簽文件、刪東西</td><td data-l="誰決定">你；動作前顯示即將執行的內容</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">依原文歸納為兩層；原文未列「即使批准也不允許」的清單。</p>
+
+    <p class="g-p">把關的是一套獨立的安全系統（分類器），官方說與 Claude、Claude Code 用的是同一道防線。</p>
+    <p class="g-p">敏感資訊方面，原文只說已強化保護、讓該留的資料留在該留的地方，未列具體分級或拒送清單。</p>
+    <p class="g-p">連接器與外掛的數字，原文寫的是 Claude Marketplace 超過 15,000 個。</p>
+    <p class="g-p">額度要有心理準備：Duet 與 Claude、Claude Code 共用方案用量，建財務模型這類任務會比一般對話吃得多。</p>
+    <p class="g-p">企業方案目前仍要申請：找客戶團隊或填 contact sales 表單進私下 beta。</p>
+    <p class="g-p">官方引的企業證言來自 Harvey 的商業技術主管，說它像「不會下班的幕僚長」——屬客戶背書，不是量化驗證。</p>
+    <p class="g-p">試用建議原文也給了：挑今天手上的一件事，直接交給它。</p>
+    <p class="g-p">可控的還有記憶：可刪歷史、重設記憶，學你的寫作風格前會先問。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>買的是判斷，不是功能。</b>少問三分之一代表它替你分級風險，而不是替你決定。</p>
+      <p><b>先看額度怎麼算。</b>Duet 與 Claude、Claude Code 共用方案用量，複雜任務吃得更凶。</p>
+      <p><b>三個地區還要等。</b>EEA、英國、瑞士仍未支援；企業方案要申請 beta。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google（blog.google）</span><a href="gemini-connected-apps.html">70 個連結 App：Gemini 把雜事收進一個對話</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="astra-cryoem.html">代理自己做 cryo-EM：1.5 Å 與少一半時間</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="ax-kubernetes.html">同一份 manifest 跑兩地：AX 把代理環境寫成宣告</a><span class="d">2026-12-10</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。成效數字為 Anthropic 自報、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-11 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
