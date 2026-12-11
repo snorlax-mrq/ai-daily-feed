@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理找漏洞：兩道閘門壓誤報，判斷留給人 · AI 每日動態檔案</title>
+<meta name="description" content="Mozilla 用 GPT-6 Cyber 建代理式漏洞探勘流水線：約三週在現行 Firefox 程式碼找到 146 個 bug（17 個高嚴重度），靠決定性重現檢查與第二個代理複核壓低誤報，補丁仍由工程師判斷。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理找漏洞：兩道閘門壓誤報，判斷留給人</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：How Mozilla used GPT‑6 Cyber to find 146 Firefox bugs（OpenAI 客戶案例；Mozilla 自建的代理式漏洞探勘流水線，含兩道驗證閘門與人工審查）</p>
+    <p class="g-meta">
+      <span>OpenAI</span>·<span>2026-12-11 發布</span>·<span>2026-12-12 收錄</span>·
+      <a href="https://openai.com/business/customer-stories/mozilla-firefox-security" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>146 個 bug</b><span>對現行 Firefox 程式碼實測約三週的結果，其中 17 個為高嚴重度（Mozilla／OpenAI 自報）</span></div>
+    <div class="g-stat"><b>約 8 倍</b><span>整個安全計畫 2026 年對 2025 年的發現量與修復量，原文註明是十月時的數字</span></div>
+    <div class="g-stat"><b>198 → 14</b><span>變體掃描：2023 年高嚴重度漏洞衍生的靶數 → 新找到的 bug，其中 3 個為高嚴重度</span></div>
+    <div class="g-stat"><b>2 道閘門</b><span>決定性重現檢查＋第二個代理複核；原文明言兩者之間誤報率極低</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">把「找漏洞」拆成一條可驗證的流水線：代理提假設、自己弄出可重現的崩潰，第二個代理查證據是不是自己造的，人只決定怎麼修。</p>
+
+    <h2 class="g-h2">沿用既有測試工具，只把接法串緊</h2>
+    <p class="g-p">Mozilla 換掉的不是工具，是接法。研究員原本就在用的 fuzzing 工具留著，管線負責把原始碼與工具送到代理手上。</p>
+    <p class="g-p">編排只是一層很薄的 Python wrapper，包住 Codex SDK；原文只交代測試工具是研究員原本就在用的，未談是否另建平台。</p>
+    <p class="g-p">靶怎麼挑：技術文件與威脅模型定方向，再看檔案層級的風險因子——記憶體安全、是否曝露於網頁內容。</p>
+    <p class="g-p">進來的路有三條：掃描選定的程式碼、掃描 commit、依已知 bug 的模式找相似處。</p>
+    <p class="g-p">每個靶交給一台專屬 VM 裡的代理，它讀得到 Firefox 原始碼、拿得到 fuzzing 工具，自己提假設、自己動手驗。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>從選靶到交件</b> — 代理在哪一步被要求拿出證據（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>選靶</b><small>技術文件與威脅模型定方向，加檔案風險因子</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>代理提假設並實測</b><small>每靶一台 VM，讀原始碼、用 Mozilla 的 fuzzing 工具</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>閘門一：能重現</b><small>決定性檢查，例如交出讓 Firefox 崩潰的測試案例</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>閘門二：另一個代理</b><small>查有沒有改碼造出崩潰，對照威脅模型評嚴重度</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>交件</b><small>建議補丁＋測試案例，進 Mozilla 的工程審查</small></div>
+      </div>
+      <p class="x-src">本站依原文敘述重繪：原文未提供流程圖，未給各步驟的比例或耗時，也未交代建議修補在兩道閘門之前或之後產生。</p>
+    </figure>
+
+    <p class="g-p">這個配置的重點是「假設」與「證據」被分開：代理不被要求一開始就猜對，只被要求交出別人能重跑的證據。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">兩道閘門，擋的是兩種不同的誤報</h2>
+    <p class="g-p">原文沒把功勞記在「模型變準」，而是記在流程：兩道閘門性質不同，要擋的錯也不同。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>兩道閘門各擋一種誤報</b> — 左邊管「重現不了」，右邊管「證據造假」（本站整理）</figcaption>
+      <div class="x-cmp">
+        <div><b>閘門一 · 決定性檢查</b><p>要交出<b>能讓 Firefox 崩潰的測試案例</b>，同樣輸入要能重現；擋掉「讀起來合理、卻重現不了」的假設。</p></div>
+        <div class="after"><b>閘門二 · 第二個代理</b><p>查第一個代理<b>有沒有改動程式碼才造出崩潰</b>，並依 Mozilla 的威脅模型評嚴重度；擋掉「證據是代理自己造的」。</p></div>
+      </div>
+      <p class="x-src">本站依原文兩段描述整理，原文未把兩種誤報並列對照，也未給各閘門的攔阻率。</p>
+    </figure>
+
+    <p class="g-p">Mozilla 傑出工程師（Distinguished Engineer）Brian Grinstead 的說法是「兩道閘門之間，我們的誤報率極低」。（編輯觀點：原文只給形容詞，沒有數字。）</p>
+    <p class="g-p">但兩道閘門只回答「是不是真的」，不回答「該怎麼修」。這一段仍由人接手。</p>
+    <p class="g-p">工程師看證據，要判斷補丁治的是根因、還是只讓示範的那個崩潰消失；必要時自己改，改完才送複核。</p>
+    <p class="g-p">複核範圍包含程式慣例與回歸測試，通過才合併進 Firefox。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>角色</th><th>交到手上的東西</th><th>要下的判斷</th></tr></thead>
+        <tbody>
+          <tr><td data-l="角色"><b>探測代理</b></td><td data-l="交到手上的東西">VM 內的 Firefox 原始碼與 fuzzing 工具</td><td data-l="要下的判斷">要不要追這個假設、能否交出可重現的崩潰</td></tr>
+          <tr><td data-l="角色"><b>複核代理</b></td><td data-l="交到手上的東西">第一輪的發現與動過的程式碼</td><td data-l="要下的判斷">是否有效、代理有無改碼造出崩潰、對照威脅模型評嚴重度</td></tr>
+          <tr><td data-l="角色"><b>第一線工程師</b></td><td data-l="交到手上的東西">測試案例、證據、建議補丁</td><td data-l="要下的判斷">補丁治根因還是只治症狀；必要時自行修改</td></tr>
+          <tr><td data-l="角色"><b>複核工程師</b></td><td data-l="交到手上的東西">改好的補丁</td><td data-l="要下的判斷">程式慣例與回歸測試</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="g-p">Grinstead 的另一句把界線講得更清楚：「可重現的測試案例與修好的補丁，讓工程師仍在方向盤上（後略）」；原文續接『但幫他們把修補更快送出門』。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一套掃描也用來排優先序</h2>
+    <p class="g-p">變體掃描的做法，是拿已知的高嚴重度漏洞去找相似模式，一次掃過整個程式庫。</p>
+    <p class="g-p">原文舉的一次，種子取自 2023 年修掉的高嚴重度漏洞——舊洞模式會回流。</p>
+    <p class="g-p">在團隊的掃描計畫裡，變體掃描占了九月找到的 bug 多數。</p>
+    <p class="g-p">反過來也成立：代理會找到繞過既有防護的路，把原本判為低風險的漏洞重新評成高嚴重度。</p>
+    <p class="g-p">（編輯觀點：低誤報的用處不只是少花複核時間，而是讓掃描結果能直接排優先序；原文只說 GPT‑6 Cyber 幫 Mozilla 排優先序，未把兩者連成因果。）</p>
+    <p class="g-p">Pwn2Own 2026 之前，OpenAI 的資安團隊通報了漏洞，Mozilla 修好並推入更新版；Grinstead 說部分登記的攻擊正是靠這些 bug，該場次沒有參賽者成功攻破 Firefox。</p>
+    <p class="g-p">回饋也回到管線：把 Bugzilla、Slack、code review 的意見彙整，找出生成補丁與報告的常見毛病，寫回代理的指令。</p>
+    <p class="g-p">例如工程師需要某個 harness 的測試，團隊就把這個要求加進代理的指示；日常複核因此變成下一輪的設定。</p>
+    <p class="g-p">下一步，原文只說兩件：改善建議補丁的品質，並把 commit 掃描擴大到新進的程式碼。</p>
+    <p class="g-p">收尾那句是目標不是成果：讓瀏覽器漏洞難到幾乎找不到，「不知道什麼時候會到，但那會是更好的世界」。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>誤報是設計出來的。</b>兩道閘門把「講得通」與「證明得出來」分開。</p>
+      <p><b>決定性檢查優先於模型判斷。</b>重現不了的發現，不該佔工程師時間。</p>
+      <p><b>人守在補丁那一關。</b>治根因、慣例、回歸測試都還沒交給代理。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="duet-waitlist.html">主動代理上線：Duet 少問三分之一，換你多放手</a><span class="d">2026-12-11</span></div>
+      <div class="g-relrow"><span class="s">Google（blog.google）</span><a href="gemini-connected-apps.html">70 個連結 App：Gemini 把雜事收進一個對話</a><span class="d">2026-12-11</span></div>
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="astra-cryoem.html">代理自己做 cryo-EM：1.5 Å 與少一半時間</a><span class="d">2026-12-11</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；數字出自原文，圖解 A（流程）、圖解 B（兩道閘門對照）與表格為編輯整理、本站重繪。原文為 OpenAI 客戶案例，成效數字為 Mozilla／OpenAI 自報、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-11 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

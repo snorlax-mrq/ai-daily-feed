@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 聽回來才算驗收：語音代理的錯在錄音裡現形 · AI 每日動態檔案</title>
+<meta name="description" content="OpenAI 用 Audio Understanding 評估 GPT-Live 錄音：把一段錄音加一條問題變成帶時間戳的描述與模型評分，口音貼合度從 1.3/5 調到 5.0/5，並可用 Codex 自動跑調校迴圈。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>聽回來才算驗收：語音代理的錯在錄音裡現形</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 開發者部落格技術文，示範用 Audio Understanding 評估 GPT-Live 錄音，修正發音、口音與方言漂移（方法文，分數皆為模型評分）</p>
+    <p class="g-meta">
+      <span>OpenAI Developers</span>·<span>2026-12-11 發布</span>·<span>2026-12-12 收錄</span>·
+      <a href="https://developers.openai.com/blog/evaluating-gpt-live-with-audio-understanding" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>1.3/5 → 5.0/5</b><span>西文中北部口音貼合度，基準到馬德里版；每版 3 段節錄，Audio Understanding 模型評分</span></div>
+    <div class="g-stat"><b>0:01、0:03</b><span>原文請聽 0:01、0:03 兩處的 Lakshmi；模型判定兩次都與要求的唸法不同，轉錄稿看不出差異（編輯推論）</span></div>
+    <div class="g-stat"><b>8 條準則</b><span>從任務忠實度、發音可懂度到地區風格貼合；不適用可標 N/A 並排除總分</span></div>
+    <div class="g-stat"><b>十輪上限</b><span>原文丟給 Codex 的自動調校停止條件；或每條相關準則都拿到 Full pass</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">轉錄全對，聲音仍可能全錯。Audio Understanding 把錄音變成帶時間戳的描述與模型評分，讓聲音的錯可被比較、可被自動修掉。</p>
+
+    <h2 class="g-h2">轉錄看不出來的那一層</h2>
+    <p class="g-p">原文開場假設你在做多語購物助理（shopping assistant）：客戶來電問包裹能否趕上旅行。轉錄稿漂亮，助理卻在招呼與道別時把客戶名字唸錯兩次。</p>
+    <p class="g-p">更難抓的是氣質：聲音聽起來自然，卻不是你指定的地區口音；或助理被來電者慢慢同化，方言一路漂走。</p>
+    <p class="g-p">這兩類錯都不在文字裡。逐字讀完整份轉錄，你也不知道客戶實際聽到什麼。</p>
+    <p class="g-p">解法很小：透過 Responses API，把一段錄音加一條具體問題交給 Audio Understanding，請它描述聽到什麼，並附上時間戳。</p>
+    <p class="g-p">時間戳是關鍵。它把「哪裡不對」變成可回放、可重複驗證的位置，而不是一句整體印象。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>調校迴圈</b> — 一次只改一處，重錄同一段再比（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">你 → Audio Understanding</span><span class="tr"><i>錄音＋一條具體的聲音問題</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">→ 你</span><span class="tr"><i>聽到什麼的描述＋時間戳</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">你 → GPT-Live</span><span class="tr"><i>只改一處：session instruction 或 voice description</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">→ 新錄音</span><span class="tr"><i>重播同一批來電輪次、同一段文字</i></span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">新舊 → 評分</span><span class="tr"><i>不告知先後，與目前最好的一輪比</i></span></span></li>
+        <li class="back"><span class="st">05b</span><span class="body"><span class="hop">回到 03</span><span class="tr"><i>十輪，或每條相關準則 Full pass</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪，依原文「How to tune a voice」「How to evaluate the next recording」與文末 Codex 提示整理；原文未畫此迴圈圖。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三個示範：一個字、一種口音、一整通電話</h2>
+    <p class="g-p">第一個示範只動一個字。同一把聲音唸一段印地語，Lakshmi 兩次都唸錯；原文請人回放 0:01 與 0:03 兩處對照。</p>
+    <p class="g-p">它給的建議是一行發音提示：字尾要唸 क्ष्मी，不是 क्ष्माई。放進 session instruction、voice ID 不動，重唸同一段，兩處都對上了。</p>
+    <p class="g-p">盲測裡兩次提及都偏好後版，整段印地語的口條判為平手（模型評分）。</p>
+    <p class="g-p">第二個示範要的是一整副口音。基準聲音自然度 4/5，但西文中北部口音貼合只有 1.3/5（模型評分）。</p>
+    <p class="g-p">調校交給 Codex 跑迴圈：每輪由 Audio Understanding 給三段節錄評分、與基準比、標出哪裡不對；Codex 再改 voice description、用 prompt-to-voice 造新聲音、重唸同一段。</p>
+    <p class="g-p">原文拿基準與後兩輪的聲音比：貼合度 1.3 → 2.0 → 5.0，馬德里版在三段節錄都拿 5.0。</p>
+    <p class="g-p">三版自然度都是 4/5，清晰度與一致性都是 5/5。只評自然度，三把聲音平手；把地區貼合單獨拉出來，差距才現形。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>只有「地區貼合」拉得開差距</b> — 三版平均分（條愈長愈好）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>基準聲音</b><div class="t"><span style="--p:26"></span></div><i>1.3</i></div>
+        <div class="x-bar"><b>半島西語</b><div class="t"><span style="--p:40"></span></div><i>2.0</i></div>
+        <div class="x-bar hot"><b>馬德里版</b><div class="t"><span style="--p:100"></span></div><i>5.0</i></div>
+      </div>
+      <p class="x-src">本站重繪。滿分 5，每版 3 段節錄取平均；Audio Understanding 模型評分（OpenAI 自評，無第三方驗證）。數字出自原文表格；原文未給評分日期，此處數字對應 2026-12-11 發布的原文版本。</p>
+    </figure>
+
+    <p class="g-p">第三個示範最容易被漏掉：方言漂移。單輪只能判斷助理像不像海灣阿語；要抓到「越講越像來電者」，得看更長的通話。</p>
+    <p class="g-p">原文用 GPT-Live 生成至少五輪的合成對話反覆測。兩通電話同點一杯咖啡，一通埃及阿語、一通黎凡特阿語。</p>
+    <p class="g-p">Audio Understanding 逐則檢查海灣阿語的用詞、發音與節奏，兩通共十則回覆全部達標（模型評分）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">改哪一層，以及怎麼讓它自動跑</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>症狀</th><th>先改哪裡</th><th>原文依據</th></tr></thead>
+        <tbody>
+          <tr><td data-l="症狀"><b>單一個詞唸錯</b></td><td data-l="先改哪裡">留著同一把聲音，在 session instruction 補發音提示</td><td data-l="原文依據">Lakshmi 只補提示就修好，voice ID 未換</td></tr>
+          <tr><td data-l="症狀"><b>很多詞都是同一種偏差</b></td><td data-l="先改哪裡">改 voice description，用 prompt-to-voice 生成新聲音</td><td data-l="原文依據">馬德里版補上 s 與 θ 的對比與範例字</td></tr>
+          <tr><td data-l="症狀"><b>一通電話越講越像對方</b></td><td data-l="先改哪裡">用至少五輪通話抓漂移，再依回饋修 voice description 與 prompt（原文未指定單一層級）</td><td data-l="原文依據">海灣阿語案例；單輪只看得出是否像 Khaleeji</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">整理自原文三段案例與「Deciding which prompt to change」；「症狀」欄為本站歸納。</p>
+
+    <p class="g-p">馬德里版改了描述，卻刻意把段落與朗讀指示一字不動，才聽得出變的是聲音而不是唸法。</p>
+    <p class="g-p">兩件事一起改，就分不清是誰的功勞。原文建議把 voice 與 instructions 的四種組合都跑一遍。</p>
+    <p class="g-p">評分前先定義「聽得出來的成功」：比聲音用數字量表，是非題用 rubric；速度快慢分 Full／Partial／Fail 三級。</p>
+    <p class="g-p">送評時給順序正確的輪次、準則、參考事實與發音目標；抽掉聲音名稱、生成提示與先前分數，讓它只聽得到聲音。</p>
+    <p class="g-p">校準靠真人：找懂語言與任務的人獨立評同一批片段。分歧的片段最有價值，一起重聽、討論，必要時改準則再重評。</p>
+    <p class="g-p">自動化則把目標與停止條件寫給 Codex：每輪只改一項、重播同一批來電錄音、與目前最好的一輪比、存下提示與 voice ID 與分數。</p>
+    <p class="g-p">每輪要標出退步與無法評分的項目。</p>
+    <p class="g-p">（編輯觀點：這套方法的價值不在模型多會聽，而在它把「聲音」變成可存檔、可回歸的驗收項。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>轉錄通過不等於驗收通過。</b>聲音的錯只有回放錄音才看得到。</p>
+      <p><b>一次只改一處。</b>聲音與指示同時動，就分不清誰救了它。</p>
+      <p><b>分數要拆開看。</b>只評自然度三版平手，拆出口音才有 1.3 與 5.0。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="gpt-live-voice.html">語音 agent：把 10 秒死寂換成 3.2 秒的停頓</a><span class="d">2026-11-11</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="eval-driven-agents.html">Eval 驅動開發：平均分會騙人，考卷要先寫</a><span class="d">2026-11-10</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；原文僅有封面圖，文中所有圖解與小標為本站重繪整理。分數皆為 Audio Understanding 的模型評分，非第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-11 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

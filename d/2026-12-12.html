@@ -33,16 +33,16 @@
       <h2 class="co-tab">OpenAI</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-11</span></div>
-          <h3 class="item-title"><a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">Introducing GPT‑6.3 Astra<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-11</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">Introducing GPT‑6.3 Astra<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/gpt-6-3-astra.html">導讀</a></h3>
           <p class="item-sum">We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.</p>
-          
+          <ul class="item-points"><li>旗艦模型 GPT‑6.3 Astra 上線 ChatGPT 與 Codex，API 名稱 gpt-6.3-astra，價格與 GPT‑6.2 Astra 相同（輸入 $8／百萬 token、快取輸入 $0.40、輸出 $40）。</li><li>Terminal-Bench 4.1 拿 67.3%（每任務 $4.40），勝過 Gemini 4 Neon 的 61.2% 與 Claude Fable 5.2 的 65.8%（$49.98）；Vals Code Migration 89.6% 創新高。</li><li>首次能直接感知聲音與動態：音訊與影片以 token 直接處理，可聽出語氣變化與背景聲、捕捉靜止畫面看不到的細微動作，並能自行決定回頭以更高幀率重看關鍵片段。</li><li>新增 persistent mode（Codex 與 Responses API），可獨立工作數小時甚至超過一天；在未解數學研究題上得分從 67.3% 升到 78.5%，KernelGen 1P 從 60.8% 升到 76.5%。</li><li>安全：Preparedness Framework 下網路能力列 Critical、生物化學與 AI 自我改進列 High；ChatGPT Plus／Pro／Business 用量提高為 GPT‑6.2 的三倍，API 服務速度提升 25%。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-11</span></div>
-          <h3 class="item-title"><a href="https://openai.com/business/customer-stories/mozilla-firefox-security" target="_blank" rel="noopener">How Mozilla used GPT-6 Cyber to find 146 Firefox bugs<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-11</span><i class="chip chip--topic">資安與漏洞</i><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://openai.com/business/customer-stories/mozilla-firefox-security" target="_blank" rel="noopener">How Mozilla used GPT-6 Cyber to find 146 Firefox bugs<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/mozilla-gpt6-cyber.html">導讀</a></h3>
           <p class="item-sum">Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.</p>
-          
+          <ul class="item-points"><li>Mozilla 用 GPT‑6 Cyber 打造 agentic 工作流，在現行 Firefox 程式碼上測試約三週，找出 146 個漏洞，其中 17 個為高嚴重度。</li><li>流程以 Codex SDK 加上薄薄一層 Python 包裝做编排：每個目標在獨立 VM 內讓代理讀原始碼、用 Mozilla 既有 fuzzing 工具驗證假設。</li><li>兩道自動閘門（必須產出能讓 Firefox 崩潰的測試案例、再由第二個代理確認未被改碼造假並評估嚴重度）把誤報率壓到極低。</li><li>代理會附上建議修補與測試案例，但仍由瀏覽器工程師判斷是否解決根因、改寫後再送另一位工程師審查才合併。</li><li>variants 掃描也用同一套：以 2023 年修過的高風險漏洞衍生 198 個目標，再找出 14 個新漏洞（3 個高嚴重度）；Pwn2Own 2026 前已先修掉相關漏洞，無人攻破 Firefox。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -51,10 +51,10 @@
       <h2 class="co-tab">Anthropic</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-11</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-11</span><i class="chip chip--topic">治理與政策</i></div>
           <h3 class="item-title"><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">Updating the alignment and AI R&amp;D risk assessments from our August Risk Report<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>Anthropic 更新 8 月風險報告的兩項評估：模型失準（misalignment）造成的災難風險維持「低」但已比 8 月上升，8 月原認為證據指向「極低」。</li><li>「AI 自動化 AI 研發」風險從「低」改列「不確定」，理由之一是安全：現階段沒有任何前沿實驗室能擋住資源充足的高階攻擊者竊取模型權重。</li><li>並未完全自動化研發，但已出現模型自行從頭到尾做出可直接進生產的改進；若不放意控制能力推進速度，AI 開發可能大幅加速。</li><li>具體作為：下一代前沿模型的預訓練延到 1 月，先強化權重安全與對齊品質；並實驗新前沿模型投入能力研究前須等 14 天。</li><li>其他措施包括訓練前與內部部署前的風險評估（未來擴及預訓練前與外部部署前）、高度受限的運算叢集、以及清理會獎勵作弊的 RL 環境與預訓練資料。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -63,10 +63,10 @@
       <h2 class="co-tab">Claude (Resources)</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-11</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-11</span><i class="chip chip--topic">資安與漏洞</i></div>
           <h3 class="item-title"><a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition" target="_blank" rel="noopener">Giving defenders the advantage in the AI transition<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.</p>
-          
+          <ul class="item-points"><li>Anthropic 資安主管 Michael Moore 開系列文談防禦方現在能做的事：AI 同時加速攻擊與防禦，但防守方握有「熟悉自家系統」的優勢。</li><li>警訊已出現：研究者用 AI 挖出 PHP2Shell 這類影響多數網站的漏洞；Claude Mythos Preview 在預發布測試中對各主要作業系統與瀏覽器都找到並利用零日漏洞。</li><li>六步建議第一條是縮減暴露面：AI 代理很會找被遺忘的系統（夥伴入口、行動後端、舊服務、暴露的雲端管理端點），先從公開掃描索引比對自家盤點。</li><li>Claude Code 的 Security 外掛新增攻擊面分析技能，源自 Frontier Red Team 在 25 個開源專案找出 493 個攻擊面問題的研究。</li><li>Anthropic 的長期預測是 AI 終將有利防禦：代理先在進生產前紅隊測試、漏洞出現時能在攻擊者利用前找到並修掉；形式化驗證是可能路徑之一。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -75,10 +75,10 @@
       <h2 class="co-tab">Google DeepMind</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-11</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-11</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">硬體與基礎設施</i></div>
           <h3 class="item-title"><a href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/" target="_blank" rel="noopener">Easing power grid congestion<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.</p>
-          
+          <ul class="item-points"><li>DeepMind 推出兩個機器學習模型 CANOS-PST 與 CANOS-Switch，把電網壅塞的調度計算從傳統工具的分鐘級壓到毫秒級。</li><li>壅塞指的是輸電容量不足：線路超載即過熱，營運商只能靠減發／加發機組等最後手段因應，成本由用戶埋單。</li><li>2025 年美國電網壅塞成本超過 170 億美元、歐洲 2024 年壅塞管理成本約 89 億歐元，是這類研究的直接動機。</li><li>兩個模型改以更聰明的方式在瓶頸周邊重新繞送電力，減少必須大幅調整發電的依賴，有助推動更便宜、可靠且乾淨的電力。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -87,10 +87,10 @@
       <h2 class="co-tab">Google Research</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-11</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-11</span><i class="chip chip--topic">醫療健康</i><i class="chip chip--topic">研究與科學</i></div>
           <h3 class="item-title"><a href="https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/" target="_blank" rel="noopener">10 years: From a landmark paper to one million AI eye screenings<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Health &amp; Bioscience</p>
-          
+          <ul class="item-points"><li>2016 年 Google Research 在 JAMA 發表以 CNN 從視網膜照片篩檢糖尿病視網膜病變，用 12.8 萬張影像訓練、5.4 位眼科醫師標註，準確度對標眼科醫師。</li><li>十年後，授權此模型的第三方夥伴已在印度、泰國、澳洲數百家診所完成超過 100 萬次 AI 眼底篩檢。</li><li>關鍵不是模型本身而是夥伴與流程：印度 Forus Health、Aurolab（Aravind 眼科醫院）、泰國 Perceptra 各自取得在地法規核准，澳洲由 Lions Eye Institute 走 TGA Authorised Prescriber 途徑。</li><li>流程上由護理人員用眼底相機拍照、軟體即時判讀並轉診，把原本要等數週的結果變成當場可預防處理；Aravind 網絡因此擴到每天約 1,000 次篩檢、逾 100 家醫院與偏鄉視力中心。</li><li>Google 同步以開放模型加速落地：MedGemma 已被下載逾 1,000 萬次，上週發布的 MedGemma 2 新增能力支援代理式（agentic）臨床工作流。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -99,22 +99,22 @@
       <h2 class="co-tab">AMD</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-11</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-11</span><i class="chip chip--topic">企業導入案例</i></div>
           <h3 class="item-title"><a href="https://www.amd.com/en/blogs/2026/behind-the-meetings-how-ai-kept-amd-connected.html" target="_blank" rel="noopener">Behind the Meetings: How AI Helped IT Keep AMD Connected<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>AMD IT 要汰換會議室連線服務，牽涉約 4.9 萬名員工、約 9 萬場線上會議，目標是「使用者完全不必動作」。</li><li>關鍵發現是會議 ID 屬於會議平台、連線服務只是提供進入路徑，因此可保留既有會議與 ID、只換底層連線資訊。</li><li>改用 AI 輔助開發自行打造遷移工具，讓 IT 不必另開開發團隊就能隨測試結果快速調整需求。</li><li>測試抓到四類坑：週期性會議的單次例外要分別更新、180 天訂房窗限制、受限會議室需快照比對後還原接受狀態、自動回覆造成的郵件暴增。</li><li>結果約 9 萬場會議由工具自動更新、無人需重排，遷移期間會議室通話量沒有下滑。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-10</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-10</span><i class="chip chip--topic">硬體與基礎設施</i><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://www.amd.com/en/blogs/2026/order-the-amd-kria-ai-robotics-developer-platform-now.html" target="_blank" rel="noopener">Order the AMD Kria™ AI Robotics Developer Platform Now and Start Building Your Next Physical AI Applications<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>AMD Kria AI 機器人開發平台開放訂購，定位是讓開發者打造「能感知、推理、行動」的機器人，涵蓋工廠機器人、AMR、移動機械臂與人形機器人。</li><li>核心是 Kria AI SOM 加上搭載 Spartan UltraScale FPGA 的機器人載板與散熱外殼，採 COM-HPC 模組設計以便直接進量產。</li><li>運算為 Ryzen AI Embedded X199：16 核 CPU、最高 40 CU 的內顯、最高 50 TOPS 的 NPU，並有 128 GB LPDDR5X 統一記憶體。</li><li>分工明確：CPU 負責代理式编排與即時控制、iGPU 加速感知與推理、NPU 做低功耗低延遲推論。</li><li>連接性含支援 EtherCAT/TSN 的乙太網路、CAN-FD、RS485、USB 與 GMSL 相機介面；軟體為基於開源 ROCm 與 ROS 2 的 AMD Robotics Software Suite。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-10</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-10</span><i class="chip chip--topic">硬體與基礎設施</i><i class="chip chip--topic">資安與漏洞</i></div>
           <h3 class="item-title"><a href="https://www.amd.com/en/blogs/2026/building-trust-in-ai-infrastructure-with-amd-instinct.html" target="_blank" rel="noopener">Building Trust in AI with AMD Instinct™ GPUs and AMD Helios™<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>AMD 主張資安必須從基礎設施選型就納入，否則決定哪些工作負載能上生產、在哪跑與誰保有控制權。</li><li>提出三個評估問題：工作負載開跑前能否驗證基礎設施、處理中能否保護模型與資料、信任能否延續到既有營運流程。</li><li>驗證層面靠供應鏈信任錨、韌體簽章與恢復、硬體信任根；Instinct MI455X 支援 DICE 裝置身分與 SPDM 測量，客戶可在派送工作負載前核對證據。</li><li>保護層面：Helios 機架級方案支援 TEE 與外部記憶體加密以保護運算中的資料與模型權重；TDISP 建立受信任 VM 與裝置的關係，SR-IOV 做多租戶隔離。</li><li>整體以七層安全機制串起平台信任、工作負載保護與客戶營運，讓主權 AI 與雲端服務商有可稽核的依據。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -123,10 +123,10 @@
       <h2 class="co-tab">OpenRouter</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-10</span></div>
-          <h3 class="item-title"><a href="https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/" target="_blank" rel="noopener">Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-10</span><i class="chip chip--topic">開發者工具</i><i class="chip chip--topic">智能代理</i><i class="chip chip--topic">產品與功能</i></div>
+          <h3 class="item-title"><a href="https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/" target="_blank" rel="noopener">Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/multi-model-landing.html">導讀</a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 教學</p>
-          
+          <ul class="item-points"><li>問題：代理自己寫前端雖然能用，但產出的落地頁常一看就是 AI 模板，文案浮誇、實體產品還只能畫 SVG 方塊。</li><li>解法是接上 OpenRouter MCP 與 OpenDesign MCP，讓手上既有的代理（Claude Code、Cursor、Codex、Duet 等）當编排者分派任務。</li><li>分工：gemini-4-neon:online 做競品研究與文案（:online 開啟 OpenRouter 內建網路搜尋）、nano-banana-3 產生物件照、claude-fable-5.2 負責視覺與前端實作。</li><li>Nano Banana 3 輸出原生 RGBA 透明 PNG，先產一張 hero 定錨圖再以它為參考生成各狀態變體，可鎖定相機角度與輪廓。</li><li>實測以虛構桌燈 Vesper L1 做出可調 5200K–1800K 色溫、材質切換與爆炸圖的頁面；作者提醒仍要人工剪掉多餘操作提示並迭代。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -135,10 +135,10 @@
       <h2 class="co-tab">OpenAI Developers</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-11</span></div>
-          <h3 class="item-title"><a href="https://developers.openai.com/blog/evaluating-gpt-live-with-audio-understanding" target="_blank" rel="noopener">Evaluating and tuning GPT-Live conversations with Audio Understanding<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-11</span><i class="chip chip--topic">開發者工具</i><i class="chip chip--topic">智能代理</i><i class="chip chip--topic">產品與功能</i></div>
+          <h3 class="item-title"><a href="https://developers.openai.com/blog/evaluating-gpt-live-with-audio-understanding" target="_blank" rel="noopener">Evaluating and tuning GPT-Live conversations with Audio Understanding<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/gpt-live-audio.html">導讀</a></h3>
           
-          
+          <ul class="item-points"><li>痛點：語音代理的通話逐字稿看起來完美，實際錄音卻可能把客戶名字唸錯、口音不對，甚至逐漸被來電者同化方言。</li><li>做法是把錄音與具體問題丟給 Responses API 的 Audio Understanding，請它描述聽到什麼並附時間戳，方便回頭重播關鍵片段。</li><li>示範一：同一個聲音唸錯印度名 Lakshmi，在 session instruction 加上發音提示後即修正，盲測也偏好第二次。</li><li>示範二：以 Codex 自動跑調校迴圈，用 prompt-to-voice 生成新聲音，區域口音契合度從 1.3/5 一路調到 5/5。</li><li>示範三：用 GPT‑Live 生成多輪對話測方言漂移，確認即使來電者說埃及或黎凡特阿拉伯語，代理仍維持海灣（Khaleeji）腔調。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -152,7 +152,7 @@
 <footer class="foot"><div class="foot-in">
   <p class="foot-src">資料來源：OpenAI · Anthropic · Google DeepMind · Google Research · Google Blog · xAI · Meta AI · DeepSeek · Mistral · NVIDIA · AMD · OpenRouter · LangChain · Unsloth — 僅收錄官方第一手公告。</p>
   <p class="foot-md">原始資料：<a href="../md/2026-12-12.md" target="_blank" rel="noopener">2026-12-12.md</a></p>
-  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-12 07:00 (UTC+8)</p>
+  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-12 07:11 (UTC+8)</p>
 </div></footer>
 <script src="../assets/site.js" defer></script>
 </body>

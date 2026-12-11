@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 三個模型接力：著陸頁不再像 AI 模板 · AI 每日動態檔案</title>
+<meta name="description" content="OpenRouter 教學：接上 OpenRouter MCP 與 OpenDesign MCP，讓既有代理把著陸頁分派給 Gemini 4 Neon 做研究文案、Nano Banana 3 出透明底產品照、Claude Fable 5.2 做版面，同一份簡報的研究深度從兩家變五家。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>三個模型接力：著陸頁不再像 AI 模板</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenRouter 部落格教學，示範用 OpenRouter MCP 與 OpenDesign MCP，讓既有代理把著陸頁分派給三個模型（工具教學，含三個自建示範頁）</p>
+    <p class="g-meta">
+      <span>OpenRouter 部落格</span>·<span>2026-12-10 發布</span>·<span>2026-12-12 收錄</span>·
+      <a href="https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>3 個模型・2 個 MCP</b><span>Gemini 4 Neon、Nano Banana 3、Claude Fable 5.2；MCP 為 OpenRouter 與 OpenDesign</span></div>
+    <div class="g-stat"><b>5 家 vs 2 家競品</b><span>同一份 Vesper L1 簡報：Neon 查到五家照明品牌（文中列出 Dyson、Flos、Artemide、Louis Poulsen），單跑 Fable 只找到兩家（OpenRouter 自報）</span></div>
+    <div class="g-stat"><b>約 190 個英文單字</b><span>Neon 產出的量；單跑 Fable 的解說退化成這類極短標籤（原文稱 two-word labels；OpenRouter 自報）</span></div>
+    <div class="g-stat"><b>US$10 預設上限</b><span>MCP 走瀏覽器 OAuth，自動開一把專用金鑰並設消費上限，不必手貼 API key（OpenRouter 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">代理不用換：接上兩個 MCP，你原本的代理就成了編排者，把研究、產品照、版面各自派給最強的那個模型。</p>
+
+    <p class="g-p">原文開場的診斷很直白：多數代理都寫得出尚可的前端，產出的著陸頁卻仍像 AI 模板。</p>
+    <p class="g-p">文案回來的是表演型的 AI 空話；做實體產品，要嘛自己拍產品照，要嘛收下模型畫的 SVG 方塊。</p>
+    <p class="g-p">轉折點在圖像模型：Nano Banana 3 已能在同一個流程裡生出可以互動的產品照。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>四步分工</b> — 每個模型只吃自己最強的那一段（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn hot"><b>01 研究＋文案</b><small>gemini-4-neon:online<br>查 4–5 家真競品，寫平實文案</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>02 美術方向</b><small>Fable 5.2 ＋ OpenDesign<br>三個方向 A／B／C 供選</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>03 產品視覺</b><small>gemini-nano-banana-3<br>透明底 anchor → 4–5 張狀態圖</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>04 版面＋前端</b><small>Fable 5.2<br>只用鎖定的文案與素材</small></div>
+      </div>
+      <p class="x-src">本站重繪，依原文提示詞的四個編號步驟整理；箭頭代表原文的執行順序，不是模型能力排序。原文在 01、02、03 都要求停下來人工確認；圖中「4–5 張狀態圖」為 OpenRouter 自報。</p>
+    </figure>
+
+    <p class="g-p">差距落在研究深度：同一份 Vesper L1 簡報，單跑 Fable 5.2 版面好看，卻只挖到兩家真桌燈廠。</p>
+    <p class="g-p">Neon 查到五家照明品牌，寫出約 190 個英文單字、清楚具體的文案。</p>
+    <p class="g-p">單跑 Neon 時文案有依據，但少了圖像模型，仍只能畫扁平向量插圖。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/multi-model-landing/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/multi-model-landing/02.webp" alt="Vesper L1 三個版本的並排對照：單跑 Gemini 4 Neon、單跑 Claude Fable 5.2、三模型組合" width="1200" height="375" loading="lazy" decoding="async"></a>
+      <figcaption>三個版本並排，可見差距主要在素材與研究深度，而非版面：左為單跑 Neon（文案紮實、只有扁平向量插圖），中為單跑 Fable（版面乾淨、研究較薄、無實拍感影像），右為三模型組合（鎖定文案＋透明底產品照＋可互動版面）。<span class="g-fig-src">圖／OpenRouter，<a href="https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">MCP 讓既有代理當編排者</h2>
+    <p class="g-p">不必另寫編排程式：把兩個 MCP server 加進代理設定、登入，就能開始。</p>
+    <p class="g-p">主代理可以是 Grok Bot、Claude Code、Cursor、Duet、Dot、Muse 或 Codex，只要支援遠端 MCP。</p>
+    <p class="g-p">接上後同一個對話就夠用：send-message 叫文字模型，generate-image 叫圖像模型。</p>
+    <p class="g-p">一條容易漏的限定：send-message 是送到 OpenRouter 的獨立請求，拿不到你代理本地的工具。</p>
+    <p class="g-p">所以 :online 不能省。它是 OpenRouter 內建網路搜尋的開關，Gemini 由 Exa 支援。</p>
+    <p class="g-p">開啟後，Neon 才能在一次呼叫裡自己抓競品頁，寫出有依據、AI 味較淡的文案。</p>
+    <p class="g-p">OpenDesign 補的是設計判準：色票、字級、版面規則，取自真實上線的網站。</p>
+    <p class="g-p">權限由 OAuth 收斂：登入開一把專用金鑰，預設 10 美元上限，不必把 key 貼進設定檔。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>步驟</th><th>原文寫死的護欄</th></tr></thead>
+        <tbody>
+          <tr><td data-l="步驟"><b>01 研究＋文案</b></td><td data-l="原文寫死的護欄">競品研究只留內部；官網不得出現競品比較表或研究免責聲明。文案短句、一句一重點、不用破折號</td></tr>
+          <tr><td data-l="步驟"><b>02 美術方向</b></td><td data-l="原文寫死的護欄">先取三個真實網站參考，再提三個方向（色盤、字體、版面概念、一個招牌互動）；禁三欄功能卡、圓框圖示、方框包圖</td></tr>
+          <tr><td data-l="步驟"><b>03 產品視覺</b></td><td data-l="原文寫死的護欄">先產一張透明底 anchor 送人工確認，確認通過才往下做；提示詞不提「棋盤格」「白底」</td></tr>
+          <tr><td data-l="步驟"><b>04 版面＋前端</b></td><td data-l="原文寫死的護欄">只用鎖定的文案與素材；不得自創標題、UI 指示或「概念頁」頁尾；一個互動功能只留一個控制項</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">整理自原文提示詞四個步驟的硬規則；表格未列模型指派，避免與圖解 A 重複。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">先鎖角度，再生成；坑都在人的那一側</h2>
+    <p class="g-p">產品照的順序是先鎖角度：先出 1 張透明底 hero anchor，確認後才生成其餘。</p>
+    <p class="g-p">把這張 PNG 原樣當參考圖傳回去，鏡頭角度與輪廓就被鎖住。</p>
+    <p class="g-p">燈光狀態、材質替換、爆炸分解視圖才會對得上，而不是四張不同角度的燈。</p>
+    <p class="g-p">先驗 anchor 這一步能省下大量來回，因為後面每一張都繼承它的角度。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/multi-model-landing/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/multi-model-landing/01.webp" alt="Vesper L1 三模型著陸頁成品：色溫滑桿、黃銅與青銅切換、透明底燈具照壓在大字標上" width="1200" height="750" loading="lazy" decoding="async"></a>
+      <figcaption>成品頁同時展示三件事：5200K 到 1800K 的色溫滑桿、Brass／Bronze 切換、去背燈具照直接壓在「Vesper」大字上，沒有白色方框。<span class="g-fig-src">圖／OpenRouter，<a href="https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">作者自己踩到的第一個坑是過度指示：讓 Fable 去指揮 Neon，還給它「奢侈品牌策略師」的角色與重模板。</p>
+    <p class="g-p">Neon 照做了，文案變得過度詩意；換回短而具體的簡報、要求平實句子，文字才回來。</p>
+    <p class="g-p">第二個坑是研究跑到檯面上：不特別交代，官網就會長出競品表與研究免責聲明。</p>
+    <p class="g-p">第三個坑在前端：Fable 會自己加輔助字（「Drag the ring」）與重複的滑桿。</p>
+    <p class="g-p">解法不是換模型，而是開瀏覽器看第一版、剪掉吵的部分、再跑一輪。</p>
+    <p class="g-p">原文對這套做法的定位很克制：它給你一個強的第一版，品味與迭代仍是你的事。</p>
+    <p class="g-p">（編輯觀點：這三個坑其實是同一件事——編排者給的規格越像品牌簡報，被編排的模型就越愛表演。）</p>
+    <p class="g-p">原文結尾把範圍拉大：沒有單一模型同時擅長研究、寫作、攝影與前端，MCP 讓你不用假裝有。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先拆工作，再談換模型。</b>同一份簡報，差別在研究深度與有沒有產品照。</p>
+      <p><b>交接處留卡點。</b>文案、方向、anchor 各停一次，比最後整頁重修便宜。</p>
+      <p><b>護欄寫進提示詞。</b>研究不上台、一互動一控制項，都是事前可禁的事。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">OpenRouter 部落格</span><a href="subagents-cost.html">子代理省錢帳：先問便宜模型能不能獨立做完</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">Google（blog.google）</span><a href="gemini-agent-business.html">代理進到工作入口：Gemini agent 全球開放，模型可混搭</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">Anthropic（claude.com）</span><a href="duet-waitlist.html">主動代理上線：Duet 少問三分之一，換你多放手</a><span class="d">2026-12-11</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；圖解與小標為編輯整理，圖解 A 為本站重繪，原文未給該分工圖。研究家數、文案字數、狀態圖張數與 10 美元預設上限皆為 OpenRouter 自述（自報，無第三方驗證）。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-11 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

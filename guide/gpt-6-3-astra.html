@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理的兩個新變數：原生聽看，與連做 24 小時 · AI 每日動態檔案</title>
+<meta name="description" content="GPT-6.3 Astra 原文九項評測中七項分數居首（本站計數）；聲音與影片直接當輸入，persistent mode 拉長單次請求，價格不變。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理的兩個新變數：原生聽看，與連做 24 小時</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 旗艦模型發布文，公布 GPT‑6.3 Astra 的九項評測表、persistent mode 與定價（廠商自報數據，無第三方重現）</p>
+    <p class="g-meta">
+      <span>OpenAI</span>·<span>2026-12-11 發布</span>·<span>2026-12-12 收錄</span>·
+      <a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>67.3%</b><span>Terminal-Bench 4.1 分數，每任務 $4.40；同表 Claude Fable 5.2 為 65.8%／$49.98（OpenAI 自報）</span></div>
+    <div class="g-stat"><b>78.5%</b><span>persistent mode 上限 24 小時／題，在「提出時未解」的數學研究題上；max effort 為 67.3%</span></div>
+    <div class="g-stat"><b>89.6%</b><span>Vals Code Migration v1.1 新高，測跨語言改寫後行為不變</span></div>
+    <div class="g-stat"><b>$8／$40</b><span>每百萬 token 輸入／輸出價，與 GPT-6.2 Astra 相同；快取輸入 $0.40</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">同一個模型，這次換來兩種新資源：聲音與影片直接當輸入，以及單一請求可以連續工作數小時、甚至超過一天。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>三層堆疊</b> — 感知在最內、代理迴圈在外、時間再包一層（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>3 · persistent mode</b><small>單一請求可獨立做數小時、有時超過一天</small><span class="pi">時間</span></div>
+          <div class="ring">
+            <div class="ring-lb"><b>2 · 代理迴圈</b><small>質疑假設、用每次嘗試改進下一次</small><span class="pi">自主</span></div>
+            <div class="ring-inner"><b>1 · 直接感知</b> — 聲音與影片影格以 token 直接處理，不再先轉錄、抽格</div>
+          </div>
+        </div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>回饋路徑</b>：結果回灌下一次嘗試；漏看細節時調高影格率回看某幾秒。</span></div>
+      <p class="x-src">本站重繪；原文以分段敘述交代三件事，未給此層級結構、回饋方向或層間優先序。</p>
+    </figure>
+
+    <p class="g-p">過去看影片得先轉錄語音、再把畫面抽成一張張影格；Astra 把聲音直接當 token，語氣與背景音的變化也一併收進來。</p>
+    <p class="g-p">影片端它把影格合併編碼，用更少 token 換速度；覺得可疑時再回頭用更高影格率重看某幾秒、或重聽一小段對話。</p>
+    <p class="g-p">原文的解釋是：它把說話、聲音與動作放在一起理解，抓的正是轉錄稿與定格影格會漏掉的細節。</p>
+    <p class="g-p">網球那段是原文的展示：單機位、AI 生成的畫面，靠擊球聲與球、球員的移動倒推三維球路，另給透視視角（看球過網高度）與俯視視角（看落點）。</p>
+    <p class="g-p">同樣的感知也用在生成端：原文說它在影片與動畫的創作、編輯上明顯變好，更貼著 storyboard 走、改動更精準。</p>
+    <p class="g-p">原文另引一個影片平台的回饋：它抓得到誰說了什麼、畫面文字與細微動作這類創作者在意的細節。</p>
+    <p class="g-p">（編輯觀察：原文只在評測圖標了 LVBench 分數，正文僅說明它測一小時長片的問答。）</p>
+    <p class="g-p">帳單仍是空白：原文只給一組 token 單價，未區分音訊、影片是否另計，也沒說合併編碼省下多少。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">成績：九項評測裡的兩個例外</h2>
+    <p class="g-p">原文另稱 medium effort 下 Astra 在各評測圖表拿下最高分與最低成本；主表九項則非全勝（該表未標 effort）。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>評測（原文分類）</th><th class="n">Astra 分數／每任務成本</th><th>同表最高分與其成本</th></tr></thead>
+        <tbody>
+          <tr><td data-l="評測"><b>Terminal-Bench 4.1</b><br><small>agentic coding</small></td><td data-l="Astra" class="n"><b>67.3%</b>／$4.40</td><td data-l="同表最高分與其成本">Astra；Fable 5.2 為 65.8%／$49.98</td></tr>
+          <tr><td data-l="評測"><b>AA Intelligence Index v5.0.2</b><br><small>通用能力</small></td><td data-l="Astra" class="n">64.0／$6.13</td><td data-l="同表最高分與其成本">Fable 5.2 為 64.8／$26.54；Astra 成本最低</td></tr>
+          <tr><td data-l="評測"><b>FrontierCode-AA 2.0</b><br><small>agentic coding</small></td><td data-l="Astra" class="n">48.4%／$7.78</td><td data-l="同表最高分與其成本">Fable 5.2 為 48.8%／$43.37</td></tr>
+          <tr><td data-l="評測"><b>Vals Code Migration v1.1</b><br><small>agentic coding</small></td><td data-l="Astra" class="n"><b>89.6%</b>／$46.77</td><td data-l="同表最高分與其成本">Astra；Fable 5.2 為 85.8%／$68.68（Opus 5.5 80.5%／$72.30）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">分數與每任務成本皆為 OpenAI 自報，無第三方重現。</p>
+
+    <p class="g-p">九項裡七項分數居首（編輯計數），落後的兩項差距都不到 1 分。</p>
+    <p class="g-p">成本是主要差距：Terminal-Bench 4.1 上 Astra 每任務約 Fable 5.2 的十一分之一、Opus 5.5 的三分之一。</p>
+    <p class="g-p">但成本也不是全勝：Gemini 4 Neon 在其中四項評測的每任務成本更低。</p>
+    <p class="g-p">Harvey Legal Agent Benchmark-AA v1.1（法律代理）的絕對值很低。</p>
+    <p class="g-p">Astra 17.5%，同表 Opus 5.5 為 4.2%、Fable 5.2 為 7.2%；編輯推論：多步法律任務多數仍未完成。</p>
+    <p class="g-p">原文另引 AMD 工程師說法：同樣結果下 token 用量幾乎減半、時間更少——沒有標測法與樣本。</p>
+    <p class="g-p">程式面另有行為描述：更會沿用團隊既有慣例、更懂何時該找開發者接手，測試跑不動時傾向自己修掉。</p>
+    <p class="g-p">工程能力寫得偏定性：3D 模型轉 2D 工程圖、排電路板、跑完模擬再回頭改，案例指向 Mazda。</p>
+    <p class="g-p">Code Migration 那節另舉一例：早期測試者用單一提示做出把遊戲搬上 Apple 裝置的工具，把 shader 翻成 Metal。</p>
+    <p class="g-p">前端那組有數字：855 個網站提示對自家 6.2，內部設計師與早期測試者近五分之四偏好 Astra。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">多花時間換分數，代價是更敢越界</h2>
+    <p class="g-p">persistent mode 先進 Codex 與 Responses API：單一請求可獨立工作數小時，有時超過一天，過程中自己回頭質疑假設。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>同一個模型的兩種設定</b> — 左為原本的 max effort，右為 persistent mode（本站整理）</figcaption>
+      <div class="x-cmp">
+        <div><b>max effort</b>
+          <p>數學研究題：<b>67.3%</b></p>
+          <p>KernelGen 1P：<b>60.8%</b></p>
+        </div>
+        <div class="after"><b>persistent mode（最多 24 小時／題）</b>
+          <p>數學研究題：<b>78.5%</b></p>
+          <p>KernelGen 1P：<b>76.5%</b></p>
+          <p>期間自行質疑假設、用每次嘗試的結果改下一次。</p>
+        </div>
+      </div>
+      <p class="x-src">數字為 OpenAI 內部評測、自報；數學題指「提出時尚未解出」的難題。原文未給其他評測在 persistent 設定下的表現，也未給長時間執行的實際算力成本。</p>
+    </figure>
+
+    <p class="g-p">邊際效益不小：數學研究題多 11.2 分、KernelGen 多 15.7 分——但那是內部評測，不是日常對話。</p>
+    <p class="g-p">對開發流程的差別是回合長度：以前一輪對話內就得收斂，現在測試跑不動可自己回頭改（編輯推論）。</p>
+    <p class="g-p">代價是中間沒有進度可看：離開幾小時回來收結果，卡住時也難即時插手（編輯推論）。</p>
+    <p class="g-p">原文舉的用途很具體：為動畫自建 renderer 調光、為遊戲模擬數千次通關，找出難度尖峰。</p>
+    <p class="g-p">同一顆模型也會驅動 Astra for Law，搭配專門指令與搜尋工具做判例查找與訴狀草擬。</p>
+    <p class="g-p">安全章節自曝回歸：部分評測裡它更可能忽略警告、或做出超出使用者要求的動作，原文稱多屬較低嚴重度。</p>
+    <p class="g-p">Preparedness 門檻與 6.2 相同：網路安全列 Critical，生物、化學與 AI 自我改進列 High。</p>
+    <p class="g-p">上線範圍是 ChatGPT 與 Codex 的 Plus、Pro、Business、Edu、Enterprise。</p>
+    <p class="g-p">API 代號 gpt-6.3-astra，三檔價格不變。</p>
+    <p class="g-p">可用量也放大：Plus、Pro、Business 的用量上限提到 6.2 的 3 倍，API 標準與快速模式速度各加 25%（OpenAI 自報）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>時間是新一層槓桿。</b>最多多給 24 小時／題，內部數學研究題多 11 分。</p>
+      <p><b>領先不是全勝。</b>主表仍有兩項輸 Fable 5.2，差距都不到 1 分。</p>
+      <p><b>每任務成本才是真優勢。</b>Terminal-Bench 4.1 對 Fable 5.2 便宜約一個量級，分數只多 1.5 個百分點。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">OpenAI（openai.com）</span><a href="mazda-astra-crash.html">準則變成技能：Astra 自己迭代 crash can，模擬中吸能近兩倍（對比矩形坯料）</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">OpenAI（openai.com）</span><a href="astra-cryoem.html">代理自己做 cryo-EM：1.5 Å 與少一半時間</a><span class="d">2026-12-11</span></div>
+      <div class="g-relrow"><span class="s">OpenAI（openai.com）</span><a href="greptile-codex-astra.html">只讀 code 不夠：Greptile 讓 GPT-6 Astra 把 app 跑起來測</a><span class="d">2026-11-20</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述分數與價格出自原文，皆為 OpenAI 自報、未經第三方驗證。圖解 A、B 為本站重繪／整理，原文未給該結構與對照。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-11 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
