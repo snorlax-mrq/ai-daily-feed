@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理上線的三道關卡：資安、信心與知識工程 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 調查 1,100+ 位代理工程師與主管：33% 指資安合規是部署障礙，87% 用 evals 但僅 12% 有信心抓出生產退化；知識工程被列為核心支柱。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理上線的三道關卡：資安、信心與知識工程</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain Blog〈December 2026 LangChain Newsletter〉——月度電子報，內容為《2027 State of Agent Engineering》報告的三項發現，加上產品、課程與活動更新。</p>
+    <p class="g-meta">
+      <span>LangChain</span>·<span>2026-12-12 發布</span>·<span>2026-12-13 收錄</span>·
+      <a href="https://www.langchain.com/blog/december-2026-langchain-newsletter" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>1,100+</b><span>《2027 代理工程現況》調查的代理工程師與主管人數（LangChain 調查，受訪者自報）</span></div>
+    <div class="g-stat"><b>33%</b><span>把資安與合規列為部署代理的障礙；原文稱這是第一號障礙</span></div>
+    <div class="g-stat"><b>87% / 12%</b><span>企業已用 evals 的比例／對能在生產抓出品質退化「非常有信心」的比例</span></div>
+    <div class="g-stat"><b>50,000+</b><span>Cogent Security 安全代理每週產生的 traces（LangChain 自報、無第三方驗證）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">代理上生產的瓶頸已從「能不能做」移到「敢不敢放行」：缺的是授權與品質證據（編輯觀點）。</p>
+
+    <p class="g-p">這是 LangChain 的月度電子報，主體是《2027 代理工程現況》報告：調查 1,100+ 位代理工程師與主管，問他們把 AI 投資與工程工時放在哪裡。</p>
+    <p class="g-p">報告只公開三項發現，其餘留給完整版；同封信另附兩項產品更新、一門免費課程、一系列實作課程與活動。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">資安是障礙，信心是缺口</h2>
+
+    <p class="g-p">第一號障礙不是模型能力。33% 的企業說，資安與合規擋住了代理部署。</p>
+    <p class="g-p">原文把三項發現並列，沒有說哪一項最難解；但資安不只排在第一項，也是唯一被稱為第一號障礙的。</p>
+    <p class="g-p">第二組數字要成對看：87% 的企業已用 evals，卻只有 12% 對「能在生產環境抓出品質退化」非常有信心。</p>
+    <p class="g-p">原文沒交代調查執行時間與抽樣方法，只給樣本量（LangChain 調查，1,100+ 位受訪者自報）。</p>
+    <p class="g-p">（編輯推論：evals 已成門檻，門檻之後的差距是有沒有人敢在事故前先按下暫停。）</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>三個數字，同一份調查</b> — 障礙、採用、信心（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar hot"><b>資安合規是障礙</b><span class="t"><span style="--p:33"></span></span><i>33%</i></div>
+        <div class="x-bar"><b>已用 evals</b><span class="t"><span style="--p:87"></span></span><i>87%</i></div>
+        <div class="x-bar"><b>有信心抓退化</b><span class="t"><span style="--p:12"></span></span><i>12%</i></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖。基準：2026-12-12 發布的同一份《2027 代理工程現況》調查、1,100+ 位受訪者；原文未給調查執行日期。條長＝該題占比：33% 是障礙占比（愈低愈好）、87% 是採用率（愈高愈普遍）、12% 是有信心的占比（愈高愈好，缺口 88%）；三者不是同一題的選項，不可互比優劣。</p>
+    </figure>
+
+    <p class="g-p">這是整封信唯一的生產現場數字，也剛好是 12% 那道缺口的樣貌。</p>
+    <p class="g-p">Cogent Security 的案例說的是同一件事：它的安全代理每週產生 50,000+ 條 traces，團隊的 evals 仍漏掉部分失敗。</p>
+    <p class="g-p">LangSmith Engine 覆核這批 traces，首週獨立標出 3 個真實生產問題（LangChain 自報、無第三方驗證）。</p>
+    <p class="g-p">（編輯觀點：重點不在抓出幾件，而在證明「有 evals」與「攔得到退化」是兩件事。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">知識工程被列為支柱，卻最少被討論</h2>
+
+    <p class="g-p">第三項發現最容易被讀漏：知識工程是代理工程的核心支柱。</p>
+    <p class="g-p">原文點名三件事——商業情境、記憶、領域專家——正在形塑下一代代理；它沒有展開方法，也沒有給對應指標。</p>
+    <p class="g-p">原文的動詞是「形塑」下一代代理，談的是產品形狀，不是準確率多了幾個百分點。</p>
+    <p class="g-p">（編輯推論：知識工程不是資料清理，而是把公司判斷對錯的方式，寫成代理能用的東西。）</p>
+    <p class="g-p">這三項都不是模型能代勞的：它們決定代理認為什麼算對、記得什麼、拿不準時向誰求證。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>知識工程的三根柱子</b> — 原文原語與它擋住的問題（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>支柱</th><th>原文用語</th><th>擋住的問題</th></tr></thead>
+          <tbody>
+            <tr><td data-l="支柱"><b>商業情境</b></td><td data-l="原文用語">business context</td><td data-l="擋住的問題">判斷標準從哪來</td></tr>
+            <tr><td data-l="支柱"><b>記憶</b></td><td data-l="原文用語">memory</td><td data-l="擋住的問題">跨回合要留下什麼</td></tr>
+            <tr><td data-l="支柱"><b>領域專家</b></td><td data-l="原文用語">subject matter experts</td><td data-l="擋住的問題">誰來定義「對」</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-src">本站整理，非原文圖。原文僅以一句話並列這三項，未給順序、權重或成熟度；第三欄為編輯推論，不是原文說法。</p>
+    </figure>
+
+    <p class="g-p">把記憶與商業情境當工程問題處理，等於承認代理的表現有一部分不在模型裡。</p>
+    <p class="g-p">（編輯推論：前兩項發現管放行，這一項管產出；沒有判準，evals 也測不出東西。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">兩項產品、兩項資源，補的是上線的不同環節</h2>
+
+    <p class="g-p">同封信發布兩項產品。Managed Agents 讓團隊在 LangSmith 上建置、部署並改進常駐代理。</p>
+    <p class="g-p">Engine Goals 換了輸入方式：用目標描述告訴 Engine 要改進什麼，它做到完成為止。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>四項並列</b> — 兩項產品、兩項資源，原文未給先後（本站整理）</figcaption>
+      <p class="x-grid-h">並列，非流程</p>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>Managed Agents</b><small>建置、部署、改進常駐代理（persistent agents）</small></div>
+        <div class="c"><b><i>②</i>Engine Goals</b><small>用目標描述驅動代理改進，做到完成為止</small></div>
+        <div class="c"><b><i>③</i>免費課程</b><small>Improving Agents With Evals：上線前測試、上線後抓退化</small></div>
+        <div class="c"><b><i>④</i>Hands-on Labs</b><small>LangSmith 實作課程，2027-01-13 起開課</small></div>
+      </div>
+      <p class="x-src">本站整理，非原文圖。四項之間沒有順序或依賴關係，括號內英文為原文用語。</p>
+    </figure>
+
+    <p class="g-p">另兩項是資源：免費課程講上線前怎麼測、上線後怎麼抓退化；Hands-on Labs 自 2027-01-13 起開課。</p>
+    <p class="g-p">（編輯觀點：缺口正好落在 12% 那道信心上——工具給了，方法還得自己學。）</p>
+    <p class="g-p">原文只給一句話定位，沒有規格、價格或上線時間，這些要等各自的發布文。</p>
+    <p class="g-p">活動方面，代理會議 Interrupt 2027 定 2027-03-24、25 於舊金山。</p>
+    <p class="g-p">其餘活動原文只給名稱、城市與日期：1 月 13 日線上 GTM 場、14 日柏林聚會、19 日巴黎與田納西各一場、20 日醫療圓桌。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先問敢不敢放行。</b>33% 的企業卡在資安合規，不是模型能力。</p>
+      <p><b>evals 已是標配。</b>87% 都在用，差別在那 12% 的信心。</p>
+      <p><b>知識工程買不到。</b>商業情境與領域專家得自己養。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-cost-frontier.html">成本前沿：把智慧配到難度，每串對話成本降 42%</a><span class="d">2026-12-12</span></div>
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="gpt-6-3-astra.html">代理的兩個新變數：原生聽看，與連做 24 小時</a><span class="d">2026-12-11</span></div>
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="mozilla-gpt6-cyber.html">代理找漏洞：兩道閘門壓誤報，判斷留給人</a><span class="d">2026-12-11</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。數據條、表格與並列圖皆為本站重繪，原文僅提供報告主視覺與案例動圖；調查數據為受訪者自報，Cogent Security 成效為 LangChain 自報、無第三方驗證。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-13 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

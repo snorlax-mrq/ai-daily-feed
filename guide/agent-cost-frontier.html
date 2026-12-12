@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 成本前沿：把智慧配到難度，每串對話成本降 42% · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 把 Nadella 的五步「成本對成果前沿」框架套在自家代理 Robin 上：線上 eval 打完成度與摩擦、658 條對話按開放程度切分，路由後平均每串對話成本從 $1.94 降到 $1.13（−42%），70% 走 GPT-6.1 Sol。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>成本前沿：把智慧配到難度，每串對話成本降 42%</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain〈What It Actually Takes to Build on the Second Frontier of Intelligence〉——把 Nadella 的「成本對成果前沿」五步框架，實際套在自家代理 Robin 上跑一遍</p>
+    <p class="g-meta">
+      <span>LangChain</span>·<span>2026-12-12 發布</span>·<span>2026-12-13 收錄</span>·
+      <a href="https://www.langchain.com/blog/second-frontier-of-intelligence" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>−42%</b><span>平均每串對話成本，$1.94 → $1.13（LangChain 自報）</span></div>
+    <div class="g-stat"><b>約 70%／30%</b><span>上線後走 Sol 與走 Opus 的對話占比，成本已含 Jev 呼叫（自報）</span></div>
+    <div class="g-stat"><b>+0.17</b><span>開放式任務上 Opus 的無摩擦分數平均較高，p &lt; 0.001（總樣本 658 條）（自報）</span></div>
+    <div class="g-stat"><b>3.9 倍</b><span>明確任務上 Opus 的成本，摩擦卻沒有優勢（自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">第二個智慧前沿不是更強的模型，而是<strong>每個成果的成本</strong>：LangChain 用線上 eval 與依難度分流，讓 Robin 拿更便宜的模型換到同樣的成果。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>五步框架</b> — 順序有依賴關係，箭頭表示先後</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>1 先定成果</b><small>使用者在意什麼：合併的 PR、答對難題</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>2 寫 eval</b><small>用真實跑法與使用者回饋打分</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>3 找對的智慧</b><small>最便宜但能可靠完成的模型</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>4 依難度分流</b><small>每則請求走不同模型</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>5 持續循環</b><small>新模型回跑同一套 eval</small></div>
+      </div>
+      <p class="x-src">本站重繪。五步名稱依原文（Start with an outcome → Write evals → Find the right intelligence → Route by difficulty → Keep this loop running）；原文只列步驟，未畫流程圖。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">五步框架：順序有依賴，每一步都踩在基礎設施上</h2>
+    <p class="g-p">原文同意 Nadella 的判斷：前沿模型之外還有另一條戰線，問的是「用智慧做出什麼、付出多少代價」。</p>
+    <p class="g-p">他把它拆成五步，原文認為最被低估的是執行難度——每一步都依賴清單沒列出的東西。</p>
+    <p class="g-p">要有生產 traces 才能定義成果，要有能打分的 eval 才能比較模型，兩者都到位才談得上分流。</p>
+    <p class="g-p">原文另點名三條繞過前沿模型的路：決策模型、模型分流、微調小模型。（編輯推論：原文未把這三條並列比較，但要能分流，前提仍是先量得出來。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">線上 eval：兩個分數，不必等使用者抱怨</h2>
+    <p class="g-p">Robin 是內部通用代理，Slack 上任何人都能叫它，一天處理數千則請求：寫程式、開 PR、深度研究、寫報告。</p>
+    <p class="g-p">成果不好量。工程任務有 PR 合併率當代理指標，研究報告與問答則沒有東西可數，原文因此改走 eval。</p>
+    <p class="g-p">eval 讀每一串對話的 trace，打完成度與摩擦兩個分數，只讀對話裡既有的隱性訊號。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>分數</th><th>衡量什麼</th><th>怎麼判（都不用使用者回饋）</th></tr></thead>
+        <tbody>
+          <tr><td data-l="分數"><b>任務完成度</b></td><td data-l="衡量什麼">有沒有推進、做完、工具呼叫是否兌現說法</td><td data-l="怎麼判">Jev（決策模型）對對話回答是非題，彙總成完成／部分／失敗</td></tr>
+          <tr><td data-l="分數"><b>使用者摩擦</b></td><td data-l="衡量什麼">使用者要糾正幾次、有沒有露出不耐</td><td data-l="怎麼判">讀同一串對話裡的重問與催促，屬隱性訊號</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理。兩個分數都由 LangSmith 附掛在每一串對話上；Jev 的問題為「有沒有實質推進」「有沒有做完」「工具呼叫是否兌現它宣稱的事」。</p>
+
+    <p class="g-p">摩擦長什麼樣：兩個模型都把 PR 開出來、也都合併了，一個一次到位，一個要人反覆提醒先跑測試。</p>
+    <p class="g-p">頻道裡混著旁支對話，原文先用 LangSmith 的 evaluator 濾掉雜訊，判官才只看與 Robin 相關的訊息與工具輸出。</p>
+    <p class="g-p">剛上線時多數人不看難度，一律送 Opus 5.5 甚至 Fable，這正是分流的起點。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">找對的智慧：平均值打平，差別藏在摩擦</h2>
+    <p class="g-p">做法是把線上流量對半分給兩個差距夠大的模型：便宜的 GPT-6.1 Sol 用 medium effort，強的 Claude Opus 5.5 用 high effort。</p>
+    <p class="g-p">全部對話看下來沒有顯著差異：摩擦、完成度、開出的 PR、合併率都接近；改按任務型別切，也切不出清楚差別。</p>
+    <p class="g-p">原文也承認 eval 還沒量到所有要緊的事，例如 PR 裡的程式品質，小差距可能照不出來。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/www-langchain-com-blog-second-frontier-o/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/www-langchain-com-blog-second-frontier-o/02.webp" alt="開放式與明確任務的無摩擦分數：Opus 5.5 對 GPT-6.1 Sol" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>同一組 658 條真人對話切成兩組：只有「開放式」那組 Opus 5.5 的無摩擦分數明顯較高（平均高 0.17，p &lt; 0.001），「明確」那組幾乎重疊（Opus 反而低 0.04），Opus 卻貴 3.9 倍。<span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/second-frontier-of-intelligence" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">換一個切法才看到東西：把 658 條真人對話按請求有多開放分組，差別就浮現了。</p>
+    <p class="g-p">分得開的變數是「要 agent 自己想多少」，不是任務型別。</p>
+    <p class="g-p">明確任務上 Opus 換不到更少摩擦，錢卻照付；兩組的任務完成度則大致相同。</p>
+    <p class="g-p">只量完成度的話，兩個模型在每一種請求上都像可以互換——送 Opus 的理由只出現在摩擦這個分數上。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">依難度分流：兩個是非題，一個判斷點</h2>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/www-langchain-com-blog-second-frontier-o/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/www-langchain-com-blog-second-frontier-o/01.webp" alt="路由器用兩個是非題決定走 Opus 5.5 或 GPT-6.1 Sol" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>第一則訊息先過第一問：這則請求是否需要找出還不知道的答案？是，才進第二問；兩問皆否就走 Sol。這是全篇唯一的分流點，每串對話只在開頭判一次。<span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/second-frontier-of-intelligence" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">分流只做一次，就在每串對話的第一則訊息上；Jev 用兩個是非題判斷這則請求有多開放。</p>
+    <p class="g-p">開放式（查一個還不知道成因的 bug）走 Opus；明確（把上週註冊數按日拉成表）走 Sol。</p>
+    <p class="g-p">這條線有先例：Cursor 的 router 按每一輪的複雜度打分，OpenAI 的指引則把規劃者與工作者分開。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>每串對話平均成本</b> — 基準是全部對話都送 Opus（條愈短愈省）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>全部走 Opus</b><span class="t"><span style="--p:100"></span></span><i>$1.94</i></div>
+        <div class="x-bar hot"><b>分流後</b><span class="t"><span style="--p:58"></span></span><i>$1.13</i></div>
+      </div>
+      <p class="x-src">本站重繪。兩條皆為原文自報的線上流量數字，分母都是每串對話；條長按比例（$1.13 為 $1.94 的 58%），分流後的成本已含 Jev 呼叫。</p>
+    </figure>
+
+    <p class="g-p">線上結果：平均每串對話成本從 $1.94 降到 $1.13，完成度、摩擦、合併 PR 沒有有意義的下滑（LangChain 自報）。</p>
+    <p class="g-p">約 70% 的對話走 Sol、30% 走 Opus；原文說 Jev 的呼叫成本對每串對話的負擔很小。</p>
+    <p class="g-p">循環的用途是下次比價：新模型上線就回跑同一套 eval，看它能接手哪些請求；分類器更準之後才輪到更小的模型。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先量得出來，才談省。</b>沒有 trace 與 eval 的分流只是猜。</p>
+      <p><b>平均值會騙人。</b>兩個模型平均打平，差別藏在摩擦分數裡。</p>
+      <p><b>路由是產品決策。</b>七成流量改走便宜模型，賭的是使用者不會多問一次。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="state-of-agent-engineering-2027.html">代理上線的三道關卡：資安、信心與知識工程</a><span class="d">2026-12-12</span></div>
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="gpt-6-3-astra.html">代理的兩個新變數：原生聽看，與連做 24 小時</a><span class="d">2026-12-11</span></div>
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="mozilla-gpt6-cyber.html">代理找漏洞：兩道閘門壓誤報，判斷留給人</a><span class="d">2026-12-11</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。圖解為本站重繪處已標示。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-13 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
