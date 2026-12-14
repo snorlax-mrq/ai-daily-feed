@@ -12,7 +12,7 @@
 <body>
 <header class="bar"><div class="bar-in">
   <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
-  <nav class="bar-nav"><a href="2026-12-13.html" class="day-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-7 7 7 7"/></svg>12-13</a><a href="../topics.html" class="day-catalog">主題</a><a href="../index.html" class="day-catalog">目錄</a><span class="day-link is-off">最新<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l7 7-7 7"/></svg></span></nav>
+  <nav class="bar-nav"><a href="2026-12-13.html" class="day-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-7 7 7 7"/></svg>12-13</a><a href="../topics.html" class="day-catalog">主題</a><a href="../index.html" class="day-catalog">目錄</a><a href="2026-12-15.html" class="day-link">12-15<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l7 7-7 7"/></svg></a></nav>
   <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
   <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
     <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
@@ -33,10 +33,10 @@
       <h2 class="co-tab">AMD</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-11</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-11</span><i class="chip chip--topic">硬體與基礎設施</i><i class="chip chip--topic">企業導入案例</i></div>
           <h3 class="item-title"><a href="https://www.amd.com/en/blogs/2026/accelerating-hardware-development-with-vinci-amd.html" target="_blank" rel="noopener">Accelerating Hardware Development with Vinci, AMD, and Supermicro<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>AMD 與 Vinci、Supermicro 共同推出「Supermicro Intelligent Platforms: Physics AI Solver by Vinci」，跑在 Instinct MI350X／MI350P／MI355X GPU 上，劍指晶片與封裝開發階段最花時間的熱傳與熱機械模擬。</li><li>Vinci 平台由四塊組成：原生設計理解、agentic 物理 harness、物理基礎模型（Foundation Model for Physics）與 GPU 原生數值物理核心；可直接吃工程原生設計檔，自動完成幾何處理與模擬前置，不必手動簡化或網格化。</li><li>物理基礎模型可跨新設計泛化、不需客戶端微調，且客戶專有資料不會被用來訓練模型；官方支援熱傳（傳導、對流）與熱機械（應力、翹曲）分析，並強調結果為 deterministic、達製造解析度的 solver 級精度。</li><li>效能數據（Vinci 自行測試、AMD 未獨立驗證）：單 GPU 可在 3 分鐘內完成 10 億自由度分析，8 張 MI350X 的伺服器 8 分多鐘完成 131 億自由度熱彈性分析；MI350X 機型有氣冷與液冷版，MI350P 為氣冷。</li><li>對硬體團隊的效益是開發週期縮短、重工風險下降與更多設計方案探索；Vinci 支援部署在客戶自有基礎設施，客戶保留模擬輸入與輸出的所有權。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -44,13 +44,13 @@
   <nav class="day-foot" aria-label="日期切換">
     <a class="df-link" href="2026-12-13.html"><span class="df-dir">← 前一日</span>2026-12-13</a>
     <a class="df-link df-home" href="../index.html">館藏目錄</a>
-    <span class="df-link is-off"><span class="df-dir">隔日 →</span>已是最新</span>
+    <a class="df-link" href="2026-12-15.html"><span class="df-dir">隔日 →</span>2026-12-15</a>
   </nav>
 </main>
 <footer class="foot"><div class="foot-in">
   <p class="foot-src">資料來源：OpenAI · Anthropic · Google DeepMind · Google Research · Google Blog · xAI · Meta AI · DeepSeek · Mistral · NVIDIA · AMD · OpenRouter · LangChain · Unsloth — 僅收錄官方第一手公告。</p>
   <p class="foot-md">原始資料：<a href="../md/2026-12-14.md" target="_blank" rel="noopener">2026-12-14.md</a></p>
-  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-14 07:00 (UTC+8)</p>
+  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-15 07:00 (UTC+8)</p>
 </div></footer>
 <script src="../assets/site.js" defer></script>
 </body>
