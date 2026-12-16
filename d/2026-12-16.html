@@ -12,7 +12,7 @@
 <body>
 <header class="bar"><div class="bar-in">
   <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
-  <nav class="bar-nav"><a href="2026-12-15.html" class="day-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-7 7 7 7"/></svg>12-15</a><a href="../topics.html" class="day-catalog">主題</a><a href="../index.html" class="day-catalog">目錄</a><span class="day-link is-off">最新<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l7 7-7 7"/></svg></span></nav>
+  <nav class="bar-nav"><a href="2026-12-15.html" class="day-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-7 7 7 7"/></svg>12-15</a><a href="../topics.html" class="day-catalog">主題</a><a href="../index.html" class="day-catalog">目錄</a><a href="2026-12-17.html" class="day-link">12-17<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l7 7-7 7"/></svg></a></nav>
   <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
   <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
     <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
@@ -33,46 +33,46 @@
       <h2 class="co-tab">OpenAI</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">治理與政策</i></div>
           <h3 class="item-title"><a href="https://openai.com/index/the-judgement-bubble" target="_blank" rel="noopener">The judgement bubble<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.</p>
-          
+          <ul class="item-points"><li>這是「下一個經濟」系列第三篇評論，作者強調內容為個人獨立觀點、不代表 OpenAI 或同事立場，主張即使面對超智慧，人類能外包的判斷仍存在經濟上限。</li><li>提出「判斷氣泡」（judgement bubble）概念：當更細緻指示的溝通成本超過其邊際改善時，保留自己決策更划算；氣泡內的判斷勝出不是因為更好，而是它已在腦中。</li><li>溝通成本很具體：即時翻譯再強，對話節奏仍會錯位、笑點要等看到笑容才懂、親密感流失；除非機器能直接把想法放進腦中，中介本身就有代價。</li><li>非同步、可事先準備的工作（備忘錄、程式碼庫、報稅、隔夜完成的診斷）氣泡會縮小，顧問可直接交付成品；需要即時臨場反應的工作（安撫病患、帶三十個青少年）較受保護，只適合大方向指點。</li><li>超級顧問也能「擴大」判斷氣泡：在醫療、法律、家電維修、採購等領域補足一般人缺乏的專業知識，讓人從盲目把決定交給醫生或專家，轉為自己做知情選擇。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">資安與漏洞</i><i class="chip chip--topic">研究與科學</i></div>
           <h3 class="item-title"><a href="https://openai.com/index/dynamic-weird-machine-programming" target="_blank" rel="noopener">Dynamic Weird Machine Programming<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.</p>
-          
+          <ul class="item-points"><li>OpenAI 員工 Dave Aitel 提出「動態怪機器程式設計」新手法，讓模型依目標實際洩漏的堆積記憶體內容，即時客製化 payload 與利用技巧。</li><li>對 NGINX HTTP/2 漏洞的測試中，GPT‑6 Cyber 在傳統利用程式每次都失敗的條件下，每次嘗試都成功取得程式碼執行，顯示部分「太難利用」的漏洞已可穩定利用。</li><li>過去從概念驗證走到可靠利用，須處理版本、設定、執行環境、作業系統、前端代理與隨流量變動的堆積配置，常要花數週到數月專家人力，甚至因遠端狀態太複雜而做不到。</li><li>案例取自日本資安公司 Ikotas Labs 用 Codex 找到的 NGINX HTTP/2 漏洞；研究源自兩年前打造的 Aardvark，後成為 Codex Security。</li><li>建議防禦方在漏洞分流納入 AI 輔助測試，並在證據顯示可利用性提高時修正 CVSS 分數；文中給出粗略公式：影響 ≈ 利用可靠度 × 網際網路上受影響系統數 × 系統重要性。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
-          <h3 class="item-title"><a href="https://openai.com/index/enterprise-ai-in-2027" target="_blank" rel="noopener">AI use is accelerating. So is the gap between companies.<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://openai.com/index/enterprise-ai-in-2027" target="_blank" rel="noopener">AI use is accelerating. So is the gap between companies.<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/openai-enterprise-ai-2027.html">導讀</a></h3>
           <p class="item-sum">Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.</p>
-          
+          <ul class="item-points"><li>2026 年企業 AI 用量快速成長，中位數企業一年內成長超過一倍，但前沿企業（前 10%）與一般企業的差距從 5 月的 4.9 倍擴大到 11 月的 8.1 倍。</li><li>代理型產品（ChatGPT Work、Codex、Dots）占企業輸出 token 比重六個月內從 38% 升到 76%；各產業都過半，金融保險 62%、製造業 82%。</li><li>Asana 工程師同時執行最多四個 Codex 代理，替換讓程式碼難以升級的舊測試系統，原本估計要五年的遷移約兩週完成。</li><li>BNY 法務團隊用 AI 代理比對合約條款與銀行政策及變動中的法規，每年處理超過 3,000 份供應商合約，法務審查時間減少 75%。</li><li>OpenAI 內部逾 75% 員工常用瀏覽器或電腦操作工具（前沿企業 15%、一般企業 2%），近 90% 常用外掛，幾乎全員用 skills。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://openai.com/business/customer-stories/meesho-code-review-codex" target="_blank" rel="noopener">How Meesho lets AI clear low-risk pull requests<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.</p>
-          
+          <ul class="item-points"><li>印度電商 Meesho 以 GPT‑6.1 Sol 與 Codex SDK 打造 mReview，在開發者還在修改時就抓出已證實的 bug，並把高風險變更留給人工審查。</li><li>mReview 以多代理分工：分別檢查程式邏輯錯誤、資安問題與效能退化，沒把握時也先提出；再由另一個代理沿著呼叫端與相依服務追查證據，找不到對應程式碼就不寫進留言。</li><li>另有代理合併重複發現、挑出最重要的問題，只有 blocker 與 warning 會出現在 pull request；唯有風險被評為低、且所有留言都已處理，才會自動核准。</li><li>實例中某 PR 在分析報表加入商品價格與測試，但測試讓每項價格相同，對調順序也不會失敗；mReview 以 blocker 指出這個不可能失敗的測試，工程師在合併前補上檢查。</li><li>Meesho 以系統自行抓到的 bug 比例、開發者實際處理的留言比例衡量成效；工程師 Vibin Reddy 說 GPT‑6.1 Sol 能推理大量程式碼、過去無法規模化。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-14</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-14</span><i class="chip chip--topic">治理與政策</i><i class="chip chip--topic">研究與科學</i></div>
           <h3 class="item-title"><a href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">Preserving human understanding in the age of superintelligence<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.</p>
-          
+          <ul class="item-points"><li>OpenAI 對齊負責人 Kai Chen 撰文指出，把越來越重大的決策交給模型雖能取得競爭優勢，但委託可能演變成依賴，侵蝕人類獨立判斷與掌控未來的能力。</li><li>主張把「人類理解」設為明確目標：寧可接受較慢的進度與效率較低的系統，也不要成為被妥善照顧、卻無法再影響文明方向的依賴者。</li><li>文中承認驗證有時已足夠（臨床試驗不必知道確切作用機制、蒸汽機效率改善早於熱力學建立），但仍應持續投資理解，要求模型解釋輸出並提供有助推理的抽象概念。</li><li>提出三個待解問題：需要誰具備理解、專業如何傳承（研究自動化後新人如何累積判斷力）、理解如何轉化為影響力（少數菁英理解不足以保障民主治理）。</li><li>研究投資方向包含在較弱監督下訓練、可讀性與溝通（內部已遇到模型產出冗長 slop 反而更難評估）、可檢視的推論算力擴展、可解釋性與監控，以及研究監督工具。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-14</span></div>
-          <h3 class="item-title"><a href="https://openai.com/business/customer-stories/ollive-ai-decisions-api" target="_blank" rel="noopener">Ollive AI keeps agents in check with the Decisions API and Codex<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-14</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://openai.com/business/customer-stories/ollive-ai-decisions-api" target="_blank" rel="noopener">Ollive AI keeps agents in check with the Decisions API and Codex<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/ollive-ai-decision-layer.html">導讀</a></h3>
           <p class="item-sum">Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.</p>
-          
+          <ul class="item-points"><li>Ollive AI 由共同創辦人暨技術長 Mohit Goyal 領軍，打造「AI 責任保險層」，協助美國醫療與法律公司確認代理何時違反合約條款或漏掉法規要求。</li><li>做法是把合約與法規轉成一條條 Decisions API 能回答的問題，規則與對話放在同一請求內；Goyal 最看重它「非常一致」，換一場對話仍穩定套用同一規則。</li><li>示範中電話代理未先核對來電者身分就唸出會員 ID；Ollive 以正式驗證的 CARE 規格透過 Decisions API 檢查，號碼正確但給錯人仍屬違規，事後補驗不能抵銷。</li><li>開發者接上 Codex 後可追問為何被標記，Codex 找出涉及的隱私規則並引用對話第四輪；補上身分驗證後請 Codex 送三通模擬電話，三通都符合規則才上線。</li><li>在一項先導測試中，Ollive 把客戶內部評估轉成規則後，準確度比客戶原有做法高出 8%，並主動標出可能需要調查的法規風險。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-14</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-14</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://openai.com/business/customer-stories/mixi-codex" target="_blank" rel="noopener">How teams across MIXI build software with Codex<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.</p>
-          
+          <ul class="item-points"><li>MIXI（《怪物彈珠》、FamilyAlbum、機器人 Romi）2025 年 3 月全公司導入 ChatGPT Enterprise，2026 年春季 Codex 擴散到各團隊。</li><li>QA 團隊以 MCP 把 Codex 接到實體 Android 與 iOS 裝置，讓它讀畫面、實際玩遊戲找 bug；初期連該點哪裡都抓不準，現在正研究如何在多台裝置平行執行測試。</li><li>一名沒有寫程式經驗的業務端員工用 Codex 與 RomiCore SDK 把 Romi 接上溫濕度感測器，一天完成原型，約一週內含秋葉原採買與組裝即可測試。</li><li>MIXI 表示 AI 協助至少 80% 的開發工作；4 到 6 人的 Small Pods 用 Codex 產生程式與跑測試，新服務測試時間從約 18 個月縮短到幾個月。</li><li>各部門每月向 AI 促進委員會回報投資報酬率與上市時間，成果好的團隊提高用量上限，另編預算嘗試價值未明的點子，並由 AI 大使在工作坊分享可重複使用的 skills。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -81,16 +81,16 @@
       <h2 class="co-tab">Anthropic</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">治理與政策</i><i class="chip chip--topic">資安與漏洞</i></div>
           <h3 class="item-title"><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" target="_blank" rel="noopener">Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>2026 年 Anthropic、OpenAI 與 Meta 各自偵測並阻止了同一波行動：以欺騙手法招募外籍人士支援俄羅斯對烏克蘭的戰爭。Anthropic 的自動化系統在 9 月標記出一個違反使用政策的帳號並停權，該帳號已活躍約三個半月。</li><li>威脅情報團隊追查後發現，該帳號只是至少 12 個帳號之一，背後由一家註冊於莫斯科的軟體公司至少 52 人操作，調查認定這家公司是招募活動的門面。</li><li>目標是辛巴威、剛果民主共和國、厄瓜多等低收入國家經濟弱勢的求職者，以司機、水電工、技術員等非戰鬥職缺為餌，承諾一次性約 15,000 美元與月薪約 2,500 美元，但實際上不打算付清，抵達後會被編入前線部隊。</li><li>Claude 被當成行動的「後勤辦公室」，用來開發追蹤招募對象的軟體、撰寫招募話術、規劃規避查緝的迂迴路線、產出薪資表與每日報告及績效儀表板，還被要求做出可監控位置、讀取通話與簡訊的手機應用程式。</li><li>Meta 指出代理人在 Facebook、Instagram、Threads 與 WhatsApp 冒充招募方、簽證與搬遷代辦。Anthropic 停權並分享指標，Safeguards 團隊據此開發新的偵測方法，並建立專門針對詐騙招募的政策、偵測與審查流程。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">治理與政策</i><i class="chip chip--topic">研究與科學</i></div>
           <h3 class="item-title"><a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" target="_blank" rel="noopener">Policy principles for embedding independent evaluators in frontier AI companies<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>Anthropic 主張前沿模型應強制接受獨立評估：6 月的政策框架已提出此要求，執行長 Dario Amodei 9 月進一步呼籲開發者把評估人員嵌入公司、給予接近內部安全人員的權限；Anthropic 已讓 METR 團隊進駐，並擴大與其他獨立評估機構合作。</li><li>Anthropic 希望 2027 年完成立法，適用於通過 AI 營收或 AI 研發支出門檻的前沿開發者，並涵蓋以超過 10²⁵ FLOPs 算力訓練的任何模型，不過他們也承認 FLOPs 並非完美的衡量指標。</li><li>嵌入式評估應聚焦少數災難性風險：失控、自動化 AI 研發（含遞迴自我改進）、生物武器、攻擊性網路作戰，以及模型權重等一旦被竊取就會大幅提高災難風險的關鍵技術安全。</li><li>獨立驗證機構（IVO）除了檢視開發者是否遵守自家安全政策，還要評估這些政策與實務把風險降到多低，並自行判斷模型仍存在多少災難性風險；當評估出現強烈證據時，政府應有權介入。</li><li>由於合格 IVO 數量不足，建議政府先聚焦失控與自動化 AI 研發，再逐步擴及其他風險；監控系統、保護模型權重等領域較有機會建立共同標準，對齊科學仍早、標準較遠，IVO 只能更依賴自身判斷。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -99,16 +99,16 @@
       <h2 class="co-tab">Claude (Resources)</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">研究與科學</i></div>
           <h3 class="item-title"><a href="https://claude.com/resources/articles/claude-science-easier-to-use-and-share" target="_blank" rel="noopener">Making Claude Science easier to use and share<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
-          
+          <ul class="item-points"><li>Claude Science 從獨立應用程式改為整合進網頁版與桌面版 Claude，核心功能一併帶入：可搜尋科學資料庫、執行長達數小時的分析、在自己叢集上跑 GPU 工作，並把原始資料轉成可重現的圖表。</li><li>每張圖都附上產生它的程式碼，研究人員能回溯計算是怎麼來的；Team 與 Enterprise 方案可分享成果讓同事接手，不必另裝軟體，也能從別的電腦或 Claude 手機應用程式查看長時間執行中的分析。</li><li>天文物理案例：結合多個只涵蓋部分天區的巡天資料並完成校準，再預測約三分之一從未觀測過的天區，做出首張全天空紫外線圖，耗時數天，人工估計需數週。</li><li>化學品管樣本的原始檔案不到 25 分鐘就處理完成，純度測得 96.4%，實驗室自行處理為 96.33%；物理則以簡單提示算出九圈散射振幅，比先前紀錄多一圈，並由曾參與締造紀錄的物理學家驗證。</li><li>獨立版應用程式 Pro、Max、Ultra、Team 方案可用到 2026 年 12 月 16 日，Enterprise 到 2027 年 1 月 8 日；既有工作存在本機或伺服器而非帳號內，需至 claude.ai/move-claude-science 搬移，實驗室機器連線要重新設定。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
-          <h3 class="item-title"><a href="https://claude.com/resources/articles/salesforce-in-claude" target="_blank" rel="noopener">Bringing Salesforce into Claude<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://claude.com/resources/articles/salesforce-in-claude" target="_blank" rel="noopener">Bringing Salesforce into Claude<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/salesforce-in-claude.html">導讀</a></h3>
           <p class="item-sum">Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
-          
+          <ul class="item-points"><li>Anthropic 宣布 Salesforce in Claude 正式 GA，這是與 Salesforce 共同打造的外掛，在既有 Salesforce 權限下把客戶帳戶、商機與銷售管道帶進 Claude，內含 37 項 skills，涵蓋帳戶研究、通話準備、管道檢視與 CRM 更新。</li><li>外掛附帶 Salesforce 與 Slack 兩個 connector，管理員連接一次、成員登入後即可使用；Claude 能讀取 Salesforce 資料並摘要帳戶歷程、更新商機、記錄通話或建立待辦事項。</li><li>每日個人化簡報會列出當天會議、即將成交與高風險商機、待回覆的未讀討論串，可在背景排程執行，並透過 Claude 應用程式隨時查看；每週五還會彙整一週重點並草擬給主管的更新。</li><li>針對單一商機，Claude 依團隊方法論評分，找出資格缺口、尚未碰面的利害關係人與影響成交日的因素，再草擬商業理由與附日期的 mutual close plan，並把漏掉的利害關係人補為 contact roles。</li><li>預設每項變更都要銷售人員批准才寫回 Salesforce；Team 與 Enterprise 方案預設不以客戶資料訓練模型。GitLab、Siemens、Legora 已導入，目前有 14,000 名 Salesforce 銷售人員在用。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -117,22 +117,22 @@
       <h2 class="co-tab">Google DeepMind</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">產品與功能</i></div>
           <h3 class="item-title"><a href="https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/" target="_blank" rel="noopener">Lyria 4: Evolving music generation into co-production<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>推出音樂模型 Lyria 4，先規劃整首歌再生成，即日起於 Flow Music、Gemini API、AI Studio、Gemini app 上線，企業版走 API 私人預覽。</li><li>生成前先把曲目拆成帶時間戳的段落（前奏、主歌、副歌、橋段、尾奏），逐段標註 BPM、樂器、風格與歌詞，長度 45 秒至五分鐘，可用對話指定改哪一段。</li><li>可上傳單一 stem（鼓、吉他 loop、合成器、人聲）逐層疊加或生成整首，也能用哼唱旋律或 5 至 20 秒片段當錨點，把哼唱轉成樂器、依聲音生成原創曲。</li><li>編輯功能內建於模型：可在指定時間視窗重寫歌詞或重塑樂器段落、替換 stem、製作保留人聲的 cover，甚至整首換曲風，如 Island Pop 轉 R&amp;B。</li><li>歌詞可翻成英、西、法、義、葡、日文並保留歌手音色與旋律；48kHz 輸出最長五分鐘，能把 15 秒動機延伸成含前奏、橋段的完整編曲並匯出 DAW。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
-          <h3 class="item-title"><a href="https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/" target="_blank" rel="noopener">How Gemini 4 is helping scientists accelerate their research<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/" target="_blank" rel="noopener">How Gemini 4 is helping scientists accelerate their research<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/gemini-4-science.html">導讀</a></h3>
           
-          
+          <ul class="item-points"><li>DeepMind 公布科學家在 Google Antigravity 用 Gemini 的三類案例：量子物理、酵素工程與開源模擬軟體；免費先導計畫已有逾 1 萬名研究者參與。</li><li>史丹佛物理學家 Patrick Hayden 與 Gemini 合作，證明一類三維局部量子模型可同時抗熱噪聲與微小瑕疵，並在 Lean 4 完成形式化驗證，首見其可行。</li><li>CASP17 中，Gemini 代理集群為 AlphaFold 3 生成演化序列，15 個目標平均 TM-score 由 0.66 升到 0.84，近實驗結構者從 5 增至 10。</li><li>AlphaFold 3 把一個 17 次單元環狀結構預測得歪斜未閉合；Gemini 先高信心折疊 4 個次單元，再用其幾何關係組出閉合、無衝突的環。</li><li>團隊也在 Antigravity 中設計並濕實驗測試超過 800 個酵素，橫跨三種難度遞增的反應；動機之一是 Rubisco 在高氧環境下效率低落，限制作物產量。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/" target="_blank" rel="noopener">Gemini Decision 2: A frontier decision model<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>釋出 Gemini Decision 2，在 Artificial Analysis Decision Index 以 79 分並列第一，較前代提升 13 分。</li><li>輸入每百萬 token 0.10 美元、輸出 token 免費，端到端延遲降到 120 至 170 毫秒，速度比 Gemini Decision 1 更快。</li><li>決策模型不逐字生成，而是一次把文字、圖像、音訊、影片或 PDF 連同固定題目，直接輸出各選項機率分數，可對同一輸入同時問上百題是非題。</li><li>自上月推出 Gemini Decisions API 以來，Google 內部團隊與外部開發者已累計完成超過 300 億次決策評分。</li><li>官方列出進步最大五個場景：256K tokens 長文件稽核、影片與圖像判斷、MMLU-Pro 等知識密集題、代理的工具選擇與模型路由、RAG 重排序。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -141,10 +141,10 @@
       <h2 class="co-tab">Google Research</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">開源</i></div>
           <h3 class="item-title"><a href="https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/" target="_blank" rel="noopener">Google Research 2026: Asking bold questions, accelerating breakthroughs<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Algorithms &amp; Theory</p>
-          
+          <ul class="item-points"><li>Google Research 總經理 Yossi Matias 回顧 2026 年：以更強模型與代理式 AI 加速突破，量子方面首台地端商用量子電腦將設於 MIT。</li><li>科學代理工具登上 Nature：與 DeepMind 合作的 Co-Scientist 可反覆生成、評估與精煉假設，協助撰寫實證軟體的 ERA 亦登上 Nature。</li><li>Deep Review 與 STOC、ICML、NeurIPS、ICLR 四場會議合作，替逾 16,000 篇投稿提供送審前意見，對外開放後已審閱逾 8 萬份文件。</li><li>與 HHMI Janelia 等夥伴公布雄性果蠅完整大腦與中樞神經圖譜，含逾 166,000 個神經元、1.25 億個突觸連結，是目前神經元數最多的腦圖譜。</li><li>Google 的開源基因體工具 DeepVariant 等用於癌症與生物多樣性：NIST 以 DeepSomatic 建立胰臟癌基因體基準，找出傳統圖譜漏掉的數千個體突變。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -153,28 +153,28 @@
       <h2 class="co-tab">Google Blog (AI)</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">企業導入案例</i></div>
           <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Gemini Decision 2: A frontier decision model<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Gemini Decision 2: a faster, frontier Decisions API upgrade with big gains in long-context, multimodal, and routing tasks.</p>
-          
+          <ul class="item-points"><li>Gemini Decision 2 上線，透過 Gemini Decisions API 在 Google AI Studio 使用，企業版則為公開預覽。</li><li>相較前代更快，支援文字、圖像、音訊、影片與 PDF，256K 長上下文、多語言與評分量表評分進步最明顯，輸入每百萬 token 0.10 美元。</li><li>YouTube 已用 Decisions API 大規模評估推薦系統的內容品質訊號，認為校準後的機率比生成式呼叫提供更快、更準的品質判斷。</li><li>Google Shopping 檢索團隊把逾 10 項品質偏好寫成一條指令，用 API 回答「這個報價對買家好嗎」，優先呈現可靠、價格具競爭力的商品。</li><li>早期存取團隊已在正式流程使用：對聊天串、email、手機照片並行跑政策與分流檢查；Call Router 以單次前向運算把客服語音分成帳務、IT、物流、業務。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">智能代理</i></div>
           <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/" target="_blank" rel="noopener">How Gemini 4 is helping scientists accelerate their research<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.</p>
-          
+          <ul class="item-points"><li>Google 擴大 Gemini 在 Google Antigravity 的科學家取用，官方稱代理工作流能把原本要數週的大型電腦模擬縮短到幾天，並公開量子、酵素與模擬軟體案例。</li><li>代理工作流最早出現在計算領域，如今延伸到生物、化學與材料科學；官方強調成果以形式化證明、已合併的上游程式碼、基準測試與濕實驗驗證為依據。</li><li>蛋白質案例中，Gemini 在 CASP17 結果公布前先處理難題：挖掘未標註資料集找遠親序列、過濾無關序列，並配對同一基因體鄰近基因的共演化序列。</li><li>酵素工程上，團隊設計並濕實驗測試超過 800 個酵素、跨三種逐步複雜的反應；植物中的 Rubisco 在遠古低氧大氣演化，如今會誤把氧氣當二氧化碳。</li><li>量子案例的結論仍是預印本、未經同儕審查：Gemini 協助建立一類可驗證的三維局部量子模型家族，並以 Lean 4 完成形式化證明。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">治理與政策</i></div>
           <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/" target="_blank" rel="noopener">How scientists really use AI, according to new data<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.</p>
-          
+          <ul class="item-points"><li>Google、DeepMind 與 MIT FutureTech 發表 AI in Science 早期觀察報告，彙整逾 100 萬筆去識別化 Gemini 科學互動。</li><li>研究另涵蓋 18.5 萬個 Antigravity 科學代理工作流與 2.2 萬個專業 AI 工具，並調查全球 1,600 多位科學家。</li><li>近五分之四的 AI 使用者平均每週省下約 8 小時並回投研究；三分之二表示能處理過去認為不可能的問題，74% 得到跨領域洞見、69% 設定更大目標。</li><li>AI 已觸及約 94% 的科學子領域與 54% 的科學任務；電腦科學、數學最多 8 成任務用 AI，藥理學、毒理學等實驗室領域僅約 3 成。</li><li>近 12% 的 Antigravity 科學工作流會呼叫 AlphaFold 2/3 等專業工具，顯示通用代理開始當協調者；36% 表示瓶頸已轉向實體實驗與驗證。</li></ul>
         </article></li>
 <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">治理與政策</i></div>
           <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/" target="_blank" rel="noopener">3 things we learned from 60 million AI interactions<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows.</p>
-          
+          <ul class="item-points"><li>Google 發布 AI &amp; Economy ATLAS 2.0 報告，分析 6,000 萬筆去識別化互動，規模為 7 月首版四倍，涵蓋 151 國與逾 1,500 個次國家級區。</li><li>約 100 國已跨過 16% 成年人使用對話式 AI 的「早期多數」門檻，OECD 成員國中位數達 43%；18 至 34 歲使用率是 45 至 64 歲的兩倍。</li><li>落差來自觸及而非深度：前五分之一國家的採用率是後五分之一的 26 倍，在已上網者間縮小到 7 倍；OECD 外的手機用戶更常用相機與多模態提示。</li><li>工作用途涵蓋相當於全球就業逾 90% 的職業；2,000 多種活動中僅 12%（寫文件、做視覺素材、分析資料）就占近四分之三工作相關使用。</li><li>每十次對話有九次非工作用途；歐洲鄉村在農業、營建、維修與製造主題的使用比城市高近 30%；水電技師等體力職業貢獻近 10% 工作相關使用。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -183,10 +183,10 @@
       <h2 class="co-tab">Google Developers</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">開發者工具</i></div>
           <h3 class="item-title"><a href="https://developers.googleblog.com/publish-more-apps-google-ai-studio/" target="_blank" rel="noopener">Google AI Studio: Publish more, see your data, track usage<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">Google AI Studio is rolling out three upgrades for building apps: publish up to 10 apps at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and monitor real-time traffic with automatic Publi</p>
-          
+          <ul class="item-points"><li>Google AI Studio 在「從提示到上線」的流程上推出三項更新，其中符合資格的 Google Cloud Starter Tier 帳號可免費在 Cloud Run 發布最多 10 個上線應用程式，比原本的 2 個大幅增加，且不需綁定帳單帳戶。</li><li>新增內建 Cloud Firestore Database Viewer，直接在 Build 工作區瀏覽 collections 與 subcollections；文件預設為唯讀，點欄位即可就地編輯，並針對時間戳、地理點、布林、map 與 array 提供型別化控制項。</li><li>Published App Analytics 會在應用程式上線後自動開始追蹤，提供 24 小時、7 天、14 天與 30 天四種儀表板：總訪問量與流量尖峰時段、錯誤率與錯誤時間軸、主要來源網站、裝置佔比與國家分布。</li><li>三項更新同步在 Google AI Studio 推出，開發者可開啟既有專案或建立新專案，同時免費發布最多 10 個應用、在 Build 工作區直接檢視與編輯 Firestore 資料，並在 Analytics 分頁掌握即時流量。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -195,10 +195,10 @@
       <h2 class="co-tab">OpenRouter</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">開發者工具</i><i class="chip chip--topic">產品與功能</i></div>
           <h3 class="item-title"><a href="https://openrouter.ai/blog/announcements/decisions-api-v1/" target="_blank" rel="noopener">Decisions API v1: Decisions and Extractions, one endpoint<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">OpenRouter 官方部落格 · 公告</p>
-          
+          <ul class="item-points"><li>OpenRouter 的 Decisions API 升為 v1，把 Decisions 與 Extractions 合併成單一端點：一筆 POST /api/v1/decisions 請求就能判斷文件性質（例如「這是不是發票」）並擷取型別化欄位，共用同一份 schema 與同一張帳單。</li><li>每個請求包含 model、作為 state 的文件，以及帶鍵的 questions 對應表；每個問題都用 type、instructions、criteria 三個欄位描述，整體涵蓋判斷與數值兩大家族共 16 種問題型別。</li><li>判斷型問題（noul、predicate、choice、score）不會回傳未定義的選項；擷取型問題會附上證據，包括 span、p_null 與信心值。官方範例用 Liquid D1.2 一次問 7 題，讀 664 個輸入 token，花費 0.0000133 美元，約等於每 1,000 張發票 1.3 美分。</li><li>同一筆回應同時帶回關卡判斷 is_invoice 0.9973、分類結果 terms 為 net 45（機率 0.9975）、發票號碼 INV-4417、總額 3850；查無採購單號時回傳 null 並附 p_null 0.9928，代表「沒有」也是答案而非失敗。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -207,10 +207,10 @@
       <h2 class="co-tab">LangChain</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-15</span></div>
-          <h3 class="item-title"><a href="https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models" target="_blank" rel="noopener">Protein binder design with Deep Agents and open-weight models<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <div class="item-meta"><span class="item-date">2026-12-15</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">開源</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models" target="_blank" rel="noopener">Protein binder design with Deep Agents and open-weight models<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a> <a class="guide-badge" href="../guide/langchain-protein-binder.html">導讀</a></h3>
           <p class="item-sum">Deep Agents running Kimi K3 and GLM-5.3 designed protein binders for five disease targets, often matching frontier closed models on the small targets.</p>
-          
+          <ul class="item-points"><li>LangChain 用開源 Deep Agents 框架搭配 Amazon Bedrock 上的開放權重模型 Kimi K3 與 GLM-5.3，測試能否設計出蛋白質 minibinder；以 Deep Agents 為基礎的控制器跑在純 CPU 的 EC2，另一個實例提供 H100 GPU、檔案系統與執行程式碼的沙箱。</li><li>研究團隊選了 5 個與人類疾病相關、Anthropic 先前評估過的標靶，包含 TREM2、BHRF1、VEGF-A、TNF-α 等，Kimi K3 與 GLM-5.3 各對每個標靶跑 3 次、共 30 次，每次 24 小時設計 30 個 binder，並沿用同一套 ipSAE 評分。</li><li>在兩個小型單體標靶上，開放模型表現往往與前沿閉源模型相當；Anthropic 的三個 Claude 模型中，只有 Opus 5 穩定取得較高的 ipSAE 分數，且領先幅度通常不大。</li><li>複雜的多重體標靶對開放模型較吃力、表現落後 Claude，但分數在 24 小時內持續上升，顯示可能只是需要更多時間；除三聚體的 TNF-α 外，開放模型設計的中位 ipSAE 高於或接近濕實驗室驗證成功的 binder。</li><li>團隊以 LangSmith 追蹤代理，並用 coding agent 定期檢查執行狀況、自動修復基礎設施問題、建議調整 prompt 與 harness，找出並修掉每次執行跑到數百輪之後才出現的失敗。這些設計尚未經濕實驗室驗證，高分不代表一定成功。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -218,13 +218,13 @@
   <nav class="day-foot" aria-label="日期切換">
     <a class="df-link" href="2026-12-15.html"><span class="df-dir">← 前一日</span>2026-12-15</a>
     <a class="df-link df-home" href="../index.html">館藏目錄</a>
-    <span class="df-link is-off"><span class="df-dir">隔日 →</span>已是最新</span>
+    <a class="df-link" href="2026-12-17.html"><span class="df-dir">隔日 →</span>2026-12-17</a>
   </nav>
 </main>
 <footer class="foot"><div class="foot-in">
   <p class="foot-src">資料來源：OpenAI · Anthropic · Google DeepMind · Google Research · Google Blog · xAI · Meta AI · DeepSeek · Mistral · NVIDIA · AMD · OpenRouter · LangChain · Unsloth — 僅收錄官方第一手公告。</p>
   <p class="foot-md">原始資料：<a href="../md/2026-12-16.md" target="_blank" rel="noopener">2026-12-16.md</a></p>
-  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-16 07:00 (UTC+8)</p>
+  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-17 07:00 (UTC+8)</p>
 </div></footer>
 <script src="../assets/site.js" defer></script>
 </body>

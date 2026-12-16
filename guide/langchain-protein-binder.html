@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 開源權重代理造蛋白：小標靶匹敵，多聚體仍落後 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 用 Deep Agents 加 Kimi K3／GLM-5.3，在 AWS 上跑 30 次蛋白質 binder 設計：小標靶中位 ipSAE 追上 Claude，TNF-α 等複雜標靶持續低於濕實驗確認值，且全部未經濕實驗驗證。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>開源權重代理造蛋白：小標靶匹敵，多聚體仍落後</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain Blog〈Protein binder design with Deep Agents and open-weight models〉——實測報告，用自家開源 harness 加開源權重模型，重跑 Anthropic 測過的 5 個蛋白標靶</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-15 發布</span>·<span>2026-12-15 收錄</span>·
+      <a href="https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>30 次執行</b><span>Kimi K3 與 GLM-5.3 × 5 個標靶 × 各 3 次，每次 24 小時、目標 30 個設計</span></div>
+    <div class="g-stat"><b>0.840 對 0.829</b><span>TREM2 中位 ipSAE：Kimi K3 對濕實驗確認的 binder（原文圖）</span></div>
+    <div class="g-stat"><b>數百輪</b><span>失敗常落在單次執行的中後段，靠 LangSmith 追蹤加 coding agent 巡檢才找得到</span></div>
+    <div class="g-stat"><b>0 次濕實驗</b><span>全部只有計算分數；ipSAE 高不等於真能結合</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">把開源 harness、開源權重模型與單張 H100 湊起來，就能生出「高分候選」：<strong>小標靶匹敵 Claude，複雜標靶還沒贏，而且沒有任何一個進過濕實驗。</strong></p>
+
+    <h2 class="g-h2">長時程代理的四個硬需求，與一條機器邊界</h2>
+    <p class="g-p">原文先切開兩種代理：常駐代理像助理，被叫醒才做事；長時程自主代理則連續跑數千輪、幾乎無人介入，只為一個目標。</p>
+    <p class="g-p">這種代理會把 context 塞滿好幾輪，輸入得反覆摘要又不能丟關鍵資訊；中間結果、腳本與筆記要留在可讀寫的檔案系統。</p>
+    <p class="g-p">它寫的程式必須在沙箱裡跑；基礎設施掛掉時，狀態要能復原續跑。原文說這四項 Deep Agents 與 LangGraph 開箱就有。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/langchain-protein-binder/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/langchain-protein-binder/01.webp" alt="原文 AWS 架構圖：左側純 CPU EC2 跑 Deep Agents 控制器，經私有 HTTPS 呼叫右側 H100 GPU 主機的 sandbox service 與 SQLite 工作佇列；模型走 Amazon Bedrock，兩邊 trace 都送 LangSmith" width="1200" height="805" loading="lazy" decoding="async"></a>
+      <figcaption>左邊 EC2 只跑 Deep Agents 控制器，右邊 EC2 才有 H100、sandbox service、SQLite 工作佇列與單一 GPU worker；工作走私有 HTTPS，trace 分兩路回 LangSmith——圖證明「決策」與「GPU 執行」被一條機器邊界隔開。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">控制器本身不碰 GPU：它跑在純 CPU 的 EC2，模型呼叫走 Bedrock 上的 Kimi K3 與 GLM-5.3。</p>
+    <p class="g-p">圖上另兩個零件值得記：S3 放 bootstrap 與工作產物；EventBridge 標的是「一次性截止停機」，讓 campaign 有硬終點。</p>
+    <p class="g-p">失敗照樣會發生——模型會錯，建構者也會設定錯。跑幾輪的 agent 還能人工看，跑數千輪就不是選項。</p>
+    <p class="g-p">原文的解法是 LangSmith 追蹤加 coding agent 定期經 SDK 巡檢：自動修基礎設施、建議改 prompt 與 harness。</p>
+    <p class="g-p">結果是每次執行數百輪之後才冒出的失敗，也能被定位修掉，不必靠人從頭翻。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">結果：小標靶接近，複雜標靶沒贏</h2>
+    <p class="g-p">五個標靶都選 Anthropic 測過、且與人類疾病相關的：兩個單體、一個大型蛋白，兩個多聚體。</p>
+    <p class="g-p">兩個單體小標靶上，開源模型常常和閉源前沿模型表現相當；只是限定語要留住。</p>
+    <p class="g-p">三個 Claude 模型裡，只有 Opus 5 穩定高於 Kimi 與 GLM，而且往往只是小幅領先。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>標靶</th><th>結構</th><th>中位 ipSAE</th><th>濕實驗確認</th><th>原文判讀</th></tr></thead>
+        <tbody>
+          <tr><td data-l="標靶"><b>TREM2</b></td><td data-l="結構">單體 · 156 總殘基</td><td data-l="中位 ipSAE" class="n">0.840／0.854</td><td data-l="濕實驗確認" class="n">0.829</td><td data-l="原文判讀">兩者皆高於濕實驗確認值</td></tr>
+          <tr><td data-l="標靶"><b>BHRF1</b></td><td data-l="結構">單體 · 157 總殘基</td><td data-l="中位 ipSAE" class="n">0.930／0.927</td><td data-l="濕實驗確認" class="n">0.911</td><td data-l="原文判讀">兩者皆高於濕實驗確認值</td></tr>
+          <tr><td data-l="標靶"><b>EGFR</b></td><td data-l="結構">單體 · 621 總殘基</td><td data-l="中位 ipSAE" class="n">0.657／0.733</td><td data-l="濕實驗確認" class="n">0.740</td><td data-l="原文判讀">GLM-5.3 算相當，Kimi 低於</td></tr>
+          <tr><td data-l="標靶"><b>VEGF-A</b></td><td data-l="結構">2 次單元 · 188 總殘基</td><td data-l="中位 ipSAE" class="n">0.769／0.745</td><td data-l="濕實驗確認" class="n">0.746</td><td data-l="原文判讀">相當</td></tr>
+          <tr><td data-l="標靶"><b>TNF-α</b></td><td data-l="結構">3 次單元 · 471 總殘基</td><td data-l="中位 ipSAE" class="n">0.490／0.582</td><td data-l="濕實驗確認" class="n">0.669</td><td data-l="原文判讀" class="win">唯一持續低於（consistently below）濕實驗確認值</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/langchain-protein-binder/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/langchain-protein-binder/02.webp" alt="原文 ipSAE 圖（小型標靶）：TREM2 與 BHRF1 兩組，Kimi K3、GLM-5.3 與三個 Claude 模型的中位與最大值，虛線為濕實驗確認 binder 的中位數 0.829 與 0.911" width="1200" height="555" loading="lazy" decoding="async"></a>
+      <figcaption>TREM2（左）與 BHRF1（右）兩個單體小標靶：空心點為中位數、實心點為最大值，虛線是濕實驗確認 binder 的中位數 0.829 與 0.911；表首兩列的中位 ipSAE 即讀自此圖，Claude 的點位則是轉錄自 Anthropic 報告。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="g-p">表首兩列 TREM2／BHRF1 讀自上方小標靶圖；「中位 ipSAE」欄前後兩個數字依序為 Kimi K3、GLM-5.3。</p>
+    <p class="g-p">本表兩欄數值均讀自原文圖；原文圖註說明其中 Claude 數值轉錄自 Anthropic 報告、可能不精確。</p>
+    <p class="g-p">原文圖註另標明次數不對等：Kimi 與 GLM 為 3 次執行，Claude 一側為 5 次。</p>
+    <p class="g-p">複雜標靶就換了劇本：開源模型輸給 Claude。但分數在 24 小時內持續上升，原文的推測是開源模型可能只是需要更多時間。</p>
+    <p class="g-p">能對得上實驗室，是因為評分方法與 Anthropic 另一個做過濕實驗的專案相同，中位數可以直接對照已確認的 binder。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/langchain-protein-binder/03.webp" target="_blank" rel="noopener"><img src="../assets/guide/langchain-protein-binder/03.webp" alt="原文 ipSAE 圖（大型標靶）：TNF-α、EGFR、VEGF-A 三組，Kimi K3、GLM-5.3 與三個 Claude 模型的中位與最大值，虛線為濕實驗確認 binder 的中位數" width="1200" height="555" loading="lazy" decoding="async"></a>
+      <figcaption>TNF-α 是唯一持續低於虛線（濕實驗確認 binder 的中位數 0.669）、且差距最明顯的標靶：Kimi 0.490、GLM-5.3 0.582；不過 GLM-5.3 的最大值 0.725 仍在線上方（編輯觀點：不是設計不出來，是中位數被拉低）。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog，<a href="https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">TNF-α 有三個次單元，是這批最複雜的標靶；原文只在這一個上明確承認開源模型的中位數「持續低於」實驗室結果。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">推到哪裡為止：三個限定</h2>
+    <p class="g-p">第一，設計沒進濕實驗。ipSAE 只是「可能結合」的計算指標，高分不代表真的綁得上。</p>
+    <p class="g-p">第二，Claude 的分數是從別人報告的圖上讀出來的。（編輯觀點：差距落在 0.01 這種量級時，不宜當成模型高下。）</p>
+    <p class="g-p">第三，樣本不大：每模型對每標靶跑 3 次，比的是中位數，少數極端設計就會晃動結論。</p>
+    <p class="g-p">比一下量級：Anthropic 原始研究是數萬 GPU 小時的 agent swarm，這次是單張 H100、24 小時、開源權重模型。</p>
+    <p class="g-p">原文也載，Anthropic 續篇顯示：設計模型最佳化後，Claude 在單張 H100、24 小時內就能達到相近 ipSAE——「一張卡跑一天」不是這次獨有。</p>
+    <p class="g-p">（編輯觀點）真正的變化在成本結構：門檻從「幾萬 GPU 小時」降到「一張卡跑一天」，多試幾個標靶才變得划算。</p>
+    <p class="g-p">（編輯觀點）但「一張卡跑一天」Anthropic 續篇已走過；這次多出來的是開源權重模型與開源 harness。</p>
+    <p class="g-p">（編輯觀點）這次真正可帶走的是架構，不是分數：控制器與 GPU 主機分離、模型可換、trace 自己留。</p>
+    <p class="g-p">（編輯觀點）下一版模型出來，這些數字就會改寫；能不能自己換模型、自己查失敗，才是留下來的資產。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>對許多（小）標靶，開源權重模型已能產出高度可信的候選</b>；複雜標靶的原文推測是「可能只是需要更多時間」。</p>
+      <p><b>分數贏不等於結合成真</b>，驗收在濕實驗，這批一個都沒做。</p>
+      <p><b>價值在可換模型、自持 trace</b>，不在這次的中位數差距。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="langchain-persistent-agents.html">常駐代理：目標活過單次執行，行為拆三軸</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-sandbox.html">代理沙箱選型：把致命三合一收窄到可管</a><span class="d">2026-11-19</span></div>
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="astra-cryoem.html">代理自己做 cryo-EM：1.5 Å 與少一半時間</a><span class="d">2026-12-11</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；數據讀自原文圖表，圖解與小標為編輯整理。文中三張圖皆為原文圖，自託管重製為 webp；表格數值讀自原文圖表，LangChain 自報、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-15 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

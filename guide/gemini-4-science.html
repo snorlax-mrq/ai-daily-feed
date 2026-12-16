@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 科學研究：代理接手最費工的準備工作 · AI 每日動態檔案</title>
+<meta name="description" content="Gemini 4 在 Antigravity 的科學案例：CASP17 蛋白質 TM-score 0.66→0.84、逾 800 個酵素上濕實驗台、9 個開源模擬引擎最多省 54%，數據皆為 Google DeepMind 自報。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>科學研究：代理接手最費工的準備工作</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google DeepMind 官方部落格〈How Gemini 4 is helping scientists accelerate their research〉——案例彙整，量化結果皆由 Google DeepMind 自行測量</p>
+    <p class="g-meta">
+      <span>Google DeepMind（deepmind.google）</span>·<span>2026-12-15 發布</span>·<span>2026-12-15 收錄</span>·
+      <a href="https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>0.66→0.84</b><span>15 個 CASP17 標的餵給 AlphaFold 3 後的平均 TM-score（DeepMind 自報）</span></div>
+    <div class="g-stat"><b>逾 800 個</b><span>設計並在濕實驗台實測的酵素</span></div>
+    <div class="g-stat"><b>最多 54%</b><span>代表性工作流平均省時；個案最多 96%</span></div>
+    <div class="g-stat"><b>逾 10,000 人</b><span>免費試用已進場研究者（逾 100 國與地區）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Gemini 4 在 Antigravity 裡做的是研究中最費工的準備工作；原文開宗明義：每個結果都要落在可驗證的證據上。</p>
+
+    <p class="g-p">每個案例都配一份憑據——Lean 4 形式化證明、併入上游的程式碼、基準測試，或濕實驗台實測。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>案例</th><th>代理實際做的事</th><th>原文給的證據與限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="案例"><b>3D 量子記憶</b></td><td data-l="代理實際做的事">與 Hayden 建立一族同時抗熱噪與抗瑕疵的模型</td><td data-l="原文給的證據與限定語">Lean 4 形式化驗證通過；僅 preprint，未經同儕審查</td></tr>
+          <tr><td data-l="案例"><b>蛋白質結構</b></td><td data-l="代理實際做的事">為 CASP17 標的挖遠親序列、濾雜訊、配對共演化序列</td><td data-l="原文給的證據與限定語">15 個已釋出新實驗結構的標的，餵給 AlphaFold 3 後平均 TM-score（3D 結構相似度，滿分 1）0.66→0.84</td></tr>
+          <tr><td data-l="案例"><b>酵素設計</b></td><td data-l="代理實際做的事">局部編輯、pLM 大幅改動、de novo 新摺疊三路線並用</td><td data-l="原文給的證據與限定語">逾 800 個設計跨三種反應，實際下濕實驗台</td></tr>
+          <tr><td data-l="案例"><b>模擬軟體</b></td><td data-l="代理實際做的事">把加速包成可併入上游的小補丁</td><td data-l="原文給的證據與限定語">63 個 PR 已併入八個套件家族；基準為自家硬體</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">（編輯觀點：四種憑據的硬度不同——形式化證明與併入上游最硬，濕實驗台次之，自家基準測試最軟。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">量子與蛋白質：卡點都在最費工的輸入</h2>
+    <p class="g-p">量子卡的是證明：被動式量子記憶一九九〇年代就證明四維可行、三維不行；今年稍早有人設計出抗熱噪的 3D 模型，但還得容忍小瑕疵。</p>
+    <p class="g-p">Hayden 與 Gemini 找出一族同時滿足兩者的 3D local 模型，並在 Lean 4 完成形式化驗證；原文標明這是 preprint、未經同儕審查。</p>
+    <p class="g-p">蛋白質的卡點也在輸入：AlphaFold 要演化相關序列，冷門、快速演化或大型組合體最缺。</p>
+    <p class="g-p">Gemini 改挖未標註資料集找遠親、濾掉無關序列，再用演化推理配對同一基因組裡相鄰基因的共演化序列。</p>
+    <p class="g-p">在 15 個已釋出新實驗結構的 CASP17 標的上，平均 TM-score 由 0.66 升到 0.84（餵給 AlphaFold 3），近實驗級（≥ 0.90）的標的翻倍。</p>
+    <p class="g-p">另有 17 次單元的環，基準 AlphaFold 3 摺得變形張開；Gemini 調度 AlphaFold 3 摺出高信心的 4 次單元片段，再用幾何組回閉合無衝突的環。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>子案</th><th>原文給的數字</th><th>限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="子案"><b>量子記憶</b></td><td data-l="原文給的數字">沒有量化數字；Lean 4 形式化驗證通過，稱首次證明被動式 3D 量子記憶在數學上可行</td><td data-l="限定語">preprint，未經同儕審查</td></tr>
+          <tr><td data-l="子案"><b>CASP17</b></td><td data-l="原文給的數字">15 個標的平均 TM-score 0.66→0.84（餵給 AlphaFold 3）；≥ 0.90 者由 5 個增至 10 個</td><td data-l="限定語">只算已釋出新實驗結構的標的</td></tr>
+          <tr><td data-l="子案"><b>17 次單元環</b></td><td data-l="原文給的數字">閉合無衝突，預測信心明顯高於基準</td><td data-l="限定語">原文未給該環的 TM-score</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">原文自己劃了界：這套流程適合特定困難案例，不是通用解法。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">酵素：設計出來不算，要能在實驗台上有活性</h2>
+    <p class="g-p">團隊三條路線並行：對現有酵素局部編輯、用 protein language model 大改、或直接生成全新的摺疊。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/gemini-4-science/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/gemini-4-science/01.webp" alt="酵素序列—結構空間示意圖，A 為三條設計路線在序列空間的跳躍幅度，B 為 Gemini 同時調度三條路線，C 為三個難度遞增的標的與所用路線" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>三條路線的躍遷幅度與三個標的的難度階梯：模型 esterase 25 kDa、DEHP esterase 34 kDa、細菌 Rubisco 103 kDa，色點標出各標的用到的路線。<span class="g-fig-src">圖／Google DeepMind，<a href="https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">標準 esterase 反應上，30 個定點編輯設計全部維持活性，最佳者速度提升 1.6 倍。</p>
+    <p class="g-p">幅度再拉大也行：離任何自然親緣逾 90 個突變仍有活性的酵素，單靠 Gemini 或搭配 pLM 都做得出來。</p>
+    <p class="g-p">毒塑膠添加物 DEHP：多重突變變體維持 92% 有活性，可溶蛋白產量最多 2.6 倍。</p>
+    <p class="g-p">資料令人困惑時，Gemini 找出濕實驗流程的修正，量測雜訊降到六分之一。</p>
+    <p class="g-p">細菌版 Rubisco：約 300 個設計裡約三分之一轉化二氧化碳比天然酵素快，最多 1.37 倍，初期量測顯示專一性維持。</p>
+    <p class="g-p">原文自承只是起步，作物產量要突破還得跨領域研究。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">模擬引擎：把加速做成別人願意收的補丁</h2>
+    <p class="g-p">模擬引擎是老軟體、維護者少、沒時間調校效能，卻是藥物、材料、氣候研究的共同地基。</p>
+    <p class="g-p">原文稱這些引擎每年被逾 37,000 篇論文引用，估計吃掉數百億超級電腦 CPU 核心小時。</p>
+    <p class="g-p">Gemini 與維護者合作，加速 10 個最常被引用引擎中的 9 個，每項加速包成能過完整回歸測試、能併入上游的小補丁。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/gemini-4-science/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/gemini-4-science/02.webp" alt="橫條圖：九個開源模擬套件的平均與單一工作流最大省時比例，APBS/PDB2PQR 平均 54%、xtb/tblite 44%、GROMACS 平均 5%" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>九個套件、兩種尺度的省時：深色為跨工作流平均，淺色為單一工作流最大。圖下註明補丁含已併入與審查中（含 WRF），並限定為自家隔離硬體測量。<span class="g-fig-src">圖／Google DeepMind，<a href="https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">限定語要讀清楚：基準是 Google DeepMind 在隔離硬體上測，輸出須逐位相同或在極小數值容差內，結果隨工作負載、編譯器與硬體而異。</p>
+    <p class="g-p">原文另估，補丁若全部併入並被採用，等於多出一台中型國家級超級電腦全年滿載的算力。</p>
+    <p class="g-p">xTB 標準工作流則平均省 44%：兩週的 conformer 搜尋變約一週，實驗室就能搜更大的化學資料庫。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">誰在用：五萬件申請，一萬人進場</h2>
+    <p class="g-p">十月 Gemini 4 上線時同步開放免費試用，給到 Antigravity 最高用量層級。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>免費試用：申請量與已進場規模</b>（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>約 50,000</b><small>申請件數</small></div>
+        <div class="ar">→</div>
+        <div class="fn hot"><b>逾 10,000</b><small>已進場的學術與非營利研究者<br>分布逾 100 國與地區、逾 1,800 機構</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖。原文以同一段分述申請量、已進場人數與其地域／機構分布，未提供轉換率或審核標準。</p>
+    </figure>
+
+    <p class="g-p">這批人從年輕研究者到計畫主持人，橫跨理論、計算、臨床與濕實驗；原文另列三原則：賦能科學家、為信任而設計、與社群共同負責。</p>
+    <p class="g-p">（編輯觀點：原文只交代 pilot 提供免費額度，沒交代試用結束後的定價與續用條件。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>代理賣的是準備工作。</b>挖序列、寫補丁這類費工步驟最值得交出去。</p>
+      <p><b>憑據要分開看。</b>形式化證明與併入上游，跟自家基準測試不是同一級。</p>
+      <p><b>都是特定解，不是通解。</b>原文自承適合特定困難案例。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google DeepMind</span><a href="quantum-agents-lean.html">代理寫量子電路：Lean 當裁判，成本砍一個量級</a><span class="d">2026-11-24</span></div>
+      <div class="g-relrow"><span class="s">NVIDIA Blog</span><a href="nvidia-healthcare-agents.html">醫療代理落地三層：床邊、實驗台、營運</a><span class="d">2026-12-04</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="agent-arxiv.html">代理科學社群：流程自己長，判斷仍靠人</a><span class="d">2026-11-23</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。本頁量化數字皆為 Google DeepMind 自報，無第三方驗證；模擬省時比例為其在隔離硬體上的測量，輸出須逐位相同或在極小數值容差內。圖解 A 為本站重繪，原文僅分述申請量與已進場規模，未給轉換率。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-16 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

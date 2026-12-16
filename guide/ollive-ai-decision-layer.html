@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理責任險：把合約條款變成可判定的問句 · AI 每日動態檔案</title>
+<meta name="description" content="Ollive AI 用 Decisions API 把法規與合約逐條變成對代理對話的問句，違規即標記；再由 Codex 引述出錯輪次、改完送三通模擬通話複驗。準確度結論為 Ollive 自報，單一 pilot 高出 8%。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理責任險：把合約條款變成可判定的問句</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 客戶案例——Ollive AI 以 OpenAI 的 Decisions API 檢查代理是否違約、再用 OpenAI 的 Codex 測試修補；示範場景為醫療會員服務（代理未驗身分即念出會員編號），客戶群含美國醫療與法律公司</p>
+    <p class="g-meta">
+      <span>OpenAI</span>·<span>2026-12-14 發布</span>·<span>2026-12-15 收錄</span>·
+      <a href="https://openai.com/business/customer-stories/ollive-ai-decisions-api" target="_blank" rel="noopener">閱讀官方原文</a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>8%</b><span>與客戶自家評測對比時的準確度差距；單一 pilot、Ollive 自報</span></div>
+    <div class="g-stat"><b>3 通</b><span>改完後送進 Ollive 的模擬通話；三通都符合規則，原文未說上線以此為條件</span></div>
+    <div class="g-stat"><b>單一請求</b><span>Decisions API 把規則與相關對話裝進同一次呼叫</span></div>
+    <div class="g-stat"><b>第 4 輪</b><span>Codex 回報時引述的通話輪次，代理念出會員編號之處</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600"><strong>Ollive AI 在建的是判定層，回答代理出錯之後責任歸誰</strong>：法規與合約先寫成一道道問句，再對著每一段對話問一次做到沒做到。</p>
+
+    <h2 class="g-h2">一層保險，賠付之前先判定</h2>
+    <p class="g-p">示範從一通會員服務電話開始。代理在確認來電者身分之前，就把會員編號念了出去；就算號碼正確，也可能報給了錯的人。</p>
+    <p class="g-p">共同創辦人暨技術長 Mohit Goyal 把問題壓成一句：「代理今天出錯，誰來賠？」他形容 Ollive 在做的是「AI 責任的保險層」。</p>
+    <p class="g-p">客戶是美國的醫療與法律公司。原文說第一步還不是理賠，而是精確知道代理哪一刻超出了合約條款、或漏掉哪一條法規要求。</p>
+    <p class="g-p">做法是把要求變成可驗的規格：Ollive 採形式化驗證過的 CARE spec，再以 OpenAI 的 Decisions API 逐條比對工作階段（session）裡實際發生的事。</p>
+    <p class="g-p">他要在每通對話展開的當下就檢查完，所以準確度與成本同時是門檻。原文引述他的評語：<em>準確度很高、成本很低</em>，正好合用。</p>
+    <p class="g-p">（編輯觀點：這是比喻，原文只說 Ollive 想建這一層，沒說它會自己承擔賠付。）</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一條規則怎麼變成一次判定</b> — 從既有紀錄走到判定結果（finding）；本站重繪</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>接入既有紀錄</b><small>企業現用的 Langfuse 或 Braintrust，留下代理做過什麼</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>疊上三層規則</b><small>產業規則、與該客戶簽的條款、公司替代理設的界線</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>每條規則寫成一句問句</b><small>例：有沒有先確認身分，才給會員編號</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>規則與對話進同一請求</b><small>Decisions API 一次判一件事，逐通對話重複</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>finding</b><small>違規的那通對話被標記，開發者再回頭查哪一步出錯</small></div>
+      </div>
+      <p class="x-src">本站依原文段落重繪，原文未附此流程圖、未給節點編號；節點順序取自原文敘述先後，不代表官方順序。</p>
+    </figure>
+
+    <p class="g-p">（編輯觀點：三層規則裡最容易被漏掉的是第三層——公司自己替代理畫的界線。它不寫在法規裡，也不在那份客戶合約裡。）</p>
+    <p class="g-p">示範那句問句是「有沒有先確認來電者，才給編號」。原文補了一個關鍵限定：事後再驗身分，不會讓已經發生的揭露消失。</p>
+    <p class="g-p">Goyal 特別點名的是<em>一致性</em>：同一條規則換到下一通對話，要給出同一個答案。（編輯觀點：逐通執行的檢查一旦答案浮動，規模化就沒有意義。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">被標記之後：改完，再驗一輪</h2>
+    <p class="g-p">標記只是起點。示範裡，開發者把 Ollive 接上 OpenAI 的 Codex，直接問這通電話為什麼被標記。</p>
+    <p class="g-p">Codex 取回 Ollive 的 finding、指出涉及的隱私規則，並引述對話第 4 輪——代理念出會員編號的那一句。</p>
+    <p class="g-p">開發者補上身分驗證，接著要 Codex 在出貨前送三通模擬通話給 Ollive。三通都符合 Ollive 檢查的規則；原文未說上線以此為條件。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>從 finding 到放行</b> — 誰把球傳給誰（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">開發者 → Codex</span><span class="tr"><i>問：這通電話為什麼被標記</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">Codex → Ollive</span><span class="tr"><i>取回 Ollive 的 finding，並自行指出涉及的隱私規則</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">Codex → 開發者</span><span class="tr"><i>引述第 4 輪：念出會員編號</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">開發者 → Codex</span><span class="tr"><i>加上身分驗證，要求在出貨前複驗</i></span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">Codex → Ollive</span><span class="tr"><i>送 3 通複驗，三通都符合規則（原文未說上線以此為條件）</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪：原文以段落描述這段示範，未給步驟編號；第 04 步的「要求在出貨前複驗」是原文「before shipping the change」的直述；第 05 步括號內「原文未說上線以此為條件」為本站補註，原文只說三通都符合規則。</p>
+    </figure>
+
+    <p class="g-p">Codex 的另一半用途在開發本身。Goyal 估計，他自己用 coding agent 做的工作已全部移到 Codex，理由是「不用花力氣去操控它」。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">8% 這個數字量的是什麼</h2>
+    <p class="g-p">另一個 pilot（試行）換了方向：把某個客戶自家的內部評測翻譯成同一條代理的規則，再拿 Ollive 的結果與客戶自己的結果對照。</p>
+    <p class="g-p">Goyal 說，用 Decisions API 建的系統在該次測試準確度高 8%，另外還標出潛在的法規違規，留給客戶自己去查。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>同一條代理，兩套評分</b> — 8% 是在什麼條件下量的（本站重繪）</figcaption>
+      <div class="x-cmp">
+        <div>
+          <b>客戶自家的內部評測</b>
+          <p>客戶原本用來評這條代理的方式；原文未說明它怎麼評。</p>
+        </div>
+        <div class="after">
+          <b>Ollive（Decisions API）</b>
+          <p>同一批規則下<b>準確度高 8%</b>（Ollive 自報，單一 pilot、無第三方驗證），並標出待查的潛在法規違規。</p>
+        </div>
+      </div>
+      <p class="x-src">本站重繪：原文只有「在該次測試準確度高 8%」一句，未給指標定義、樣本數與基準日，亦未給此左右對照。</p>
+    </figure>
+
+    <p class="g-p">原文只給這一句，沒有指標定義、沒有樣本數，也沒說基準日。（編輯觀點：單一客戶、單次試行的差距，是相對或百分點原文未說明，不等於通案水準。）</p>
+    <p class="g-p">回到示範，修正其實只動了兩步的順序：先確認來電的是誰，再給編號。工具做到的是讓人看見順序錯在哪，並在下一通電話進來之前測過一次。</p>
+    <p class="g-p">（編輯推論：這條鏈路驗的是「通話結束後判定得了、改完複驗得過」，原文未提到通話進行中的即時攔阻。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>判定先於賠付。</b>沒有可回答的問句，責任無從歸屬。</p>
+      <p><b>一致性比聰明重要。</b>同一條規則要在每通對話給同一答案。</p>
+      <p><b>驗證擺在上線前。</b>原文只提到改完後送一輪複驗，沒有其他關卡。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-governance-observability.html">代理治理：先有觀測，護欄才算數</a><span class="d">2026-11-21</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="agent-anomaly-detection.html">代理異常偵測：看的是職責越界，不是系統當機</a><span class="d">2026-11-13</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter Blog</span><a href="agent-tracing-two-halves.html">代理追蹤的兩半：誰看得到工具，誰看得到供應商</a><span class="d">2026-12-03</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理，三張圖解皆為本站重繪、原文未附圖。文中 8% 等成效數字為 Ollive（Goyal）自報、OpenAI 轉述，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-15 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

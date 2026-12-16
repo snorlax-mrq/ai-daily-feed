@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — CRM 進對話：37 項 skills 把銷售行政搬進 Claude · AI 每日動態檔案</title>
+<meta name="description" content="Salesforce in Claude GA（正式推出）：37 項 skills、兩個 connector、沿用賣家既有 Salesforce 權限，預設每次寫入前須賣家核准；五個日常情境與三家客戶部署現況。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>CRM 進對話：37 項 skills 把銷售行政搬進 Claude</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Claude 官方資源頁說明與 Salesforce 共建 plugin 的 GA（正式推出）：兩個 connector、37 項 skills、沿用賣家既有權限。</p>
+    <p class="g-meta">
+      <span>Claude 官方資源頁</span>·<span>2026-12-15 更新</span>·<span>2026-12-15 收錄</span>·
+      <a href="https://claude.com/resources/articles/salesforce-in-claude" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>37 項</b><span>skills，涵蓋 account research、call prep、pipeline review、CRM 更新</span></div>
+    <div class="g-stat"><b>14,000 名</b><span>使用 Salesforce 的銷售人員（三家客戶的賣家）；Anthropic 自報，無第三方驗證</span></div>
+    <div class="g-stat"><b>2 個</b><span>connector：Salesforce 與 Slack</span></div>
+    <div class="g-stat"><b>Team／Enterprise</b><span>GA 方案範圍，由管理員一次性開通</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">重點不是 Claude 會賣東西：它拿到 Salesforce 讀寫路徑，但每次寫入前都停下來等賣家點頭。</p>
+
+    <p class="g-p">Salesforce in Claude 是與 Salesforce 共建的 plugin，已在 Team 與 Enterprise 方案 GA（正式推出）。</p>
+    <p class="g-p">plugin 把 account、opportunity、pipeline 帶進對話。</p>
+    <p class="g-p">Salesforce 端不只能讀：摘要帳戶歷程、更新 opportunity、記錄通話、建立 follow-up task 都能做。</p>
+    <p class="g-p">Slack 端負責 deal channel 摘要與 account team thread，skills 對兩邊都可讀可寫。</p>
+    <p class="g-p">分工要分清楚：connector 是資料通道（Salesforce 與 Slack 各一）。</p>
+    <p class="g-p">skills 才是把資料變成 brief、close plan、dashboard 的動作庫。</p>
+    <p class="g-p">admin 連接 Salesforce、賣家登入後即可開始使用；Slack connector 另提供 deal channel 與 account team thread。</p>
+    <p class="g-p">第一次使用時，一支 setup skill 會辨識手上的工具與 connector，生成一份依角色與 book of business 調整的 Claude Artifact。</p>
+    <p class="g-p">原文對問題的描述很直白：賣家每天花數小時，手動拼湊散在 Salesforce、email、通話錄音與 Slack 的資訊；plugin 的定位就是把這段行政工作接走。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一次寫入要經過誰</b> — 權限與核准怎麼夾在讀寫之間（本站整理）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">管理員 → Salesforce</span><span class="tr"><i>為整個組織連接一次，指定哪些群組取得 plugin</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">賣家 → Claude</span><span class="tr"><i>用既有的 Salesforce 憑證登入，權限決定可讀範圍</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">Claude → 賣家</span><span class="tr"><i>讀 Salesforce／Slack／email 後產出 brief、草稿、dashboard</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">賣家 → Claude</span><span class="tr"><i>逐項核准每一筆待寫入的變更</i></span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">Claude → Salesforce</span><span class="tr"><i>寫回 stage、close date、聯絡人、task</i></span></span></li>
+        <li class="side"><span class="st">旁</span><span class="body"><span class="hop">未核准</span><span class="tr"><i>不寫入；Salesforce 仍是 system of record</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪，非原文圖；原文明確寫「預設每次變更先請賣家核准」，但未畫出這條交接鏈與節點順序。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">五個日常情境：brief、通話準備、close plan、會後更新、pipeline</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>情境</th><th>從哪裡讀</th><th>Claude 產出</th><th>寫回商機的內容</th></tr></thead>
+        <tbody>
+          <tr><td data-l="情境"><b>每日 brief</b><br>可排程、背景執行</td><td data-l="從哪裡讀">Salesforce、Slack、email</td><td data-l="Claude 產出">當日會議、快成交的 deal、有風險的商機、待回覆的 thread；週五多一份給主管的週報草稿</td><td data-l="寫回商機的內容">改 close date、改 stage、加 follow-up task</td></tr>
+          <tr><td data-l="情境"><b>通話前準備</b></td><td data-l="從哪裡讀">Salesforce、Slack、email</td><td data-l="Claude 產出">未結商機與各自進度、本週團隊討論、沒人回的 thread、上次通話沒解的問題</td><td data-l="寫回商機的內容">thread 裡出現、但 Salesforce 沒有的利害關係人，建成 account 聯絡人</td></tr>
+          <tr><td data-l="情境"><b>檢視 deal、建 close plan</b></td><td data-l="從哪裡讀">該 opportunity 的既有資料</td><td data-l="Claude 產出">依團隊方法論打分（資格缺口、還沒見到的利害關係人、close date 風險）；續問則產出 business case、有日期的 mutual close plan、補齊資格欄位</td><td data-l="寫回商機的內容">核准後整批存回 opportunity，含缺漏的 contact roles</td></tr>
+          <tr><td data-l="情境"><b>會後更新</b></td><td data-l="從哪裡讀">通話逐字稿或賣家筆記</td><td data-l="Claude 產出">跟進 email、Slack deal channel 摘要、商機更新草稿（next steps、stage、close date）</td><td data-l="寫回商機的內容">next steps、stage、close date，賣家審閱後更新</td></tr>
+          <tr><td data-l="情境"><b>pipeline 與 forecast</b></td><td data-l="從哪裡讀">團隊 pipeline</td><td data-l="Claude 產出">互動式 dashboard：各階段覆蓋、最可能延後的 deal 與原因、可按 account 下鑽；可分享給主管或團隊，銷售主管可套用同一組視圖到整個團隊</td><td data-l="寫回商機的內容">從 dashboard 直接改 close date 或 stage</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">五條路徑形狀一致：多來源讀取、產出草稿、賣家核准、寫回 Salesforce；差別只在觸發方式（排程或叫用）與產出形態。</p>
+    <p class="g-p">原文只舉了這五個日常情境，並未逐一列出 37 項 skills 的清單——37 是總量，不是分類表。</p>
+    <p class="g-p">（編輯觀察：這五項都停在記錄與判讀，沒有碰報價、合約或產品設定。）</p>
+    <p class="g-p">原文明示來源的只有通話前準備（Salesforce、Slack、email）與會後更新（逐字稿／賣家筆記）；其餘三列由兩個 connector 推得。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">權限沿用 Salesforce：不是 Claude 拿到新鑰匙</h2>
+    <p class="g-p">權限是這篇最容易被誤讀的一段。原文寫得很清楚：Salesforce 仍是 system of record。</p>
+    <p class="g-p">賣家用原本的 Salesforce 憑證登入，Claude 只讀權限允許的範圍。</p>
+    <p class="g-p">換句話說，plugin 沒有替 Claude 擴權；它只是讓既有權限下的讀取與寫入多了一條對話介面。</p>
+    <p class="g-p">方案層面有兩個限定要一起記：Team 與 Enterprise 方案預設不以客戶資料訓練模型；開通由管理員為整個組織連接一次，並指定哪些群組拿得到 plugin。</p>
+    <p class="g-p">原文寫的是「預設」請賣家核准，但沒交代能不能改成自動寫入，也沒提例外或批次核准的做法。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>容易誤讀成</th><th>原文實際說法</th><th>誰動手</th></tr></thead>
+        <tbody>
+          <tr><td data-l="容易誤讀成"><b>Claude 取得 Salesforce 權限</b></td><td data-l="原文實際說法">沿用賣家既有的 Salesforce 權限，只讀權限允許的資料</td><td data-l="誰動手">賣家登入</td></tr>
+          <tr><td data-l="容易誤讀成"><b>Claude 直接改資料</b></td><td data-l="原文實際說法">預設每筆變更都要先取得賣家核准才寫入</td><td data-l="誰動手">賣家逐項核准</td></tr>
+          <tr><td data-l="容易誤讀成"><b>客戶資料會被拿去訓練</b></td><td data-l="原文實際說法">Team 與 Enterprise 方案預設不以客戶資料訓練模型</td><td data-l="誰動手">（原文未述）</td></tr>
+          <tr><td data-l="容易誤讀成"><b>員工各自接 connector</b></td><td data-l="原文實際說法">管理員為組織連接一次，並指定哪些群組取得 plugin</td><td data-l="誰動手">管理員開通</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">（編輯觀點：核准制把風險留在人身上，也把成本移過去——每天要審幾份草稿，才是導入後真正的摩擦點。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三家客戶、14,000 名使用者，與兩層開通路徑</h2>
+    <p class="g-p">Anthropic 自報：GitLab、Siemens、Legora 已把 Salesforce in Claude 部署到組織內。</p>
+    <p class="g-p">三家客戶合計 14,000 名使用 Salesforce 的銷售人員在用它工作；沒有第三方驗證。</p>
+    <p class="g-p">原文只附兩則引述。Legora 財務長說，賣家把即時資料變成會議簡報是「幾秒而不是幾小時」。</p>
+    <p class="g-p">Salesforce 總裁兼 CRO 說，賣家早上就有一份做好的 pipeline review。</p>
+    <p class="g-p">（編輯註：兩則引述都出自利害關係人——一家是客戶，一家是共建方；原文全文也沒有給任何量化成效，例如省下多少工時或勝率變化。）</p>
+    <p class="g-p">開通分兩層：Salesforce MCP 可直接從 marketplace 安裝；plugin 則由管理員經 AgentExchange 申請存取，連接一次即可全組織使用。</p>
+    <p class="g-p">原文另外附了兩份文件：給管理員的 setup guide，與給銷售主管的 AI 原生營收組織指南。</p>
+    <p class="g-p">時序要分清：原文頁尾註明本頁於 2026-12-15 更新，以反映已 GA；那是更新日，不是首發日。</p>
+    <p class="g-p">（編輯推論：GA 的卡點在 admin 開通與權限映射，不在模型能力；能讀多來源、擬好稿、等人點頭的這種形狀，換到任何 CRM 都成立。）</p>
+    <p class="g-p">值得記的取捨：Anthropic 沒有另造銷售系統，而是把 Claude 接上既有的系統，讓紀錄留在原處。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>權限沒有變大。</b>Claude 走的仍是賣家原本那條 Salesforce 權限。</p>
+      <p><b>核准是設計，不是客套。</b>預設每次寫入前停下，等人逐項點頭。</p>
+      <p><b>37 是總量，五個情境才是骨。</b>先看情境對不對得上你的銷售流程。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，成效與使用人數為 Anthropic 自報、無第三方驗證。圖解 A 與兩張表為本站重繪整理，原文未提供該排序或對照；原文配圖僅有社群卡圖，未採用。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-15 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
