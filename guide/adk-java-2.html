@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 圖式工作流程：接錯線在建構時就報錯 · AI 每日動態檔案</title>
+<meta name="description" content="ADK for Java 2.0 導讀：代理、Java 方法、工具與巢狀子流程收進同一張圖，邊的口徑在建構期就驗；附 ClassifierNode 分流、JoinNode 三路匯流與原圖。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>圖式工作流程：接錯線在建構時就報錯</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Developers Blog 產品發布——ADK for Java 2.0 把圖式工作流程帶進 Java 17+，用強型別節點與建構期驗證管住生產流程。</p>
+    <p class="g-meta">
+      <span>Google Developers Blog</span>·<span>2026-12-16 發布</span>·<span>2026-12-17 收錄</span>·
+      <a href="https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>Java 17+</b><span>ADK for Java 2.0 的語言基準；圖式模型與 ADK Python、Kotlin 版同一套</span></div>
+    <div class="g-stat"><b>4 個模式</b><span>examples/workflows 示範：客服分流、扇出匯流、型別加重試與人工、單輪子代理當工具</span></div>
+    <div class="g-stat"><b>0.7 門檻</b><span>緊急度二元分類的機率門檻，出自範例程式，是範例值不是建議值</span></div>
+    <div class="g-stat"><b>3 條分支</b><span>訂單範例同時 fan-out 的量，JoinNode 等齊才往下走</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Java 後端要的不是更會聊的模型，而是跳不過的政策節點、等得齊的匯流，與停得下來等人簽核的關卡。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>型別在哪個時點把關</b> — 依「檢查何時發生」排的三段（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>編譯期 · 型別</b><small>輸出入用 Java 類別、record 或 TypeReference 宣告；入口節點直收 String</small></div><span class="ar">→</span>
+        <div class="fn"><b>建構期 · 接線</b><small>建圖時驗結構與邊兩端的口徑；接錯在啟動前就報錯</small></div><span class="ar">→</span>
+        <div class="fn hot"><b>執行期 · 韌性</b><small>NodeConfig 逐節點重試與逾時；requestInput 中途停圖等人</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖。原文分項敘述型別化輸出入、建構期驗邊、NodeConfig 與 requestInput，未排成時間軸；三段順序是編輯按「檢查發生時點」整理，原文未給先後。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">取捨：開放式委派，換不到生產保證</h2>
+    <p class="g-p">從 ADK for Java 1.0 起，團隊就用 Java builder、RxJava stream、MCP toolset 與 A2A 互通在組多代理系統。</p>
+    <p class="g-p">2.0 的位置是接在 ADK for Kotlin 2.0 之後：同一套圖式編排，換成慣用 Java 的寫法。</p>
+    <p class="g-p">原文沒有否定階層式：SequentialAgent、ParallelAgent、LoopAgent 與動態委派，適合讓 LLM 自己協調開放式任務。</p>
+    <p class="g-p">企業後端要的是另一組保證：模型繞不過去的政策檢查、並行 fan-out 後的匯流同步、對不穩下游的有界重試、可暫停等人核准的檢查點。</p>
+    <p class="g-p">（編輯觀點：這與 Python、Kotlin 版走同一條路——把控制流程從提示詞搬回程式碼。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">節點：萬物皆節點，型別在建構期就驗</h2>
+    <p class="g-p">原則是萬物皆節點：BaseAgent 改成繼承 BaseNode，而 Workflow 自己也算一個 Node。</p>
+    <p class="g-p">於是 LlmAgent、Java 方法（FunctionNodes）、ADK 工具（ToolNodes.asNode）與巢狀子流程，都能放進同一張圖。</p>
+    <p class="g-p">圖用 builder 描述：edges 裡用 fromStart、chain、route 交代流向，再掛上 rootNode 交給 Runner，執行方式與單一代理相同。</p>
+    <p class="g-p">型別不是裝飾：輸出入用標準 Java 類別、record 或 Jackson TypeReference 宣告，入口節點可直接收 String 訊息。</p>
+    <p class="g-p">建構時就檢查圖的結構，以及每條邊兩端的口徑接不接得上；接錯線在啟動前報錯，而不是跑到一半才炸。</p>
+    <p class="g-p">每個節點把有型別的返回值直接交給下游，中間值不必再繞 session state 搬一趟。</p>
+    <p class="g-p">（編輯推論：圖既然是資料結構，就能在建構期驗證，寫測試也不必先燒一次模型呼叫。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四個模式：分流、扇出匯流、重試與人工、單輪子代理</h2>
+    <p class="g-p">原文用 examples/workflows 的四個模式示範，第一個是客服分流。</p>
+    <p class="g-p">入口的 process_input 直接收 String，triage 用 Question.Choice 分 billing、technical、general 三路；technical 再進一次二元分類判緊急度。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/adk-java-2/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/adk-java-2/01.webp" alt="ADK for Java 客服分流範例圖：START 經 process_input 函式節點進 triage 分類節點，依 Choice 分 billing、technical、general 三路；technical 進 is_urgent 二元分類節點，再依門檻分 true 到 page_oncall、false 到 eng_queue 兩個函式節點" width="1200" height="670" loading="lazy" decoding="async"></a>
+      <figcaption>分流是圖上的邊，不是字串比對：triage 依 Choice 走 billing／technical／general，technical 再依 Binary 判緊急與否，答案寫進 answerKey。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/" target="_blank" rel="noopener">原文 Figure 1</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">好處是不必叫模型吐自由文字，再自己寫字串解析。</p>
+    <p class="g-p">第二個模式是同時跑：訂單範例把兩個巢狀子流程（fraud_check、inventory）與一個工具節點一起 fan-out。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/adk-java-2/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/adk-java-2/02.webp" alt="ADK for Java 訂單流程圖：Stage 1 三條分支同時跑（fraud_check 與 inventory 兩個巢狀子流程、creditCheck 工具節點）在 risk_join 會合；Stage 2 依風險決策路由，manual_review 與 high_value 兩路進 review_join，經 review_gate 後 approved 收單、recheck 迴圈回 assess_risk；Stage 3 收斂到 send_receipt" width="1200" height="670" loading="lazy" decoding="async"></a>
+      <figcaption>並行不是各跑各的：三條分支在 risk_join 等齊才放行，複核不通過時沿 recheck 迴圈回到 assess_risk，範例設上限 2 輪。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/" target="_blank" rel="noopener">原文 Figure 2</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">匯流之後交給風控評估代理，用 anyOf 與 otherwise 分岔，必要時繞回做有上限的複核。</p>
+    <p class="g-p">第三個模式：SINGLE_TURN 代理加 outputSchema 回 JSON，下一個 FunctionNodes 直接收成 Java record，不必自己解字串。</p>
+
+    <p class="g-p">韌性寫在節點層級：NodeConfig 逐節點設重試與逾時，context.emit 送中途進度。</p>
+    <p class="g-p">真的需要人看時，FunctionNodes.requestInput 讓整張圖停在中途，等人核准、退回或給修改意見。</p>
+    <p class="g-p">ADK 會從 session events 重建各節點的進度，接著從中斷處續跑，不必從頭再來。</p>
+    <p class="g-p">第四個模式：SINGLE_TURN 子代理帶 inputSchema 與 outputSchema 時，ADK 自動把它暴露成父代理的型別化工具。</p>
+    <p class="g-p">子代理自己的工具呼叫仍留在 session history，不會因為被當成工具呼叫就消失。</p>
+    <p class="g-p">（編輯推論：型別化工具＋建構期驗邊的組合，等於把「誰接誰」寫成編譯器與建構器能檢查的東西。）</p>
+
+    <div class="x-scroll" style="margin-top:16px">
+      <table class="x-tbl">
+        <thead><tr><th>原語</th><th>作用</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="原語"><b>ClassifierNode</b></td><td data-l="作用">依 Choice／Binary 的答案分岔，取代字串解析</td><td data-l="原文限定語">Choice 多路、Binary 帶機率門檻；0.7 為範例門檻，非建議值</td></tr>
+          <tr><td data-l="原語"><b>JoinNode</b></td><td data-l="作用">等所有分支到齊的屏障</td><td data-l="原文限定語">訂單範例等三條：兩個巢狀子流程加一個工具節點</td></tr>
+          <tr><td data-l="原語"><b>ToolNodes.asNode</b></td><td data-l="作用">把既有 ADK 工具包成節點</td><td data-l="原文限定語">原文以 FunctionTool 為例，未列全部工具型別</td></tr>
+          <tr><td data-l="原語"><b>FunctionNodes.requestInput</b></td><td data-l="作用">圖中途暫停，等人回應</td><td data-l="原文限定語">可 approve、reject 或提供 revision feedback；ADK 從 session events 重建進度後續跑</td></tr>
+          <tr><td data-l="原語"><b>NodeConfig</b></td><td data-l="作用">逐節點設定重試與逾時</td><td data-l="原文限定語">RetryConfig 範例：maxAttempts 5、initialDelay 1 秒；退避策略未給</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理；原語與作用出自原文四段敘述，數值為原文範例值。原文為產品發布文，未附 benchmark，效能主張屬原廠自述；也未比較圖式與階層式在成功率或延遲上的差異。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>接錯線要早點知道。</b>原文讓建構期就驗邊的口徑，不是等跑到一半。</p>
+      <p><b>並行一定要有屏障。</b>JoinNode 等三條到齊，後面的風控才讀到完整資料。</p>
+      <p><b>分流要回型別，不是文字。</b>answerKey 加 route，省掉脆弱的字串解析。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-kotlin-graph.html">圖式工作流程：把商業規則從模型手裡拿回來</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">Meta Engineering</span><a href="thin-orchestrator.html">薄層編排器：中央只排順序，可靠性交給程式碼</a><span class="d">2026-10-22</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="state-of-agent-engineering-2027.html">代理上線的三道關卡：資安、信心與知識工程</a><span class="d">2026-12-13</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；圖解 A（檢查時點時間軸）為本站重繪，補原文沒有的角度；Figure 1、Figure 2 為原文圖，自託管於本站。原文為產品發布文，未附 benchmark，也未做圖式與階層式的量化對照；門檻與 RetryConfig 數值出自原文範例程式，為範例值。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-17 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

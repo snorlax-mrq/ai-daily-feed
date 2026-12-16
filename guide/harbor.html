@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 沙箱代理評測：軌跡看過程，test.sh 看結果 · AI 每日動態檔案</title>
+<meta name="description" content="Harbor 是 Apache-2.0 的沙箱代理評測框架，一個任務是四個檔案的資料夾。Gemini platform 託管評測在你專案內跑同一套 Harbor；expense-policy 消融：無 skill 三次全 0／6，加上 SKILL.md 全 6／6。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>沙箱代理評測：軌跡看過程，test.sh 看結果</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Developers Blog〈Evaluating sandbox agents with Harbor on Gemini platform〉——產品與格式說明文，交代任務結構、Gemini platform 託管評測，以及一組 skill 消融實驗</p>
+    <p class="g-meta">
+      <span>Google Developers Blog</span>·<span>2026-12-16 發布</span>·<span>2026-12-17 收錄</span>·
+      <a href="https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>0／6 → 6／6</b><span>六個任務、兩個模型各跑三次：沒掛 skill 三次全 0／6，掛上 SKILL.md 三次全 6／6（gemini-3.8-flash 與 gemini-4-argon，皆 HIGH thinking）</span></div>
+    <div class="g-stat"><b>36 次 trial</b><span>Revision 1 的失敗方式：30 次跑到 600 秒上限找規則、3 次撞容器記憶體上限、1 次停下來問政策</span></div>
+    <div class="g-stat"><b>至少 30 倍</b><span>沒有 skill 時，每次 trial 的 input token 至少高 30 倍（與掛 skill 相比）</span></div>
+    <div class="g-stat"><b>40+ harnesses</b><span>Harbor 為 Apache-2.0、出自 Terminal-Bench 團隊；已整合 40 多個 harness，多數裝進任務容器吃同一份提示</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">沙箱代理改得動檔案與資料庫，過程對不能證明結果對；Harbor 要你兩件一起驗。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/harbor/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/harbor/01.webp" alt="原文圖 1 左右對照：左半「只看軌跡」是記錄下來的軌跡（推論加工具呼叫）、命令全部 exit 0，於是結論看起來沒問題；右半「在沙箱裡判任務成敗」是①重建脈絡（檔案與資料庫、工具與被 mock 的 API、可用的 skills）→②沙箱內執行代理（不影響真實世界）→③成果檢查（腳本驗最終狀態、抓得到錯的結果）加上軌跡評審（程式或 LLM grader 評它怎麼做）" width="1200" height="435" loading="lazy" decoding="async"></a>
+      <figcaption>軌跡乾淨只證明推論與動作；右半多出的是沙箱內的三步——重建脈絡、隔離執行、成果檢查加軌跡評審，兩者才算判完一個會改世界的代理。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">原文的起點是一個報帳審核任務：代理讀 CSV、跑腳本、存出 report.json，回報每一行都對。</p>
+    <p class="g-p">每個指令都成功，存下來的報表照樣可能錯：日圓用了錯的那一天匯率，或漏掉 25 美元的收據規則。</p>
+    <p class="g-p">會改檔案、改資料庫、改服務的代理，軌跡只說明它怎麼做，證明不了最終狀態對不對。</p>
+    <p class="g-p">問答型代理是例外，答案就在對話裡，評軌跡通常夠用。</p>
+    <p class="g-p">其餘的要三件齊備：可重現的起點、能動的沙箱、成果檢查配上軌跡評審。</p>
+    <p class="g-p">（編輯推論：三件裡最容易省的是沙箱；外部工具不 mock，代理就打到真實系統，跑一次評測等於做一次事故演練。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">任務結構：四個檔案釘住起點與檢查</h2>
+    <p class="g-p">一個 Harbor 任務就是一個資料夾，四個檔案，可直接進 Git；容器與檢查一起被釘住，跨版本的比較才乾淨。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>任務資料夾</th><th>作用（編輯改寫）</th><th>原文限定語／附註</th></tr></thead>
+        <tbody>
+          <tr><td data-l="任務資料夾"><b>instruction.md</b></td><td data-l="作用">交給代理的任務提示</td><td data-l="原文限定語／附註">原文：每次 trial 都拿到同一份</td></tr>
+          <tr><td data-l="任務資料夾"><b>environment/Dockerfile</b></td><td data-l="作用">起始檔案、工具與可選的 skills</td><td data-l="原文限定語／附註">原文寫的是 files, tools, and optional skills</td></tr>
+          <tr><td data-l="任務資料夾"><b>task.toml</b></td><td data-l="作用">逾時、資源上限、預建映像</td><td data-l="原文限定語／附註">原文寫的是 timeouts 與 resource limits</td></tr>
+          <tr><td data-l="任務資料夾"><b>tests/test.sh</b></td><td data-l="作用">代理停手後才跑的檢查</td><td data-l="原文限定語／附註">判最終狀態；代理工作時 tests/ 不掛載進容器</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">表列事實出自原文的任務結構範例。第二欄為編輯改寫的一句話；第三欄照原文措辭及其限定，「原文寫的是…」是措辭附註，不是原文整句。</p>
+
+    <p class="g-p">tokyo-trip 那個任務的檢查是硬門檻：總額誤差要在 0.005 美元內、退件清單一字不差，才給 1 分。</p>
+    <p class="g-p">原文還提醒先驗檢查本身：本機跑一個什麼都不做的代理得 0／6，參考解得 6／6；不驗，評測可能在量自己的 bug。</p>
+    <p class="g-p">整趟 run 記成 ATIF（Agent Trajectory Interchange Format），每一步都能交換、再分析。</p>
+    <p class="g-p">跑一次：用 Dockerfile 建乾淨容器或拉 task.toml 釘住的映像，交 instruction.md，停手後跑 test.sh。</p>
+    <p class="g-p">原文稱 Harbor 與 ATIF 已是沙箱代理評測與軌跡的實質通用的開放格式，並會與 Harbor 維護者合作後續的 ATIF。</p>
+    <p class="g-p">可攜的好處是任務寫一次就能跑：筆電的 Docker、託管沙箱供應商、自家 Kubernetes 都行。</p>
+    <p class="g-p">同一批任務也能當訓練環境：Kaggle Benchmarks 已用 Harbor 格式收錄，評分過的 rollout 可回收成強化學習資料。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">託管版：同一套 Harbor，跑在你的專案裡</h2>
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/harbor/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/harbor/02.webp" alt="原文圖 2：左側任務來源是你的 Git repo、Harbor Hub 或公開基準，箭頭進入「你的 Google Cloud 專案邊界」內三步——版本化資料集（凍結 Harbor 任務集、Dataset management）、規模化沙箱執行（平行容器加私有 Artifact Registry、跑在你專案的 VM）、成果加軌跡（test.sh 加預設與自訂指標、私有排行榜）；最後一段是虛線標示的可選對外分享" width="1200" height="390" loading="lazy" decoding="async"></a>
+      <figcaption>任務從哪來、評測在哪跑，這張圖分得很清楚：資料集、容器、映像與軌跡都在你專案邊界內，對外分享是虛線的可選項。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="g-p">Gemini platform 的評測服務已正式可用，可評模型與代理；Public Preview 新增的是替你跑同一套開源 Harbor，不是另一套服務。</p>
+    <p class="g-p">別把兩者混在一起：Harbor Hub 是 Harbor 團隊自家的 registry 兼 hosted platform，用來拉公開任務集。</p>
+    <p class="g-p">Gemini 平台的託管評測跑在你自己的 Google Cloud 專案裡；同一個 Harbor 格式，不同的執行位置與計費。</p>
+    <p class="g-p">每個 trial 一個 gVisor 沙箱（容器執行期，與宿主核心隔離），跑在你專案的短命 VM 上，用你指定的 service account。</p>
+    <p class="g-p">任務檔、日誌與軌跡寫進你的 Cloud Storage，私有映像從 Artifact Registry 拉；VM 可放沒有外部 IP 的自有 VPC 子網。</p>
+    <p class="g-p">任務集改版存成不可變的 revision，分數永遠指向它實際跑的那批題目；排行榜按 revision 排名。</p>
+    <p class="g-p">原文用 expense-policy 六個任務做消融：Revision 1 不掛 skill，Revision 2 只多一個 SKILL.md，提示、資料與檢查完全不動。</p>
+    <p class="g-p">沒有 skill 時代理只能猜、問或空等；有 skill 時 36 次 trial 全部先開 SKILL.md 才讀費用檔，沒人指示它這樣做。</p>
+    <p class="g-p">剩下 2 次用猜的都在 taxi-and-lunch，兩次都把沒收據的 12 美元停車費誤退，錯的方向還一致。</p>
+    <p class="g-p">（編輯推論：那至少 30 倍的 input token 買到的不是能力，是代理在容器裡空找規則的時間。）</p>
+    <p class="g-p">模型一開始只看得到 skill 的名稱與描述，要不要打開檔案由代理自己決定。</p>
+    <p class="g-p">失敗因此有三種修法：沒開 skill 就改描述，讀了還錯就改內容，不掛也過就改任務或讓它退場。</p>
+    <p class="g-p">skill 本身也有成本：每個 SKILL.md 要吃脈絡、要維護，模型變強之後可能從加分變成扣分。</p>
+    <p class="g-p">淘汰辦法是同批任務跑有、無兩臂，其餘不動；skill 多時只拔受測那個，其餘照載，也有人加第三臂全不掛。</p>
+
+    <div class="g-know">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      <p><b>Preview 邊界。</b>預設每次 run 一台 16 vCPU VM、最多 10 個任務並行；自訂機型、模型端點與任務重試還在補。隔離與安全細節另有一份文件，放私有任務與憑證前先確認專案 IAM 與 VPC。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>只評軌跡會漏掉錯的結果。</b>會改檔案的代理，要加最終狀態檢查。</p>
+      <p><b>skill 該留該拔，用消融量。</b>只拔受測那個，其餘照載。</p>
+      <p><b>託管不等於交出控制權。</b>資料集、映像與軌跡留在你專案內。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文。圖 1、圖 2 為原文圖表自託管；表格「作用」欄與小標為編輯整理，第三欄照原文措辭。原文另有任務抽屜、排行榜與軌跡三張截圖，本站未放。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-17 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

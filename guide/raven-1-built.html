@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 兩段式架構：70M 投影挑料，MoE 只讀壓縮視圖 · AI 每日動態檔案</title>
+<meta name="description" content="raven-1 技術拆解：70M 投影模型以 128 token 為塊打分，把 23,300 token 的 coding 軌跡壓到 1,400；決策模型是蒸餾過的 MoE，砍層並共用軌跡 KV 快取。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>兩段式架構：70M 投影挑料，MoE 只讀壓縮視圖</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：技術拆解文，逐段交代 raven-1 的投影步、決策模型、訓練語料、服務成本算法與基準結果</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-16 發布</span>·<span>2026-12-17 收錄</span>·
+      <a href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>23,300 → 1,400</b><span>原文單一 coding 軌跡範例的投影結果，約剩 6%（編輯試算）</span></div>
+    <div class="g-stat"><b>70M 參數</b><span>投影模型：以 128 token 為一塊，逐塊對評估問題打分</span></div>
+    <div class="g-stat"><b>500 萬 token</b><span>兩段式架構能吃下的單條軌跡上限</span></div>
+    <div class="g-stat"><b>74.8%</b><span>內部基準上，回傳證據跨度與參考答案相符的比例（LangChain 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">把「找相關資訊」與「推理」拆給兩顆模型：小的讀完整條軌跡挑料，大的只讀挑中的一小段。</p>
+
+    <h2 class="g-h2">拆兩段的理由：只有一小段與問題相關</h2>
+    <p class="g-p">原文的觀察很直白：一條軌跡資訊量很大，但對某個特定問題真正相關的通常只有一小部分。</p>
+    <p class="g-p">於是投影步挑料，決策步只讀挑中的料、一次回答請求裡所有問題，並指出支持答案的段落。</p>
+    <p class="g-p">投影模型只有 70M 參數：把軌跡切 128 token 一塊，逐塊對問題打分，再按分數挑塊、依原順序填滿 context。</p>
+    <p class="g-p">原文範例是同一條 coding 軌跡同問兩題，投影只留各題相關的訊息、工具呼叫與測試結果。</p>
+    <p class="g-p">被丟掉的是檔案內容與編輯參數；決策模型看到的是壓縮視圖，不是原始軌跡。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/raven-1-built/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/raven-1-built/01.webp" alt="原文對照圖：左側是 23.3K token 的 coding 軌跡，每則訊息與工具結果標出 token 數；中間是投影模型；右側 1.4K token 的視圖標出哪幾段被 A 題、B 題保留、截短或丟掉" width="1200" height="591" loading="lazy" decoding="async"></a>
+      <figcaption>這張圖證明投影在挑什麼：A 題（使用者是否沮喪）留使用者訊息，B 題（修完是否重跑測試）留 run_tests 與測試結果；read_file 與 5.8K 的檔案內容整段丟掉，1.4K 的視圖由兩題共用。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>兩段式在成本上的分工</b> — 貴的模型只碰被挑中的 token（本站整理）</figcaption>
+      <div class="x-cmp">
+        <div><b>投影步</b><p>70M 參數，要跑完整條軌跡的每一塊，<b>成本隨軌跡長度成長</b>。</p><p>能處理多長的軌跡，上限由這一步決定。</p></div>
+        <div class="after"><b>決策步</b><p>35B MoE，只讀投影（原文範例 1,400 token），<b>再被同一請求的多題共用</b>。</p><p>貴的算力只花在挑中的段落上。</p></div>
+      </div>
+      <p class="x-src">本站整理；原文兩張圖分別畫投影與決策的機制，未給這張成本分工對照，也未公布兩步各自的成本占比。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">被否掉的兩個投影方案：沒看過軌跡就會挑錯段</h2>
+    <p class="g-p">原文試過兩個替代方案（見表）：規則式預處理，與微調 0.8B Qwen 寫 JSON 抽取程式。後者贏過前者，死穴卻一樣。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>候選</th><th>做法</th><th>結論</th></tr></thead>
+        <tbody>
+          <tr><td data-l="候選"><b>確定性預處理</b></td><td data-l="做法">依 context 預算留頭尾摘錄、迭代擴充</td><td data-l="結論">被 0.8B 抽取程式勝過</td></tr>
+          <tr><td data-l="候選"><b>0.8B 寫抽取程式</b></td><td data-l="做法">微調 Qwen 0.8B 生成 JSON 程式指定區段</td><td data-l="結論">無法先檢視軌跡再決定哪裡相關</td></tr>
+          <tr><td data-l="候選"><b>70M 打分模型</b></td><td data-l="做法">讀完整條、逐塊打分、按分重組投影</td><td data-l="結論" class="win">原文採用；三者未同表比成本與準確率（編輯補註）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">三列皆出自原文「Projection Step」一節；前兩列結論為原文敘述轉述，第三列「採用」出自原文、「未同表比較」為編輯補註。全表無第三方評測。</p>
+
+    <p class="g-p">兩者共同的問題是：模型沒先看過軌跡，就得決定哪一段相關；70M 打分模型補的正是這一步。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">決策模型：讀投影，一條軌跡只算一次</h2>
+    <p class="g-p">決策模型基於 Qwen3.6-35B-A3B，屬 MoE（mixture-of-experts，混合專家）：參數存 35B，每個 token 只啟用約 3B 的那幾個專家。</p>
+    <p class="g-p">這是原文三大進展之一：把一顆較大的開源推理模型蒸餾成專做軌跡決策的 MoE。</p>
+    <p class="g-p">它還移除 40 層中的 8 層，用一點品質換每 token 算力。</p>
+    <p class="g-p">投影後軌跡仍佔大部分輸入 token；原文順著這個不對稱做兩件事。</p>
+    <p class="g-p">一是處理軌跡時只開 4 個 routed expert，處理問題時開 8 個。</p>
+    <p class="g-p">二是一條軌跡只算一次：同一請求裡的多個問題共用這段軌跡的 KV 快取，把讀它的成本攤平。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/raven-1-built/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/raven-1-built/02.webp" alt="原文架構圖：上半把 40 層的 Qwen3.6-35B-A3B 砍成 32 層並跑 FP8；下半畫軌跡只讀一次、每 token 開 4 個專家，Q1 到 Q3 三個問題各自開 8 個專家並共用同一份軌跡 KV 快取" width="1200" height="617" loading="lazy" decoding="async"></a>
+      <figcaption>這張圖證明成本怎麼省：骨幹砍成 32 層並走 FP8；軌跡只讀一次，Q1–Q3 共用同一份 KV 快取，軌跡每 token 開 4 個專家、問題開 8 個。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="g-p">訓練語料 385,200 組問答：83% 來自 NVIDIA 公開的 Open-SWE-Traces 與 Nemotron-SFT-Agentic-v4。</p>
+    <p class="g-p">其餘 13% 是真實與合成文件上的合成題、4% 取自公開分類資料集；軌跡跨領域，所以刻意混入非軌跡資料。</p>
+    <p class="g-p">證據以 JSONPath 加文字位移回傳，指回原始結構化訊息——即使決策模型讀的是壓縮視圖。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">單卡服務：先定成本目標，再回推模型大小</h2>
+    <p class="g-p">原文用倒推法：假設 GPU 每小時 $4、可持續 400 TFLOP/s，目標是每百萬輸入 token 的算力成本 $0.04。</p>
+    <p class="g-p">換算後平均每秒要跑約 28,000 token；GPU 只有一半時間在忙，工作時就得跑到 56,000。</p>
+    <p class="g-p">每個活躍權重每 token 約 2 FLOPs，於是可以把吞吐需求換成活躍參數上限（見表）。兩顆模型同卡服務，是三大進展之三。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>GPU 忙碌率</th><th>每 token 算力預算</th><th>每萬 token 預算</th><th>活躍參數上限</th></tr></thead>
+        <tbody>
+          <tr><td data-l="GPU 忙碌率"><b>100%</b></td><td data-l="每 token 算力預算" class="n">14.4B FLOPs</td><td data-l="每萬 token 預算" class="n">約 144 TFLOP</td><td data-l="活躍參數上限" class="n">7.2B</td></tr>
+          <tr><td data-l="GPU 忙碌率"><b>50%</b></td><td data-l="每 token 算力預算" class="n">7.2B FLOPs</td><td data-l="每萬 token 預算" class="n">約 72 TFLOP</td><td data-l="活躍參數上限" class="n">3.6B</td></tr>
+          <tr><td data-l="GPU 忙碌率"><b>25%</b></td><td data-l="每 token 算力預算" class="n">3.6B FLOPs</td><td data-l="每萬 token 預算" class="n">約 36 TFLOP</td><td data-l="活躍參數上限" class="n">1.8B</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">原文表格原樣轉錄（GPU $4/小時、400 TFLOP/s、目標每百萬輸入 token $0.04）；未計 attention。</p>
+
+    <p class="g-p">dense 27B 在同樣預算下要約 7 倍算力，直接出局；Qwen3.6-35B-A3B 砍到 32 層後約 46 TFLOP，放得進去。</p>
+    <p class="g-p">精度也改變經濟：B200 跑 FP4 可能比 H100 跑 FP8 每 token 更便宜，前提是品質與延遲可接受。</p>
+    <p class="g-p">工作節點用 Modal 隨需擴；最佳化目標是每次完成評估的總成本，含前處理、啟動與閒置。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帳單與分數：總分小輸，長軌跡反超</h2>
+    <p class="g-p">評估集是六個內部代理、23,767 組問答；軌跡中位數 72k token，5 百分位 16k、95 百分位 160 萬。</p>
+    <p class="g-p">raven-1 得 77.3 分、估算成本每千條 $1.14；Opus 5.5 得 85.3 分、每千條 $497。</p>
+    <p class="g-p">對照公平性原文有交代：其他模型是用同一套「確定性預處理」投影步把超窗軌跡壓進去，原文稱這才是團隊實務上的現實基準。</p>
+    <p class="g-p">Standard Jev 1.14 在幾乎相同成本下低 4.9 分；其長上下文版更高分但更貴；Liquid d1.3-ultra 總分高 1.0 分。</p>
+    <p class="g-p">但軌跡破 100 萬 token 時，raven-1 的分數與成本都優於 Liquid d1.3-ultra；該區間只有長上下文 Jev 1.14 與 Opus 5.5 分數更高，代價高得多。</p>
+    <p class="g-p">分數先在每題的答案選項間做 macro 平均，再對 27 題平均。</p>
+    <p class="g-p">（編輯觀點：總分輸 8 分換來約 450 倍成本，是預算決策，不是能力結論。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>拆兩段是為了省算力。</b>小模型讀全場，大模型只讀挑中的一段。</p>
+      <p><b>KV 快取共用是隱形槓桿。</b>一條軌跡算一次，多題攤平。</p>
+      <p><b>模型大小由成本目標回推。</b>先定每百萬 token 目標價，再挑骨幹。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-cost-frontier.html">成本前沿：把智慧配到難度，每串對話成本降 42%</a><span class="d">2026-12-13</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="langchain-persistent-agents.html">常駐代理：目標活過單次執行，行為拆三軸</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter</span><a href="subagents-cost.html">子代理省錢帳：先問便宜模型能不能獨立做完</a><span class="d">2026-12-10</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；投影模型與決策模型兩張架構圖為原文圖，自託管並標出處；「兩段式在成本上的分工」為本站整理，原文未給該對照。基準分數與成本為 LangChain 自報、原文稱 modeled（估算），本站未重算，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-17 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

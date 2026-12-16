@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 長時段代理：人退出迴圈，規矩必須搬進設定 · AI 每日動態檔案</title>
+<meta name="description" content="Claude Code 最佳實踐從提示詞搬到你的設定：用 /doctor prompt-audit 清掉替舊模型寫的 CLAUDE.md 指令，硬規則改掛 deny rule、hook 或 CI。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>長時段代理：人退出迴圈，規矩必須搬進設定</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：claude.dev 部落格方法論文章——Claude Code 團隊自述最佳實踐從提示詞轉向「你的設定」，並拆成帶路、核准、查核、編排四部分。</p>
+    <p class="g-meta">
+      <span>Claude Blog（claude.dev）</span>·<span>2026-12-16 發布</span>·<span>2026-12-17 收錄</span>·
+      <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>Opus 4.5 → 5.5</b><span>兩代落差（原廠自述）：4.5 跑小段就停手，5.5 更能讀懂意圖；原文未給 benchmark</span></div>
+    <div class="g-stat"><b>/doctor prompt-audit</b><span>用你正在跑的模型比對 CLAUDE.md 與 skills，只提議，你點頭才改檔</span></div>
+    <div class="g-stat"><b>deny／hook／CI</b><span>原文的建議：never、always 若真不能破就改掛這三者，但 CLAUDE.md 仍留一句白話</span></div>
+    <div class="g-stat"><b>四部分</b><span>帶路、核准、查核、編排；原文寫 "four parts"，未說四者互有依賴</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">最佳實踐從「怎麼問」搬到「你怎麼設定」：人退出的每一個位置，都得有別的東西接手。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>你退出迴圈之後，誰接手</b> — 三個接手者並列，不是流水線（本站重繪）</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>01</i>模型</b><small>自己判斷要不要繼續、要不要複查；靠的是理解意圖，不是被反覆提醒</small></div>
+        <div class="c"><b><i>02</i>harness</b><small>Claude Code 本身：權限模式、規則、hook 在你不看的時候生效</small></div>
+        <div class="c"><b><i>03</i>環境</b><small>筆電、沙箱或雲端機器；碰得到什麼由它決定，雲端 session 關掉筆電仍在跑</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文只在一句話裡並列這三個接手者，未給排序或包圍關係，並列順序為編輯整理。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">位移：從提示詞搬到設定</h2>
+    <p class="g-p">原文開頭就把轉折講明：過去的最佳實踐是提示詞，確保你問對、餵夠 context。</p>
+    <p class="g-p">現在模型能讀懂意圖、能連續跑數小時，問題換成：長時段 session 怎麼安全跑完、交出來的程式碼能不能過你自己的檢查。</p>
+    <p class="g-p">年初不是這樣。Opus 4.5 跑一小段就停手，得一直喊 keep going、隨時修正，還要在 CLAUDE.md 塞 IMPORTANT。</p>
+    <p class="g-p">當時沒有 auto mode，Edit、Bash 幾乎每次呼叫都要人工核准；不然就 --dangerously-skip-permissions 賭一把。</p>
+    <p class="g-p">現在團隊同時開很多 session（Projects、Claude Tag），有些在雲端跑數小時、邊跑邊驗自己的結果，甚至編排別的 session。</p>
+    <p class="g-p">原文的對照很直白：舊假設是人要帶路、核准、說不、檢查輸出、按下開始；長時段 session 沒辦法每一步都這樣。</p>
+    <p class="g-p">所以人退出的每一處，都得有別的東西接手——模型、harness，或它跑的環境。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶路：先減掉替舊模型寫的指令</h2>
+    <p class="g-p">原文說得直接：若還照年初那樣用力推新模型，可能反而適得其反。</p>
+    <p class="g-p">例子是 CLAUDE.md 寫著 IMPORTANT: always use the auth helper。今天的模型不需要，還會被它帶去你沒想要的地方。</p>
+    <p class="g-p">原文的處理不是刪掉規則，而是規則留著、改寫成一般句子。</p>
+    <p class="g-p">/doctor prompt-audit 就是為此而設：用你正在跑的模型比對 CLAUDE.md 與 skills，只提議，你點頭才改檔。</p>
+    <p class="g-p">換模型時值得再跑一次，因為換代正是指令過期的時刻。</p>
+
+    <div class="x-scroll" style="margin-top:16px">
+      <table class="x-tbl">
+        <thead><tr><th>原文列的可移除項目</th><th>原文給的理由</th></tr></thead>
+        <tbody>
+          <tr><td data-l="原文列的可移除項目"><b>程式碼的描述</b>，例如資料夾結構</td><td data-l="原文給的理由">Claude 反正會讀程式碼，你寫的描述只會過期</td></tr>
+          <tr><td data-l="原文列的可移除項目">「Think hard」、「be thorough」</td><td data-l="原文給的理由">現在改用 effort level 設定</td></tr>
+          <tr><td data-l="原文列的可移除項目">全大寫的 IMPORTANT、MUST</td><td data-l="原文給的理由">會被套用得太廣；規則留著，改寫成一般句子</td></tr>
+          <tr><td data-l="原文列的可移除項目">逐步指令</td><td data-l="原文給的理由">知道目標，Claude 自己會挑步驟；真正的流程（如發版）放進 skill</td></tr>
+          <tr><td data-l="原文列的可移除項目">幾個月前某個錯誤的修正</td><td data-l="原文給的理由">那可能是另一個模型留下的；先看它還會不會回來</td></tr>
+          <tr><td data-l="原文列的可移除項目">工具能檢查的事，例如格式</td><td data-l="原文給的理由">有 linter 或 hook 就每次都會發生，先設那個</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理；六列為原文「What to remove」表逐列改寫，理由亦取自同表。/context 可看 CLAUDE.md 吃掉多少空間。</p>
+
+    <p class="g-p">留下的判準只有一條：只放程式碼看不出來的事，例如某支服務還在用沒被引用的 legacy 來源、跑測試的確切指令。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>一條指令最後該放哪</b> — 兩個判準、三個去處；硬規則仍要在 CLAUDE.md 留一句白話（本站重繪）</figcaption>
+      <div class="x-dec">
+        <p class="q">這條指令，模型從程式碼裡看得出來嗎？</p>
+        <div class="brs">
+          <div class="br"><span class="tag">看得出來</span><b>刪掉</b><small>資料夾結構、用什麼 stack、檔案去哪找——程式碼裡本來就有</small></div>
+          <div class="br"><span class="tag">看不出來，做錯能改回來</span><b>留著，改寫成一般句子並說理由</b><small>「API routes 用 auth helper，因為它會更新過期 token」也順帶圈出哪裡不需要它</small></div>
+          <div class="br"><span class="tag">看不出來，做錯收不回來</span><b>換落點：deny rule／hook／CI</b><small>散文版由模型自行決定要不要遵守，換到這三者才是強制</small></div>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文分三段敘述「可移除的內容」「保留時要寫為什麼」「收不回來就該是規則」，未畫成決策分支，分支順序與兩個判準為編輯整理。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">硬規則：換到會強制執行的位置</h2>
+    <p class="g-p">要不要立規則，原文收斂成一句：Claude 做錯一次，你收得回來嗎？</p>
+    <p class="g-p">收得回來就交給模型——寫錯程式碼可以 revert；收不回來就該是規則，例如丟掉未 commit 的改動、讀走金鑰。</p>
+    <p class="g-p">規則放 repo 根的 .claude/settings.json，全隊生效；Bash 規則只看指令文字，換個寫法就漏掉。</p>
+    <p class="g-p">三個落點的差別在生效時點：deny rule 在 auto mode 的 classifier 之前，符合的呼叫 classifier 根本看不到。</p>
+    <p class="g-p">hook 在 Claude 想收工時跑檢查；CI 則在每個 PR 上跑同一套，不管那個 session 是怎麼跑的。</p>
+    <p class="g-p">口頭交代也算一種邊界：說一句「我看過才推」，classifier 會照辦。</p>
+    <p class="g-p">但那句話是從對話裡讀來的，長 session 一壓縮就可能不見，所以還是得落成設定。</p>
+    <p class="g-p">還有一條分派原則：只對某支 skill 或 subagent 成立的規則要標出來，因為 deny rule 不分場景、全程生效。</p>
+    <p class="g-p">原文附了一段可直接貼的提示，要 Claude 掃 CLAUDE.md、rules、skills、subagents，把每條硬規則標成該去哪，先只給清單。</p>
+    <p class="g-p">（編輯觀點：這節的價值不在寫更長的規範，而在把規範翻譯成三種可執行的落點。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先刪再寫。</b>替舊模型加的全大寫強調句，換代後常用不上。</p>
+      <p><b>留的規則要寫為什麼。</b>寫了原因，才順帶圈出它不適用的地方。</p>
+      <p><b>硬規則擋不住模型，</b>收不回來就換 deny rule／hook／CI，CLAUDE.md 留一句白話。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">claude.dev</span><a href="agent-harness-audit.html">拆掉護欄：昨天的最佳實踐，是今天的反模式</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">claude.dev</span><a href="claude-code-mods.html">Claude Code Mods：事件是接縫，三個動詞就能改寫行為</a><span class="d">2026-10-30</span></div>
+      <div class="g-relrow"><span class="s">claude.dev</span><a href="claude-projects.html">Claude projects：一句需求，拆成多條平行 thread</a><span class="d">2026-12-01</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；兩張圖解皆為本站重繪，原文未給該並列順序、決策分支與兩個判準。原文分四部分，本篇聚焦第一部分「帶路」，以及硬規則該換到哪個落點。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-17 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

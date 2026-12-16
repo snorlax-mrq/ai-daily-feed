@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 軌跡評估模型：每千條 $1.14，答案自帶證據位址 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 發布 raven-1（自報）：內部基準 77.3 分、每千條軌跡約 $1.14，成本約為 Opus 5.5 的 450 分之一；LangSmith 與 OpenRouter 免費，走 System One API。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>軌跡評估模型：每千條 $1.14，答案自帶證據位址</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：產品發布與內部基準解讀，交代 raven-1 的定位、定價、證據跨度與可上線通路（廠商自報，無第三方驗證）</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-16 發布</span>·<span>2026-12-17 收錄</span>·
+      <a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>約 450 倍</b><span>內部基準下達 Opus 5.5 的九成準確率，成本約低 450 倍（LangChain 自報）</span></div>
+    <div class="g-stat"><b>$0.00075</b><span>每請求，另加每百萬輸入 token $0.0025；逾 20 萬 token 的部分按標準價的 20% 計價</span></div>
+    <div class="g-stat"><b>77.3 分</b><span>內部基準總分，對應每千條 $1.14 的估算成本（本站依定價與 token 量估算，非帳單）</span></div>
+    <div class="g-stat"><b>660 萬 token</b><span>700 條抽樣執行緒中最長的一條；其中 22 條破 100 萬 token</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">軌跡變長之後，評估的瓶頸是帳單不是能力：把每條壓到約 $0.001，全量驗才進得了預算。</p>
+
+    <p class="g-p">原文的定義：軌跡是代理工作階段的時間序對話視圖，把主代理與子代理的人類、AI、工具訊息按首次出現順序併起來。</p>
+    <p class="g-p">它在 LangSmith 是核心原語，由 trace 推導；看得出代理遇到什麼問題、呼叫哪些工具、在哪裡失敗。</p>
+    <p class="g-p">痛點在錢：前沿模型逐條讀太貴太慢，原文說多數團隊只抽一小批樣本，其餘生產流量沒人看。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>抽樣評估漏掉的三件事</b> — 三者並列，不是流程（本站重排）</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>1</i>長度</b><small>長跑代理的軌跡常破數十萬 token；一次讀不完就截斷，關鍵段正好被截掉</small></div>
+        <div class="c"><b><i>2</i>可解釋性</b><small>在百萬 token 裡標了「使用者沮喪」，還是得自己翻幾千步找位置</small></div>
+        <div class="c"><b><i>3</i>量</b><small>有些代理每秒產出數萬條 trace，全驗太貴，只能抽樣；抽樣只看得到個案</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文以三段條列陳述這三個問題，未給並列格的排序或對照，本站僅改排為並列、未新增順序或因果。</p>
+    </figure>
+
+    <p class="g-p">三件事同源：通用決策模型把軌跡當平面文字讀，長度一超界就只剩截斷與摘要兩條路。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">定價：兩段式計費，長尾打折</h2>
+    <p class="g-p">原文是兩段式：每次請求一筆，再按輸入 token 計價；超過 20 萬 token 的部分只按標準價的 20% 收（見表）。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>項目</th><th>數字</th><th>限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="項目"><b>每次請求</b></td><td data-l="數字" class="n">$0.00075</td><td data-l="限定語">不論軌跡長短，每呼叫一次計一次</td></tr>
+          <tr><td data-l="項目"><b>每百萬輸入 token</b></td><td data-l="數字" class="n">$0.0025</td><td data-l="限定語">逾 20 萬 token 的部分按標準價 20% 收</td></tr>
+          <tr><td data-l="項目"><b>內部基準成本</b></td><td data-l="數字" class="n">每千條 $1.14</td><td data-l="限定語">原文稱 modeled（估算），非實際帳單</td></tr>
+          <tr><td data-l="項目"><b>同一基準的對手</b></td><td data-l="數字" class="n">約 450 倍</td><td data-l="限定語">原文只給倍率，本頁未列對手的每千條價格</td></tr>
+          <tr><td data-l="項目"><b>一條 10 萬 token</b></td><td data-l="數字" class="n">約 $0.001</td><td data-l="限定語">本站以兩段定價換算，未含折扣段</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">定價與基準數字出自原文 2026-12-16；最後一列為本站換算。成本為廠商自報，本站依定價與 token 量估算，非實際帳單。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/raven-1/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/raven-1/01.webp" alt="原文散點圖：橫軸為每千條軌跡成本（美元、對數），縱軸為內部基準分數；raven-1 以 77.3 分、每千條 $1.14 位於左上方 Pareto 前緣，Claude Opus 5.5 以 85.3 分落在右側 $500 附近，中間還有 Liquid d1.3-ultra、Jev 1.14 與多個 decision model" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>這張圖證明 raven-1 站在 Pareto 前緣：左上方才是好位置，77.3 分只要 $1.14，右側 Opus 5.5 多 8 分、讀圖約 $500。圖上註明超窗軌跡都用同一套壓縮法處理，橫軸為對數。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">長尾只收標準價的兩成是關鍵設計：軌跡越長，成本不會等比例上升，才不會把整月帳單吃掉。</p>
+    <p class="g-p">（編輯推論：約 450 倍只對這份內部基準成立；$1.14 乘 450 約 $513／千條，與圖上 Opus 落在 $500 附近相符，倍率看量級，不是報價。）</p>
+    <p class="g-p">原文稱它推的是 Pareto 前緣：同價位分數較高、同分數價格較低，並說優勢在長軌跡上更明顯。</p>
+    <p class="g-p">（編輯推論：軌跡超過 context window 後，固定窗模型只能截斷，成本停止上升，但看不到的段落也一併丟掉。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">怎麼用：兩個免費入口與證據跨度</h2>
+    <p class="g-p">原文抽樣 700 條執行緒：其中 22 條破 100 萬 token，幾乎全來自 coding、內容與 GTM 代理，最長 660 萬。</p>
+    <p class="g-p">（編輯推論：其餘代理多數應在百萬 token 以內；原文只點名破百萬的來源，未給反向統計。）</p>
+    <p class="g-p">原文的內部基準題目取自自家線上評估看到的需求，例如「代理第一步做了什麼行動」「有沒有查外部資料」。</p>
+    <p class="g-p">它押的遠景更大：全量驗之後，評估結果就是一份可搜尋的代理資料索引，不必在查詢時才跑模型。</p>
+    <p class="g-p">上線通路：LangSmith Online Evaluators 免費到 2026-12-31；OpenRouter 上同樣免費，模型代號 <em>langchain/raven-1</em>。</p>
+    <p class="g-p">兩者都走 System One API：把完整軌跡當 state 送出、附上問題，一次拿回結構化答案；OpenRouter 可不經 LangSmith。</p>
+    <p class="g-p">一條軌跡可一次問多題，固定成本被攤平；這是全量驗在帳上可行的另一半。</p>
+    <p class="g-p">它不吃 judge prompt：evaluator 直接寫問題，例如「使用者是否沮喪」「代理是否卡在迴圈」。</p>
+    <p class="g-p">回應附證據跨度，指到軌跡內訊息與工具呼叫的文字位移；LangSmith 的 Show evidence 直接跳到被引用那段。</p>
+    <p class="g-p">格式不必自己切：LangSmith messages、OpenAI Chat Completions 與 Responses、Anthropic Messages 都收，ATIF 也在列。</p>
+    <p class="g-p">ATIF 是 Harbor 專案提出的軌跡格式，為工具呼叫、觀測、指標與子代理加上結構，比純訊息串多一層。</p>
+    <p class="g-p">合規寫得明確：訓練未用客戶軌跡、符合零資料保留（ZDR，zero data retention）合規、僅在美國部署。</p>
+    <p class="g-p">（編輯推論：每秒 2 萬條 trace 等於一天約 17 億條，按每千條 $1.14 約 $200 萬／天，全量驗在這種流量下仍是另一回事。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>評估該搬到軌跡層。</b>抽樣只抓個案，長尾與跨 run 模式會漏掉。</p>
+      <p><b>單價決定能否全驗。</b>抽樣與全量的差別是預算，不是能力。</p>
+      <p><b>證據跨度比分數實用。</b>指得回原文，判錯才改得動代理。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-cost-frontier.html">成本前沿：把智慧配到難度，每串對話成本降 42%</a><span class="d">2026-12-13</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="state-of-agent-engineering-2027.html">代理上線的三道關卡：資安、信心與知識工程</a><span class="d">2026-12-13</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="langsmith-managed-agents.html">常駐代理：四項特質加一項治理，靠 runtime 撐起來</a><span class="d">2026-12-10</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；定價換算表與「抽樣漏掉的三件事」圖解為本站整理（該圖為本站重排，原文未給並列格的排序）；Pareto 散點圖為原文圖，自託管並標出處。數據出自 LangChain 2026-12-16 發布文；內部基準與成本為廠商自報、原文稱 modeled，本站依定價與 token 量估算，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-17 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

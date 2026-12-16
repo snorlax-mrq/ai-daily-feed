@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理工作負載：一顆伺服器 CPU 分飾三角 · AI 每日動態檔案</title>
+<meta name="description" content="AMD 第 6 代 EPYC：單插槽最多 256 核心、高頻型號 5.3 GHz。原廠自報代理管線五個階段對單插槽 Xeon 6980P 為 2.74x；400W 型號每 CPU 瓦代理數約為 NVIDIA Vera 的 3.3 倍（皆為推估值）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理工作負載：一顆伺服器 CPU 分飾三角</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：AMD Blog〈The Workloads Behind Every Agent: 6th Gen AMD EPYC™ Server CPUs Lead Across the Data Center〉——原廠效能宣告文，倍數皆為 AMD 自報；主要對照為 Intel Xeon 6980P（單顆或兩顆）與第 5 代 EPYC 9965，另與初代 EPYC 7601、NVIDIA Vera 比較</p>
+    <p class="g-meta">
+      <span>AMD Blog</span>·<span>2026-12-14 發布</span>·<span>2026-12-17 收錄</span>·
+      <a href="https://www.amd.com/en/blogs/2026/the-workloads-behind-every-agent-6th-gen-amd-epyc-serve.html" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>256 核心／512 執行緒</b><span>第 6 代 EPYC 單插槽上限；記憶體頻寬上看 1.6 TB/s，高頻型號上看 5.3 GHz（不是 256 核那顆）</span></div>
+    <div class="g-stat"><b>2.74x</b><span>代理管線五個 CPU 密集階段的幾何平均：單插槽 EPYC 9996 對單插槽 Xeon 6980P（AMD 原廠自報）</span></div>
+    <div class="g-stat"><b>約 3.3x</b><span>每 CPU 瓦可養的代理數：400W、256 核型號對 NVIDIA Vera；對 Xeon 6980P 約 2.5x（原文寫 estimated，AMD 自報）</span></div>
+    <div class="g-stat"><b>近 20x</b><span>兩顆 EPYC 9996 相對兩顆初代 EPYC 7601 的 SPECrate2017_int_base 吞吐（AMD 原廠自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">代理不是只有推論：一筆請求會反覆經過閘道、檢索、工具與資料庫，這些都壓在通用 CPU 上。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一筆代理請求沿路的 CPU 站點</b> — 推論只是其中一站</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>閘道／編排</b><small>接請求、排流程</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>向量檢索</b><small>從向量資料庫取脈絡</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>工具與資料庫</b><small>多次工具呼叫、查詢</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>模型推論</b><small>GPU 上跑，主機 CPU 餵資料</small></div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>回頭重跑</b>：原文說請求會重複走過流程中的幾段，直到任務完成；每一段對 CPU 的壓力不同。</span></div>
+      <p class="x-src">本站重繪，非原文圖。原文用一段文字依序講出這幾站（閘道與編排、向量檢索、工具呼叫與查詢、模型推論，並重複其中幾段），未給流程圖與各階段耗時占比。</p>
+    </figure>
+
+    <p class="g-p">代理背後是一整疊日常負載：前端接請求、快取先擋，其餘落到資料庫、工具呼叫、編排層與服務。</p>
+    <p class="g-p">原文的判斷是 AI 採用放大 CPU 需求，成長速度常比採用本身更快；機房條件卻沒變。</p>
+    <p class="g-p">固定功耗、有限樓地板、有紀律的資本支出，加上越來越多樣的負載組合，這幾項是全篇前提。</p>
+    <p class="g-p">原文圖 1 那張跨世代長條圖講的是累積：兩顆 9996 的 SPECrate2017 是兩顆初代 7601 的 19.9 倍。</p>
+    <p class="g-p">原文的說法是「不增加空間與功耗，做出更大的運算池」；這是行銷句，也是全篇立論基礎。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三種角色：同一顆 CPU 要撐三層</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>代理基礎設施的三個 CPU 位置</b> — 並列角色，不是先後階段（本站整理）</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>01</i>通用 CPU</b><small>跑閘道、快取、資料庫；原文說前面的通用負載結果直接搬到這層</small></div>
+        <div class="c"><b><i>02</i>AI 主機節點</b><small>餵資料給 GPU；96 核主機「預計」最多 1.8x 第 5 代 EPYC 主機</small></div>
+        <div class="c"><b><i>03</i>代理沙箱</b><small>跑編排、工具、sandbox；原文強調這幾段是高併發</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文以一段條列這三種角色，未給架構圖，也未給三層各自的功耗或成本占比。</p>
+    </figure>
+
+
+    <p class="g-p">通用層沿用前面的工作負載結果；原文就靠這句把兩段接起來：同一批分數換一個位置解讀。</p>
+    <p class="g-p">量測範圍也別混：代理沙箱是 1P 對 1P，通用與科學運算那幾列是 2P 對 2P，倍數不能互換引用。</p>
+    <p class="g-p">AI 主機節點那一項是推估，不是量測：原文寫「預計」在把權重卸到 CPU 記憶體的推論測試中可得 1.8 倍。</p>
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/amd-epyc-agents/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/amd-epyc-agents/01.webp" alt="AMD 原文長條圖「Performance across the agentic AI pipeline」：灰色為 1P Intel Xeon 6980P（各段皆 1.00x），藍色為 1P AMD EPYC 9996；閘道與串流回應 2.83x、脈絡組裝與規劃驗證 3.45x、脈絡檢索與相似度搜尋 2.38x、企業工具 2.65x、短命工具 2.50x、五段整體幾何平均 2.74x" width="1200" height="1092" loading="lazy" decoding="async"></a>
+      <figcaption>原廠把管線拆成五段：脈絡組裝與規劃驗證最高 3.45x，向量檢索最低 2.38x。代理的 CPU 帳單不在單一階段，而在整條。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／AMD，<a href="https://www.amd.com/en/blogs/2026/the-workloads-behind-every-agent-6th-gen-amd-epyc-serve.html" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+    <p class="g-p">代理沙箱層最吃並行：編排、工具與 sandbox 同時湧入，單段誰重誰輕上圖已拆給你。</p>
+    <p class="g-p">五段裡哪一段最重，取決於你的代理長相；原廠給的是各段獨立倍數，不是你的加權結果。</p>
+    <p class="g-p">（編輯推論：三層壓力方向不同——通用層看吞吐與延遲；主機節點看頻率，高頻型號上看 5.3 GHz，加上 PCIe Gen 6；沙箱層看同時跑幾條。）</p>
+    <p class="g-p">（編輯推論：三層要同時滿足，難的是同一份功耗預算怎麼分，而不是把其中一層的數字做到最高。）</p>
+    <p class="g-p">原文沒給三層各自的功耗分配，讀者只能拿整機數字自己拆，這是它留白最大的一塊。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">真正的約束：固定功耗裡能塞幾個代理</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>三類通用負載的幾何平均</b> — 受測機 EPYC 9996 對兩顆 Xeon 6980P（1.0x），兩邊皆 2P</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>雲端原生 · 8 項</b><span class="t"><span style="--p:100"></span></span><i>3.3x</i></div>
+        <div class="x-bar"><b>企業 · 5 項</b><span class="t"><span style="--p:79"></span></span><i>2.6x</i></div>
+        <div class="x-bar hot"><b>資料管理 · 6 項</b><span class="t"><span style="--p:100"></span></span><i>3.3x</i></div>
+      </div>
+      <p class="x-src">本站依原圖重排，非原文圖。原圖已標相對兩顆 Xeon 6980P；本站補：兩邊皆 2P、條長＝相對吞吐（數值照 2026-12-14 原文，AMD 原廠自報、無第三方驗證）。原文同圖另有第 5 代 EPYC 9965 的 1.6／1.5／1.7x，本站未列。</p>
+    </figure>
+    <p class="g-p">雲端原生那一組含 NGINX、Redis、Memcached 與 FFmpeg；企業組含 SPECjbb2015 與 OpenSSL；資料管理組含 MongoDB、Cassandra 與 MySQL。</p>
+    <p class="g-p">原文的結論很短：每台伺服器養更多使用者，要買、要供電、要管理的機器變少。</p>
+    <p class="g-p">雲端原生與資料管理同為 3.3 倍，但兩邊的工作負載組成完全不同，不能拿一邊推另一邊。</p>
+    <p class="g-p">企業組 2.6 倍是三組裡最低，原文沒解釋原因；這組偏傳統交易與加密。</p>
+    <p class="g-p">兩組對照都是 2P 對 2P，功耗與冷卻條件原文沒交代；只看倍數會高估實際機櫃效益（編輯推論）。</p>
+
+    <p class="g-p">把邏輯推到代理，問法就換成「固定功耗封包裡放得下多少代理」：原文用 400W、256 核型號估每瓦代理數。</p>
+    <p class="g-p">（編輯推論：該量的是每瓦同時可跑的代理數，不是單次推論延遲；兩者的採購結論會相反。）</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>測試項目</th><th>受測機 vs 對比基準</th><th>倍數</th><th>限定語／附註</th></tr></thead>
+        <tbody>
+          <tr><td data-l="測試項目"><b>SPECrate2026_int_base</b></td><td data-l="受測機 vs 對比基準">EPYC 9996 vs 第 5 代 EPYC 9965</td><td data-l="倍數" class="n">最高 1.8x</td><td data-l="限定語／附註">另有每 CPU 瓦最高約 1.5x（AMD 原廠自報）</td></tr>
+          <tr><td data-l="測試項目"><b>代理管線五階段</b></td><td data-l="受測機 vs 對比基準">1P EPYC 9996 vs 1P Xeon 6980P</td><td data-l="倍數" class="n">2.74x</td><td data-l="限定語／附註">五個 CPU 密集階段的幾何平均（AMD 原廠自報）</td></tr>
+          <tr><td data-l="測試項目"><b>NAMD／GROMACS／WRF</b></td><td data-l="受測機 vs 對比基準">兩顆 EPYC 9996 vs 兩顆 Xeon 6980P</td><td data-l="倍數" class="n">3.20x／2.91x／2.84x</td><td data-l="限定語／附註">兩邊都用 MRDIMM：AMD 12800、Intel 8800</td></tr>
+          <tr><td data-l="測試項目"><b>STREAM Triad 頻寬</b></td><td data-l="受測機 vs 對比基準">EPYC 9996 vs Xeon 6980P</td><td data-l="倍數" class="n">最多 2.17x</td><td data-l="限定語／附註">核心數為兩倍，原文以此解釋頻寬差距</td></tr>
+          <tr><td data-l="測試項目"><b>LLM 推論（權重卸到 CPU 記憶體）</b></td><td data-l="受測機 vs 對比基準">96 核 EPYC 主機 vs 第 5 代 EPYC 主機</td><td data-l="倍數" class="n">最多 1.8x</td><td data-l="限定語／附註">推估值，非實測（AMD 原廠自報）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">「受測機 vs 對比基準」欄為編輯併寫，原文把機型分散在段落與註腳；「限定語／附註」欄照原文措辭與註腳。倍數皆 AMD 原廠自報。</p>
+
+    <p class="g-p">（編輯推論：代理愈多，工具呼叫與 sandbox 建立愈頻繁；這層的形狀是短、碎、同時，不像傳統交易系統。）</p>
+    <p class="g-p">科學運算那幾列是同一種算法：時間縮短才換得到價值，天氣模式多一點預報時間，分子模擬早一點篩掉候選。</p>
+    <p class="g-p">原文圖 3 共列九項科學應用，倍數從 1.75x 到 3.20x，本站只留三個代表。</p>
+    <p class="g-p">但這幾列用的記憶體不同級：AMD 掛 MRDIMM-12800、Intel 掛 MRDIMM-8800，差距不能全算在核心數上。</p>
+    <p class="g-p">頻寬那一列是獨立的 STREAM Triad 測試，不是上面那些工作負載的副產品。</p>
+    <p class="g-p">（編輯觀點：倍數與對照機型都由賣方挑；同一段沒有任何第三方驗證，採購前該用自己的負載比重重跑一次。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>代理的瓶頸常不在 GPU。</b>一筆請求反覆經過閘道、檢索與工具。</p>
+      <p><b>採購看每瓦代理數，不看核心數。</b>固定的功耗封包決定機櫃放得下幾個。</p>
+      <p><b>倍數先問基準是誰。</b>Xeon 6980P 與 9965 都是賣方挑的對照。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，全篇倍數為 AMD 原廠自報、無第三方驗證。代理管線那張長條圖是 AMD 原文圖，自託管、1P 對 1P；圖解 A、B、C 與表格為本站重繪或重排，原文未給這三張。原文另有跨六代曲線與 2P 對照兩張長條圖，本站未放。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-17 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
