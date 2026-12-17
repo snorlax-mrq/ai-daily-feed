@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理治理前門：外部系統呼叫不必再複製一份代理 · AI 每日動態檔案</title>
+<meta name="description" content="Gemini Enterprise 為每個已註冊代理自動掛上 A2A 0.3.0 託管代理伺服：三個 HTTP+JSON 端點、最小權限 IAM，以及 v1 streamAssist 對自訂代理卡在確認頁的原因。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理治理前門：外部系統呼叫不必再複製一份代理</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Developers Blog 技術指南——用開放的 A2A 協定呼叫發布在 Gemini Enterprise 的自訂代理，示範端點選擇、IAM 設定與 curl／Python／ADK 三種呼叫寫法。</p>
+    <p class="g-meta">
+      <span>Google Developers Blog</span>·<span>2026-12-17 發布</span>·<span>2026-12-18 收錄</span>·
+      <a href="https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>A2A 0.3.0</b><span>託管代理伺服對外的協定版本，走 HTTP+JSON，路徑前綴 /v1</span></div>
+    <div class="g-stat"><b>3 個端點</b><span>message:send、message:stream、card（選用，需管理權限或代理擁有者）</span></div>
+    <div class="g-stat"><b>1-hop</b><span>代理回應直送呼叫端，不經助理綜合層，Markdown 表格與 JSON 原樣返回</span></div>
+    <div class="g-stat"><b>HTTP 403</b><span>未分享的受限代理在前門就被擋下，分享控制照樣生效</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">把代理註冊進 Gemini Enterprise 之後，Google 用一座託管的 A2A 代理伺服當門面，讓 ServiceNow、Slack 與內部入口直接呼叫它，同時不繞過你設好的權限與治理。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/developers-googleblog-com-beyond-the-cha/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/developers-googleblog-com-beyond-the-cha/01.webp" alt="Gemini Enterprise 託管 A2A 代理伺服架構：呼叫端應用經 HTTPS+Bearer 打進代理伺服，後面才是已註冊與內建代理" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>這張官方架構圖把三件事畫在一起：左側呼叫端（B2B 工作流、內部入口、ADK 編排器）只認一座代理伺服；中間的 /v1 端點與 IAM、分享控制就是治理層；右側才是 ADK、A2A、Dialogflow、Workflow Builder 與 core_assistant 等實際代理。<span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">沒人可按確認鍵，v1 streamAssist 就停在半路</h2>
+    <p class="g-p">代理上線後，業務端幾乎一定會問：其他系統能不能也呼叫它？過去兩條路都不理想。</p>
+    <p class="g-p">一條是為 API 呼叫者再部署一份代理，等於同樣的邏輯維運兩套；另一條直接打底層執行環境，卻繞過逐代理的分享控制、集中可視性與治理。</p>
+    <p class="g-p">走 v1 streamAssist 也有坑：headless 呼叫自訂 ADK、A2A 或 Dialogflow 代理時，助理規劃器會停在交接確認，回 HTTP 200 但內容是「需要確認才能執行代理」。</p>
+    <p class="g-p">webhook 或 B2B 工作沒有使用者可按那顆確認鍵，請求就在代理程式碼執行前結束——這是原文建議自訂代理改走 A2A 的原因。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/developers-googleblog-com-beyond-the-cha/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/developers-googleblog-com-beyond-the-cha/02.webp" alt="兩條呼叫路徑對照：PATH A 的 v1 streamAssist 停在確認頁並回 HTTP 200 PAUSED；PATH B 的託管 A2A 代理伺服一跳直達代理" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>原文把兩條路徑並排：PATH A 在互動助理規劃器被擋下，回應是 HTTP 200 加 PAUSED；PATH B 是 ROLE_USER 進、一跳直達代理。圖上另標了 A2A 的適用邊界——中途需要使用者輸入、工具確認或三方 OAuth 的代理，需支援互動式（非同步）任務處理。<span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>呼叫路徑</th><th>自訂代理會遇到什麼</th><th>原文建議用在哪</th></tr></thead>
+        <tbody>
+          <tr><td data-l="呼叫路徑"><b>v1 streamAssist</b></td><td data-l="會遇到什麼">在交接確認處停下，回 200 但不執行代理</td><td data-l="建議用在哪">Core Assistant、Deep Research、多步 Workflow Builder 流程</td></tr>
+          <tr><td data-l="呼叫路徑"><b>託管 A2A 代理伺服</b></td><td data-l="會遇到什麼">一跳直送代理，受限代理未分享則回 403</td><td data-l="建議用在哪">headless 呼叫 ADK、A2A、Dialogflow 代理，或用 A2A 統一編排 Workflow Builder 代理</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三個端點：同步、串流、取卡片</h2>
+    <p class="g-p">已註冊的代理預設就是 A2A 相容，代理伺服自動掛在 discoveryengine.googleapis.com 之下（us／eu 應用改用 LOCATION- 前綴主機），不必自己寫 A2A 伺服器或維護 AgentCard 端點。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>端點</th><th>做什麼</th><th>原文限定</th></tr></thead>
+        <tbody>
+          <tr><td data-l="端點"><b>POST message:send</b></td><td data-l="做什麼">同步跑完代理並回完整回應</td><td data-l="限定">B2B 工作流、webhook、後端批次；後續呼叫沿用 contextId 保持脈絡</td></tr>
+          <tr><td data-l="端點"><b>POST message:stream</b></td><td data-l="做什麼">逐塊回傳增量內容</td><td data-l="限定">自訂聊天 UI 與 bot；curl 用 -N</td></tr>
+          <tr><td data-l="端點"><b>GET /v1/card</b></td><td data-l="做什麼">取自動生成的 AgentCard（名稱、描述、輸出入模式）</td><td data-l="限定">選用；需 manage 權限或代理擁有者，一般呼叫端會拿 403</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">實際請求長得很樸素：一段 JSON，message 內含 messageId、role 與 content[].text；回覆只要讀 content[].text。</p>
+    <p class="g-p">要接續同一段對話，後續呼叫沿用同一個 contextId，不必自己維護 session 狀態。</p>
+    <p class="g-p">原文的三種範例指向同一組端點：curl 快速驗證、Python 自建 URL、ADK 掛成遠端子代理。</p>
+    <p class="g-p">要接進多代理系統時，若代理已在 Agent Registry，另一支 ADK 編排器可直接把它掛成遠端子代理（需 google-adk[a2a] 1.29.0 以上）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">選型：哪些情況還該走 streamAssist</h2>
+    <p class="g-p">原文給的經驗法則很短：headless 呼叫的自訂 ADK、A2A、Dialogflow 代理走託管 A2A；Deep Research 與多步 Workflow Builder 流程繼續用 v1 streamAssist。</p>
+    <p class="g-p">若你想用同一套 A2A 編排去叫 Workflow Builder 聊天代理，也可走前門，不必為兩種代理分兩套呼叫方式。</p>
+    <p class="g-p">另一個差別在輸出通道：代理伺服把回應直送呼叫端，不經助理綜合層，嚴格 Markdown 表格、政策代碼與機器可讀 JSON 都能原樣回來。</p>
+    <p class="g-p">對需要程式解析輸出的 B2B 流程，這比模型多說一句話重要得多。（編輯觀點：治理被放在代理外面，而不是寫在提示詞裡。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">權限：前門擋得住，前提是角色給對</h2>
+    <p class="g-p">前門能不能守住，取決於你給呼叫端什麼角色。原文列出四條最小權限做法，另加跨專案服務代理授權（一次性）與每次請求的配額專案標頭。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>做法</th><th>原因（原文）</th></tr></thead>
+        <tbody>
+          <tr><td data-l="做法">給 Discovery Engine User 或 Gemini Enterprise User 角色</td><td data-l="原因">只需能呼叫；自訂角色至少要 discoveryengine.assistants.assist</td></tr>
+          <tr><td data-l="做法">受限代理另外分享給呼叫端</td><td data-l="原因">未全站分享的代理，前門會回 403 Permission Denied</td></tr>
+          <tr><td data-l="做法">不要給 editor 或 agentspaceAdmin</td><td data-l="原因">兩者都含 agents.manage，會繞過逐代理分享</td></tr>
+          <tr><td data-l="做法">執行期跳過 /v1/card</td><td data-l="原因">自訂與 Workflow 聊天代理的 card 端點要 manage 權限</td></tr>
+          <tr><td data-l="做法">ADC／聯邦憑證帶 X-Goog-User-Project</td><td data-l="原因">需對上配額專案；自訂角色另需 serviceusage.services.use</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">跨專案的 ADK 代理要另外一次性授權：把應用的 Discovery Engine 服務代理加進代理專案，給 roles/discoveryengine.serviceAgent。</p>
+    <p class="g-p">上線前有四個坑。第一，協定只吃 A2A 0.3.0：文字放 content[].text、角色寫 ROLE_USER、messageId 要唯一，送 1.0 或 JSON-RPC 格式會回 400。</p>
+    <p class="g-p">card 路徑就是 /v1/card，換成 .well-known 或 /v1:getCard 都是 404；卡片上的 capabilities.streaming 可能沒寫或寫 false，但 message:stream 仍可用。</p>
+    <p class="g-p">後兩個是行為差異。啟用非同步任務處理時，代理若在中途要求使用者輸入、工具確認或三方 OAuth，message:send 與 message:stream 這類無狀態呼叫接不住，會改回 TASK_STATE_INPUT_REQUIRED 或 TASK_STATE_AUTH_REQUIRED 的任務物件。</p>
+    <p class="g-p">內建系統代理也不是每個方法都通：core_assistant 在 card、send、stream 都可用，部分 Google 內建代理卻在 /v1/card 回 501、同步 send 或 stream 回 400。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>自訂代理別再包一層 A2A 伺服器。</b>託管代理伺服已是預設前門，多寫一個服務只是多一份維運。</p>
+      <p><b>editor 角色別給 runtime 呼叫端。</b>它含 agents.manage，等於把逐代理分享整片繞過。</p>
+      <p><b>headless 沒有確認鍵。</b>需要人工確認的代理，要走非同步任務而非單次同步呼叫。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Claude Blog（claude.dev）</span><a href="rethinking-claude-code.html">長時段代理：人退出迴圈，規矩必須搬進設定</a><span class="d">2026-12-16</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-java-2.html">圖式工作流程：接錯線在建構時就報錯</a><span class="d">2026-12-16</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="harbor.html">沙箱代理評測：軌跡看過程，test.sh 看結果</a><span class="d">2026-12-16</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖為官方原圖，圖說與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-18 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
