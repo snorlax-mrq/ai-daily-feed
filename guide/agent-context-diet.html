@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 文件減重：把給 agent 的規則搬進 linter · AI 每日動態檔案</title>
+<meta name="description" content="Lauren Tan 主張程式碼庫裡寫給 agent 的散文是負資產：一段提示詞四步掃描、把規則改寫成 linter 與型別、雙盲消融後刪除，原文稱可省下約四成 token（自報），另有一位留言者自測輸入省 41%、輸出省 39%。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>文件減重：把給 agent 的規則搬進 linter</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：量子位整理的 X 貼文與社群實測，主角 Lauren Tan 主張把寫給 agent 的規則從散文搬進 linter、型別與測試（原文敘述，無第三方驗證）</p>
+    <p class="g-meta">
+      <span>量子位</span>·<span>2026-12-19 發布</span>·<span>2026-12-20 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247971238&amp;idx=2&amp;sn=0315132a0f07f524f4a203f2af1530a2" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>約 40%</b><span>原文稱長篇 agent 文件白燒的額度，對修 Bug 得分無貢獻（自報）</span></div>
+    <div class="g-stat"><b>四步</b><span>掃描分類、綁定可執行檢查、雙盲消融、清洗與回填</span></div>
+    <div class="g-stat"><b>3 組 × 3 次</b><span>消融配置：全量、領域、最小根指令，各自重跑三次</span></div>
+    <div class="g-stat"><b>/no-prose</b><span>開源技能庫 pstack 的入口，附只讀審查子代理 Comment Sicko</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Lauren Tan 的判斷：寫給 agent 的散文多半是負資產，能變成 linter、型別或測試的規則才算規矩。</p>
+
+    <p class="g-p">主角是 Lauren Tan：React Compiler 核心、待過 Netflix 與 Meta，今年主導 Cursor 與 SpaceXAI 旗下 Grok Bot 的底層架構，社群叫她「土豆姐」。</p>
+    <p class="g-p">她不相信口頭約定，這點有跡可循：長年跟編譯器與靜態分析打交道的人，習慣把要求寫成機器會執行的東西。</p>
+    <p class="g-p">附帶的帳是這樣：長篇 Skills 與架構說明大半在任務中沒被模型打開；被勤快載入的那些，除了燒掉約四成額度，對修 Bug 得分沒有貢獻。</p>
+    <p class="g-p">有人問註解與 docstring 呢？她只回四個英文詞：<em>Agents don't need it</em>。理由不是註解沒用，是註解給了 agent 偷懶的後門。</p>
+    <p class="g-p">她開源的那段提示詞只做一件事：把「求 agent 自覺遵守」換成「用工程手段把錯的路堵死」。順序是四步。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>四步提示詞</b> — 單一主體的線性步驟：先掃描，再轉寫，最後才刪（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>1 掃描分類</b><small>走遍 AGENTS.md、Skills、Cursor Rules、架構說明，記下路徑與位元組大小，逐條拆成四類</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>2 轉寫綁定</b><small>可強約束的規則逐一綁到 linter、編譯器、強型別 API、AST 變換或測試，落地後才刪原文</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>3 雙盲消融</b><small>挑 1–2 個有驗收標準的任務，先設削減閾值，三配置各跑三次，隱去分支名後評分</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn hot"><b>4 清洗回填</b><small>沒被調用或未達閾值的文件刪除；反覆出現的漏洞轉成新規則，不准加文字補</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖。四步依原文提示詞的執行順序整理；原文以「第三步」「最後則是」標示階段順序但未畫流程圖，圖中編號沿用原文階段。</p>
+    </figure>
+    <p class="g-p">第一步的分類是四種處置：純描述程式碼或型別的冗餘說明直接剔除，能用工程手段強約束的列為轉寫目標。</p>
+    <p class="g-p">無法代碼化的必要業務約定先列保留候選，其餘歸未分類。候選要不要留，交給雙盲消融與預設閾值決定（編輯推論）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">註解是後門：五個本能，與護欄該放哪</h2>
+    <p class="g-p">她形容 agent 是「精通所有語法、五秒前才入職、腦裡毫無團隊脈絡的快手工程師」。</p>
+    <p class="g-p">這種人必然走最短路徑。原文列了五個本能，第一個是照抄附近能跑通的模式。</p>
+    <p class="g-p">其餘四個：只改當前打開的檔案、挑能過編譯的最短路徑、不敢刪沒有呼叫方的死碼、為迎合 prompt 情願違反系統不變量。</p>
+    <p class="g-p">於是註解成了藉口。遇到硬重構，agent 會寫幾行「這裡為何有特殊計時器」交差，後面的 agent 再把這套髒碼複製到全庫。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>五個本能與對應的護欄</b> — 並列五列，非先後順序（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>本能</th><th>在專案裡的表現</th><th>護欄放哪（編輯推論）</th></tr></thead>
+          <tbody>
+            <tr><td data-l="本能"><b>抄附近</b></td><td data-l="表現">複製能跑通的舊模式，不管它是不是髒碼</td><td data-l="護欄">lint 規則擋掉舊寫法，範例只剩一種</td></tr>
+            <tr><td data-l="本能"><b>只改開著的檔</b></td><td data-l="表現">不追呼叫方，改在眼前那一支</td><td data-l="護欄">型別與介面先定，改錯編不過</td></tr>
+            <tr><td data-l="本能"><b>走能編譯的最短路</b></td><td data-l="表現">繞過重構，補一段註解就交差</td><td data-l="護欄">測試覆蓋該行為，註解不計分</td></tr>
+            <tr><td data-l="本能"><b>不敢刪死碼</b></td><td data-l="表現">看不到呼叫方也留著，庫愈長愈亂</td><td data-l="護欄">靜態分析報未使用，CI 直接紅</td></tr>
+            <tr><td data-l="本能"><b>迎合 prompt</b></td><td data-l="表現">寧可違反系統不變量，也要滿足當前指示</td><td data-l="護欄">不變量寫進型別或 AST 檢查</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">第 1、2 欄整理自原文的五個本能敘述；第 3 欄是編輯依原文「用型別、Lint 與 CI 把路堵死」推得的對應，原文未給這張對照表。</p>
+    </figure>
+
+    <p class="g-p">她的結論講得最清楚：讓正確的路徑成為唯一能走通的最短路徑。她為 Grok Bot 寫的客戶端框架 Dune 就是這條原則的實作。</p>
+    <p class="g-p">成效她自己報：月合併 PR 從剛進 Cursor 的幾十個升到單月數千，睡醒就有 20 多個 PR 跑完驗證自動合併，回滾率約 0.5%（自報）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">先量測再刪：消融怎麼跑、錯回填到哪</h2>
+    <p class="g-p">最容易被跳過的是第三步。挑一到兩個具備明確驗收標準的典型任務，並在測試前先設好削減閾值，否則預設剔除。</p>
+    <p class="g-p">乾淨分支上，同一任務跑三套配置、各三次；每輪抽執行日誌，看哪些文件從頭到尾沒被 agent 調用。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>消融的三套配置</b> — 同一任務的三種輸入，不是三種方法（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>配置</th><th>保留什麼</th><th>要回答的問題</th></tr></thead>
+          <tbody>
+            <tr><td data-l="配置"><b>完整組</b></td><td data-l="保留什麼">全量指令與技能文件</td><td data-l="問題">現況的基準分數是多少</td></tr>
+            <tr><td data-l="配置"><b>領域組</b></td><td data-l="保留什麼">只留與該任務直接相關的指令</td><td data-l="問題">刪掉周邊文件，分數掉多少</td></tr>
+            <tr><td data-l="配置"><b>最小組</b></td><td data-l="保留什麼">只留精簡過的根指令</td><td data-l="問題">哪些文字真的撐住分數</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">三組名稱與內容依原文敘述；第 3 欄為編輯按「對照要回答什麼」補的問句，原文未列此欄。</p>
+    </figure>
+
+    <p class="g-p">評分要雙盲：程式碼改動隱去分支名與 commit 訊息，交獨立評測模型加上自動化測試探針給分。</p>
+    <p class="g-p">第四步最關鍵。暴露出來的反覆漏洞，原文禁止再用自然語言提示詞補，必須轉成新的 linter 規則、型別守衛或單元測試。</p>
+    <p class="g-p">要自動化就跑她開源的 pstack（Cursor 與 Claude Code 可用）：/no-prose 配 /no-comments，另起只讀審查子代理 Comment Sicko 掃全庫。</p>
+    <p class="g-p">限定語留著：41%／39% 與 1.63 倍出自留言者個人實測；40% 是原文轉述 Lauren 的說法（自報），79 個子代理、10 分鐘燒 17 美元也只是一次嘗試，全無第三方驗證。</p>
+    <p class="g-p">（編輯觀點：這套方法真正賣的是順序——先寫得出可執行檢查，才有資格刪文字；跳過量測，就只是把團隊知識刪掉。）</p>
+    <p class="g-p">她的收尾是這一句：過去幾十年，文件、註解與規範寫給人看，因為人的短期記憶有限，要靠自然語言對齊脈絡。</p>
+    <p class="g-p">但 agent 成為主力提交者之後，自然語言那點模糊的約束力，在機率模型的惰性面前不堪一擊。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>規則寫不成檢查，就等於沒寫。</b>散文的約束力輸給模型的惰性。</p>
+      <p><b>先量測再刪，順序不能反。</b>沒有消融對照，刪文件只是賭運氣。</p>
+      <p><b>註解砍不砍，看有沒有替代。</b>能被型別或測試接住的，才刪得安心。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">claude.dev</span><a href="rethinking-claude-code.html">長時段代理：人退出迴圈，規矩必須搬進設定</a><span class="d">2026-12-16</span></div>
+      <div class="g-relrow"><span class="s">claude.dev</span><a href="agent-harness-audit.html">拆掉護欄：昨天的最佳實踐，是今天的反模式</a><span class="d">2026-12-08</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="eval-driven-agents.html">Eval 驅動開發：平均分會騙人，考卷要先寫</a><span class="d">2026-11-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。三張圖解皆為本站重繪或整理，原文為文字敘述、未給此排序或對照；圖解 B 第 3 欄與「編輯觀點」段為本站推論。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-20 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

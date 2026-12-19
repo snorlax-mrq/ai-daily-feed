@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 仿生代理：遊戲是殼，心智才是產品 · AI 每日動態檔案</title>
+<meta name="description" content="快看漫畫創辦人陳安妮的 Livo 走「在 Agent 裡做遊戲」：四層仿生心智（人格、主動意圖、預測與決策、自進化）、論文 MindMem 與 MemReal-Bench（SMR 59.03%）、99% 劇本由 AI 生成，即時多模態受 token 成本延後。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>仿生代理：遊戲是殼，心智才是產品</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：量子位與快看漫畫創辦人陳安妮的長訪談，說明 Livo 的四層仿生心智、記憶論文 MindMem 與評測 MemReal-Bench，以及「在 Agent 裡做遊戲」的產品路線（受訪者自述）</p>
+    <p class="g-meta">
+      <span>量子位</span>·<span>2026-12-18 發布</span>·<span>2026-12-20 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247971157&idx=1&sn=ece96527d981d0cb243679953277dc40" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>4 個部分</b><span>人格、主動意圖、預測與決策、自進化；原文稱「四個部分」，本站以「層」概稱</span></div>
+    <div class="g-stat"><b>99% 劇本由 AI 生成</b><span>Livo 現況，原文自述；仍須創作者設定人物與世界</span></div>
+    <div class="g-stat"><b>SMR 59.03%</b><span>MindMem 在 MemReal-Bench 的分數；原文寫「比最強基線提升 24.19%」</span></div>
+    <div class="g-stat"><b>2026 年 11 月底</b><span>快看首篇 AI 論文上 arXiv；Livo 同年 9 月開始內部測試，現進入第二輪</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Livo 表面是互動敘事產品，實際在建的是四層仿生心智；遊戲只是它目前的外殼。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>兩條路線：誰當主體</b> — 左為同業做法，右為快看自述做法（本站重繪）</figcaption>
+      <div class="x-cmp">
+        <div><b>在遊戲裡做 Agent</b><p>玩法仍受既有機制與預置資產限制，Agent 負責對話、情感養成等增值服務。陳安妮的比喻是「在電動車裡加點 AI」。</p></div>
+        <div><b>在 Agent 裡做遊戲</b><p>先造角色的人格與自主行動，故事由角色與使用者的互動長出來。使用者目前只看到「電動車外形」。</p></div>
+      </div>
+      <p class="x-src">本站重繪。原文以「電動車／變形金剛」比喻口述，未給左右對照或評分；兩欄字句為編輯改寫，非原文表格。</p>
+    </figure>
+
+    <p class="g-p">Livo 由快看漫畫在 2026 年 9 月開啟內部測試，現在進入第二輪，名字取自 Living、World 與 Orbit。</p>
+    <p class="g-p">外觀仍是互動敘事：使用者進入不同故事世界，與角色對話、建立關係，一起推動劇情。</p>
+    <p class="g-p">陳安妮的定位與同業相反：不是把 Agent 塞進遊戲，而是把遊戲放進 Agent。</p>
+    <p class="g-p">（編輯觀點：差別在誰是主體。遊戲當主體，Agent 更多只是降本增效或增值服務；Agent 當主體，敘事才有機會自己長。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四層心智：人格、意圖、決策、自進化</h2>
+    <p class="g-p">人格不走角色卡路線。原文要的是自下而上、分層構建的一套內在機制。</p>
+    <p class="g-p">比喻很具體：同樣是「陰濕男鬼」，成因可能是不安全感、是被背叛的恐懼，喜好與底線因此不同。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>四層各自負責什麼，原文又留了哪些空白</b> — 並列四層，非優先級排序（本站重繪）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>層</th><th>原文說它做什麼</th><th>原文自陳的限制</th></tr></thead>
+          <tbody>
+            <tr><td data-l="層"><b>1 人格</b></td><td data-l="作用">自下而上分層構建；決定角色喜歡什麼、底線在哪</td><td data-l="限制">原文附圖標示「人格系統六部分」，正文未展開</td></tr>
+            <tr><td data-l="層"><b>2 主動意圖</b></td><td data-l="作用">角色有獨立於使用者的生活：排日程、與其他角色互動</td><td data-l="限制">原文只說「初具雛形」，未給完成度數據</td></tr>
+            <tr><td data-l="層"><b>3 預測與決策</b></td><td data-l="作用">依意圖推演多個方案，預測結果再選一個，並依反應調整</td><td data-l="限制">以「霸總追人」為例，未給可驗證指標</td></tr>
+            <tr><td data-l="層"><b>4 自進化</b></td><td data-l="作用">自主決定留下哪些記憶，記憶再回頭改人格</td><td data-l="限制">難點是「人格進化卻不崩人設」，哪些特質可改仍未定</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站重繪。四層名稱出自陳安妮受訪原話；作用與限制為原文整理，非原文表格。原文未給這四層的優先級或排序。</p>
+    </figure>
+
+    <p class="g-p">循環是：人格產生主動意圖，意圖驅動行動，行動留下記憶，記憶再回頭塑造人格。</p>
+    <p class="g-p">所以「活著」不靠使用者發話。原文的例子是：關掉 App，霸總照樣管公司、盤算怎麼追你。</p>
+    <p class="g-p">原文的說法是：多數角色會 OOC（脫離角色設定），因為它們沒辦法作為強主體性的存在真實活著，只能靠人設卡約束。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">敘事：兩種命運互相改寫</h2>
+    <p class="g-p">「命運湧現」是不是噱頭，取決於主線會不會被改。原文說會。</p>
+    <p class="g-p">它拆成兩層：注定的命運是創作者設定的重要節點，等同主線；潛在的命運由互動不斷湧現。</p>
+    <p class="g-p">兩者會互相影響。在潛在命運裡已經曖昧的關係，回到主線時，同一個角色可能改口叫你「寶貝」。</p>
+    <p class="g-p">時間拉長，創作者預設的主線會逐漸隱去。原文把這個結構畫成一把傘：邊界還在，但持續向外發散。</p>
+    <p class="g-p">劇本生產方式也換了。陳安妮說 Livo 目前 99% 的劇本由 AI 生成，仍需創作者駕馭（自報）。</p>
+    <p class="g-p">創作者從「寫劇本」變成「造人」：設定人物、世界與初始命運，剩下的交給角色自己走。</p>
+    <p class="g-p">創作方式變了，組織也跟著改。陳安妮說公司目前 90% 的產品功能由同事提出。</p>
+    <p class="g-p">流程像訓練：她出 Query，團隊提方案，用 Yes and Hope 收斂；她只留梯度加權與減弱的權力。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">記憶為何要重做：MindMem 與 59.03%</h2>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>心智作用範圍的四步擴張</b> — 原文所述的下一步順序（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">記憶召回</span><span class="tr"><i>已發表：MindMem 由心智驅動召回，而非單純依賴語意相似度</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">思考與表達</span><span class="tr"><i>下一步：把心智作用範圍擴大到說與想</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">主動意圖</span><span class="tr"><i>再讓意圖驅動角色行動</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">自進化</span><span class="tr"><i>最後靠預測與決策收束成自我更新</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪。順序取自陳安妮對論文後續規劃的敘述；原文未給時程、里程碑或各階段的驗收標準。</p>
+    </figure>
+
+    <p class="g-p">記憶不能只做語意檢索。原文的場景是吵架摔杯子：人想起的常是上次那句傷人的話，不是所有跟杯子有關的事。</p>
+    <p class="g-p">MindMem 的靈感來自認知心理學的自我—記憶系統：自我被記憶塑造，也反過來影響記憶的提取與重構。</p>
+    <p class="g-p">配套的 MemReal-Bench 著重考察 SMR，即角色能否在沒有明確提示時，自然把記憶用在當下的互動裡。</p>
+    <p class="g-p">原文標示 SMR 59.03%，比最強基線高 24.19%；原文只寫「提升 24.19%」，未註明是相對或絕對（自報）。</p>
+    <p class="g-p">體驗端卡在成本。即時多模態生成還沒上線，快看先做離線的個人化生成，陳安妮押注明年的多模態模型。</p>
+    <p class="g-p">資產策略也是減法。團隊多次討論先上 Live2D 或 3D，她全拒絕，寧可以圖片與文字為主。</p>
+    <p class="g-p">定位則換過幾次：從「中國的漫威」到「AI 西部世界」，現在是「做 Agent 時代的迪士尼」。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先問它造角色還是造功能。</b>功能可以外包，角色不行。</p>
+      <p><b>記憶分數不等於角色像人。</b>評測考的是用得上，不是感受。</p>
+      <p><b>離線生成是成本折衷。</b>Token 價格決定體驗的上限。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">OpenRouter</span><a href="agent-memory-designs.html">Agent 記憶：四種設計，便宜的那種沒輸</a><span class="d">2026-12-04</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="groupassistbench.html">群組記憶的考卷：找得到，不等於用得上</a><span class="d">2026-11-21</span></div>
+      <div class="g-relrow"><span class="s">Anthropic</span><a href="agent-memory-components.html">代理記憶：四層分工與離線做夢</a><span class="d">2026-11-06</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。原文未提供可轉用的機制圖（僅有人物照與 AI 製圖示意），三張圖解皆為本站重繪，依原文敘述重排，原文未給此排序、對照或評分。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-20 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

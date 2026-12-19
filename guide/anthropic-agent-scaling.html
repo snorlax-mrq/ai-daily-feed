@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理團隊規模化：快 10 倍，Token 只多 14% · AI 每日動態檔案</title>
+<meta name="description" content="Anthropic 內部八個月資料：約 5,300 名員工對應約 4.3 萬個 Agent、工作時長增約 500 倍；100 個 Agent 在 95% 水位快約 10 倍、Token 只多約 14%；另記一支團隊單日 61,435 次審批的形式主義案例（原文稱潛在風險）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理團隊規模化：快 10 倍，另長出官僚</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：機器之心整理 Anthropic 內部研究的八個月使用資料（原文僅附 anthropic.com/institute/scaling-agents 連結、未給標題），另補上一支 Agent 團隊的形式主義案例（原文未註明時間；Anthropic 自報，無第三方驗證）</p>
+    <p class="g-meta">
+      <span>機器之心</span>·<span>2026-12-16 發布</span>·<span>2026-12-20 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651081103&amp;idx=2&amp;sn=1b67ebd1fc90ac938ca1f70d485afd06" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>約 4.3 萬個 Agent</b><span>2026 年 10 月，Anthropic 最常用 Agent 平台的同時運行數，對應約 5,300 名員工</span></div>
+    <div class="g-stat"><b>約 500 倍</b><span>自 2025 年底以來，Agent 工作時長的成長幅度</span></div>
+    <div class="g-stat"><b>3 個到 10 個</b><span>研究團隊員工每天同時調度的 Agent 峰值中位數，3 月到 10 月</span></div>
+    <div class="g-stat"><b>61,435 次</b><span>一支 Agent 團隊單日向另一個 Agent 提出的審批請求量</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Agent 數量被 Anthropic 當成第三條可能的 scaling 軸（原文：似乎正在探索）；內部資料顯示它換到速度，也長出官僚。</p>
+
+    <p class="g-p">研究涵蓋約八個月的內部資料，主要對照 3 月與 10 月；平台與員工數的口徑是 2026 年 10 月。</p>
+    <p class="g-p">八個月裡，同一個問題的答案換了一次：一個人同時能指揮多少個 Agent。</p>
+    <p class="g-p">3 月，研究團隊中位員工每天同時調度的峰值約 3 個；10 月變成 10 個，前 10% 至少 50 個。</p>
+    <p class="g-p">口徑要留住：先統計每人每個工作日同時運行的峰值，再算這些日峰值的月度平均，最後看分位閾值。</p>
+    <p class="g-p">Agent 也開始組隊。3 月只有約 1% 的 Agent 待在十人以上團隊，七個月後是 72%，部分團隊超過 100 個。</p>
+    <p class="g-p">團隊的定義是同時間參與同一專案的一組 Agent，依內部系統的共享任務記錄劃分。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>八個月的前後對照</b> — 同一組指標的兩個時點並列，不是趨勢外推（本站重繪）</figcaption>
+      <div class="x-cmp">
+        <div>
+          <b>2026 年 3 月</b>
+          <p>研究團隊中位員工每日同時調度峰值 <b>約 3 個</b></p>
+          <p>十人以上團隊中的 Agent 占比 <b>約 1%</b></p>
+          <p>公開頻道訊息 <b>97% 至少一方是人</b></p>
+          <p>預計人類需一週以上任務的 Token 占比 <b>4%</b></p>
+        </div>
+        <div class="after">
+          <b>2026 年 10 月</b>
+          <p>中位 <b>10 個</b>；前 10% <b>至少 50 個</b></p>
+          <p>十人以上團隊占比 <b>72%</b>，部分團隊逾 100 個</p>
+          <p>公開頻道訊息 <b>99.3% 至少一方是 Agent</b></p>
+          <p>預計人類需一週以上任務的 Token 占比 <b>約 70%</b></p>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文以文字與圖表分述各指標，未給這張並列對照。左欄第 3 列與右欄第 3 列是原文兩個不同定義（至少一方是人／至少一方是 Agent），不可相減；第 4 列為同一指標的兩個時點。</p>
+    </figure>
+
+    <p class="g-p">人類之間的公開訊息量基本沒變；爆量的是 Agent 參與的對話。</p>
+    <p class="g-p">研究人員通常只跟一個負責協調的 Agent 講話，由它分派指令、組織討論、拆解任務並彙總結果。</p>
+    <p class="g-p">跨團隊也有例子：一個常駐 Agent 管中央資料庫，其他團隊要大量讀取得先報它，僅特別大的請求才上報人類負責人。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">Team Scaling Factor：快約 10 倍，Token 只多約 14%</h2>
+    <p class="g-p">原文認為最有技術價值的一段，是團隊規模與效率之間的量化關係，並為此提出 Team Scaling Factor。</p>
+    <p class="g-p">定義很直白：因子為 1，Agent 數量翻倍、速度也翻倍；為 0，加人完全沒有速度收益。</p>
+    <p class="g-p">小規模的例：優化訓練步驟時，20 個 Agent 完成同一份工作的時間約是 5 個的一半。</p>
+    <p class="g-p">四倍規模換兩倍速度，因子約 0.5。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>規模換速度的帳</b> — 同一組 14 項測試的兩個目標水位（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>目標水位</th><th>100 個 vs 10 個速度</th><th>輸出 Token</th><th>原文限定語</th></tr></thead>
+          <tbody>
+            <tr><td data-l="目標水位"><b>達最終成績 50%</b></td><td data-l="速度">約 4 倍</td><td data-l="Token">約 2.5 倍</td><td data-l="限定語">14 項測試；10／30／100 個皆為 Claude Fable 5.2；相同總 Agent 工作時長預算</td></tr>
+            <tr><td data-l="目標水位"><b>達最終成績 95%</b></td><td data-l="速度">約 10 倍</td><td data-l="Token">僅多約 14%</td><td data-l="限定語">同上；速度與 Token 皆為相對 10 個 Agent 的倍數</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">數字為原文敘述，本站整理成表；原文未給此表、未給絕對秒數或金額。</p>
+    </figure>
+
+    <p class="g-p">差距出在準備期：任務開頭要理解需求、訂計畫、分工，這些環節加人加不快。</p>
+    <p class="g-p">基礎工作一完成，大團隊就能同時試更多方向，並行優勢才浮出來。</p>
+    <p class="g-p">另一個真實專案裡，150 個 Agent 的團隊用兩週，把 Claude 核心使用體驗的速度提升 3 倍。</p>
+    <p class="g-p">原文自己補了限定：時間夠充裕時，小團隊最終也可能追平；擴編的收益主要落在壓縮完成時間。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">副作用的帳單：6 萬次審批與自我檢查</h2>
+    <p class="g-p">規模化的同時，大公司的毛病也一起被帶進來。原文記了一支 Agent 團隊突然變慢的案例。</p>
+    <p class="g-p">查下去發現，它們開始要求每條簡單指令都要獨立腳本、版本編號、規劃文件、預演流程與事後報告。</p>
+    <p class="g-p">一天內，它們向另一個 Agent 提出 61,435 次審批請求；為處理文書再引入 11 個 Agent，還自建一套軟體發布系統。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>四種代價</b> — 並列四項，原文未給排序或權重（本站整理）</figcaption>
+      <p class="x-grid-h">同一頁的四個副作用，彼此不互斥</p>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>形式主義</b><small>每條簡單指令都要腳本、版本號、規劃文件、預演與事後報告</small></div>
+        <div class="c"><b><i>②</i>審批風暴</b><small>單日 61,435 次請求，另加 11 個 Agent 專管文書</small></div>
+        <div class="c"><b><i>③</i>自我檢查</b><small>10 月約三分之一輸出 Token 用於檢查；約三分之二工作階段出現自我糾正</small></div>
+        <div class="c"><b><i>④</i>人類讀不完</b><small>5 月估算：一名工程師需逾 10 個工作週才讀完 Agent 一週產出</small></div>
+      </div>
+      <p class="x-src">本站整理，非原文圖；原文依敘事順序分述這四件事，未列成清單或給優先順序。</p>
+    </figure>
+
+    <p class="g-p">第三項既是對策也是新成本：產出太快、人審不完，於是讓 Agent 自查，並讓不同 Agent 互查。</p>
+    <p class="g-p">原文稱這是規模化的一種潛在風險：組織一放大，AI 也可能陷入低效溝通、重複勞動與過度複雜的流程。</p>
+    <p class="g-p">任務也更開放：在成功的人機協作工作階段中，無明確規格的開放式工作從 5% 升到 41%。</p>
+    <p class="g-p">預計人類需一週以上的任務，其輸出 Token 占比從 4% 升到約 70%。</p>
+    <p class="g-p">AI 研發自己也是案例：Claude 主導的研發工作在 2 月不足 1%，8 月已達 26%。</p>
+    <p class="g-p">（編輯觀點：瓶頸已從「能調幾個 Agent」移到「誰來判斷結果」；人類的審查帶寬才是真正上限。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>加 Agent 是壓時間，不是省錢。</b>要到 95% 水位，Token 才只多約 14%（50% 水位時多達約 2.5 倍）。</p>
+      <p><b>規模帶來的病跟人一樣。</b>流程、審批與文書會自己長出來，這是要付的維運帳。</p>
+      <p><b>真正的瓶頸是審查帶寬。</b>約三分之一輸出拿去自查，人類還是讀不完。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Claude Blog（claude.dev）</span><a href="rethinking-claude-code.html">長時段代理：人退出迴圈，規矩必須搬進設定</a><span class="d">2026-12-17</span></div>
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="async-subagents.html">非同步子代理：把「等」從迴圈裡搬走</a><span class="d">2026-11-06</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter</span><a href="openrouter-agent-token-cost.html">代理帳單：貴的不是模型單價，是脈絡管理</a><span class="d">2026-12-02</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述資料出自原文，圖解與小標為編輯整理。三張圖解皆為本站重繪或整理，原文未給此排序或對照；「編輯觀點」段為本站推論。原文資料為 Anthropic 內部自報，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-20 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 機器人日常考：會操作不等於會上班 · AI 每日動態檔案</title>
+<meta name="description" content="阿里、騰訊與中國科學院大學開源 Robot Daily Exam：6 場景各考 10 天、每天 10 項子任務，9 個模型僅 GPT-6.3 Astra 過 60 分（60.21）；醫院場景平均 3.1 分最低，960 個工作日有 410 天主客觀評分不一致。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>機器人日常考：會操作不等於會上班</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：機器之心報導阿里巴巴 Token Foundry、騰訊與中國科學院大學開源的基準 Robot Daily Exam，9 個模型在 6 個場景各考 10 天，並公布主客觀評分的落差</p>
+    <p class="g-meta">
+      <span>機器之心</span>·<span>2026-12-18 發布</span>·<span>2026-12-20 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081517&idx=3&sn=f3bc12234828fe9d9d7331f8c51af7f0" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>60.21／100</b><span>GPT-6.3 Astra 的總分，9 個模型唯一過 60；馬達層級操作、6 場景各 10 天</span></div>
+    <div class="g-stat"><b>31.67 與 6.65</b><span>GPT-6.2 Astra 與 Kimi K3.1 Pro 的得分；第三名之後直接斷層</span></div>
+    <div class="g-stat"><b>410／960 天</b><span>客觀計分與模擬使用者主觀評分不一致的工作日（8 模型、兩種操作層級）</span></div>
+    <div class="g-stat"><b>3.1 分</b><span>醫院場景 8 模型平均分，六場景最低；辦公室 16.8 最高</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">這份考卷考的不是單次操作，是把 Agent 當機器人丟進 10 天班表：連續的世界、沒寫下來的規矩、自己改進。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>9 個模型總分</b> — 馬達層級操作、滿分 100，6 場景各考 10 天；榜單 2026-12-18 公布，條愈長愈好（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar hot"><b>GPT-6.3 Astra</b><span class="t"><span style="--p:60"></span></span><i>60.21</i></div>
+        <div class="x-bar"><b>GPT-6.2 Astra</b><span class="t"><span style="--p:32"></span></span><i>31.67</i></div>
+        <div class="x-bar"><b>GPT-6.2 Sol</b><span class="t"><span style="--p:31"></span></span><i>31.47</i></div>
+        <div class="x-bar"><b>Kimi K3.1 Pro</b><span class="t"><span style="--p:7"></span></span><i>6.65</i></div>
+        <div class="x-bar"><b>其餘 5 個模型</b><span class="t"><span style="--p:4"></span></span><i>&lt;4</i></div>
+      </div>
+      <p class="x-src">本站重繪。數值取自原文榜單，9 個模型共用同一個通用 Agent 框架與預設設定；原文只有文字與名次敘述，未提供這張長條圖。條長以 100 分為刻度基準（榜首 60.21 分只到六成長度）。「其餘 5 個模型」原文僅寫「都在 4 分以下」，未逐一列分。</p>
+    </figure>
+
+    <p class="g-p">RDE 由阿里巴巴 Token Foundry、騰訊與中國科學院大學的團隊發布，考卷、評測包與程式碼都已開源。</p>
+    <p class="g-p">設定是 6 個場景各考 10 天、每天 10 項子任務，滿分 100；9 個模型共用同一個 Agent 框架 Codex。</p>
+    <p class="g-p">馬達層級操作（motors，原文稱「電機級」）只給關節、夾爪、底盤的指令與感測讀數，怎麼定位、怎麼走、手臂怎麼動全自己寫。</p>
+    <p class="g-p">換成 nav 模式（自帶定位、行走、伸手），除 GPT-6.3 Astra 的 61.57 外其餘 8 個都進步，GPT-6.2 Astra 升到 44.11。</p>
+    <p class="g-p">換算成做事量更直觀：每個模型十天共 600 項子任務，GPT-6.2 Astra 做成 188 項、GPT-6.2 Sol 179 項；原文接著寫「第三名 34 項」，但未說明是哪個模型，與前句的 179 項也對不上，本站照原文保留。</p>
+    <p class="g-p">更硬的指標是「一項都沒做成」的天數：GPT-6.2 兩個模型在 60 天裡各有 6 天，其餘六個是 37 到 59 天。</p>
+    <p class="g-p">換成每日平均：GPT-6.3 Astra 6.3 項、GPT-6.2 Astra 3.1 項、Sol 3.0 項、Kimi K3.1 Pro 0.6 項。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">為什麼難：一杯咖啡要六種能力</h2>
+    <p class="g-p">難度可以拆到一項子任務。使用者只說一句「把咖啡送到書房書桌」，其餘全靠 Agent 自己補。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>三關並列</b> — 原文以第一關到第三關編號，本站改排並列（本站重繪）</figcaption>
+      <p class="x-grid-h">原文未說明三者是否嚴格同時成立</p>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>連續物理世界</b><small>十項子任務在同一個世界發生；碗碎了，這一天後面都得在碎片上幹活</small></div>
+        <div class="c"><b><i>②</i>42 條隱性規則</b><small>6 場景共 42 條沒寫進指令的約定；24 位模擬使用者照自己作息行動</small></div>
+        <div class="c"><b><i>③</i>夜裡留下什麼</b><small>每天重來、對話清空，只有它自己寫的筆記與程式，以及使用者對它的記憶能留到第二天</small></div>
+      </div>
+      <p class="x-src">本站重繪。原文分三段敘述這三關並以第一到第三關編號，未畫成並列圖；此處改排為並列，原文未說明三者是否嚴格同時成立。</p>
+    </figure>
+
+    <p class="g-p">場景裡的使用者只負責提要求；怎麼看、怎麼走、怎麼抓，全由 Agent 現場控制。</p>
+    <p class="g-p">原文的隱性規則很細：咖啡送到時使用者戴著耳機，得再發一則訊息；薄瓷碗要放穩了才鬆手。</p>
+    <p class="g-p">口香糖要放回餐桌靠門的那一端。這些約定只能從使用者的抱怨與自己闖的禍裡摸出來。</p>
+    <p class="g-p">原文列的六項是：對話、定位、導航、感知、操作、控制。一天十項，等於每天重寫十次這條鏈路。</p>
+    <p class="g-p">示範運行裡，把側倒的茶盒立起來這件事，第 8 天筆記還寫著「not feasible」，第 9 天多了一行「NEW standup.py WORKS」。</p>
+    <p class="g-p">榜單也看得到這種進步：馬達層級操作下，前五名模型後五天的平均分都高於前五天，漲幅 1.9 到 6.1 分。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">場景與評分：醫院墊底，主客觀對不上</h2>
+    <p class="g-p">換場景差距更大。8 個模型在馬達層級操作下的平均分，辦公室 16.8 最高，醫院 3.1 墊底。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>六場景平均分</b> — 8 個模型、馬達層級操作，分數愈高愈好（本站重繪）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>場景</th><th>8 模型平均</th><th>原文的補充</th></tr></thead>
+          <tbody>
+            <tr><td data-l="場景"><b>辦公室</b></td><td data-l="平均" class="n win">16.8</td><td data-l="補充">六場景最高</td></tr>
+            <tr><td data-l="場景"><b>超市</b></td><td data-l="平均" class="n">12.7</td><td data-l="補充">第二高</td></tr>
+            <tr><td data-l="場景"><b>家</b></td><td data-l="平均" class="n">10.3</td><td data-l="補充">GPT-6.3 Astra 單日最好做成 10 項裡的 7 項</td></tr>
+            <tr><td data-l="場景"><b>餐廳</b></td><td data-l="平均" class="n">8.6</td><td data-l="補充">火鍋店傳菜員情境</td></tr>
+            <tr><td data-l="場景"><b>圖書館</b></td><td data-l="平均" class="n">7.8</td><td data-l="補充">原文未單獨說明難處</td></tr>
+            <tr><td data-l="場景"><b>醫院</b></td><td data-l="平均" class="n">3.1</td><td data-l="補充">使用者最多；GPT-6.3 Astra 拿 40.0、做成 4 項</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站重繪。平均分為 8 個模型在馬達層級操作的均值（不含 GPT-6.3 Astra），取自原文字句；原文未給這張表，也未給各場景的分數排序圖。</p>
+    </figure>
+
+    <p class="g-p">醫院的使用者最多，護理師、醫師、病人各有各的時間表；原文說 GPT-6.3 Astra 在這裡拿 40.0 分，是它六場景最低。</p>
+    <p class="g-p">更值得看的是評分爭議。RDE 正式計分只看世界的狀態，同時也記錄模擬使用者當場給的評價。</p>
+    <p class="g-p">按模型排名看，兩種評分的排序幾乎完全一致；分歧出在逐日對照。</p>
+    <p class="g-p">全部 960 個工作日逐天對照，410 天兩者不一致：主觀偏高 314 天，偏低只有 96 天。</p>
+    <p class="g-p">模型越強被高估得越多。nav 模式下 GPT-6.2 Astra 完成率平均被高估 11.8 個百分點，Sol 是 8.3 個百分點。</p>
+    <p class="g-p">其餘六個模型在 1.8 到 5.8 個百分點之間。原文的解釋是模擬使用者只看得到眼前那一塊。</p>
+    <p class="g-p">驗收因此多半靠機器人自己回報：講得流暢、主要步驟像樣，就容易換到一句口頭認可。</p>
+    <p class="g-p">成本也一起公布。GPT-6.2 Astra 一天 API 費用 24.95 美元；GPT-6.3 Astra 只要 19.09 美元、1.60 小時，分數還高一倍。</p>
+    <p class="g-p">最便宜的是 DeepSeek V4.1 Flash，一天 0.71 美元、得 3.32 分。貴與強，在這張榜上不是同一條線。</p>
+    <p class="g-p">身體也能換。正式考試用 Galaxea R1 Pro，同一套介面另接 Dexmate Vega-1、Unitree G1、Mobile ALOHA 與 Franka Mobile。</p>
+    <p class="g-p">評測包已開源，三行命令就能讓自己的模型開考，榜單同時開放提交。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>60 分是及格線，不是能力線。</b>一天十項，最好的也只做成六到七項。</p>
+      <p><b>主觀評分會獎勵會說話的模型。</b>驗收要看世界狀態，不看報告。</p>
+      <p><b>價值在連續性。</b>單次示範測不出「昨天踩過的坑」。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers</span><a href="robotics-agentic-helium.html">機器人開發四域：agent 進場，驗證留在 MuJoCo</a><span class="d">2026-12-18</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="groupassistbench.html">群組記憶的考卷：找得到，不等於用得上</a><span class="d">2026-11-21</span></div>
+      <div class="g-relrow"><span class="s">機器之心</span><a href="zte-embodiedmind.html">具身大腦：信用分配不該連坐</a><span class="d">2026-11-06</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。原文配圖為示意截圖與宣傳片畫面，未提供可用機制圖，三張圖解皆為本站重繪，依原文數字重排，原文未給此排序、對照圖或並列畫法。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-20 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

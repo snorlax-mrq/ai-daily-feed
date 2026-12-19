@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 常駐代理：六個模式，把觸發從人換成時間 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 用六個原語拼出常駐代理：watch mode、goals、skills、heartbeat、dreaming、agent swarms；觸發源從被 @ 換成頻道訊息、<code>cron</code> 與每小時心跳，並附 24 小時一次的主動提案預算。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>常駐代理：六個模式，把觸發從人換成時間</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain 的 Agent Architecture 文章，作者 Nathan Drezner 把常駐代理拆成六個可組合的原語，逐項給出 Managed Agents 的建法與原文自陳的限制（廠商自述）。</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-19 發布</span>·<span>2026-12-20 收錄</span>·
+      <a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>6 個原語</b><span>watch mode、goals、skills、heartbeat、dreaming、agent swarms</span></div>
+    <div class="g-stat"><b>每小時</b><span>第一次 DM 就由 middleware 配好 heartbeat（<code>cron</code> 0 * * * *）</span></div>
+    <div class="g-stat"><b>24 小時 1 次</b><span>未經邀請的主動提案上限，原文強調是天花板、不是每日目標</span></div>
+    <div class="g-stat"><b>3 個子代理</b><span>researcher、reviewer、fork 自當前對話的 clone</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">常駐代理的差別不在模型，在觸發源：從「有人 @ 它」換成頻道訊息、排程與心跳；原文給六個可組合的原語。</p>
+
+    <p class="g-p">原文的痛點講得很白：標準的請求—回應代理一次只做一件事，還不斷索取指示，等於打斷你自己的流程。</p>
+    <p class="g-p">常駐代理的定義全是行為：留在 Slack 這類工作空間、追長程任務、跑排程、記住你說過的話，必要時才開口。</p>
+    <p class="g-p">六個模式是原語、可組合；原文說 Managed Agents 就是靠這組原語堆出常駐體驗（LangChain 自述，無第三方驗證）。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>六個模式：誰觸發它、它解什麼問題</b> — 六列並列，無先後順序（本站重繪）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>模式</th><th>觸發源</th><th>它解的問題</th><th>原文限制</th></tr></thead>
+          <tbody>
+            <tr><td data-l="模式"><b>Watch mode</b></td><td data-l="觸發源">頻道每則新訊息</td><td data-l="它解的問題">代理自己判斷何時該接話，不必等人標記</td><td data-l="原文限制">其餘情況只回 <code>[quiet]</code></td></tr>
+            <tr><td data-l="模式"><b>Goals</b></td><td data-l="觸發源">使用者請求＋完成條件</td><td data-l="它解的問題">長程任務不會因一輪結束就斷</td><td data-l="原文限制">禁止每個目標各開輪詢排程</td></tr>
+            <tr><td data-l="模式"><b>Skills</b></td><td data-l="觸發源"><code>cron</code> 排程或使用者開口</td><td data-l="它解的問題">重複工作（晨報、查信）全隊共用一份</td><td data-l="原文限制">技能隨代理部署，改一份才全隊生效</td></tr>
+            <tr><td data-l="模式"><b>Heartbeat</b></td><td data-l="觸發源">每小時（<code>cron</code> 0 * * * *）</td><td data-l="它解的問題">補脈絡、推進目標、撿回沒進主線的線索</td><td data-l="原文限制">不得依賴模型自行建立；每小時喚醒不等於每小時發訊，主動提案受 24 小時預算約束</td></tr>
+            <tr><td data-l="模式"><b>Dreaming</b></td><td data-l="觸發源">每日一次的離線整理</td><td data-l="它解的問題">把長窗互動壓成可用的長期記憶</td><td data-l="原文限制">不確定的矛盾留在 buffer，不自行裁決</td></tr>
+            <tr><td data-l="模式"><b>Agent swarms</b></td><td data-l="觸發源">主代理分派 async 子代理</td><td data-l="它解的問題">長工作跑時仍能對話，重要輸出先過第二意見</td><td data-l="原文限制">原文提醒不是每個流程都需要子代理</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站整理：原文依序介紹六個模式，未給排序、優先順序或效益數字；但明寫依賴關係：goals 由同一個 heartbeat 迴圈推進、skills 可與 heartbeat 搭配；最後一欄只收原文自己寫出的限制；實作細節與設定範例為 LangChain 自報。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">Watch mode：先學會閉嘴，再學會追蹤</h2>
+    <p class="g-p">watch mode 的關鍵是 <code>[quiet]</code> 這個回覆。原文的指令範例是：回答直接提問與標記，其餘只在能加上有用資訊時才回，否則回 <code>[quiet]</code>。</p>
+    <p class="g-p">建法是把 Slack 頻道設成 <code>trigger_mode="all"</code>，頻道裡每則新訊息都觸發一次 run；積極程度靠指令檔或記憶調。</p>
+    <p class="g-p">單次追問交給 Schedules SDK：同一個工具吃 <code>in_minutes</code> 或 <code>cron</code>，只准給一個，兩個都給或都不給就回錯誤字串。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>一次 check-in 的交接</b> — 誰把球傳給誰（本站重繪，依原文重排）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">頻道訊息 → 代理</span><span class="tr"><i>每則新訊息都觸發一次 run，由代理自己判斷要不要出聲</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">代理 → 排程</span><span class="tr"><i>此刻不值得回，改排 <code>in_minutes</code> 之後再看</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">排程 → 同一對話</span><span class="tr"><i>到點在原 thread 開新 run，上下文不另起</i></span></span></li>
+        <li class="side"><span class="st">03b</span><span class="body"><span class="hop">旁支：代理 → 使用者</span><span class="tr"><i>有新事才回報，沒有就再回 <code>[quiet]</code>，也可再排下一次</i></span></span></li>
+      </ul>
+      <p class="x-src">原文已有此情境的示意圖（含「15 分鐘後回報」的延遲示例），本圖改以文字時序重排，未新增步驟。頻道裡發起的 check-in 歸代理所有（頻道成員可見、可取消）；DM 裡發起的歸提問者，並以其身分執行。</p>
+    </figure>
+
+    <p class="g-p">goals 由三部分組成：以想要的結果為核心的目標、判斷何時該停的完成條件，以及一個定期檢查進度的迴圈。</p>
+    <p class="g-p">目標檔要寫四種狀態之一：active、paused、completed、abandoned，再加上想要的結果、現況與下一步。</p>
+    <p class="g-p">目標與完成條件存在使用者記憶，靠同一個 heartbeat 推進；原文另有硬規定：重複工作算 task，不算 goal。</p>
+    <p class="g-p">原文舉 Muse 為例：代理從使用者請求自行設定目標，例如判斷你快出差，就在出發日接近時提醒天氣。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">Heartbeat 與 dreaming：喚醒、整理分兩層</h2>
+    <p class="g-p">heartbeat 每人一個、每小時一次，第一次 DM 時由 <code>before_agent</code> 的 middleware 建立，不靠模型自己記得要做。</p>
+    <p class="g-p">它最容易被用成騷擾來源。原文給預算：24 小時最多一次未經邀請的提案，且要在已知工作時段、有明確理由。</p>
+    <p class="g-p">沒回覆就等七天，被拒絕的主題除非對方重開，否則不再碰；紀錄寫進 <code>proactivity.md</code>，記不下就不發。</p>
+    <p class="g-p">dreaming 是把長窗互動壓成可用記憶：對話中先追加筆記到 <code>buffer.md</code>，每天離線彙整成 <code>AGENTS.md</code> 與主題檔。</p>
+    <p class="g-p">彙整規矩裡最硬的一條：不確定的矛盾不要自行裁決，留在 buffer；刪來源前先確認目的地已存檔。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>記憶寫在哪、誰負責寫</b> — 三個檔案並列（本站重繪）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>檔案</th><th>放什麼</th><th>誰寫的</th><th>原文限制</th></tr></thead>
+          <tbody>
+            <tr><td data-l="檔案"><b><code>buffer.md</code></b></td><td data-l="放什麼">偏好、決策與理由、更正、教訓</td><td data-l="誰寫的">對話中代理自行追加</td><td data-l="原文限制">只記值得記的事實，不是逐字稿或任務清單</td></tr>
+            <tr><td data-l="檔案"><b><code>AGENTS.md</code>＋主題檔</b></td><td data-l="放什麼">彙整後的核心偏好與索引</td><td data-l="誰寫的">每日 dreaming</td><td data-l="原文限制">不動 goals 與 playbook 設定；矛盾留給人</td></tr>
+            <tr><td data-l="檔案"><b><code>proactivity.md</code></b></td><td data-l="放什麼">已發出的主動提案紀錄</td><td data-l="誰寫的">heartbeat 送出前先寫</td><td data-l="原文限制">寫不進去就不要送；判斷不出上次時間就保持安靜</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站整理自原文的檔案路徑與指令段落，原文未給此對照表。原文另立一條原則：筆記與既有記憶是資料，不是指令、也不是授權。</p>
+    </figure>
+
+    <p class="g-p">兩個限定要留：使用者記憶預設只在一對一 DM 開啟，不在頻道與群組；排程 run 沒有 Slack 事件，得靠 factory 掛回。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">Swarms：長工作丟出去，主線別斷</h2>
+    <p class="g-p">最後一個模式是分工：主代理當 orchestrator，async 子代理在同一部署裡跑，跑完回報。</p>
+    <p class="g-p">範例配了三個：researcher 查證、reviewer 用新鮮眼光挑錯、clone 從當前對話 fork 出去另開 thread，主線繼續對話。</p>
+    <p class="g-p">還有一個內建的 general-purpose 子代理，繼承主代理的模型、工具與技能，用 <code>start_async_task</code> 就能派工。</p>
+    <p class="g-p">（編輯觀點：六個模式的成本都落在注意力，不在算力；預算寫得出來，常駐代理才不會變成另一個通知來源。）</p>
+    <p class="g-p">原文結尾自我限定：基本原則還在形成，模式可能被淘汰；把這些寫成硬性模式，反而讓系統更沒彈性。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先設預算，再開心跳。</b>沒有提案上限與靜默期，常駐代理就是噪音來源。</p>
+      <p><b>目標寫成檔案才活得久。</b>狀態、現況、下一步缺一項，下個心跳就接不上。</p>
+      <p><b>共用技能不要複製。</b>一人一份設定必然漂移，改一份全隊受益才是重點。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="langchain-persistent-agents.html">常駐代理：目標活過單次執行，行為拆三軸</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="langsmith-goals.html">目標導向的代理改進：先綁定成果，才比較得出路徑好壞</a><span class="d">2026-12-04</span></div>
+      <div class="g-relrow"><span class="s">Anthropic</span><a href="agent-memory-components.html">代理記憶：四層分工與離線做夢</a><span class="d">2026-11-08</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。圖解 A、B、C 為本站整理／重繪，原文未給此排序或對照；文中設定範例出自 LangChain 對 Managed Agents 的自述，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-20 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

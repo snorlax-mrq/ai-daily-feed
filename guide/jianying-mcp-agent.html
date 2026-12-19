@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 剪片三條路：本次實測 MCP 最快，內建模型最省 · AI 每日動態檔案</title>
+<meta name="description" content="剪映把專業剪輯能力用 MCP 開放給豆包、Codex、TRAE，也在平台內接入多款模型；同一支 25 秒廣告實測：MCP 10 分 57 秒、Computer Use 約 35 分鐘、剪映助手約 3,800 積分。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>剪片三條路：實測 MCP 最快，內建最省</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：量子位的實測文，比較在 Codex 調用剪映 MCP、用 Computer Use 操作剪映、與剪映助手內建模型三條路徑的成本與耗時（單次實測，無第三方驗證）</p>
+    <p class="g-meta">
+      <span>量子位</span>·<span>2026-12-19 發布</span>·<span>2026-12-20 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247971238&amp;idx=1&amp;sn=6fe969db7411ce73b37d04e710476cb8" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>10 分 57 秒</b><span>MCP 路徑全程耗時；剪映 3,300 積分＋約 324.5 萬 Token</span></div>
+    <div class="g-stat"><b>約 35 分鐘</b><span>Computer Use 操作剪映的耗時，885.3 萬 Token，原文未給積分</span></div>
+    <div class="g-stat"><b>約 2.7 倍</b><span>Computer Use 的 885.3 萬 Token，對 MCP 的 324.5 萬（編輯換算）</span></div>
+    <div class="g-stat"><b>4 個入口</b><span>原文點名豆包、豆包工作、Codex、TRAE（後接「等」，非窮舉）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">同一支 25 秒廣告、三條路徑：本次實測 MCP 最快、Computer Use 最彈性、剪映助手最省，這是開放剪輯能力後的帳單。</p>
+
+    <p class="g-p">12 月 11 日 OpenAI 發布 GPT-6.3 Astra，距上一代 GPT-6.2 Astra 才 24 天。原文的觀察是：先被震到的不是模型圈，是影音創作圈。</p>
+    <p class="g-p">但熱鬧之外有個務實問題：模型能一次生成的，多半是短段落的驚豔；要交付一支能用的成片，還得靠專業剪輯收尾。</p>
+    <p class="g-p">剪映的動作正好補這段：把專業剪輯能力用 MCP 開放出去，也在平台內接入一批模型，兩邊都通。</p>
+    <p class="g-p">原文的驗法很單純：同一個參考首幀、同一支「25 秒先鋒墨鏡廣告」，三條路徑各跑一次，先比時間。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>同一支 25 秒廣告的全程耗時</b> — 條愈短愈快（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar hot"><b>MCP</b><span class="t"><span style="--p:31"></span></span><i>10:57</i></div>
+        <div class="x-bar"><b>Computer Use</b><span class="t"><span style="--p:100"></span></span><i>約 35 分</i></div>
+      </div>
+      <p class="x-src">本站重繪。原文只給兩個總時長（10 分 57 秒、約 35 分鐘），未畫圖；條長以約 35 分鐘為 100%，10.95 分約 31%。此為 2026-12-19 原文的單次實測。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三條路徑：快、彈性、省各佔一邊</h2>
+    <p class="g-p">MCP 那條最短，也最像外掛。在 Codex 貼上剪映的設定模板，就能在對話裡調起剪映畫布，做分鏡、生成、音訊處理，全程不切軟體。</p>
+    <p class="g-p">成本算法是分工：剪映積分分擔剪輯那段的執行費，Codex 額度留給更難的任務。</p>
+    <p class="g-p">Computer Use 則把操作整包外包：模型看螢幕、模擬滑鼠鍵盤。鏈路一長，卡頓與人工授權就進來，Token 也跟著漲。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>三條路徑的帳單對照</b> — 同一任務、單次實測（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>路徑</th><th>誰在做決定</th><th>耗時／消耗</th><th>原文評語</th></tr></thead>
+          <tbody>
+            <tr><td data-l="路徑"><b>MCP</b></td><td data-l="誰做決定">Codex 的 GPT-6.3 Astra，調用剪映 MCP 與畫布</td><td data-l="耗時消耗">10:57；3,300 積分＋約 324.5 萬 Token，API 約 16.73 元</td><td data-l="原文評語">不必切換軟體，把 Codex 額度留給更複雜的任務</td></tr>
+            <tr><td data-l="路徑"><b>Computer Use</b></td><td data-l="誰做決定">同一個模型自己看螢幕、操作剪映介面</td><td data-l="耗時消耗">約 35 分鐘；885.3 萬 Token（原文未給積分與金額）</td><td data-l="原文評語">彈性更高，但遇到卡頓與人工授權</td></tr>
+            <tr><td data-l="路徑"><b>剪映助手</b></td><td data-l="誰做決定">平台內旗艦模型 6.2，自行規劃與執行剪輯</td><td data-l="耗時消耗">原文未給耗時；約 3,800 積分</td><td data-l="原文評語">完成度不遜於 MCP，且免去 Codex 使用成本</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站整理自原文實測段落，原文未做這張對照表；金額為人民幣，Token 與積分皆為單次任務數字。885.3 萬約為 324.5 萬的 2.7 倍（編輯換算）。</p>
+    </figure>
+
+    <p class="g-p">第三條在剪映內部完成：旗艦模型 6.2 直接規劃、執行到交付，帳面上只有積分一項，沒有 Codex 的模型費。</p>
+    <p class="g-p">（編輯觀點：三條路的差別不在模型強弱，在你把「編排」外包出去多少——外包愈多，Token 愈貴、鏈路愈長。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">對外借能力，對內收模型</h2>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>兩個方向</b> — 一個把剪映借出去，一個把外部模型接進來（本站整理）</figcaption>
+      <div class="x-cmp">
+        <div><b>對外 · MCP</b><p>豆包、豆包工作、Codex、TRAE 可調用剪映的專業剪輯能力</p><p>原文的實測就從 Codex 發起，全程不離開對話視窗</p></div>
+        <div class="after"><b>對內 · 平台內</b><p>接入第三方生成模型，剪映助手可自選旗艦模型 6.2、智慧模型 X4 等</p><p>新上的 Seedance 2.6 與 2.6 Flash 也在同一批入口裡</p></div>
+      </div>
+      <p class="x-src">本站整理自原文敘述，原文未給這張左右對照；兩側非互斥，同一支作品可混用。原文未給各入口的使用量或排序。</p>
+    </figure>
+
+    <p class="g-p">向內接入：旗艦模型 6.2、MiniMax M4、Kimi K3.1 Pro；專業版剪映助手另開放旗艦 6.2、智慧模型 X4、Qwen4 Max、DeepSeek 4.1 Flash。</p>
+    <p class="g-p">原文補了一句推測：旗艦模型 6.2 與智慧模型 X4，八成就是 GPT-6.2 與 Gemini 4。這是作者的猜測，不是官方對照表。</p>
+    <p class="g-p">選擇權因此往使用者這邊挪：從哪個入口開始、用哪個模型、讓 AI 參與到什麼程度，都成了可調參數。</p>
+    <p class="g-p">原文稱「據了解」該功能仍在逐步放量，預計本月內對全量使用者開放。上面那張帳單，還不是最終型態。</p>
+    <p class="g-p">生態那端有個數字：接進豆包插件生態不到一個月，剪映成為該生態下載量最高的產品（原文敘述，無第三方驗證）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">交付那一端：Skill、插件與創剪一體</h2>
+    <p class="g-p">生成模型給你素材，交付要的是收尾。原文因此強調 Skill 與插件：廣告、短劇、漫劇、自媒體、社交媒體、MV 都有可直接調用的模型 Skill。</p>
+    <p class="g-p">更細的需求去插件市場找。後期常用的 OFX 高斯模糊這波限免，剪映也在邀請創作者共創插件，給官方認證與收益分成。</p>
+    <p class="g-p">長鏈路的示範：助手寫分鏡與提示詞，無限畫布生成素材，多軌道編輯器逐幀收尾，全程不換平台；30 秒動漫短片約 20 分鐘在畫布上看到成片。</p>
+    <p class="g-p">限定語要留：耗時與成本都是原文單次實測，任務是一支 25 秒廣告，動漫那支是另一個任務；沒有重複試驗，也沒有第三方驗證。</p>
+    <p class="g-p">（編輯推論：剪映真正賣的不是模型，是把「素材生成」和「可編輯工程」放在同一條產線上，agent 只是新的入口。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>MCP 買的是編排，不是模型。</b>相對平台內原生操作，外包編排會多花 Token 與時間。</p>
+      <p><b>單次實測不能當基準。</b>三條路各跑一次，差距要打折看。</p>
+      <p><b>入口變多，維護也變多。</b>模型與插件都要有人持續對齊。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Claude（Anthropic）</span><a href="mcp-skills-tasks.html">MCP 不再是工具清單：skills 帶知識，長任務搬到背景</a><span class="d">2026-11-24</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter</span><a href="mcp-vs-cli-vs-skills.html">工具成本：MCP 貴在定義與結果，模型只是其次</a><span class="d">2026-11-11</span></div>
+      <div class="g-relrow"><span class="s">OpenAI</span><a href="devrev-operator-computer.html">企業代理的分工學：Operator 動手，Computer 遞球</a><span class="d">2026-11-04</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。三張圖解皆為本站重繪或整理，原文為文字與截圖敘述、未給此排序或對照；倍數換算、「編輯觀點」與「編輯推論」段為本站推論。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-20 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

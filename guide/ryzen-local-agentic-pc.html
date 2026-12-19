@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 本機代理 PC：763B 模型靠 NVMe 補記憶體 · AI 每日動態檔案</title>
+<meta name="description" content="AMD 在 Ryzen AI Max PRO 400 系列上支援 DeepSeek V4.1 Flash：552B MoE 主幹加 196B Engram 表與 14B drafter，靠 192GB 統一記憶體加 135GB NVMe 才載得動，早期實測 32 tok/s（AMD 自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>本機代理 PC：763B 模型靠 NVMe 補記憶體</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：AMD 官方部落格支援公告，說明 DeepSeek V4.1 Flash（版本識別 1214）怎麼在 Ryzen AI Max PRO 400 系列上本機執行，含記憶體門檻、生態工具與早期實測（廠商自述）。</p>
+    <p class="g-meta">
+      <span>AMD Blog</span>·<span>2026-12-18 發布</span>·<span>2026-12-20 收錄</span>·
+      <a href="https://www.amd.com/en/blogs/2026/run-deepseek-v4-1-flash-ryzen-ai-max-pro-400-agentic-pcs.html" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>763B</b><span>552B MoE 主幹＋196B Engram 表＋14B drafter，原文合計 763B</span></div>
+    <div class="g-stat"><b>&gt;170GB＋135GB</b><span>GPU 可定址記憶體與高速 NVMe 兩道門檻（Unsloth IQ2_XXS）</span></div>
+    <div class="g-stat"><b>最高 32 tok/s</b><span>PRO 495、192GB、Engram 放 NVMe，Linux 上早期實測（AMD 自報）</span></div>
+    <div class="g-stat"><b>1M 上下文</b><span>圖像輸入與 MIT 授權權重都保留；agentic 基準提升為 DeepSeek 自報</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">763B 的 DeepSeek V4.1 Flash 能上單機，靠的不是算力，而是把 196B 的 Engram 表搬出記憶體、放進 NVMe。</p>
+
+    <p class="g-p">原文是 AMD 的支援公告：DeepSeek V4.1 Flash（版本識別 1214）即日起可在 Ryzen AI Max PRO 400 系列、最高 192GB 統一記憶體的機器上本機執行。</p>
+    <p class="g-p">定位從聊天搬到 agentic computer use：給一個目標與已授權的應用，代理能直接操作本機工具，把多步任務做到完。</p>
+    <p class="g-p">DeepSeek 自報這版在 agentic、coding 與 computer use 基準優於前一版 Flash 1017，1M token 上下文、圖像輸入與 MIT 授權權重都保留。</p>
+    <p class="g-p">模型由三段組成，生成時只啟用 8B（讀）與 16B（寫）。規模與實際算的量差一個量級，這是本機能談的前提（編輯推論）。</p>
+    <p class="g-p">原文沒有解釋 Engram 的架構細節，只說它是 196B 的表、走確定性查表；能搬到 GPU 記憶體之外，是整個設計的槓桿。</p>
+    <p class="g-p">支援是 Day 0：公告當天三個工具都能開始跑，不必等各家排隊改版。原文未提價格、功耗與機型清單。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>763B 模型的三段組成</b> — 資產總量與每次啟用量（本站重繪）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>元件</th><th>規模</th><th>原文說的事</th></tr></thead>
+          <tbody>
+            <tr><td data-l="元件"><b>MoE 主幹</b></td><td data-l="規模">552B</td><td data-l="原文">混合專家主幹；原文未給每個 token 啟用的專家數</td></tr>
+            <tr><td data-l="元件"><b>Engram 表</b></td><td data-l="規模">196B</td><td data-l="原文">確定性查表，可放在 GPU 記憶體之外、跑在高速 NVMe SSD</td></tr>
+            <tr><td data-l="元件"><b>Drafter</b></td><td data-l="規模">14B</td><td data-l="原文">只標名稱與規模，未展開用法</td></tr>
+            <tr><td data-l="元件"><b>每次啟用</b></td><td data-l="規模">8B／16B</td><td data-l="原文">讀取時 8B，寫入時 16B</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站整理自原文敘述，原文未給此排序或此對照。原文寫 totaling 763B parameters，三段相加為 762B（552＋196＋14），差異原文未解釋，本站照原文標 763B。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">記憶體帳：170GB 進 GPU，135GB 進 NVMe</h2>
+    <p class="g-p">Engram 走確定性查表，所以那張 196B 的表不必待在 GPU 記憶體裡，可以放在高速 NVMe SSD 上。</p>
+    <p class="g-p">要跑 Unsloth 的 <code>IQ2_XXS</code> 量化，門檻是超過 170GB 可由 GPU 定址的記憶體，加上 135GB 可用高速 NVMe。</p>
+    <p class="g-p">AMD 據此宣稱，PRO 400 系列是唯一具備這種記憶體容量的 x86 平台（AMD 自報，原文未給比較對象的實測）。</p>
+    <p class="g-p">135GB NVMe 是第二道硬需求，佔的是磁碟不是記憶體，對照規格時最常被漏算。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>量化後的記憶體需求 vs 平台上限</b> — 同一把尺：可由 GPU 定址的 GB（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar hot"><b>門檻 IQ2_XXS</b><span class="t"><span style="--p:88"></span></span><i>&gt;170GB</i></div>
+        <div class="x-bar"><b>上限 192GB</b><span class="t"><span style="--p:100"></span></span><i>192GB</i></div>
+      </div>
+      <p class="x-src">本站重繪，原文只給門檻與上限兩個數字，未畫此對照。條愈長＝容量愈大，不是效能比較；門檻那條是「可由 GPU 定址的記憶體」，192GB 是統一記憶體上限（原文未明言其中多少由 GPU 定址，本站推論）；135GB NVMe 屬另一種資源，未畫在同一把尺。數字為 2026-12-18 原文，AMD 自報。</p>
+    </figure>
+
+    <p class="g-p">同一把尺上才看得出餘裕：上限 192GB，門檻 170GB 以上，剩不到 22GB 要留給 KV cache 與系統（模型權重已計入 170GB 門檻）。</p>
+    <p class="g-p">原文也提醒，能開多長上下文取決於模型檔大小與載入後剩下的記憶體，1M 不等於每台都開得到。</p>
+    <p class="g-p">原文另有一句以「Ryzen AI Max PRO 400 系列處理器」為對象的「最高 32 tok/s」，未區分型號；完整條件只列 PRO 495，其他型號無獨立數據可交叉驗證。</p>
+    <p class="g-p">實測條件要照抄：PRO 495、192GB 統一記憶體、Engram 表放 NVMe、Linux、<code>hrx-loom 0.3.0</code>。原文自標早期數據，並說效能預期會再改善。</p>
+    <p class="g-p">32 tok/s 是「up to」的上限值，沒有對照基準，也沒有標上下文長度；同一顆晶片換成長脈絡，數字通常會往下走（編輯推論）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三條路徑：桌面試用、跑 agent、寫進應用</h2>
+    <p class="g-p">入口有三個，都是 AMD 生態夥伴：LM Studio 給桌面上手，Unsloth Desktop 給 agentic 工作流，Lemonade 給開發者接進自家程式。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>三條路徑的分工</b> — 並列，非排名（本站重繪）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>工具</th><th>原文定位</th><th>原文說法／限定語</th></tr></thead>
+          <tbody>
+            <tr><td data-l="工具"><b>LM Studio</b></td><td data-l="原文定位">桌面端試用，走 <code>llama.cpp</code> runtime</td><td data-l="原文說法">上下文長度取決於模型檔與載入後剩餘記憶體</td></tr>
+            <tr><td data-l="工具"><b>Unsloth Desktop</b></td><td data-l="原文定位">最直接跑 agentic 工作流的路</td><td data-l="原文說法">dynamic quants 激進壓主幹、Engram 表分開放；原文稱其為最直接的路徑（無效能數據）</td></tr>
+            <tr><td data-l="工具"><b>Lemonade</b></td><td data-l="原文定位">AMD 給開發者的本機平台</td><td data-l="原文說法">跨推論引擎的同一介面，依機器硬體代選後端（原文未給支援後端清單）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站整理自原文三段敘述；三條路徑並列，原文未給評分或效能對比；唯一帶評價的措辭是稱 Unsloth Desktop 為最直接的路徑。</p>
+    </figure>
+
+    <p class="g-p">LM Studio 的價值在長素材：一百萬 token 的上下文加上圖像，一份長文件與它裡面的圖表可以放進同一個提問。</p>
+    <p class="g-p">Unsloth 的 dynamic quants 選擇性壓縮主幹、把 Engram 表獨立保留，這才是這種規模的模型載得進單機的原因。</p>
+    <p class="g-p">用法上更具體：給一個資料夾與一句指示，代理自己排步驟做到底，不必等你打下一次提示。</p>
+    <p class="g-p">Lemonade 處理的是組態差異：同一支程式要跑在不同 PC 上，後端交給平台代選，開發者不必逐一判斷。</p>
+    <p class="g-p">原文收尾的分工很清楚：前兩者讓人試，Lemonade 讓人建；在 Day 0 支援下，三者今天就能開始。</p>
+    <p class="g-p">（編輯觀點：Day 0 支援代表能跑，不代表順手。32 tok/s 對互動式代理偏慢，長任務得靠可中斷續跑才撐得住。）</p>
+    <p class="g-p">（編輯觀點：把 32 tok/s 放回代理迴圈看，一次任務常要幾十次往返，體感落差比單次生成大得多。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先看記憶體，再看 tok/s。</b>170GB 可定址是硬門檻，不到就別談本機跑。</p>
+      <p><b>NVMe 不是省錢招，是設計前提。</b>Engram 查表讓 196B 不必進 GPU，才有這台機器。</p>
+      <p><b>最高 32 tok/s 要打星號。</b>原文自報、未給脈絡長度，早期數據只能當上限看。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">AMD</span><a href="amd-epyc-agents.html">代理工作負載：一顆伺服器 CPU 分飾三角</a><span class="d">2026-12-17</span></div>
+      <div class="g-relrow"><span class="s">NVIDIA</span><a href="nvidia-local-ai.html">本地 AI 三層到位：控制權、成本與沙箱邊界</a><span class="d">2026-12-02</span></div>
+      <div class="g-relrow"><span class="s">NVIDIA</span><a href="nvidia-perplexity-computer.html">智能代理：雲端吃吞吐、本機換隱私，agent 雙軌落地</a><span class="d">2026-12-09</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。圖解 A、B、C 為本站整理／重繪，原文未給此排序或對照；32 tok/s 等數字為 AMD 自報，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-20 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

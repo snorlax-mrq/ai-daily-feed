@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理託管：一個 API 包掉底層五項維運 · AI 每日動態檔案</title>
+<meta name="description" content="火山引擎 Managed Agents 把模型適配、任務排程、狀態管理、運行環境與安全治理包成一套 Agent API（原文以「等」收尾、未計數）；9 月公測至今付費使用者逾 1 萬、累計上千萬個 Session。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理託管：一個 API 包掉底層五項維運</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：機器之心整理火山引擎 12 月 16 日 FORCE 原動力大會的 Managed Agents 發布內容，含平台功能說明、機器之心自行操作的兩個實測（3 分鐘與 1 分鐘），以及火山引擎自報的數據</p>
+    <p class="g-meta">
+      <span>機器之心</span>·<span>2026-12-16 發布</span>·<span>2026-12-20 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651081103&amp;idx=1&amp;sn=e8fb054b654d0b4080d73bd880194be8" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>逾 1 萬付費使用者</b><span>9 月開始公測；原文僅稱「截至目前」，未給統計截止日</span></div>
+    <div class="g-stat"><b>上千萬個 Session</b><span>累計運行量，與付費使用者同一披露口徑</span></div>
+    <div class="g-stat"><b>約 650 億美元</b><span>Gartner 預測 2027 年全球 AI Agent 與助手支出，同比增長 124%（火山引擎援引）</span></div>
+    <div class="g-stat"><b>按用量計費</b><span>無固定常駐資源成本；任務不需工具時平台不啟動沙箱</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">自建、自管未必最經濟：火山 MA 把 Agent 的底層工程包成 AaaS，企業只留一套 API 與自己的業務流程。</p>
+
+    <p class="g-p">原文的破題數字來自一次採訪：某家企業一天要呼叫 200 多萬個 Agent，按員工數平均，每人已有幾十個。</p>
+    <p class="g-p">到了這個量級，即使只有極少數任務需要人工介入，也足以讓一支維運團隊忙不過來。</p>
+    <p class="g-p">火山 MA 的解法，是把企業原本要自己搭、自己維護的 Agent 基礎設施，包成全託管的 AaaS。</p>
+    <p class="g-p">被收進去的是模型適配、任務排程、狀態管理、運行環境與安全治理；留給企業的是一套統一的 Agent API。</p>
+    <p class="g-p">API 不變的好處寫得很白：底層模型迭代由平台適配，企業既有部署不必跟著反覆調整。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>誰包住誰</b> — 由外而內三層，企業主要透過最外層那道 API 使用（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>1 · Agent API</b><small>企業唯一的接觸面</small><span class="pi">統一介面</span></div>
+          <div class="ring">
+            <div class="ring-lb"><b>2 · Agent Loop ＋ Harness</b><small>驅動任務跑到完</small><span class="pi">火山方舟自研</span></div>
+            <div class="ring ring--core">
+              <div class="ring-lb"><b>3 · 手腦分離的沙箱</b><small>真正動手的地方</small><span class="pi">獨立 CPU 沙箱</span></div>
+              <div class="ring-inner"><b>腦</b>（模型）跑在沙箱外；<b>手</b>（沙箱）跑程式、讀寫檔案、執行工具；一個腦可同時調多隻手，手可留在企業環境</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>橫向層 · 治理與憑證</b>：零信任憑證、Vault 權杖轉換、私有網路、沙箱隔離、火山 IAM 與完整執行軌跡，切過上面三層。</span></div>
+      <p class="x-src">本站重繪，非原文圖；原文以文字分述各元件，未畫架構圖，也未給「誰包住誰」的層級順序。網路、IAM 與沙箱自託管仍由企業自行設定（編輯抽象，非原文層級）。</p>
+    </figure>
+
+    <p class="g-p">驅動任務的那顆引擎叫 Agent Loop：模型發出工具呼叫，它調度工具、回傳結果，再驅動下一步決策，直到任務完成。</p>
+    <p class="g-p">圍繞它的是生產級 Harness：安全沙箱、長工作階段、上下文管理與權限控制整合在一起。</p>
+    <p class="g-p">磨合甚至提前到訓練：Seedance 這類 GenMedia 模型在準備訓練資料時，就用上同一套 Harness。</p>
+    <p class="g-p">沙箱可以留在原地：模型推理與 Agent 編排放在雲端，任務執行、檔案讀寫與網路存取留在企業原有環境。</p>
+    <p class="g-p">原文的措辭是：雙方的互動可管控、可鑑權、可追查。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">長任務的三件事：只增不刪、壓縮、續跑</h2>
+    <p class="g-p">平台先把 Session 內所有互動與執行過程，以只增不刪的方式永久保存，不做事件裁剪。</p>
+    <p class="g-p">代價是另一種雜訊：跑上幾天，早先的討論、改過幾版的方案、已失效的工具回傳全堆在一起。</p>
+    <p class="g-p">於是單一 Session 內多了上下文壓縮：隨任務推進自動壓縮送進模型的上下文，原始紀錄仍可完整回放。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>一次 Session 的生命週期</b> — 主線三站，兩個旁支可獨立發生（本站重排）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">任務 → 平台</span><span class="tr"><i>互動與執行過程只增不刪、永久保存</i></span></span></li>
+        <li class="side"><span class="st">01b</span><span class="body"><span class="hop">分支：平台 → 模型上下文</span><span class="tr"><i>同一 Session 內自動壓縮，原始紀錄保留</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">Session → 下一次</span><span class="tr"><i>數小時到數天的任務，可斷點續跑</i></span></span></li>
+        <li class="side"><span class="st">02b</span><span class="body"><span class="hop">分支：夜間 → 獨立模型</span><span class="tr"><i>Dreaming 離線復盤，結合顯性與隱性回饋</i></span></span></li>
+        <li class="side"><span class="st">02c</span><span class="body"><span class="hop">分支末端：復盤 → 範本</span><span class="tr"><i>值得保留的做法提煉成範本，供 Memory 重用</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重排，非原文圖；原文分述留存、壓縮、續跑與 Dreaming，未給先後順序或流程圖。01b 與 02b 為分支，不與主線編號共用；02c 是本站把「提煉成範本」與 Memory 模組相接，原文未說明兩者先後。</p>
+    </figure>
+
+    <p class="g-p">斷點續跑的意思是「被叫停」不等於重來：數小時到數天的任務，下次接著往下做。</p>
+
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">自進化三模組，與拿不到真鑰匙的憑證</h2>
+    <p class="g-p">Dreaming 的形狀是：白天執行，夜間啟動一次離線復盤，由獨立模型回顧當天工作，並結合使用者的顯性與隱性回饋。</p>
+    <p class="g-p">它判斷哪些做法值得保留、哪些錯誤下次該避開，再把有用的經驗提煉成範本。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>自進化的三個模組</b> — 三項分工並列，不是三步驟（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>模組</th><th>解決什麼</th><th>原文做法</th></tr></thead>
+          <tbody>
+            <tr><td data-l="模組"><b>Outcome</b></td><td data-l="問題">任務到底有沒有完成</td><td data-l="做法">企業發起評估任務，讓 Agent 對照預設要求檢查交付結果</td></tr>
+            <tr><td data-l="模組"><b>Memory</b></td><td data-l="問題">經驗怎麼跨 Session 留下</td><td data-l="做法">按需接入開源記憶組件 OpenViking，用分散式儲存與向量資料庫保存並檢索</td></tr>
+            <tr><td data-l="模組"><b>Advisor</b></td><td data-l="問題">Agent 反覆失敗時怎麼辦</td><td data-l="做法">系統自動喚起顧問模型，協助換一個思路</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">原文依序介紹三個模組，本站整理成表；原文未給優先順序、未給各模組的效果數字。</p>
+    </figure>
+
+    <p class="g-p">OpenViking 在會上還展示了另一半：多個 Agent 共享記憶，一個 Agent 的經驗能成為整支團隊的共同積累。</p>
+    <p class="g-p">權限那段的做法是沙箱與 Agent Runtime 分離，走 Vault 憑證管理做暫時性權杖轉換。</p>
+    <p class="g-p">結果是 Agent 只在授權範圍內呼叫工具，拿不到真實金鑰，金鑰也不會進到沙箱裡。</p>
+    <p class="g-p">網路與計算再各隔一層：私有網路讓經營數據留在內網，獨立沙箱隔離執行，火山 IAM 管不同使用者的存取權限。</p>
+    <p class="g-p">模型與框架都留著彈性：除自家豆包，也支援 DeepSeek、GLM；Harness 可選自研通用版，或接入 Codex、DSH。</p>
+    <p class="g-p">成本側的說法有三件：與豆包底層協同優化提高快取命中率、精簡上下文管理減少 Token、資源隨業務量彈性伸縮。</p>
+    <p class="g-p">官方現場另披露一組內部流量 A/B 測試：豆包搜尋帶來的客戶留存率提升 10%（火山引擎自報）。</p>
+    <p class="g-p">兩個實測：Deep Search 約 3 分鐘產出一份深度研究報告；智能辦公助手約一分鐘算清一筆跨新舊制度的差旅帳。</p>
+    <p class="g-p">（編輯觀點：這類託管賣的是「誰來維運 Agent」，模型與框架反而被刻意留成可替換項。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>託管的邊界是營運，不是模型。</b>模型與框架都能換，綁住你的是 API 與治理。</p>
+      <p><b>長任務的門檻在狀態。</b>原文把只增不刪、壓縮、斷點續跑並列為以天計任務的前提。</p>
+      <p><b>記憶要共享才有複利。</b>單一 Agent 的經驗若留在自己身上，團隊等於沒學。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Claude Blog（claude.dev）</span><a href="claude-managed-agents-self-hosted.html">自架 Managed Agents：換的是營運位置，不是安全模型</a><span class="d">2026-11-13</span></div>
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="managed-agents-langchain.html">託管代理：賣的是執行環境，不是模型</a><span class="d">2026-12-19</span></div>
+      <div class="g-relrow"><span class="s">OpenRouter</span><a href="agent-memory-designs.html">Agent 記憶：四種設計，便宜的那種沒輸</a><span class="d">2026-12-05</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。三張圖解皆為本站重繪或整理，原文為文字敘述、未給此排序或對照；平台能力與成效屬火山引擎自報，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-20 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
