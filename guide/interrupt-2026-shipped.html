@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理上線缺的四塊：讓失敗變成可回收的資產 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain Interrupt 2026 發布導讀：SmithDB 讓核心 LangSmith 工作負載最快 15 倍（原文自報）、Sandboxes 轉 GA、Engine 把失敗聚類成 issue 並自動提修法、LLM Gateway 以 402 擋花費上限。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理上線缺的四塊：讓失敗變成可回收的資產</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain Blog〈Everything we shipped at Interrupt〉——Interrupt 2026 發布總覽，九個小節</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-05-14 發布</span>·<span>2026-12-18 收錄</span>·
+      <a href="https://www.langchain.com/blog/interrupt-2026-overview" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>15×</b><span>SmithDB 對核心 LangSmith 工作負載的最快提升（原文自報）</span></div>
+    <div class="g-stat"><b>92ms</b><span>P50 trace tree 載入；單一 run 為 71ms</span></div>
+    <div class="g-stat"><b>402</b><span>LLM Gateway 觸及花費硬上限時的回應碼</span></div>
+    <div class="g-stat"><b>5 個</b><span>Fleet 新增預製 agent，含 Open SWE 打造的 coding agent</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">九項發布在補同一件事：代理從本地原型走到生產，缺的觀測、執行、修復、治理四塊，這次一起接進 LangSmith。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>代理上生產的四塊缺口</b> — 主要發布掛在哪一格；Deep Agents 0.6 與 Labs 見內文（本站重繪）</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>1</i>看得到</b><small>SmithDB：為 trace 重寫的觀測資料庫，已承載核心工作負載</small></div>
+        <div class="c"><b><i>2</i>跑得動</b><small>Managed Agents 託管 runtime ＋ Sandboxes 轉 GA，microVM 隔離</small></div>
+        <div class="c"><b><i>3</i>修得快</b><small>LangSmith Engine：失敗聚類 → 診斷 → PR／evaluator／離線評測</small></div>
+        <div class="c"><b><i>4</i>管得住</b><small>Context Hub 管 context 版本，LLM Gateway 管花費與 PII</small></div>
+      </div>
+      <p class="x-src">本站重繪：原文以「agent 開發生命週期」串起九節，未給此四格分類；四格為編輯整理，格與格之間無先後順序。</p>
+    </figure>
+
+    <p class="g-p">原文自己沒畫這張圖；它把九節並列，四格是照「上線時會卡住的位置」重新歸類（編輯整理）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">看得見，也跑得動</h2>
+    <p class="g-p">SmithDB 的動機寫得很物理：agent trace 有深層巢狀 span、長時操作，事件還會分幾小時才到齊。</p>
+    <p class="g-p">隨機存取、全文搜尋、JSON 過濾、樹狀查詢、thread 重建與聚合都得支援，原文說這需要全新架構。</p>
+    <p class="g-p">原文強調它已經接手核心 LangSmith 工作負載，不是待驗證的旁路系統。</p>
+    <p class="g-p">組成是 Rust 加 DataFusion 與 Vortex：物件儲存放 trace、小型 Postgres 當 metastore、服務無狀態，自託管與多雲因此好搬。</p>
+    <p class="g-p">效能要連限定語讀：核心 LangSmith 工作負載最快 15 倍，P50 trace tree 92ms、單一 run 71ms（原文自報，無第三方驗證）。</p>
+    <p class="g-p">Sandboxes 轉 GA，關鍵字是隔離：每個沙箱在硬體虛擬化的 microVM 裡，與你的服務、其他沙箱切開。</p>
+    <p class="g-p">GA 補的是營運面：快照與 copy-on-write 分叉、可重刷的 blueprint、閒置暫停、CLI、auth proxy。</p>
+    <p class="g-p">同一組 SDK 與 API key 就能接上 Deep Agents、Open SWE、Deployment 與 Fleet，不必自建 runtime。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/interrupt-2026-shipped/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/interrupt-2026-shipped/01.webp" alt="原圖：LangSmith Sandboxes 控制台，左側是執行中的沙箱清單與資源用量，右側是 24 個可重用快照及對應的 Docker 映像" width="1200" height="661" loading="lazy" decoding="async"></a>
+      <figcaption>控制台左邊是跑起來的沙箱，右邊是 24 個快照（issues-agent、open-swe-gh、coding-agent 等映像）；GA 講的分叉與 blueprint 就從這份清單長出來。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog（<a href="https://www.langchain.com/blog/interrupt-2026-overview" target="_blank" rel="noopener">原文</a>）</span></figcaption>
+    </figure>
+
+    <p class="g-p">Managed Agents 把開源 Deep Agents harness 搬進託管 runtime：改用 /v1/deepagents 管，durable threads 與 checkpointing 免自建。</p>
+    <p class="g-p">原文要它顧的五件事很具體：durable execution、persistent context、tool access、sandboxed execution、production visibility。</p>
+    <p class="g-p">沙箱也進了 Fleet（public beta）：範圍可綁單一對話或整個 agent，閒置預設 15 分鐘後暫停，內容不毀。</p>
+    <p class="g-p">harness 也升到 0.6：REPL 把多步工具呼叫收進直譯器減少往返，DeltaChannel 改存 diff 省 checkpoint。</p>
+    <p class="g-p">typed streaming 另附 React、Vue、Svelte、Angular 的 v1 整合，前端不必自己拼事件。</p>
+    <p class="g-p">（編輯觀點：這一格缺的不是模型能力，是誰來顧那台機器。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">修得快：Engine 接手手工迴圈</h2>
+    <p class="g-p">原文承認原本的做法很手工：讀 trace、找模式、寫 eval、做修復，全靠人。</p>
+    <p class="g-p">Engine 是自主 agent，接手整段：盯生產 trace、把失敗聚類成具名 issue、對照程式碼診斷根因，再提修法。</p>
+    <p class="g-p">三種產出分工不同，這才是它與「自動開 PR」的差別。</p>
+    <p class="g-p">原文的結論句是：你只需要 review 與 merge。</p>
+    <p class="g-p">它蓋在既有 tracing 與 evaluation 上，接得上團隊原本流程；Cogent 與 Campfire 用它處理影響數千條 trace 的問題（原文敘述，無第三方驗證）。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>Engine 的改進迴圈</b> — 原文敘述的五段與回饋（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>生產 trace</b><small>LangSmith 既有 tracing</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>聚類失敗</b><small>成為具名 issue</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>診斷根因</b><small>對照你的程式碼</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>三種產出</b><small>PR／線上 evaluator／離線評測</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>人工覆核</b><small>review 後 merge</small></div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>回饋</b>：新開的線上 evaluator 讓同類問題再出現時自動浮出，失敗 trace 進離線評測當 ground truth。</span></div>
+      <p class="x-src">本站重繪：五段依原文敘述順序串接；回饋路徑為編輯整理，原文只寫「讓回歸不再出現」。</p>
+    </figure>
+
+    <p class="g-p">拆成三列，分工就清楚了（表格為編輯整理）。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>產出</th><th>防什麼</th><th>原文用語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="產出"><b>PR</b></td><td data-l="防什麼">這一版的錯</td><td data-l="原文">開一個帶定向修正的 PR，內容是程式碼或 prompt</td></tr>
+          <tr><td data-l="產出"><b>線上 evaluator</b></td><td data-l="防什麼">同樣的錯再發生</td><td data-l="原文">針對該問題建立自訂線上 evaluator，讓再發生的情況自動重新浮現</td></tr>
+          <tr><td data-l="產出"><b>離線評測案例</b></td><td data-l="防什麼">修完又回歸</td><td data-l="原文">把失敗 trace 加進離線評測套件，當 ground truth 範例</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">狀態是 public beta，原文沒給準確率、合併率或省下多少工時的數字。</p>
+    <p class="g-p">（編輯觀點：能自己開 PR 的 agent，等於拿到 repo 的寫入權；原文沒說權限邊界怎麼切。）</p>
+    <p class="g-p">更長期的一步是 Labs：用 trace 生成 eval、設計環境、調 harness，合作方含 NVIDIA、Fireworks 等五家。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">管得住：context 要版本，花費要上限</h2>
+    <p class="g-p">Context Hub 管的是另一種資產：AGENTS.md、skills、policies、examples 這些決定行為的檔案。</p>
+    <p class="g-p">原文的觀察很實際：context 改得比 harness 程式碼快，動它的還不是工程師。</p>
+    <p class="g-p">它點名的作者群是設計、行銷、客服主管、PM 與法遵；原文的重點是不必什麼都繞 GitHub。</p>
+    <p class="g-p">所以要的是版本、標籤與留言，而不是又一個 repo：可回滾、用 dev／staging／prod 分環境、直接在變更上討論。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/interrupt-2026-shipped/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/interrupt-2026-shipped/02.webp" alt="原圖：LangSmith Context Hub 編輯 AGENTS.md 的畫面，左側檔案樹含 skills 子目錄與版本編號，左下角是 Prod 與 Staging 兩個環境版本" width="1200" height="631" loading="lazy" decoding="async"></a>
+      <figcaption>同一份 AGENTS.md 在左側帶出 skills 目錄與版本編號，左下是 Prod 與 Staging 兩個環境版本——Context Hub 的「標籤」就是這樣把環境分開的。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain Blog（<a href="https://www.langchain.com/blog/interrupt-2026-overview" target="_blank" rel="noopener">原文</a>）</span></figcaption>
+    </figure>
+
+    <p class="g-p">LLM Gateway 站到 agent 與供應商之間，只做兩件事：擋花費、擋敏感資料。</p>
+    <p class="g-p">beta 版有組織、workspace、使用者與 API key 四級硬上限，打到回 402；請求與回應都遮罩 PII 與密鑰。</p>
+    <p class="g-p">政策事件直接落進 LangSmith，與觸發它的 trace 同一處，不必另開儀表板或審計管線。</p>
+    <p class="g-p">導入只是換 base_url、帶 LangSmith API key、把供應商金鑰放進 workspace secrets。</p>
+    <p class="g-p">beta 內另有分層政策，以及所有管理動作的審計紀錄。</p>
+    <p class="g-p">階段是 private beta，硬上限與即時花費統計都在這個範圍內。</p>
+    <p class="g-p">Fleet 的 Developer 與 Plus 方案另含免費模型用量，推論由 Fireworks 提供。</p>
+
+    <p class="g-p">四塊缺口與這次的發布收在一張表（表格為編輯整理，限定語出自原文）。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>缺口</th><th>主要發布</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="缺口" class="grp"><b>看得到</b></td><td data-l="發布">SmithDB</td><td data-l="原文">已承載核心 LangSmith 工作負載；「最快 15 倍」與 P50 92ms／71ms 皆為原文自報</td></tr>
+          <tr><td data-l="缺口" class="grp"><b>跑得動</b></td><td data-l="發布">Managed Agents、Sandboxes（GA）、Fleet 沙箱（public beta）</td><td data-l="原文">沙箱跑在硬體虛擬化 microVM；Fleet 閒置沙箱預設 15 分鐘 soft TTL</td></tr>
+          <tr><td data-l="缺口" class="grp"><b>修得快</b></td><td data-l="發布">LangSmith Engine（public beta）</td><td data-l="原文">Cogent 與 Campfire 用它處理影響數千條 trace 的問題（原文敘述，無第三方驗證）</td></tr>
+          <tr><td data-l="缺口" class="grp"><b>管得住</b></td><td data-l="發布">Context Hub、LLM Gateway（private beta）</td><td data-l="原文">觸及硬上限回 402；PII 與密鑰在請求與回應兩側遮罩；導入僅換 base_url</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>trace 是共同原料。</b>Engine 聚類靠它，Labs 生成 eval 也靠它。</p>
+      <p><b>階段要分清。</b>Sandboxes 已 GA，Engine 是 public beta、Gateway 是 private beta。</p>
+      <p><b>治理看審計對不對得上。</b>政策事件與 trace 同一個 workspace，少一套對不齊的帳。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="langsmith-managed-agents.html">常駐代理：四項特質加一項治理，靠 runtime 撐起來</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-lake.html">代理資料湖：trace 多到看不完，除錯要換一層引擎</a><span class="d">2026-11-26</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-governance-observability.html">代理治理：先有觀測，護欄才算數</a><span class="d">2026-11-21</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-18 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

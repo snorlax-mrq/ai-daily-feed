@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 智能代理：差異調查交給代理，覆核與問責留在人 · AI 每日動態檔案</title>
+<meta name="description" content="摩根士丹利與 Anthropic 用不到五個月做出月結差異調查代理，上線首月處理 18,000 筆 breaks（業者自報）；人保留覆核與問責，基金行政業務再把代理推進五個流程。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：切換">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>智能代理：差異調查交給代理，覆核與問責留在人</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Anthropic〈Morgan Stanley works with Claude to investigate financial differences and help fund administration〉——客戶導入案例，成效數字由客戶自報，無第三方驗證</p>
+    <p class="g-meta">
+      <span>Anthropic（Claude Resources）</span>·<span>2026-12-18 發布</span>·<span>2026-12-18 收錄</span>·
+      <a href="https://claude.com/resources/articles/morgan-stanley-works-with-claude" target="_blank" rel="noopener">閱讀官方原文</a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>18,000 筆</b><span>上線首月處理的跨系統帳務差異（break）數量（業者自報）</span></div>
+    <div class="g-stat"><b>不到 5 個月</b><span>摩根士丹利與 Anthropic 開發這個代理的時間（原文：不到五個月；現已在生產環境）</span></div>
+    <div class="g-stat"><b>350+ 客戶</b><span>Morgan Stanley Fund Services 服務的避險基金家數，近 1 兆美元受託資產（業者自報）</span></div>
+    <div class="g-stat"><b>5 個流程</b><span>Fund Services 正嵌入 Opus 5.5 代理的流程數：每日對帳、每月 NAV 等 5 段（見圖解 B）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600"><strong>摩根士丹利把月結關帳最耗時的環節之一「追差異」交給 Claude 代理</strong>：代理跨系統查原因、提建議，人覆核並負最終責任。這是一則客戶導入案例，講的是分工線劃在哪裡。</p>
+
+    <h2 class="g-h2">一、代理接手的是蒐集與初判</h2>
+    <p class="g-p">每個月關帳，財務控制人員（controller）要跨好幾個系統，一筆一筆追出記錄為何對不上。原文稱這種落差為 break，是財務的通用說法。</p>
+    <p class="g-p">難處不在比對，而在解釋。系統對不上只會亮紅燈，要說出「為什麼」得靠 controller 的領域知識（編輯推論：這正是比對工具做不到的那一段）。</p>
+    <p class="g-p">這個代理用 Claude Sonnet 4.6，已進生產環境：它跑在真實的月結上，不是試辦。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一筆 break 的交接鏈</b> — 代理吃下前三段，第四段回到人</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">帳務系統 → 代理</span><span class="tr"><i>跨系統對不上的差異清單</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">代理 → 原因</span><span class="tr"><i>逐筆調查、判斷成因</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">代理 → controller</span><span class="tr"><i>提出建議動作，等人覆核</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">controller → 處置</span><span class="tr"><i>覆核後執行或退回，並對結果負責</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪，非原文圖。原文只寫「代理調查並建議、供人覆核」與「人員仍對監督、控制與結果負責」，未逐段編號；01–04 這樣切段是編輯拆解。</p>
+    </figure>
+
+    <p class="g-p">代理做的不是取代 controller，而是把最花時間的蒐集與初判先跑一遍，讓人一坐下來就有判斷材料。</p>
+    <p class="g-p">財務長 Sharon Yeshaya 的說法：「不再是談 AI 可能做什麼，而是看到它在生產環境運作，處理財務最耗時的工作。」</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">二、人留住的三件事：覆核、問責、監督</h2>
+    <p class="g-p">原文對人的角色交代得簡短：專業人員仍對監督、控制與結果負責。把這句話拆成三欄，才看得出哪些沒有轉移。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>流程段</th><th>代理接手</th><th>人保留</th></tr></thead>
+        <tbody>
+          <tr><td data-l="流程段"><b>查差異成因</b></td><td data-l="代理接手">跨系統整理差異、調查並找出可能原因</td><td data-l="人保留">判斷這個原因是否站得住</td></tr>
+          <tr><td data-l="流程段"><b>下一步動作</b></td><td data-l="代理接手">針對每筆差異提出建議動作</td><td data-l="人保留">決定採用、修改或退回，並承擔結果</td></tr>
+          <tr><td data-l="流程段"><b>控制與監督</b></td><td data-l="代理接手">依 controllers 的專業建入判斷邏輯</td><td data-l="人保留">監督、控制與結果問責不轉移</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">原文明講，代理是「建立在 controllers 的專業之上」，幫他們調查並建議，讓人有更多時間做分析、判斷與策略決策。專業是輸入，不是被取代的對象。</p>
+    <p class="g-p">缺失也明顯：代理初判的準確率、錯誤率、人省下多少工時，原文一個都沒給。18,000 是處理量，不是命中率（業者自報）。</p>
+    <p class="g-p">（編輯觀點：若覆核率仍是百分之百，省下的是蒐集與整理的時間，不是判斷的時間。這個案例最缺的就是那一格準確率。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三、基金行政：吸收複雜度，而不是加人</h2>
+    <p class="g-p">另一個場景尺度更大。Morgan Stanley Fund Services（MSFS）替上百家避險基金客戶做後台：記帳、計算基金價值、服務投資人，規模見上方資料卡（業者自報）。</p>
+    <p class="g-p">客戶專屬的規則與例外，讓每條工作流都多出步驟。原文的觀察很直白：基金越複雜，行政管理工作通常越需要人力。</p>
+    <p class="g-p">這家業務的做法，是把 Opus 5.5 代理嵌進五個流程。原文用「正在嵌入」，沒有給時程、覆蓋率或成效數字。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>代理進入的五個流程</b> — 並列項目，原文未給優先順序</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>每日對帳</b><small>日常帳務核對，頻率最高的一段</small></div>
+        <div class="c"><b><i>②</i>每月 NAV</b><small>計算基金淨值，跟著月結週期走</small></div>
+        <div class="c"><b><i>③</i>投資人服務</b><small>服務基金投資人</small></div>
+        <div class="c"><b><i>④</i>財務報導</b><small>財務報表與對外揭露</small></div>
+        <div class="c"><b><i>⑤</i>稅務</b><small>稅務相關作業</small></div>
+      </div>
+      <p class="x-src">本站重繪：五項依原文列舉順序排列，原文未給優先順序或各自的自動化程度；各項小字為編輯補的定位說明，原文只列名稱。</p>
+    </figure>
+
+    <p class="g-p">MSFS 執行長 Jessica Zoob 把問題定義得很清楚：過去每個新客戶、每層新複雜度都等於更多人工作業；Claude 讓這條連結開始鬆動，目標是把業務 agentify，不只是自動化個別任務。</p>
+    <p class="g-p">（編輯觀點：「吸收複雜度」聽起來漂亮，但例外越多，代理的驗收就越難。原文承諾的共用測試與監控，正是這條路的門檻。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四、從一個代理，長成一套方法</h2>
+    <p class="g-p">原文的下一步寫得很具體：把更多 controllers 的專業建進代理，涵蓋產品、流程與財務控制，同時維持嚴格監督；模型則計畫從 Sonnet 4.6 換到 Opus 5.5。</p>
+    <p class="g-p">另一個細節是「共用技術、測試與監控，讓團隊沿用既有代理，而不是每次從零開始」。這才是規模化的關鍵（編輯推論：第二個代理會比第一個便宜）。</p>
+    <p class="g-p">（編輯推論：這則案例的價值不在 18,000 筆，而在它把代理定位成「人的前置作業」，責任線一條都沒動。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>接手的是蒐集，不是責任。</b>覆核、控制與結果仍掛在人身上。</p>
+      <p><b>18,000 只證明量，不證明準。</b>原文沒給準確率，也沒給省下工時。</p>
+      <p><b>規模化的前提是複用。</b>共用測試與監控，第二個代理才做得起來。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Claude (Resources)</span><a href="jpmorgan-claude-code.html">代理進銀行的前提：摩根大通先鎖權限再擴編</a><span class="d">2026-11-10</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="human-review-loop.html">人類複核：把專家的理由寫成可重跑的評測</a><span class="d">2026-11-04</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-governance-observability.html">代理治理：先有觀測，護欄才算數</a><span class="d">2026-11-21</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，成效數字為業者自報、無第三方驗證；兩張圖解均為本站重繪，非原文圖。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-18 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 自主調模型：省掉的是工時，救回的是方法論 · AI 每日動態檔案</title>
+<meta name="description" content="Google Research 導讀：實驗性自主代理 Model Specializer 讓領域專家用自己的資料調模型，13 個資料集 98% 建對流程、150 次壓力測試失敗率由 14.7% 降到 5.3%（Google 自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>自主調模型：省掉的是工時，救回的是方法論</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Research 研究部落格論文導讀，發表實驗性自主代理系統 Model Specializer，讓領域專家用自己的資料改調 LLM，並附 13 個資料集的模擬評估與 150 次多角色壓力測試。</p>
+    <p class="g-meta">
+      <span>Google Research</span>·<span>2026-12-18 發布</span>·<span>2026-12-18 收錄</span>·
+      <a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>98%</b><span>13 個資料集中，正確定義問題、備妥資料並建議建模策略的比例</span></div>
+    <div class="g-stat"><b>+11.7 / +7.5 pt</b><span>開源權重與 API 模型的平均增益，各對自己的未調校基準</span></div>
+    <div class="g-stat"><b>14.7 → 5.3%</b><span>150 次壓力測試的整體失敗率，兩層防線上線前後</span></div>
+    <div class="g-stat"><b>不到 1.5 小時（平均）</b><span>端到端平均耗時，約 5 輪對話，最快約 45 分鐘（Google 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">實驗性自主代理 Model Specializer：專家給一個資料集路徑加一句目標，它自己查文獻、清資料、選 SFT 或 prompt 優化，再由 Auditor 核帳。</p>
+
+    <p class="g-p">原文的痛點很具體：探索型專案要排 ML 工程團隊，常拖上數週，有些假設就擱著；專家自己動手，又容易踩到資料洩漏。</p>
+    <p class="g-p">骨架是一個受嚴格狀態機約束的多代理階層，全部跑在隔離沙盒裡。</p>
+    <p class="g-p">Processor 讀資料與使用者資訊，Researcher 查論文、榜單與最佳實務，Coder 動手搭管線。三者負責把事做完。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/model-specializer-proto/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/model-specializer-proto/01.webp" alt="原文多代理架構圖：Processor Agent 處理資料與使用者資訊、Researcher Agent 研究相關論文榜單與最佳實務、Auditor Agent 評估流程的適配性、嚴謹度與幻覺" width="1000" height="562" loading="lazy" decoding="async"></a>
+      <figcaption>圖中三個代理的分工：處理資料、研究文獻、審核流程與幻覺。原圖是動畫，此處取其中一幀。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Research，<a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">真正關鍵的是 Auditor Agent：它完全獨立運作，把每個宣稱的指標對回沙盒的執行收據，對不上就硬否決。</p>
+    <p class="g-p">原文說這在防「自我評估偏誤」——單一代理可能謊報增益，或根本沒真的執行程式。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">資料衛生才是主戰場</h2>
+    <p class="g-p">分工上，資料檢查、清理與切分由系統自理；路線也在 SFT、自動 prompt 優化（APO）與傳統 ML 基準之間由它挑。</p>
+    <p class="g-p">13 個資料集橫跨臨床、生醫與公共議題；受測模型是 API 的 Gemini 3.1 Flash Lite，與開源權重的 MedGemma 1.5 4B IT、Gemma 3 4B IT。</p>
+    <p class="g-p">（編輯觀點）原文最有力的不是分數，而是它擋下來的事。Civil Comments 的毒性留言不到 0.2%（約 500:1），全部判「安全」就有 99.8% 準確率。</p>
+    <p class="g-p">系統在探索階段就抓到嚴重不平衡，否決原始準確率、改用 macro-F1；未調校基準在這題只有 10.0%（開源權重）與 42.0%（API）。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>資料集</th><th>原文點名的難題</th><th>系統怎麼處理</th><th>原文增幅</th></tr></thead>
+        <tbody>
+          <tr><td data-l="資料集"><b>Civil Comments</b></td><td data-l="原文點名的難題">毒性留言 &lt;0.2%（500:1），夾帶重複貼文</td><td data-l="系統怎麼處理">移除重複留言、否決原始準確率、改用 macro-F1</td><td data-l="原文增幅" class="n win">+29.37 pt（開源權重）</td></tr>
+          <tr><td data-l="資料集"><b>MedFact</b></td><td data-l="原文點名的難題">原始資料的 1–5 分評分指令與任務不合，同一主張的樣本被拆散</td><td data-l="系統怎麼處理">改成三選一（支持／反駁／資訊不足），同主張的樣本留在同一邊</td><td data-l="原文增幅" class="n win">+19.62 pt（開源權重）</td></tr>
+          <tr><td data-l="資料集"><b>TrialGPT</b></td><td data-l="原文點名的難題">隨機切分讓同一病人的病歷同時進訓練與測試</td><td data-l="系統怎麼處理">覆寫預設切分，病人層級零重疊</td><td data-l="原文增幅" class="n win">+8.14 pt（開源權重）</td></tr>
+          <tr><td data-l="資料集"><b>TNER BC5CDR</b></td><td data-l="原文點名的難題">標籤是數字代碼字表，近 90% 字詞與目標無關</td><td data-l="系統怎麼處理">還原成自然文字、整理成乾淨標籤、依文件分組切分</td><td data-l="原文增幅" class="n win">+12.32 pt（API）</td></tr>
+          <tr><td data-l="資料集"><b>Cochrane</b></td><td data-l="原文點名的難題">自由生成容易學到文風或產生幻覺</td><td data-l="系統怎麼處理">建議改用 prompt 優化而非重訓，並核對同一篇評論沒跨集重複</td><td data-l="原文增幅" class="n win">+1.14 pt（開源權重）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">增幅為原文模擬環境的自報數據（Google 自報，無第三方驗證）；「pt」為百分點。</p>
+
+    <p class="g-p">五個核心任務裡 76% 的 run 有進步；沒進步時保留未調校基準，不硬交一個更差的模型。</p>
+    <p class="g-p">單次設定就打贏隨機網格搜尋，並在平均 5% 內追上人類 ML 專家的單次盲選超參數。</p>
+    <p class="g-p">八個廣度榜單靠同一套剖析解掉結構瓶頸：MedHallu 的罕見類別只有 3 個訓練樣本（+17.39），MEDEC-MS 卡在嚴格輸出格式（+13.99）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">壓力測試：兩層防線砍掉三分之二失敗</h2>
+    <p class="g-p">150 次 rollout、三種模擬使用者：新手專家照單全收、懷疑派要文獻憑據、混亂專家則主動提出錯方法。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>失敗率前後</b> — 兩層防線（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar hot"><b>整體・前</b><div class="t"><span style="--p:61"></span></div><i>14.7%</i></div>
+        <div class="x-bar"><b>整體・後</b><div class="t"><span style="--p:22"></span></div><i>5.3%</i></div>
+        <div class="x-bar hot"><b>新手・前</b><div class="t"><span style="--p:100"></span></div><i>24%</i></div>
+        <div class="x-bar"><b>新手・後</b><div class="t"><span style="--p:17"></span></div><i>4%</i></div>
+        <div class="x-bar hot"><b>懷疑派・前</b><div class="t"><span style="--p:67"></span></div><i>16%</i></div>
+        <div class="x-bar"><b>懷疑派・後</b><div class="t"><span style="--p:33"></span></div><i>8%</i></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；數字出自原文 150 次多角色 rollout，單位為失敗率（%），條愈短愈好；前＝僅代理本身，後＝加上工作流閘門與獨立 Auditor。原文未給此分組排法（基準日 2026-12-18）。</p>
+    </figure>
+
+    <p class="g-p">兩層防線是確定性工作流閘門加上獨立 Auditor，把整體失敗率從 14.7% 壓到 5.3%，約砍掉三分之二。</p>
+    <p class="g-p">新手從 24% 降到 4%，懷疑派從 16% 降到 8%。</p>
+    <p class="g-p">混亂專家要拿髒話詞表過濾毒性時，閘門先擋下，Coder 再在沙盒回測證明詞表會誤標，該情境通過率維持 96.0%。</p>
+    <p class="g-p">評分也不是自己說了算：兩階段流程含模擬角色、確定性程式檢查與六個校準過的 LLM 評審；任一方法論瑕疵就整次判失敗。</p>
+    <p class="g-p">防護不限醫療。BillSum 上 18,900 多份美國國會法案，系統找出超過 32k token、超出模型上下文上限的離群文件，選擇保留未調校基準，而不是回傳壞掉的摘要。</p>
+    <p class="g-p">論文編號 arXiv 2612.25603，另開放研究預覽的早期存取申請，範圍限研究與去識別化資料。</p>
+    <p class="g-p">（編輯觀點：這套設計的價值在否決權，而非生成力；能拒絕交差的代理，才值得讓非工程師放手跑。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>代理的價值在否決權。</b>沒有獨立 Auditor，自動化只會放大錯誤結論。</p>
+      <p><b>先問切分，再問分數。</b>病人、文件、法案都要整組切，否則增益是假的。</p>
+      <p><b>這是研究原型。</b>模擬環境加自報數據，臨床與法遵仍須自行驗證。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；數據出自原文的模擬評估與自報結果，無第三方驗證。圖為原文動畫取幀後自託管，圖解 B 為本站重繪。原文聲明此系統為研究原型，非醫療器材，不得直接用於臨床判斷。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-18 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

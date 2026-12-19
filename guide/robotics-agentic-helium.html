@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 機器人開發四域：agent 進場，驗證留在 MuJoCo · AI 每日動態檔案</title>
+<meta name="description" content="Gemini Helium 搭配 Antigravity 四個機器人外掛導讀：互動控制最多快 55%、token 最多少 58%，CAD 與控制一起改才 12/12 過關，任務通過率 71% 到 100%。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>機器人開發四域：agent 進場，驗證留在 MuJoCo</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Developers 部落格〈Go agentic across robotics domains with Gemini Helium and Google Antigravity〉——產品發布公告，效能數字皆為 Google 在自家基準上的自述</p>
+    <p class="g-meta">
+      <span>Google Developers</span>·<span>2026-12-18 發布</span>·<span>2026-12-18 收錄</span>·
+      <a href="https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>4 個</b><span>機器人外掛：規劃與控制、模擬、硬體設計、人機互動</span></div>
+    <div class="g-stat"><b>最多 -55%</b><span>互動控制完成時間（單一 live control 任務，n=1，Google 自報）</span></div>
+    <div class="g-stat"><b>12/12 vs 0/12</b><span>CAD 與控制一起改才全過碰撞檢查，單改一邊為 0（Google 自報）</span></div>
+    <div class="g-stat"><b>71% → 100%</b><span>硬體任務總通過率，7 任務 × 3 次（Google 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Gemini Helium 加上 Antigravity 的四個機器人外掛，把 agent 從寫程式推進到校準、模擬、列印件設計與手勢編排；四域並列，模擬則是其他三個的搭配對象。</p>
+
+    <p class="g-p">原文一次補齊四個外掛，掛在 Antigravity 的「Robotics &amp; Hardware Engineering」架上，各管一段工程流程。</p>
+    <p class="g-p">四者不是前後步驟，可以分別安裝；原文入門段落給的是配對建議，不是流程圖。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>四個領域，四個承接者</b> — 並列的四個入口（本站重繪）</figcaption>
+      <p class="x-grid-h">四格並列，各自取用；原文未給順序或優先級</p>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>規劃與控制</b><small>Robotics Planning &amp; Control：機器人 bring-up、桌面取放程式碼、ChArUco 校準與系統辨識，內建互動操作模式</small></div>
+        <div class="c"><b><i>②</i>模擬</b><small>Robotics Simulation：Antigravity 內開 MuJoCo Studio，建 3D 資產、互動編輯與驗證場景、物理稽核、RL 產策略</small></div>
+        <div class="c"><b><i>③</i>硬體設計</b><small>Robotics Hardware Design：與模擬搭配共同設計可列印夾爪、治具與技能，先過 MuJoCo 再印</small></div>
+        <div class="c"><b><i>④</i>人機互動</b><small>Human-Robot Interaction：短影片轉成 MuJoCo 驗證的手勢庫，還能編排對拍演出</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖：原文以四段分述四個外掛，未給並列圖；四格次序依原文列點順序，非優先級。</p>
+    </figure>
+
+    <p class="g-p">把四段並排看，共同點才浮出來。</p>
+    <p class="g-p">模擬是最像樞紐的那一格。入口是一句白話：機器人、場景、目標、步驟。</p>
+    <p class="g-p">它先檢查手臂可達性、網格無碰撞、重力是否穩定，再於 MuJoCo Studio 開出場景。</p>
+    <p class="g-p">開出來的東西很具體：3D 目標區、解好的 IK 關鍵影格、可直接拖動的物件，與即時 0–100% 成功率評分。</p>
+    <p class="g-p">規劃控制靠它把摩擦、慣量、增益擬合到實機；硬體設計靠它驗證抓握與干涉。</p>
+    <p class="g-p">手勢原本要人工打關鍵影格，動輒數小時到數週；原文明說現在是幾分鐘，而且能轉移到實機。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">先量誤差，再談速度</h2>
+    <p class="g-p">原文示範的互動控制很具體：一句「把藍盒子放進包裝區」，Gemini 先看即時影像，確認對位才抓取與抬起。</p>
+    <p class="g-p">接著要它「把這個流程存成獨立 Python 腳本」，校正後的相機轉換、抓取高度、視覺加 IK 管線就打包成可離線跑的程式碼。</p>
+    <p class="g-p">效率數字綁在一個限定上：單一 live control 任務、對比 Hydrogen 加舊版外掛，n=1。</p>
+    <p class="g-p">同一任務換成 Helium 加新版外掛，完成時間從 20.8 分鐘降到 9.3 分鐘，總 token 從 14.92M 降到 6.28M。</p>
+    <p class="g-p">原文的句式是「最多」快 55%、token「最多」少 58%，指的是這條任務上、三個版本並排的落差。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/robotics-agentic-helium/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/robotics-agentic-helium/01.webp" alt="左圖為單一 live control 任務的耗時與總 token 對比，右圖為 ChArUco 與系統辨識校正後的殘餘誤差" width="1200" height="526" loading="lazy" decoding="async"></a>
+      <figcaption>左：I2RT YAM 上單一 live control 任務的耗時與總 token（n=1）；右：ChArUco 與系統辨識後的殘餘誤差，兩支手臂分開算（n=1/臂），條愈短愈好。<span class="g-fig-src">圖／Google Developers，<a href="https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">右半張是正文沒展開的細節：WidowX AI 的 ChArUco 只降 24%，YAM 才降 51%。</p>
+    <p class="g-p">正文那句「最多 51%」取的是較好的一支手臂；換一支，改善幅度只剩一半。</p>
+    <p class="g-p">精度不夠時，原文給的不是單一招，而是按任務需求往上加一級。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>級別</th><th>做法</th><th>解掉的誤差</th><th>原文的限定</th></tr></thead>
+        <tbody>
+          <tr><td data-l="級別"><b>1 免設定</b></td><td data-l="做法">靠即時相機影像對位</td><td data-l="解掉的誤差">物件對位</td><td data-l="原文的限定">適合不需道具的任務</td></tr>
+          <tr><td data-l="級別"><b>2 桌上校正板</b></td><td data-l="做法">列印 ChArUco 板擺上桌，用影像掃描解算</td><td data-l="解掉的誤差">相機外參、桌面傾角、延遲、關節偏移</td><td data-l="原文的限定">手臂掃描重投影誤差最多降 51%（單臂硬體測試）</td></tr>
+          <tr><td data-l="級別"><b>3 系統辨識</b></td><td data-l="做法">對 I2RT YAM 跑激勵掃描，擬合 MuJoCo 參數</td><td data-l="解掉的誤差">摩擦、慣量、增益與實機的差距</td><td data-l="原文的限定">留出集關節追蹤誤差最多降 24%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">三級的代價不同：第 1 級零道具，第 2 級要多一張紙與一次解算，第 3 級最重。</p>
+    <p class="g-p">換來的是 sim-to-real 的貼合度。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">硬體與技能一起改，才過得了物理關</h2>
+    <p class="g-p">硬體設計外掛把順序倒過來（編輯對照）：先讓 CAD 幾何與操作控制一起演化，再談列印。</p>
+    <p class="g-p">原文球道實驗裡，只改 CAD 或只改控制，碰撞檢查都是 0/12；兩者一起改才 12/12。</p>
+    <p class="g-p">印出來之後還有第二輪：丟一段測試影片說球會從終點閘彈出，它就在 MuJoCo 重現、改 CAD、重驗、更新 SKILL.md。</p>
+    <p class="g-p">（編輯推論）硬體比軟體難的地方正在這裡：錯誤要等實體世界才出現，所以模擬得先能重現那個錯誤。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/robotics-agentic-helium/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/robotics-agentic-helium/02.webp" alt="球道物理關卡與 21 次硬體任務基準：任務通過率由 71% 升到 100%，時間與輸出 token 最多降 71% 與 76%" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>A：球道物理關卡，耦合 CAD 與控制 12/12、單改一邊 0/12，終點閘修好後 48/48 無逃逸；B、C：7 任務 × 3 次（n=9／12 每臂）的硬體基準，通過率 71%→95%→100%，時間與輸出 token 最多降 71% 與 76%（皆 Google 自報）。<span class="g-fig-src">圖／Google Developers，<a href="https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">原文的極限示範是一個週末做出一隻會走路的恐龍，含 CAD、電子、3D 列印、組裝、MuJoCo RL 訓練、硬體校準與 Raspberry Pi 部署。</p>
+    <p class="g-p">入門段落其實是一組配對規則：已有機器人就裝規劃控制加模擬，從模擬起步就只裝模擬。</p>
+    <p class="g-p">要做工具再加硬體設計，要做手勢或演出再加人機互動；原文給的是搭配，不是次序。</p>
+    <p class="g-p">全部 skill 以 Apache 2.0 開源，bring-up 支援 SO-101、I2RT YAM、FR3 Duo，並新增 XLeRobot 引導。</p>
+    <p class="g-p">（編輯觀點：所有數字都是 Google 在自家基準上的自報，n=1 的任務級數字只能當方向，不能當承諾。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>四個外掛不是流程，是四個入口。</b>先確認你的起點落在哪一域。</p>
+      <p><b>模擬是共同搭配對象。</b>規劃控制、硬體設計、人機互動都要它陪跑。</p>
+      <p><b>n=1 的數字看方向。</b>全部 Google 自報，沒有第三方複核。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">NVIDIA</span><a href="nvidia-omniverse-agent-sims.html">用說的就能組模擬：三個 Omniverse 代理案例</a><span class="d">2026-10-30</span></div>
+      <div class="g-relrow"><span class="s">Mazda</span><a href="mazda-astra-crash.html">準則變成技能：Astra 自己迭代 crash can</a><span class="d">2026-12-10</span></div>
+      <div class="g-relrow"><span class="s">Google Developers</span><a href="hachimo-dock.html">桌寵當介面：150 元開源硬體，把 Agent 請上桌面</a><span class="d">2026-11-04</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。原文圖兩張為 Google 自製圖表，圖解 A 為本站重繪。所有效能數字均為 Google 自報、無第三方驗證，樣本多為 n=1 的單一任務。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-18 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

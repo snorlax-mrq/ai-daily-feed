@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — Gemini Helium：不搶最強，改當可大量並行的執行層 · AI 每日動態檔案</title>
+<meta name="description" content="Gemini Helium 導讀：$1.50／$7.50 每百萬 token、100 萬 context；預設思考下分數與 Hydrogen 最高分持平、少用 40% 以上輸出 token；Agent Arena 每任務中位成本 $1.25 對 $2.42（Google 自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>Gemini Helium：不搶最強，改當可大量並行的執行層</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google 官方部落格〈Introducing Gemini Helium〉——模型發布公告，通篇為 Google 自述，benchmark 多為內部評估或引用外部榜單，皆無獨立第三方驗證</p>
+    <p class="g-meta">
+      <span>Google（blog.google）</span>·<span>2026-12-18 發布</span>·<span>2026-12-18 收錄</span>·
+      <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>$1.50／$7.50</b><span>每百萬 input／output token，context 100 萬 token</span></div>
+    <div class="g-stat"><b>40%↓</b><span>預設思考下輸出 token 少於 Hydrogen，智力分數持平（Google 自報）</span></div>
+    <div class="g-stat"><b>55 vs 50</b><span>Artificial Analysis Intelligence Index v5.1，xhigh 思考（Google 引用榜單）</span></div>
+    <div class="g-stat"><b>$1.25 vs $2.42</b><span>Agent Arena 每任務中位成本，對比更大的競爭模型；完成時間比 Hydrogen 少 43%（Google 引用）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Helium 不爭最強智力，賣點是同一分數少用 40% 以上 token、每任務約半價，讓它能在代理 swarm 裡被複製很多份。</p>
+    <p class="g-p">原文開頭用三個詞定調：高流量工作負載、平行子代理、複雜的日常任務——（編輯判讀）三者都指向「很多次、每次不難」。</p>
+
+    <p class="g-p">原文先把搭檔寫清楚：較大的模型像 Gemini Neon 負責規劃與協調難題，Helium 當平行分身，跑研究、找檔案、做實作。</p>
+    <p class="g-p">示範是 Neon 派出 25 個 Helium 測試者，掃一個 3D 遊戲找 bug，再由 Neon 分流報告、修掉四個真 bug、重播驗證。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>規劃層與執行層</b> — 誰包住誰，以及回報往哪裡走</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>1 · 規劃層（Gemini Neon）</b><small>拆解開放式難題、分派、分流回報</small><span class="pi">orchestrator</span></div>
+          <div class="ring">
+            <div class="ring-lb"><b>2 · 執行層（Gemini Helium ×N）</b><small>平行分身：研究、找檔、實作、跑測試</small><span class="pi">subagent</span></div>
+            <div class="ring-inner"><b>工具呼叫與 schema 輸出</b> — 高頻、可平行、單價要低，正是原文說放進更大的模型會「太慢或太貴」的工作</div>
+          </div>
+        </div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>回報路徑</b>：分身交回報告，規劃層 triage 後動手修，再重播檢查（原文示範：25 個測試者指向四個真 bug）</span></div>
+      <p class="x-src">本站重繪，非原文圖：原文只用一句話交代「較大模型規劃、Helium 當平行子代理」，未給分層圖與箭頭順序。</p>
+    </figure>
+
+    <p class="g-p">分層的界線也寫在同一段：Helium 吃的是 scoped edits、bug fix、backend PR、UI 迭代、codebase 調查這類有範圍的工作。</p>
+    <p class="g-p">原文的理由是成本：高頻工具呼叫放在更大的模型上太慢也太貴，這才是它存在的理由，而不是智力更高。</p>
+    <p class="g-p">原文也用一次示範給量級：一個提示生成三座 3D 空中島嶼關卡，其中一座總用時少 36.1%、input token 少 56.7%（單次示範，Google 自報）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">「同級第一」的範圍，與真正的價差</h2>
+    <p class="g-p">「同級第一」不等於全場第一：AA Intelligence Index v5.1 拿 55，Hydrogen 是 50，原文自己承認仍落後更大的前沿模型。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/gemini-helium-agents/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/gemini-helium-agents/01.webp" alt="Gemini Helium 對 Hydrogen、GPT-6.1 Terra、Claude Sonnet 5.5 的十項評測總表" width="1200" height="664" loading="lazy" decoding="async"></a>
+      <figcaption>原文評測總表：Helium 在 agentic coding、知識工作、長上下文多數列領先 Hydrogen 與同級對手；但 Terminal-Bench 4.1 只多 0.3 分，且低於 Claude Sonnet 5.5 的 63.9%（Google 自報）。<span class="g-fig-src">圖／Google 官方部落格，<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">這張總表補了正文沒寫的一列：Terminal-Bench 4.1 是 60.0% 對 59.7%，只贏 0.3 分，還輸給 Claude Sonnet 5.5 的 63.9%。</p>
+    <p class="g-p">（編輯觀點：級別領先成立，但不是全能。終端機上連續動手這種開放任務，仍得靠更大的模型。）</p>
+    <p class="g-p">知識工作那張成績單是 AA-Briefcase：xhigh 下 1,753 Elo、總排第 4，比 Hydrogen 高 190 分，其中簡報類 +262、分析類 +239。</p>
+    <p class="g-p">（編輯推論：級別的切法是價格與規模，不是能力上限；分差最大的長上下文與自動化流程，正是便宜模型最能吃到的地方。）</p>
+    <p class="g-p">拉開距離的是成本軸。SWE-sweep 在 xhigh 是 9.1% 對 5.3% 且每任務更便宜；改用 Antigravity CLI harness 加平行分身，跳到 18.9%（Hydrogen 13.5%）。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/gemini-helium-agents/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/gemini-helium-agents/02.webp" alt="SWE-sweep 分數對每任務成本散點圖，Helium 各思考等級的點位" width="1075" height="605" loading="lazy" decoding="async"></a>
+      <figcaption>SWE-sweep 把分數疊在每任務成本上（橫軸往右＝更貴）：Helium 的 xhigh 點落在左上，同分數帶的競爭模型都在更右邊（Google 自報）。<span class="g-fig-src">圖／Google 官方部落格，<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">Agent Arena Index 同理：1,284 對 1,265，中位完成時間少 43%、每任務中位成本低 17%；對比更大的競爭模型，中位成本約一半（$1.25 對 $2.42）。</p>
+    <p class="g-p">拆開看，1,284 與 1,265 只差 19 分（原文用語仍是 outperform Hydrogen）；差距主要在時間與帳單。</p>
+    <p class="g-p">換算成日常：在 Gemini app，原文舉的例子是舊作品集變新簡報、比價寵物險後經同意代填資料；它也是本週新 Gemini agent 的預設模型。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">紀律、安全，與思考等級這個旋鈕</h2>
+    <p class="g-p">對代理人來說，「不亂改」比「會寫」更難量。原文給的紀律數字很具體，但全部來自內部評估與內部 live coding 測試。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>指標</th><th>Helium 對 Hydrogen</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="指標"><b>未經要求的動作</b></td><td data-l="Helium 對 Hydrogen">減半以上</td><td data-l="原文限定語">內部評估</td></tr>
+          <tr><td data-l="指標"><b>編造的宣稱</b></td><td data-l="Helium 對 Hydrogen">接近減半（細節未核實，編輯已標出）</td><td data-l="原文限定語">內部評估</td></tr>
+          <tr><td data-l="指標"><b>重複讀同一檔案</b></td><td data-l="Helium 對 Hydrogen">少 54%</td><td data-l="原文限定語">內部 live coding 測試</td></tr>
+          <tr><td data-l="指標"><b>開發者取消或回退編輯</b></td><td data-l="Helium 對 Hydrogen">少 40%</td><td data-l="原文限定語">內部 live coding 測試</td></tr>
+          <tr><td data-l="指標"><b>對不可能任務繞道</b></td><td data-l="Helium 對 Hydrogen">頻率減半</td><td data-l="原文限定語">內部評估</td></tr>
+          <tr><td data-l="指標"><b>寫程式走捷徑</b></td><td data-l="Helium 對 Hydrogen">1.2% 任務（Hydrogen 3.2%）</td><td data-l="原文限定語">內部評估</td></tr>
+          <tr><td data-l="指標"><b>多步執行出現失準動作</b></td><td data-l="Helium 對 Hydrogen">低於千分之一</td><td data-l="原文限定語">內部評估，每千次多步執行</td></tr>
+          <tr><td data-l="指標"><b>間接提示注入成功</b></td><td data-l="Helium 對 Hydrogen">1.3%（Hydrogen 3.7%）</td><td data-l="原文限定語">Gray Swan 基準測試，15 次嘗試</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">安全那段另有兩個數字：生物紅隊攻擊成功數約降為 Hydrogen 的三分之一，而對良性研究所問的拒答率反而降到 3.9%（Hydrogen 6.3%）。</p>
+    <p class="g-p">成本旋鈕在思考等級。API 重新開放 minimal 等級，讓延遲敏感的 routing 與高頻工作從舊 Flash 搬過來。</p>
+    <p class="g-p">官方換算：medium 在內部 live coding 測試降 20%–30% 成本，xhigh 完成 coding turn 最多快兩倍（Google 自報）。</p>
+    <p class="g-p">另一項內部評測看的是「一開始就寫得安全」：TrustyWebBench v1.8 上 7.5% 對 Hydrogen 的 1.5%（內部評估）。</p>
+    <p class="g-p">監控行為也寫進原文：被監控攔下時，Helium 一律停手而不是重試，每次呼叫的確認告警率與 Hydrogen、Neon 相當。</p>
+    <p class="g-p">原文另補一句企業早期試用的觀察：高流量知識工作與大型複雜文件最有感（客戶試用回饋，非獨立驗證）。</p>
+    <p class="g-p">今日起在 Gemini API、AI Studio、Antigravity、Gemini for business、Gemini app 與 AI Mode 上線（AI Mode 限 Pro／Ultra 訂閱）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>買的是每任務成本。</b>同分數少用 40% 以上 token、約半價，量大才划算。</p>
+      <p><b>別把執行層當大腦。</b>規劃與長時程難題，原文自己交給 Neon。</p>
+      <p><b>紀律數字比分數有用。</b>亂改減半、注入 1.3%，才是敢放進流程的理由。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google</span><a href="gemini-carbon-agentic.html">Gemini 4 Carbon：長時程 agent 專用模型，與 /swarm 的分工</a><span class="d">2026-11-10</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-cost-frontier.html">成本前沿：把智慧配到難度，每串對話成本降 42%</a><span class="d">2026-12-12</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="state-of-agent-engineering-2027.html">代理上線的三道關卡：資安、信心與知識工程</a><span class="d">2026-12-12</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。原文圖 2 張（評測總表、SWE-sweep 成本散點）為自託管，圖解 A 為本站重繪。除 Artificial Analysis、Arena、Zapier、Gray Swan 等外部榜單分數外，其餘為 Google 內部評估，全部數字皆由 Google 於原文自報、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-18 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

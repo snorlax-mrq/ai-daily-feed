@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 託管代理：賣的是執行環境，不是模型 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 把 agent 生產化的七個營運問題（runtime、串流、沙箱、情境、評估、記憶、驗證）打包成託管服務；原文的三層切法，與自建、託管之間看退出成本的取捨。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>託管代理：賣的是執行環境，不是模型</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain 的 In the Loop 專欄文，作者 Harrison Chase 說明 agent 開發的三層結構，以及 LangSmith Managed Agents 把哪七項基礎設施包進同一包（廠商自述）</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-08-12 發布</span>·<span>2026-12-18 收錄</span>·
+      <a href="https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>3 層</b><span>業務邏輯／harness／生產基礎設施；原文只把第一層劃給你</span></div>
+    <div class="g-stat"><b>7 個營運問題</b><span>runtime、串流 UX、沙箱、情境、評估、記憶、驗證，逐項獨立</span></div>
+    <div class="g-stat"><b>4 家託管</b><span>Fleet、Claude Managed Agents、Vercel Eve、LangSmith Managed Agents</span></div>
+    <div class="g-stat"><b>2025 上半年到年中</b><span>原文說模型此時才強到能「在迴圈裡呼叫工具」（early to mid 2025）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">託管代理賣的不是模型，是把 harness 與執行基礎設施綁成一包；你能帶走的只有業務邏輯。</p>
+
+    <p class="g-p">原文出自 LangChain 的 In the Loop 專欄。開場先宣告上週推出 LangSmith Managed Agents，宣稱是建置、執行、部署生產 agent 最簡單的方式（LangChain 自報）。</p>
+    <p class="g-p">接著作者 Harrison Chase 順手把 agent 開發史切成幾段，用來解釋這個方向為什麼現在才成立。</p>
+    <p class="g-p">他的骨架只有三層：你提供的業務邏輯（context、tools、instructions）、harness、以及跑 harness 的生產基礎設施。</p>
+    <p class="g-p">前兩層已經不難，現成 harness 讓起跑變簡單；難的是第三層，那是營運問題，不是提示詞問題。</p>
+    <p class="g-p">時間軸也照這條線推進。2022 到 2023 是框架與早期應用期：LangChain、ChatGPT、AutoGPT。</p>
+    <p class="g-p">2024 到 2025 上半年，LangGraph、Google ADK、Vercel AI SDK 把控制權交回開發者，但做的還不是今天的 agent。</p>
+    <p class="g-p">2025 年中模型才強到能「在迴圈裡呼叫工具」，這成了核心原語；Manus、Deep Research、Claude Code 都走同一套。</p>
+    <p class="g-p">之後才出現 harness 這個詞：Claude Code、Pi、Deep Agents 在找「該往迴圈裡加什麼工具與環境」。</p>
+    <p class="g-p">Deep Agents 是其中一次較早的嘗試，時間約在原文寫作前一年：把應用層看到的手路，抽成通用 harness。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/managed-agents-langchain/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/managed-agents-langchain/01.webp" alt="原文三層堆疊圖：上層是 YOU PROVIDE 的 Business logic（prompts、skills、tools、subagents），下層以 Managed Deep Agents 標籤框住 Harness（filesystem access、context management）與 Infrastructure（runtime、sandbox、channels、connectors）" width="1200" height="1200" loading="lazy" decoding="async"></a>
+      <figcaption>原文的三層切法：上半是你提供的業務邏輯，下半整塊被框成同一個 Managed Deep Agents，harness 與 infrastructure 一起交付。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">七個營運問題，都是自建要付的帳</h2>
+    <p class="g-p">原文先把責任講清楚：業務邏輯永遠得自己帶。</p>
+    <p class="g-p">再往下才是生產化的難處。原文列成七題，每一題是一個元件，也是一筆長期維運成本。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>七個營運問題與託管的逐項對應</b> — 七列並列，無先後順序（本站重繪）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>元件</th><th>原文的追問</th><th>自建＝你要自己解</th><th>託管對應（LangChain 自報）</th></tr></thead>
+          <tbody>
+            <tr><td data-l="元件"><b>Runtime</b></td><td data-l="原文追問">怎麼可靠地跑？跑到一半失敗怎麼續？</td><td data-l="自建">執行佇列、檢查點、重試與續跑</td><td data-l="託管對應">LangSmith Deployments</td></tr>
+            <tr><td data-l="元件"><b>串流 UX</b></td><td data-l="原文追問">事件怎麼串回前端？agent 怎麼進到使用者所在的地方？</td><td data-l="自建">事件流、前端訂閱、渠道轉接</td><td data-l="託管對應">Agent Server 串流、Channels</td></tr>
+            <tr><td data-l="元件"><b>沙箱</b></td><td data-l="原文追問">不可信的程式碼在哪裡執行？</td><td data-l="自建">隔離執行、資源上限、外送管制</td><td data-l="託管對應">LangSmith Sandboxes</td></tr>
+            <tr><td data-l="元件"><b>情境</b></td><td data-l="原文追問">指令、skills、其他情境放在哪？業務使用者能直接改嗎？</td><td data-l="自建">版控、載入機制、給非工程師的編輯介面</td><td data-l="託管對應">LangSmith Context Hub</td></tr>
+            <tr><td data-l="元件"><b>評估</b></td><td data-l="原文追問">改了提示詞、工具、模型，怎麼評估？</td><td data-l="自建">資料集、評分器、回歸比較</td><td data-l="託管對應">Harbor</td></tr>
+            <tr><td data-l="元件"><b>記憶</b></td><td data-l="原文追問">agent 記得什麼？</td><td data-l="自建">存哪裡、留多久、怎麼注入</td><td data-l="託管對應">Deep Agents 之上的加料實作（原文未展開）</td></tr>
+            <tr><td data-l="元件"><b>驗證（Auth）</b></td><td data-l="原文追問">誰能呼叫、被允許做什麼？呼叫外部系統時用誰的身分？</td><td data-l="自建">身分驗證、權限模型、對外授權代理</td><td data-l="託管對應">AuthN 內建</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">第 1、2 欄為原文原話整理；第 3 欄是編輯推論（原文只列問題，未列自建工作項）；第 4 欄為原文對 LangSmith Managed Agents 的逐項對應，屬 LangChain 自報，無第三方驗證。</p>
+    </figure>
+
+    <p class="g-p">這七題跟你的業務無關，卻沒有一題能靠提示詞解決。託管的價值就是把這疊工作縮成一次選型。</p>
+    <p class="g-p">原文的說法是打包：不必先挑 harness、再逐項組裝，而是直接挑「harness 加基礎設施」的一組。</p>
+    <p class="g-p">（編輯對照）「腦與手分離」可看成同一件事的另一種講法：模型決策留在迴圈，執行動作推給沙箱與外部系統。</p>
+    <p class="g-p">這一分，才讓 runtime 與沙箱變成可替換的元件，而不是黏在 agent 程式碼裡的假設。</p>
+    <p class="g-p">另一組學習是驅動方式。AGENTS.md 放基礎指令，MCP 接外部系統，skills 做情境的漸進揭露。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">何時託管、何時自建：先算退出成本</h2>
+    <p class="g-p">託管已經不只一家。分野在「agent 怎麼定義」，以及「賣給誰」。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>四家託管方案的分野</b> — 並列，非排名（本站整理）</figcaption>
+      <p class="x-grid-h">原文依時序敘述，未給評分、市占或優先級</p>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>Fleet（LangChain）</b><small>推向極致的託管：純 UI、給非開發者；agent 就是檔案系統裡的檔案</small></div>
+        <div class="c"><b><i>②</i>Claude Managed Agents</b><small>仍有 UI，但 API 優先，明確對開發者；較不靠檔案，提出 dreaming</small></div>
+        <div class="c"><b><i>③</i>Vercel Eve</b><small>原文寫作前約一個月推出；agent 即檔案，同批標準，主打部署整包</small></div>
+        <div class="c"><b><i>④</i>LangSmith Managed Agents</b><small>建在 Deep Agents 上、agent 即檔案，但可帶自訂 middleware 與工具程式碼</small></div>
+      </div>
+      <p class="x-src">本站整理自原文敘述順序（Fleet 先，Claude Managed Agents 稍後，Eve 為原文寫作前約一個月），原文未給排名、評分或採用數字。</p>
+    </figure>
+
+    <p class="g-p">LangChain 自己的版本是修正版：Fleet 太託管，開發者不斷要自訂 middleware、工具即程式碼、用 API 建 agent，新產品把這些還回來。</p>
+    <p class="g-p">但 Fleet 的關鍵設計留著了：agent 就是檔案，AGENTS.md、skills、MCP 都變成 harness 讀的檔案。</p>
+    <p class="g-p">這正是退出成本的來源。定義留在標準格式的檔案裡，必要時能把 agent 搬回程式碼。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/managed-agents-langchain/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/managed-agents-langchain/02.webp" alt="原文架構圖：Slack 等 Channels 經 AuthN 進入 Agent Loop（含 Tools、Middleware），LangSmith Deployments 內另有 Schedules；Context Hub 提供 Instructions、Skills 與 Memory，Agent Loop 雙向連接 Sandbox 與 Connectors（MCP），Evaluation 獨立在外，左上圖例標示 Deep Agents、Managed Deep Agents、其他開源、LangSmith 與你的業務邏輯" width="1200" height="699" loading="lazy" decoding="async"></a>
+      <figcaption>託管包的實際接線：Agent Loop 仍是核心，AuthN 擋在入口，Context Hub、Sandbox、Connectors、Schedules 掛在外圍；圖例把「你的業務邏輯」與 LangSmith 元件分色。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">（編輯觀點：與業務綁死、又有專屬團隊長期維護的層，自建划算；跟業務無關卻樣樣要自己解的七項，託管划算。）</p>
+    <p class="g-p">他的自評是近年最期待的發布之一，理由是開發者能把 agent 部署到生產，而不是只在本地跑（LangChain 自報）。</p>
+    <p class="g-p">原文結尾自我限定：agent 開發還很早，更多基礎設施需求與標準會陸續出現，這是他想蒐集回饋的部分。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先數七題，再決定買或建。</b>你能自己解幾題，決定託管的邊界。</p>
+      <p><b>自建的門檻是團隊，不是技術。</b>沒人長期顧 runtime 與沙箱，自建就是負債。</p>
+      <p><b>鎖定風險看標準，不看合約。</b>定義留在檔案與 MCP 裡，才搬得走。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="deep-agents-runtime.html">兩層分界：harness 是做法，runtime 是地基</a><span class="d">2026-12-14</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="langsmith-managed-agents.html">常駐代理：四項特質加一項治理，靠 runtime 撐起來</a><span class="d">2026-12-09</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-sandbox.html">代理沙箱選型：把致命三合一收窄到可管</a><span class="d">2026-11-18</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。兩張圖為原文圖，自託管後轉為 webp，圖說由編輯改寫；表格第 3 欄與「編輯觀點」段為本站推論，非原文主張。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-18 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 七項資安專案：先鋪資料與地圖，再讓代理動手 · AI 每日動態檔案</title>
+<meta name="description" content="Anthropic 七項防守方專案：一個被竊 token 到雲端管理權約 3 小時；2025 年 CISA KEV 完整修復僅 26%（前一年 38%）、中位數 43 天。每項附一個現在能做的第一步。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>七項資安專案：先鋪資料與地圖，再讓代理動手</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Anthropic〈Seven security projects for defenders to start now〉——系列文第二篇，七項需要預算與跨團隊支持的專案，每項都附一個現在就能做的第一步。</p>
+    <p class="g-meta">
+      <span>Anthropic</span>·<span>2026-12-18 發布</span>·<span>2026-12-18 收錄</span>·
+      <a href="https://claude.com/resources/articles/seven-security-projects-defenders-start-now" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>約 3 小時</b><span>單一被竊的開發者 token 到雲端環境完整管理權（原文引 9 月威脅情報報告）</span></div>
+    <div class="g-stat"><b>26%</b><span>2025 年環境內 CISA KEV 漏洞完整修復比率，前一年 38%（Verizon DBIR）</span></div>
+    <div class="g-stat"><b>43 天</b><span>同一報告的中位數完整修復時間，前一年 32 天</span></div>
+    <div class="g-stat"><b>29 分鐘</b><span>2025 年犯罪者從第一台機器移到下一台的平均時間，最快 27 秒（CrowdStrike）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600"><strong>七項專案都不是新想法，變的是防守方剩下多少時間</strong>，以及現在有多少研究工作可以交給代理。</p>
+
+    <h2 class="g-h2">順序：地基三項先動，它們是別人的前置</h2>
+    <p class="g-p">原文按編號列出七項、沒給優先序；依文中自述的依賴條件，可排成兩層加一條長尾（編輯整理）。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>兩層加一條長尾</b> — 誰卡住誰（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>地基層</b><small>沒有這三項，上層只能靠加班</small><span class="pi">專案 ①②③</span></div>
+          <div class="ring-inner">
+            <b>① 可觀測性</b> 日誌集中、跨 90 天以上、代理唯讀<br>
+            <b>② 常綠資產地圖</b> 每項資產有主人、功能、資料與連線<br>
+            <b>③ 韌性</b> 能重建、能回滾，備份在另一個管理域
+            <div class="ring ring--core">
+              <div class="ring-lb"><b>槓桿層</b><small>靠地基加速的日常流程</small><span class="pi">專案 ④⑤⑥</span></div>
+              <div class="ring-inner">
+                <b>④ 修補時效</b> 從揭露到生產驗證修復<br>
+                <b>⑤ 變更審查</b> 代理審查加現行威脅模型<br>
+                <b>⑥ 事故應變</b> 圍堵門檻事前決定
+                <div class="ring">
+                  <div class="ring-lb"><b>長尾</b><small>原文自述依賴全部其他專案</small><span class="pi">專案 ⑦</span></div>
+                  <div class="ring-inner"><b>⑦ 後量子遷移</b> 加密盤點、crypto agility、廠商時程</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖。原文只明說⑦依賴其餘專案、④的自動修補有賴③的回滾與重建；上層依賴下層的其餘關係為編輯推論，原文未給此排序。</p>
+    </figure>
+
+    <p class="g-p">①的難處不是收日誌：Mandiant 指攻擊者刻意鎖定 VPN、路由器這類邊緣設備，它們通常沒有 EDR 遙測。</p>
+    <p class="g-p">還要一起收進同一條管道的是 hypervisor、SaaS、build system 與自家代理，再正規化成共同 schema（原文舉 OCSF），時鐘同步、事件記 UTC。</p>
+    <p class="g-p">日誌只說發生什麼，不說重不重要。原文要代理讀到分析師腦裡的脈絡：原始碼、資產清冊、服務歸屬、網路拓撲、變更紀錄與過去事故報告。</p>
+    <p class="g-p">這組合對攻擊者同樣值錢，所以每個代理要有自己的身分、只給必要來源，日誌內容一律視為不可信輸入。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">七項要什麼、第一步、量什麼</h2>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>專案</th><th>它要解決的事</th><th>原文給的第一步</th><th>原文指定指標</th></tr></thead>
+        <tbody>
+          <tr><td data-l="專案"><b>① 可觀測性</b></td><td data-l="它要解決的事">事故第一小時的問題答不出來</td><td data-l="原文給的第一步">挑 10 個第一小時必答題，量今天各要多久</td><td data-l="原文指定指標">回答這 10 題的時間</td></tr>
+          <tr><td data-l="專案"><b>② 資產地圖</b></td><td data-l="它要解決的事">清冊不完整、沒有現任主人</td><td data-l="原文給的第一步">從上週告警挑 10 個資產查清冊</td><td data-l="原文指定指標">有驗證主人且近期更新的占比</td></tr>
+          <tr><td data-l="專案"><b>③ 韌性</b></td><td data-l="它要解決的事">攻擊會穿透，重建與回滾太慢</td><td data-l="原文給的第一步">挑一個關鍵服務，量不用生產身分提供者、也不用任何入侵者可能持有的憑證，從零重建</td><td data-l="原文指定指標">關鍵服務從零重建的時間</td></tr>
+          <tr><td data-l="專案"><b>④ 修補時效</b></td><td data-l="它要解決的事">驗證、揭露、修補之間在等待</td><td data-l="原文給的第一步">拿最近 20 個重大漏洞拆解時間去哪</td><td data-l="原文指定指標">揭露到生產驗證修復的中位數</td></tr>
+          <tr><td data-l="專案"><b>⑤ 變更審查</b></td><td data-l="它要解決的事">威脅模型寫一次就過期</td><td data-l="原文給的第一步">用代理審查最近 10 個漏洞的引入 PR</td><td data-l="原文指定指標">有強制審查與現行模型的 repo 占比</td></tr>
+          <tr><td data-l="專案"><b>⑥ 事故應變</b></td><td data-l="它要解決的事">計畫假設一次一件事、一兩天整隊</td><td data-l="原文給的第一步">列出需要人動手的步驟，逐一問能否事前決定</td><td data-l="原文指定指標">告警到圍堵的時間（最近一次真實事故或演練）</td></tr>
+          <tr><td data-l="專案"><b>⑦ 後量子</b></td><td data-l="它要解決的事">加密盤點缺失，遷移以年計</td><td data-l="原文給的第一步">指定負責人，開始盤點金鑰交換與簽章</td><td data-l="原文指定指標">被加密盤點涵蓋的系統占比</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-p">七個第一步有個共通點：都是量測，量出來的就是預算書。</p>
+    <p class="g-p">②也不必採購：地圖可存在現成物件儲存、git repo 或資料庫，重點是涵蓋所有資產類型、代理讀得到，並在核心設施外留版本化備份。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">修補：時間不是花在做，是花在等</h2>
+    <p class="g-p">原文對修復率退步的解讀不是「做得不夠快」，而是流程讓人只能等：等主人、等核准、等測試環境、等維護窗。</p>
+    <p class="g-p">Project Glasswing 的漏斗把同一件事畫成圖：發現可以平行化，驗證、揭露與修補不行。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/claude-com-resources-articles-seven-secu/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/claude-com-resources-articles-seven-secu/01.webp" alt="漏斗圖：60,727 個候選；6,265 個經外部資安公司複核、5,894 個確認有效、1,964 個經此路徑回報維護者；另有 3,315 個由 Anthropic 直接回報；合計回報 5,279、維護者確認 3,352、上游修補 1,424、910 份公告" width="1200" height="739" loading="lazy" decoding="async"></a>
+      <figcaption>60,727 個候選；其中 6,265 個經外部資安公司複核、5,894 個確認有效（94.1%），該路徑回報維護者 1,964 個；另有 3,315 個由 Anthropic 直接回報（可能含誤報）；合計回報 5,279、維護者確認 3,352、上游修補 1,424、910 份 CVE／GHSA 公告。流失發生在驗證、揭露與修補，不在發現。統計至 2026-12-05，Anthropic 自報。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Anthropic，<a href="https://claude.com/resources/articles/seven-security-projects-defenders-start-now" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">原文建議把修補改成制度：每個資產與 repo 指定主人，發現自動路由到人；依實際可利用性與可達性排序（EPSS、SSVC），不只看 CVSS 分數。</p>
+    <p class="g-p">作業系統更新、依賴的安全修補、base image 重建列為預先核准，不必排變更審查會；例行依賴更新先釘版本，等一段時間再採用，避免直接引進被投毒的套件。</p>
+    <p class="g-p">最常被跳過的一句：票關掉不等於漏洞消失，要在執行中的系統上驗證修復。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">審查：把威脅模型放進同一個 PR</h2>
+    <p class="g-p">⑤針對另一個時差：多數團隊只在設計階段做一次威脅模型，程式一改，文件就過期。</p>
+    <p class="g-p">原文的作法是把模型放進每個 repo，任何影響它的改動都在同一個 PR 更新；審查代理拿模型比對新增的入口、資料流、依賴與信任邊界。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/claude-com-resources-articles-seven-secu/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/claude-com-resources-articles-seven-secu/02.webp" alt="防守方迴圈圖：先一次性建好威脅模型與沙箱，之後重複發現、驗證、分流、修補四步，修補後再重掃" width="1200" height="571" loading="lazy" decoding="async"></a>
+      <figcaption>一次投資（威脅模型、沙箱）餵養重複迴圈：發現→驗證→分流→修補，再定期或隨每個新功能、每次 commit 重掃。原圖副標寫得很直接：發現容易平行化，瓶頸在之後每一步。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Anthropic，<a href="https://claude.com/resources/articles/seven-security-projects-defenders-start-now" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">先以顧問模式跑幾個 repo，調到開發者願意相信，再變成必要檢查並留下例外登錄；範圍要含代理自己寫的 PR，也要含 IaC 與 pipeline 設定。</p>
+    <p class="g-p">（編輯觀點：原文出自模型供應商，強制代理審查與其 Cyber Verification Program 對它有直接利益；抓漏率該由你拿自己的 10 個舊漏洞驗。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">應變與密碼學：兩件不能等的事</h2>
+    <p class="g-p">⑥的計畫常假設一兩天整隊，但入侵已不是這個量級：低嚴重度告警可能在有人開票前變成重大事故。</p>
+    <p class="g-p">解法是把決策往前搬：哪些圍堵動作可全自動、哪些值班可自行決定、哪些必須升級，事前寫清楚門檻。</p>
+    <p class="g-p">撤銷 session、隔離筆電可逆，適合自動化；關掉營收系統是商業決定，該由業務事前決定。證據蒐集、時間線與對外稿可交給代理，圍堵決策與揭露仍由人負責。</p>
+    <p class="g-p">也要準備回應工具本身掛掉：out-of-band 通訊、break-glass 帳號、離線 runbook 與聯絡清單。</p>
+    <p class="g-p">⑦原文自己承認依賴前面幾項：好的盤點、自動的憑證與金鑰輪替、快速安全的上線路徑，都會讓遷移變短。</p>
+    <p class="g-p">壓力來自政策：美國政府本月呼籲盡快轉向 NIST 後量子標準；原文與 OpenAI 的聯合聲明把自家遷移提前到 2027 上半年，關鍵系統更早。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先量測，再談預算。</b>七個第一步都是量測，數字就是預算書。</p>
+      <p><b>地基三項排前面。</b>沒有日誌、地圖與回滾，上層只剩加班（編輯推論）。</p>
+      <p><b>代理進流程要配身分與沙箱。</b>加速的同時也放大攻擊面。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">OpenRouter</span><a href="ai-code-review-sandbox.html">審查代理動手驗：bug 要跑得出來才算數</a><span class="d">2026-11-02</span></div>
+      <div class="g-relrow"><span class="s">Meta</span><a href="meta-jittesting.html">LLM 連夜寫測試：Meta 半年攔下 74 個隱私 SEV</a><span class="d">2026-10-30</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="human-review-loop.html">人類複核：把專家的理由寫成可重跑的評測</a><span class="d">2026-11-04</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文與其引用來源，圖解與小標為編輯整理，自繪圖為本站重繪。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-18 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

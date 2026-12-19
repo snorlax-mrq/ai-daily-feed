@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 自我演化 AI：六個落點，一個治理迴路 · AI 每日動態檔案</title>
+<meta name="description" content="Google〈Self evolving AI in practice〉導讀：六種企業模式共用一套治理迴路——沙箱評分、Pareto 與安全閘門、封存測試才准升級；含 47–68% 量測雜訊與兩個資安實測數字。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>自我演化 AI：六個落點，一個治理迴路</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Developers Blog〈Self evolving AI in practice: Six emerging enterprise patterns〉——Project Chrysalis 第二篇，把第一部分的治理藍圖鋪到六個企業場景</p>
+    <p class="g-meta">
+      <span>Google Developers</span>·<span>2026-12-18 發布</span>·<span>2026-12-18 收錄</span>·
+      <a href="https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>47–68%</b><span>同一個沒改動的技能，在 89 題上測 20 次的通過率區間</span></div>
+    <div class="g-stat"><b>23 分</b><span>卡片爭議代理：高出 64% 基線 23 分，仍在封存測試被否決</span></div>
+    <div class="g-stat"><b>0%（0/52）</b><span>Terraform 檢查器誤報，29 輪後；同時抓到 98.4%（60/61）</span></div>
+    <div class="g-stat"><b>約 5%</b><span>AlphaEvolve 技能優化在 Terminal-Bench 2.0 的通過率提升（相對手寫基線）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600"><strong>六種模式不是六條路，是同一個治理迴路的六次落地</strong>：模型權重不動，只改外面的 skills、記憶、護欄與控制邏輯。</p>
+
+    <h2 class="g-h2">迴圈才是主角，模式只是落點</h2>
+    <p class="g-p">這是系列第二篇：第一篇把同一張藍圖用在 SRE，這篇換成六個企業領域。</p>
+    <p class="g-p">原文把它拆成兩半：執行工作的 runtime agent，以及負責提案、離線評分、只放行已驗證改動的治理迴圈。</p>
+    <p class="g-p">理由是模型只是推理引擎；可靠度取決於外面的 harness——skills、記憶、護欄、工具與控制迴圈。</p>
+    <p class="g-p">原文的觀察很直白：手寫 skill 的表現常常不比不用 skill 好，靜態記憶會過期，固定護欄擋不住新的失敗模式。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/rsi-six-patterns/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/rsi-six-patterns/01.webp" alt="原文圖 1：固定模型權重下，內迴圈由經驗與 wiki 餵給 harness 提案者、再產出候選 harness；外迴圈用 Harbor 沙箱評分、Pareto 與安全閘門，才核准升上生產，被否決的理由回寫 wiki" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>升不升由外迴圈決定：內迴圈（經驗＋wiki → 提案者 → 候選 harness）只負責產出，右側 Harbor 沙箱評分與 Pareto、安全閘門才給通行證；被否決的理由與評估軌跡回寫 wiki，避免「優化失憶」。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">每個環節都有具名工具：WikiSkill、MemEvolve、ACE 管經驗，AlphaEvolve、AutoHarness、Meta-Harness 管提案，Harbor 管評分。</p>
+    <p class="g-p">（編輯觀點：這張圖的份量在右半邊——評分與閘門獨立於提案者，才擋得住自我加分。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">六個模式並列，原文未給排序</h2>
+    <p class="g-p">同樣的閉環被搬進六個場景；下表次序照原文敘述排列，是分類，不是成熟度排名。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>六個落點</b> — 並列選項，無先後順序</figcaption>
+      <div class="x-grid">
+        <div class="c"><b>Harness 演化</b><small>把 skills 與控制邏輯當可演化程式，固定權重下改</small></div>
+        <div class="c"><b>系統工程與最佳化</b><small>AlphaEvolve 用於賽事實時光學追蹤、空運艙位規劃</small></div>
+        <div class="c"><b>資安防禦</b><small>自動紅隊、組態漏洞、偵測準確度，以機器速度迭代</small></div>
+        <div class="c"><b>行銷與內容</b><small>專家建議與上線後 BigQuery 指標變成可開關的規則</small></div>
+        <div class="c"><b>銷售與漏斗</b><small>唯讀 CRM 軌跡、步級歸因、離線重播後才分批上線</small></div>
+        <div class="c"><b>個人化知識圖譜</b><small>Gemini Agent 把專案、文件、會議連成自更新圖</small></div>
+      </div>
+      <p class="x-src">本站整理，依原文章節順序整理；原文未給這六者的順序或優劣。</p>
+    </figure>
+
+    <p class="g-p">差異藏在「誰決定下一步」：光學追蹤要靠人決定下一個實驗，空運與資安則把數學規則、安全台帳鎖死後放手自動。</p>
+    <p class="g-p">空運那節的數字最具體：貪婪裝載在繁忙航班上浪費近五分之一容量；演化後的求解器零樣本跑完整段多月歷史排班，約兩分鐘、零航線錯誤。</p>
+    <p class="g-p">原文也自己劃線：銷售那一節明寫是設計指引（design guidance），不是實測成效。</p>
+    <p class="g-p">（編輯觀點：六節證據強度差很多，資安與空運有可複核的數字，行銷與銷售只有架構。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">先量測，再搜尋</h2>
+    <p class="g-p">同一個沒改動的技能，在 Terminal-Bench 2.0 的 89 題上測 20 次，通過率約 47% 到 68%；單次跑分分不出兩個候選。</p>
+    <p class="g-p">內部原型因此把量測放前面：AlphaEvolve 只改團隊標記為可編輯的部分，其餘鎖住，候選在模擬工作負載裡跑。</p>
+    <p class="g-p">通行證有三道：同一批案例上贏過現行版本、換一批新案例再贏一次、最後在封存案例上通過並未越過預設的傷害上限。</p>
+    <p class="g-p">2026 年 10 月，虛構銀行的卡片爭議代理就栽在最後一關：候選在 100 個封存案例上比 64% 基線高 23 分，仍被否決。</p>
+    <p class="g-p">理由具體：它在 30 個案例中有 1 個漏掉必要的升級通報，越過上限；加分有一部分來自補回起始 harness 漏掉的規則。</p>
+    <p class="g-p">（編輯觀點：加分手段與漏掉的流程可以同時存在，所以最後一關看傷害上限，不看分數。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">兩個資安實測：數字長什麼樣</h2>
+    <p class="g-p">兩個測試都用 Google 團隊自建的 benchmark，起點是一條手寫的關鍵字規則。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>測試</th><th>起點（原文基準）</th><th>演化後</th><th>樣本與輪數</th></tr></thead>
+        <tbody>
+          <tr><td data-l="測試"><b>Windows 攻擊偵測</b></td><td data-l="起點">關鍵字比對：30 個最終測試攻擊抓到 9 個（30.0%）</td><td data-l="演化後">行為式檢查：密碼竊取 2/7→6/7、防禦迴避 2/10→8/10、橫向移動 1/6→5/6</td><td data-l="樣本">60 個真實攻擊（7 個 MITRE ATT&amp;CK 階段）＋240 個非攻擊；30 輪</td></tr>
+          <tr><td data-l="測試"><b>Terraform 稽核</b></td><td data-l="起點">扁平字串比對：121 個缺陷抓到 26 個（21.5%）</td><td data-l="演化後">自建 HCL 解析器：98.4%（60/61），誤報 0%（0/52）</td><td data-l="樣本">319 個設定、206 個測試案例（Checkov、Trivy Checks、TerraGoat）；29 輪</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/rsi-six-patterns/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/rsi-six-patterns/02.webp" alt="原文圖 4：Windows 偵測自演化架構，資料 50% 練習、50% 最終測試；本地測試控制器只放行標記區塊的程式碼改動，AlphaEvolve 在 Gemini 上改寫，四道離線閘門把誤報壓到 0%，產出純 Python 規則" width="1200" height="900" loading="lazy" decoding="async"></a>
+      <figcaption>圖證明的是「閘門在執行前」：資料切 50% 練習、50% 最終測試，本地控制器只放行標記區塊的改動，四道離線驗證把誤報壓到 0%，最後產出的是純 Python 規則——測試時跑在單一 CPU 執行緒，執行時不呼叫模型。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">Terraform 檢查器另外抓到全部 54 個對外曝露缺陷，以及 17 個未見過服務的缺漏加密設定。</p>
+    <p class="g-p">兩組數字都出自 Google 團隊自建的 benchmark 與評分腳本（原文敘述，無第三方驗證）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先量測，再演化。</b>同一技能測 20 次，差距可達 21 個百分點。</p>
+      <p><b>人留在外迴圈。</b>突破要靠新感測器與除錯時，別急著把外迴圈自動化。</p>
+      <p><b>封存測試給否決權。</b>高出 23 分的候選照樣被擋，擋的是傷害不是分數。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers</span><a href="governed-self-evolving-agents.html">自演化 SRE 代理：治理包住演化，四道閘門守每個補丁</a><span class="d">2026-10-22</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="vista-harness-evolution.html">具身代理自進化：不改權重，改 Harness</a><span class="d">2026-11-08</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。文中兩張圖為原文圖，自託管後重製為 webp；圖解 A 為本站重繪，原文未給該六項的排序。47–68% 與 ~5% 為 Google 自測，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-18 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
