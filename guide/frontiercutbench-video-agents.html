@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 影片剪輯代理：225 題考出成片交付的斷點 · AI 每日動態檔案</title>
+<meta name="description" content="FrontierCutBench 用 225 題、9 類任務考 13 個代理：Manus 2.0 以 56.82 分登頂並拿下 5 類第一，GPT-6.3 Astra 56.79，13 個代理無一達到 60 分，專用剪輯工具反輸通用編程代理。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>影片剪輯代理：225 題考出交付斷點</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Einsia AI 旗下 Navers Lab 聯合多所高校發布的 FrontierCutBench 論文與評測報告，機器之心轉述；同場比較 10 個 CLI 代理與 3 個商業應用（含 Manus 2.0）。</p>
+    <p class="g-meta">
+      <span>機器之心（轉述 FrontierCutBench）</span>·<span>2026-12-19 發布</span>·<span>2026-12-21 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081636&idx=1&sn=d6a365108a60ae9c5afb2474b144314f" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>225 題／9 類</b><span>真實任務，素材最長 4 小時；訪談精剪要處理 30 分鐘到 4 小時</span></div>
+    <div class="g-stat"><b>56.82 分</b><span>Manus 2.0 總榜第一，9 類拿 5 類第一，225 題全數交出有效成片</span></div>
+    <div class="g-stat"><b>0 個</b><span>13 個受測代理中，沒有任何一個總分達到 60</span></div>
+    <div class="g-stat"><b>3 層評分</b><span>確定型 90 題純程式打分、參考引導型 90 題、開放型 45 題，權重相同</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">剪輯代理的難點不在單一動作，而在把「聽懂需求→下刀→交付可播放成片」串成一條不能斷的產線。</p>
+
+    <p class="g-p">原文指出既有評測各測一角：長片理解只給時間戳打分、影片編輯只看幾秒局部、程序化創作又脫離真實素材。</p>
+    <p class="g-p">FrontierCutBench 把三件事放進同一個框架，並要求交付物必須能完整解碼播放，部分任務還要附可編輯工程檔。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一題要走完的四步</b> — 單一主體的線性流程（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>1 感知</b><small>看完最長 4 小時的原始素材、音樂與參考素材</small></div>
+        <div class="ar">→</div>
+        <div class="fn"><b>2 規劃</b><small>判斷哪些內容留、故事怎麼講、畫面怎麼設計</small></div>
+        <div class="ar">→</div>
+        <div class="fn"><b>3 執行</b><small>叫用影片處理庫、CV 模型與渲染引擎，或直接寫程式生成</small></div>
+        <div class="ar">→</div>
+        <div class="fn hot"><b>4 驗證交付</b><small>渲染、檢查、交付；（硬門檻）完整解碼、交出工程檔、音樂未被改動，否則 0 分</small></div>
+      </div>
+      <p class="x-src">原文明確把流程分成感知→規劃→執行→驗證四步；本站僅重排為橫向鏈，未新增步驟。硬門檻屬評分規則，不是流程的第五步。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">九類任務，按「答案有多確定」分層打分</h2>
+    <p class="g-p">同一把尺量不了「找事件」和「多機位導播」：前者有唯一答案，後者允許創作差異。</p>
+    <p class="g-p">因此 9 類任務拆成三層，各配一套評分方式，最後統一折算成 0 到 100 分，三層權重相同。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>層</th><th>任務</th><th>怎麼打分</th></tr></thead>
+        <tbody>
+          <tr><td data-l="層"><b>L1 確定型（90 題）</b></td><td data-l="任務">找事件、摳像、修復</td><td data-l="打分">完全由程式打分，不用任何大模型評委</td></tr>
+          <tr><td data-l="層"><b>L2 參考引導型（90 題）</b></td><td data-l="任務">動效複刻、訪談精剪、音樂卡點</td><td data-l="打分">先看參考指標，再由盲評多模態評委（Gemini 4 Neon）找出帶時間戳的缺陷、按嚴重程度扣分，同一根因只扣一次</td></tr>
+          <tr><td data-l="層"><b>L3 開放型（45 題）</b></td><td data-l="任務">多機位導播、長片摘要、文件轉影片</td><td data-l="打分">音訊完整性、音畫同步等訊號檢查，再以源素材為證據的細則評分</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="g-p">九類依序是找事件、摳像、影片修復、動效複刻、訪談精剪、音樂卡點、多機位導播、長片摘要與文件轉影片。</p>
+    <p class="g-p">長度是刻意的門檻：找事件素材 20 到 90 分鐘，訪談精剪要處理 30 分鐘到 4 小時，長片摘要得把 45 到 180 分鐘的電影或講座壓成短片。</p>
+    <p class="g-p">音畫要一起剪對：找事件得保留原始同步音訊、修復不能傷到聲音、多機位切換時畫面須對齊同一條節目音軌。</p>
+    <p class="g-p">正式評測前，團隊用受控樣本檢驗 9 類評分器：從標準答案、逐級加重的缺陷到未剪輯原片，分數須嚴格單調下降。</p>
+    <p class="g-p">音樂卡點另有硬規則：曲子被打斷或錯位直接 0 分（原文把它同時當成音畫同步題）。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">主榜：前三名差不到 1 分，第四名掉 7.46 分</h2>
+    <p class="g-p">13 個代理含 10 個編程與多模態 CLI 代理、Manus 2.0，以及 ChatCut、CapCut EditPilot 兩款專用剪輯應用。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>總分前四名</b> — 0–100 分制，條愈長愈好（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar hot"><b>Manus 2.0</b><span class="t"><span style="--p:57"></span></span><i>56.82</i></div>
+        <div class="x-bar"><b>GPT-6.3 Astra</b><span class="t"><span style="--p:57"></span></span><i>56.79</i></div>
+        <div class="x-bar"><b>Gemini 4 Neon</b><span class="t"><span style="--p:56"></span></span><i>55.87</i></div>
+        <div class="x-bar"><b>GPT-6.2 Astra</b><span class="t"><span style="--p:48"></span></span><i>48.41</i></div>
+      </div>
+      <p class="x-src">資料為 9 類任務簡單平均（各類先平均、三層等權）後的主榜分數。原文另載：13 個代理有 7 個低於 41 分，且無一達到 60 分。</p>
+    </figure>
+
+    <p class="g-p">Manus 2.0 贏在廣度：9 類拿 5 類第一，並在參考引導型（65.26）與開放型（56.48）兩個層級雙冠。</p>
+    <p class="g-p">它領先最多的是最像剪輯師的幾類任務：訪談精剪 57.25、音樂卡點 52.05、多機位導播 54.84、長片摘要 52.18。</p>
+    <p class="g-p">第五個第一在找事件（37.51）——這一類它同樣排首位，只是分數本身不高。</p>
+    <p class="g-p">GPT-6.3 Astra 走另一條路：摳像第一（48.41）、影片修復 73.47 領先 Manus 11.89 分、動效複刻 94.61，比 Manus 2.0 高 8.12 分。</p>
+    <p class="g-p">同一個 Codex 底下，6.3 比 6.2 總分高 8.38 分，其中動效複刻由 64.37 跳到 94.61，單項進步 30.24 分。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">專用工具為什麼輸給通用代理</h2>
+    <p class="g-p">原文的意外結論是：為剪輯打造的應用，整體跑輸會寫程式的通用代理。</p>
+    <p class="g-p">（編輯推論：這類基準要求跨工具組合與臨時寫程式補洞，通用代理的泛用性反而成了優勢；原始碼與題庫已開源，可自行複核。）</p>
+    <p class="g-p">但 60 分的天花板說明另一件事：能交片，離「能交付專業成片」還有一段。</p>
+    <p class="g-p">（編輯推論：L2 的缺陷扣分由單一模型評委判定，原文只提供受控樣本的單調性檢驗，未給人類評分者的一致性數據。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>評測要考交付，不只考理解。</b>能解碼、能交工程檔，才叫完成任務。</p>
+      <p><b>通用性在這裡是優勢。</b>要跨工具、臨時寫程式補洞，專用工具的窄介面反而居劣勢。</p>
+      <p><b>60 分天花板是現況。</b>挑代理先看它擅長判斷還是精確執行。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">量子位</span><a href="agent-context-diet.html">文件減重：把給 agent 的規則搬進 linter</a><span class="d">2026-12-19</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="jianying-mcp-agent.html">剪片三條路：實測 MCP 最快，內建最省</a><span class="d">2026-12-19</span></div>
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="persistent-agent-patterns.html">常駐代理：六個模式，把觸發從人換成時間</a><span class="d">2026-12-19</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-21 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
