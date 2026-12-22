@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 供應鏈代理平台：把業務規則寫成契約 · AI 每日動態檔案</title>
+<meta name="description" content="Google 用 ADK、Gemini 4 Hydrogen、BigQuery、Spanner 與 MCP 整合 100+ 資料來源；語意契約鎖住必填 WHERE，SQL 先過 sqlglot 驗證，上線數週揪出多台冷水機短缺。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>供應鏈代理平台：把業務規則寫成契約</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google 開發者部落格，技術主管與技術專案經理撰寫的內部供應鏈 AI 平台架構與實戰案例。</p>
+    <p class="g-meta">
+      <span>Google Developers Blog</span>·<span>2026-12-22 發布</span>·<span>2026-12-23 收錄</span>·
+      <a href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>100+ 資料來源</b><span>橫跨十餘套營運、規劃與商業系統，含 ERP 採購單、供應商入口與工程 BOM</span></div>
+    <div class="g-stat"><b>9–12 個月以上</b><span>冷水機、發電機、變壓器等長交期機電資產的製造交期，漏一批就延後機房上線</span></div>
+    <div class="g-stat"><b>上線數週</b><span>就揪出一筆未標記的多台冷水機短缺（原文敘述，無第三方驗證）</span></div>
+    <div class="g-stat"><b>兩層 IAM</b><span>兩個入口共用同一道入口邊界；程式代理依開發者的 IAM 等級查詢</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Google 把 100+ 資料來源收攏成一層受治理的語意層：先查契約再寫 SQL，操作組與工程師共用同一份。</p>
+
+    <h2 class="g-h2">兩個瓶頸，一層共用語意層</h2>
+    <p class="g-p">冷水機、發電機、變壓器這類機電資產，在 ERP 採購單、供應商承諾入口、母約、工程 BOM 與工地排程之間流動。</p>
+    <p class="g-p">原文點明，重基建製造交期「9 到 12 個月以上」，一批設備沒算到，機房就延後上線。</p>
+    <p class="g-p">營運端想問「校區上線前冷水機是否訂足且獲承諾」，只能跨系統人工對帳，同步落差容易溜過。</p>
+    <p class="g-p">工程端要做儀表板、告警或流程工具，得自己找權威資料表、逐項申請權限，再手把手教 coding agent 弄懂規則。</p>
+    <p class="g-p">團隊因此用 ADK、Gemini 4 Hydrogen、BigQuery、Spanner、Gemini 的 agent search 與 MCP，在 Google Cloud 上建了內部平台。</p>
+    <p class="g-p">關鍵取捨是不要兩套系統：營運聊天與 IDE 裡的 coding agent，共用同一顆語意路由器與同一道入口 IAM。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/adk-supply-chain-agent/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/adk-supply-chain-agent/01.webp" alt="ADK 供應鏈平台架構圖：營運聊天與 IDE 經兩層 IAM 進入 ADK 編排" width="1200" height="620" loading="lazy" decoding="async"></a>
+      <figcaption>兩個入口（營運聊天、IDE 程式代理）走同一道兩層 IAM 與 ADK 編排，共用一顆語意路由器與受治理的資料層。<span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">概念優先語意路由：先查契約，再讓模型寫 SQL</h2>
+    <p class="g-p">原文警告：把幾十張寬 schema 倒進單一 prompt，會生出幻覺 join、漏掉必填過濾（如採購組織代碼、最新快照旗標），產出脆弱程式碼。</p>
+    <p class="g-p">改成概念優先：每個工作流先過語意路由器，業務概念寫成版本化契約，載明權威資料表、必填 WHERE、快照釘選與來源優先序。</p>
+    <p class="g-p">例：問直營與整合商通路的供應商交貨，契約強制四路 UNION ALL 與資料庫端 COUNT(DISTINCT site)，不許模型只查單表或在文字裡去重。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/adk-supply-chain-agent/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/adk-supply-chain-agent/02.webp" alt="對照圖：原始 schema 直入 prompt 的失敗鏈，對比概念優先 ADK 加 Remote MCP 的治理鏈" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>左欄是原始 schema 直入 prompt 的失敗鏈；右欄把兩層 IAM、語意契約與 sqlglot 驗證層層前置（驗證在模型產出的查詢進倉之前），才得到有出處的答案。<span class="g-fig-src">圖／Google Developers Blog，<a href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">（編輯推論：把規則搬出 prompt、寫進版本化目錄，等於讓治理規則能像程式碼一樣被審查，而不是靠模型記性。）</p>
+    <p class="g-p">取證分兩路並行。結構化：每句 GoogleSQL 先過 sqlglot 的 AST 翻譯與驗證，強制欄位限定與快照釘選，邊界錯誤自動重試修補，才送到 Spanner 或 BigQuery。</p>
+    <p class="g-p">非結構化：合約稽核先用 Gemini 的 agent search 縮小候選，再對 Cloud Storage 平行 map-reduce 抽出 JSON 欄位（觸發事件、比例、天數、原文條款），由確定性 Python 彙總。</p>
+    <p class="g-p">原文的硬規矩是：LLM 只做非結構化抽取，絕不做精確算術；加總、差異檢查與權責分派交給 Python 與 SQL。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">一道治理邊界，兩種使用者</h2>
+    <p class="g-p">同一顆語意路由器、schema 目錄與受防護 SQL 工具，包成託管的 Remote MCP 伺服器與 agent plugin，放在公司 SSO 與兩層 IAM 後面。</p>
+    <p class="g-p">營運端拿到互動助理與 Control Tower，只稽核、不自主覆寫計畫；工程端在 AI IDE 連上 Remote MCP，coding agent 自動找到權威資料表與治理規則，並依開發者 IAM 等級試查。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>治理關卡</th><th>原文做法</th><th>擋掉什麼</th></tr></thead>
+        <tbody>
+          <tr><td data-l="治理關卡"><b>入口兩層 IAM</b></td><td data-l="原文做法">聊天與程式代理同一道 SSO 入口，權限等級在入口決定，不由模型選</td><td data-l="擋掉什麼">模型自選更高的存取範圍</td></tr>
+          <tr><td data-l="治理關卡"><b>概念優先語意路由</b></td><td data-l="原文做法">業務概念寫成版本化契約：權威表、必填 WHERE、快照釘選、來源優先序</td><td data-l="擋掉什麼">幻覺 join 與漏掉的必填過濾</td></tr>
+          <tr><td data-l="治理關卡"><b>sqlglot AST 驗證</b></td><td data-l="原文做法">送出前檢查欄位限定與快照，語法或 schema 邊界錯誤自動重試修補</td><td data-l="擋掉什麼">未驗證 SQL 直接打到 Spanner／BigQuery</td></tr>
+          <tr><td data-l="治理關卡"><b>agent search＋map-reduce</b></td><td data-l="原文做法">先搜尋縮小候選，平行抽出 JSON 欄位，再由 Python 彙總校驗</td><td data-l="擋掉什麼">模型在文字裡估算金額與天數</td></tr>
+          <tr><td data-l="治理關卡"><b>Remote MCP</b></td><td data-l="原文做法">同一份目錄開放給 IDE 內 coding agent，套用開發者 IAM 等級</td><td data-l="擋掉什麼">各團隊重造 schema 知識與權限申請</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理，非原文圖；原文未給此對照表。</p>
+
+    <p class="g-p">實戰第一案：一批冷水機完成早期站點分配後，上游規劃同步把直送工地的列漏掉，讓數十台已交付機組被重複計成可用緩衝。</p>
+    <p class="g-p">一名供應鏈經理與供應規劃師用 agent 一次對完 ERP 採購單、供應商收貨、交貨問題單與規劃記錄，立刻標出未入帳的缺口。</p>
+    <p class="g-p">原文稱管理層因此在校區上線前數個月修正採購單、重配緩衝（原文敘述，無第三方驗證）；同一層後來也長出 BOM 定價引擎與區域 agentic 儀表板。</p>
+    <p class="g-p">原文收束成四句：語意契約當一級程式碼管、同一層同時服務操作員與 coding agent、LLM 抽欄位但不做算術、每個答案都帶來源表與快照日。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先簽語意契約，再讓模型寫 SQL。</b>規則寫進版本化目錄才擋得住幻覺 join。</p>
+      <p><b>LLM 只抽欄位，不算數。</b>加總、差異與權責分派交給 Python 與 SQL。</p>
+      <p><b>一道邊界，服務兩種人。</b>Remote MCP 讓 IDE 代理吃同一份目錄。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google DeepMind</span><a href="agent-security-oversight.html">代理安全監督：先擋動作，再談自主</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="langsmith-coding-agent.html">公司程式代理四問：身分、權限、核准與存證</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">量子位（轉述 360 安全研究）</span><a href="ai-vuln-swarm.html">低危不等於低優先：AI 把漏洞串成 RCE 鏈</a><span class="d">2026-12-22</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，圖解與小標為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-23 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

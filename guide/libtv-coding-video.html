@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 對話框成製片廠：程式碼成片按任務計費 · AI 每日動態檔案</title>
+<meta name="description" content="LibTV 上線程式碼成片（Beta）：對話框一句話，代理聯網找素材、寫程式、呼叫 Blender 建模到渲染；2 款模型 3 檔思考，量子位自報 50 秒廣告約 7 分 18 秒、215 積分。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>對話框成製片廠：程式碼成片按任務計費</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：量子位編輯實測 LibTV 程式碼成片（Beta），逐支給出參數、提示詞與積分消耗</p>
+    <p class="g-meta">
+      <span>量子位</span>·<span>2026-12-21 發布</span>·<span>2026-12-23 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247971699&amp;idx=1&amp;sn=61bf33b16208637bd22338b146a38c35" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>Beta</b><span>LibTV 上線程式碼成片（Coding Video），網頁端對話即生成，免開程式編輯器</span></div>
+    <div class="g-stat"><b>2 款 × 3 檔</b><span>首批 Lib Motion Pro、Lib Motion High Speed；思考強度低、中、高</span></div>
+    <div class="g-stat"><b>3 項參數</b><span>模型、畫面比、影片長度；入口見廣告製作、3D 動畫、知識科普</span></div>
+    <div class="g-stat"><b>11 組鏡頭</b><span>60 秒羅馬競技場復原，原文說用 11 組電影化鏡頭搭配 GPU 合成</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">LibTV 把程式碼成片搬進網頁對話框：一句話下指令，代理自己聯網找素材、寫程式、建模、音畫同步到渲染，成品再按任務複雜度扣積分。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>一句話到成片</b> — 代理一條龍做的六件事（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>1 一句話</b><small>內容、風格、鏡頭；可附參考圖</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>2 聯網找素材</b><small>自主檢索、構思腳本</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>3 寫程式、3D 建模</b><small>自寫自執行程式，呼叫 Blender 等工具</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>4 音畫同步</b><small>配音、配樂對上畫面</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>5 高畫質渲染</b><small>高畫質輸出</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>6 成片與帳單</b><small>列積分總量與消耗明細</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文只用文字列這串步驟（「從…到…再到」與「像…全梭哈」），未畫流程、未編號，也未給各步耗時。末格積分帳單出自原文對計費的敘述。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">網頁端的程式碼成片</h2>
+    <p class="g-p">LibTV 近期正式上線「程式碼成片（Beta）」：在網頁端直接 Coding Video，量子位編輯說自己全程沒打開程式編輯器。</p>
+    <p class="g-p">原文描述的做法是：大語言模型自寫、自執行程式，並呼叫 Blender 等專業工具，把圖形學幾十年的累積搬進 AI 影片。</p>
+    <p class="g-p">原文用一句話交代這串流程，沒有給任何一段的耗時；整條鏈由 AI 自己跑完，人只出指令。</p>
+    <p class="g-p">操作上選「廣告製作」「3D 動畫」「知識科普」等入口，進到 Agent 對話介面，把內容、風格與鏡頭要求寫給它。</p>
+    <p class="g-p">參數只有模型、畫面比、影片長度三項；首批模型是 Lib Motion Pro 與 Lib Motion High Speed，思考強度分低、中、高三檔。</p>
+    <p class="g-p">原文的鋪陳是：目前不少 Coding 生成仍得靠 Codex 這類專業 Agent，配環境、調 Blender、處理報錯，門檻足以勸退沒有程式底子的創作者。</p>
+    <p class="g-p">原文稱這波熱潮由 GPT-6.3 Astra 帶起，並舉網友用程式復刻《清明上河圖》、復活古建築等作品；這些例子原文未附驗證或連結。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">計費看任務，不看片長</h2>
+    <p class="g-p">原文對比：傳統影片模型按生成時長計費，LibTV 程式碼成片（Beta）改依任務複雜度與算力消耗動態計費。</p>
+    <p class="g-p">成片後平台會列出這次的積分總量與消耗明細，原文形容帳單透明，也讓成本多一點調配空間。</p>
+    <p class="g-p">量子位自報的經驗值是常規 30 秒影片約 100–300 積分；25 秒品牌混剪約 105、32 秒產品廣告約 165。</p>
+    <p class="g-p">下表每一列都是量子位在自家題材上的自測，原文未提供同題對照，也未逐一說明失敗與重試次數（僅科普那支提到全程零抽卡）。</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>Demo（量子位自報）</th><th>片長</th><th>思考強度</th><th>耗時</th><th>積分</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Demo"><b>AI 設計網站廣告</b></td><td data-l="片長">50 秒</td><td data-l="思考強度">中</td><td data-l="耗時">約 7 分 18 秒</td><td data-l="積分" class="n">215</td></tr>
+          <tr><td data-l="Demo"><b>透明耳機廣告</b>（2,400 幀）</td><td data-l="片長">50 秒</td><td data-l="思考強度">高</td><td data-l="耗時">原文未給</td><td data-l="積分" class="n">2,364</td></tr>
+          <tr><td data-l="Demo"><b>羅馬競技場復原</b></td><td data-l="片長">60 秒</td><td data-l="思考強度">中</td><td data-l="耗時">約 6 分鐘</td><td data-l="積分" class="n">443</td></tr>
+          <tr><td data-l="Demo"><b>Anthropic 報告知識科普</b></td><td data-l="片長">55 秒</td><td data-l="思考強度">中</td><td data-l="耗時">12 分鐘</td><td data-l="積分" class="n">217</td></tr>
+          <tr><td data-l="Demo"><b>100 年法國女性時尚</b></td><td data-l="片長">60 秒</td><td data-l="思考強度">中</td><td data-l="耗時">13 分鐘</td><td data-l="積分" class="n">262</td></tr>
+          <tr><td data-l="Demo">品牌混剪</td><td data-l="片長">25 秒</td><td data-l="思考強度">原文未給</td><td data-l="耗時">原文未給</td><td data-l="積分" class="n">約 105</td></tr>
+          <tr><td data-l="Demo">產品廣告</td><td data-l="片長">32 秒</td><td data-l="思考強度">原文未給</td><td data-l="耗時">原文未給</td><td data-l="積分" class="n">約 165</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；積分愈少愈好。全部數字為量子位自報（非第三方驗證），基準日為原文 2026-12-21 發布。前五列模型皆 Lib Motion Pro；末兩列是原文舉例，未給模型、思考強度與耗時。原文未給這張跨任務對照。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>同為 50 秒，積分差約 11 倍</b> — 片長相同，任務與思考檔位不同（本站換算）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>網站廣告・中檔</b><span class="t"><span style="--p:9"></span></span><i>215</i></div>
+        <div class="x-bar hot"><b>耳機廣告・高檔</b><span class="t"><span style="--p:100"></span></span><i>2,364</i></div>
+      </div>
+      <p class="x-src">積分愈少愈好；兩數皆為量子位自報（非第三方驗證），基準日為原文 2026-12-21 發布。條長依 2,364 與 215 比例（本站換算，原文未給此比值）；兩支任務不同，差額不能全歸因於思考強度（編輯觀點）。</p>
+    </figure>
+
+    <p class="g-p">耳機那支原文說，因涉及大量複雜場景與三維特效才選了高檔思考；並提醒按任務複雜度靈活選檔。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">思考強度怎麼選，過程可插手</h2>
+    <p class="g-p">原文的選檔建議只有兩句：簡單影片、常規混剪、基礎產品展示，中低檔思考基本夠用。</p>
+    <p class="g-p">涉及複雜三維建模、精密結構拆解、多場景與大量鏡頭銜接時，原文更建議開高檔。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>三檔思考強度</b> — 原文給的選檔建議（本站整理，非原文圖）</figcaption>
+      <p class="x-grid-h">三檔並列；原文未定義各檔界線，也未給跨檔實測</p>
+      <div class="x-grid">
+        <div class="c"><b><i>低</i>低檔</b><small>原文未單獨指定情境，只納入「中低檔基本夠用」那句建議</small></div>
+        <div class="c"><b><i>中</i>中檔</b><small>五支具名 Demo 有四支用這檔；適用情境同上一句建議</small></div>
+        <div class="c"><b><i>高</i>高檔</b><small>複雜三維建模、精密結構拆解、多場景與大量鏡頭銜接；耳機廣告即用此檔</small></div>
+      </div>
+      <p class="x-src">本站整理，非原文圖；「四支用中檔」為本站清點（網站廣告、羅馬競技場、知識科普、時尚百年）。原文未給三檔的費率、耗時或畫質差異。</p>
+    </figure>
+
+        <p class="g-p">生成時能看到 Agent 的思考進度與逐項素材生成；不滿意還能在對話框續提修改意見，邊看成片邊改。</p>
+    <p class="g-p">真功夫在提示詞：網站廣告那支把 50 秒分鏡、轉場、配色與配樂全寫進提示詞，原文附全文。</p>
+    <p class="g-p">羅馬競技場那支走 3D 動畫入口，提示詞開頭就寫明呼叫 Blender；原文說該片以 Blender 三維投影與攝影機運鏡、GPU 合成。</p>
+    <p class="g-p">知識科普那支拿 Anthropic 訓練資料報告做可視化，原文稱全程零抽卡。</p>
+    <p class="g-p">（編輯觀點：五支全是量子位自家題材自測，LibTV 未公布官方基準；積分與售價怎麼換算，原文也沒交代。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>賣點是免開編輯器。</b>門檻從配環境降到寫提示詞。</p>
+      <p><b>計費單位換了。</b>片長不是關鍵，任務複雜度與算力才是。</p>
+      <p><b>數字全是自報。</b>沒有第三方與同題對照，成本要自己再測。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google DeepMind</span><a href="agent-security-oversight.html">代理安全監督：先擋動作，再談自主</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-supply-chain-agent.html">供應鏈代理平台：把業務規則寫成契約</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="langsmith-coding-agent.html">公司程式代理四問：身分、權限、核准與存證</a><span class="d">2026-12-22</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；原文無圖可引，全部圖解為本站重繪，原文未給這些排序與對照；實測數字皆為量子位自報，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-23 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

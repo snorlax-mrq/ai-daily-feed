@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 公司程式代理四問：身分、權限、核准與存證 · AI 每日動態檔案</title>
+<meta name="description" content="公司程式代理要答四問：依誰的身分、能做什麼、誰核准 PR、怎麼查 trace；LangChain 用 Managed Agents 把每項能力拆成檔案，並引 Stack Overflow 調查稱 73% 開發者每天用 AI 助理與代理。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>公司程式代理四問：身分、權限、核准與存證</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain Blog〈How to Build a Company Coding Agent with LangSmith〉——Managed Agents 實作教學，逐步（Step 0–12）說明各檔案與設定，多數步驟附程式碼片段</p>
+    <p class="g-meta">
+      <span>LangChain Blog</span>·<span>2026-12-22 發布</span>·<span>2026-12-23 收錄</span>·
+      <a href="https://www.langchain.com/blog/how-to-build-a-company-coding-agent" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>73%</b><span>Stack Overflow 最近調查：開發者每天使用 AI 助理與代理</span></div>
+    <div class="g-stat"><b>1 個必填檔</b><span>agent.py 是唯一必填檔；harness 與模型在此宣告，middleware、interrupt_on 之後也加在這裡</span></div>
+    <div class="g-stat"><b>2 種連線</b><span>GitHub 連線分 agent-scoped 與 user-scoped</span></div>
+    <div class="g-stat"><b>50%</b><span>LangChain 自報：Managed Agents 的 run 由排程觸發</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">LangSmith Managed Agents 把全隊共用的程式代理拆成檔案：Slack 接單、排程跑、PR 要人核准，每次執行自動留 trace。</p>
+
+    <p class="g-p">公司程式代理是全隊共用的一個 agent，跑在公司各個 repo 上，可代表公司、也可代表個人行動。</p>
+    <p class="g-p">程式代理的本事也已超出讀碼：會找並寫出自己的改善、推到 GitHub、開 PR、各自服務多位使用者，還能跨 Slack 這類來源工作。</p>
+    <p class="g-p">原文先列四問：依誰的身分行動、被允許做什麼、哪些動作要人工簽核、怎麼看見它做了什麼。</p>
+    <p class="g-p">LangChain 說答案都在 company harness：這個共用底座讓 agent 待在人們原本工作的地方、驗證身分、保存記憶、在沙箱跑程式，也能排程執行。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/langsmith-coding-agent/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/langsmith-coding-agent/01.webp" alt="原文架構圖：11 個編號零件——Slack 與排程把請求送進 agent harness，instructions、skills、memory 掛在模型下方，沙箱裡是 codebase，經 Approval 才到 GitHub，底部輸出 Traces" width="1200" height="669" loading="lazy" decoding="async"></a>
+      <figcaption>這張圖證明公司的程式代理不是「一個模型」：Slack（8）與排程（9）把請求送進 agent harness（1），模型讀 instructions（2）、skills（3）、memory（10），沙箱（4）裡的 codebase（5）要過 Approval（7）才進 GitHub（6），每次執行落成 Traces（11）。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/how-to-build-a-company-coding-agent" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">原文把團隊力氣收斂成兩件事：塑造 agent 知道什麼，以及挑它能連到的服務；伺服器與 runtime 交給平台。</p>
+    <p class="g-p">四問的答案分散在原文各步，下面這張表是編輯依原文整理的落點，不是原圖。</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>原文的四問</th><th>原文給的機制</th><th>塞進哪個檔案</th></tr></thead>
+        <tbody>
+          <tr><td data-l="四問"><b>依誰的身分行動？</b></td><td data-l="機制">連線範圍決定 PR 掛誰的名字；Slack 頻道的每個 run 以發訊者身分執行</td><td data-l="檔案"><code>tools/mcp.py</code>、<code>channels/slack.py</code></td></tr>
+          <tr><td data-l="四問"><b>被允許做什麼？</b></td><td data-l="機制">工具白名單、沙箱隔離、模型與工具呼叫次數上限</td><td data-l="檔案"><code>tools/mcp.py</code>、<code>sandbox/</code>、<code>middleware/</code></td></tr>
+          <tr><td data-l="四問"><b>哪些動作要人工簽核？</b></td><td data-l="機制"><code>interrupt_on</code> 點名工具，run 暫停等 approve 或 reject</td><td data-l="檔案"><code>agent.py</code></td></tr>
+          <tr><td data-l="四問"><b>怎麼看見它做了什麼？</b></td><td data-l="機制">每次 run 自動進 LangSmith trace，原文稱無須額外程式碼</td><td data-l="檔案">平台端，不由專案檔案定義</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；原文在開頭列四問、答案散在 Step 1–12，未給這張對照表。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">一個能力，一個檔案</h2>
+    <p class="g-p">專案骨架由 mda CLI 產生；<code>agent.py</code> 是唯一必填檔，用 <code>define_deep_agent</code> 宣告 harness（此例是開源 Deep Agents）與模型，模型只是單一參數、廠商不限。</p>
+    <p class="g-p"><code>instructions.md</code> 是每一輪都在場的系統提示核心；skills 相反，啟動只載名稱與描述，任務需要才讀全文，為的是避開 context 膨脹。</p>
+    <p class="g-p">middleware 是作者決定何時跑的程式碼，不像工具交給模型挑；原文範例是複製 repo、擋 GitHub token、模型呼叫上限 50、push_files 上限 5。</p>
+    <p class="g-p">沙箱每次對話各一個、互不重疊；<code>idle_ttl_seconds</code> 與 <code>default_timeout</code> 原文都標為選填。</p>
+
+    <div class="x-scroll" style="margin-top:14px">
+      <table class="x-tbl">
+        <thead><tr><th>檔案／目錄</th><th>職責（原文）</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="檔案"><b>agent.py</b></td><td data-l="職責">定義 harness、選模型</td><td data-l="限定語">唯一必填檔；Deep Agents 對模型廠商中立，可選各家的支援模型</td></tr>
+          <tr><td data-l="檔案"><b>instructions.md</b></td><td data-l="職責">設定 agent 行為的系統提示</td><td data-l="限定語">內容是系統提示核心，每一輪都看得到</td></tr>
+          <tr><td data-l="檔案"><b>skills/</b></td><td data-l="職責">任務型 playbook，每個 skill 一個子目錄與 SKILL.md</td><td data-l="限定語">啟動時只載名稱與描述，需要時才讀全文</td></tr>
+          <tr><td data-l="檔案"><b>sandbox/</b></td><td data-l="職責">隔離的檔案系統與 shell</td><td data-l="限定語">每次對話各一個；兩個逾時參數皆選填</td></tr>
+          <tr><td data-l="檔案"><b>middleware/</b></td><td data-l="職責">在執行特定位點自動跑的程式碼</td><td data-l="限定語">跑的時間由作者決定，不是模型；改政策走程式碼審查</td></tr>
+          <tr><td data-l="檔案"><b>tools/mcp.py</b></td><td data-l="職責">接 GitHub MCP server 取工具</td><td data-l="限定語">白名單只開 4 個工具：create_branch、push_files、create_pull_request、list_pull_requests</td></tr>
+          <tr><td data-l="檔案"><b>channels/</b></td><td data-l="職責">讓 agent 出現在 Slack 等服務</td><td data-l="限定語">每個 run 以發訊者身分執行</td></tr>
+          <tr><td data-l="檔案"><b>schedules/</b></td><td data-l="職責">週期性執行，cron 到點收 prompt</td><td data-l="限定語">結果送往 deliver_to 指定的頻道</td></tr>
+          <tr><td data-l="檔案"><b>memory.py</b></td><td data-l="職責">跨對話保留知識</td><td data-l="限定語">agent 與 user 兩層分開宣告</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-src">本站整理；檔名、職責欄照原文的專案樹與各 Step 敘述，數值（50、5）為原文範例值，不是建議值。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">身分先選邊，閘門與留痕</h2>
+    <p class="g-p">連線範圍決定 PR 上掛誰的名字：agent-scoped 是大家共用一份憑證，像服務帳號，只有一個身分可稽核、一把憑證可撤銷。</p>
+    <p class="g-p">user-scoped 由各人授權自己的 GitHub 帳號，PR 開在發問者名下，而且 agent 只能觸及該使用者原本就存取得到的範圍。</p>
+    <p class="g-p">LangChain 自家代理兩者並用：回訊息時以發問者身分行動，背景審 PR 時用自己的 GitHub app 身分。</p>
+    <p class="g-p"><code>interrupt_on</code> 點名要先停的工具：原文以 <code>github__create_pull_request</code> 為例，其他敏感工具可比照加入；決策只有 approve 與 reject，run 會停下來等人。</p>
+    <p class="g-p">沙箱 auth proxy 把密鑰留在 LangSmith workspace，只附加到發往允許清單目的地的對外請求，agent 因此看不到密鑰。</p>
+    <p class="g-p">記憶分兩層：agent memory 存團隊共用事實（例如測試怎麼跑），user memory 存個人偏好，免得好惡外溢到別人的 PR。</p>
+    <p class="g-p">Slack 的每個 run 都以發訊者身分執行，原文說這正是 user-scoped 連線與 user memory 能成立的原因；原文另稱半數 Managed Agents run 由排程觸發（LangChain 自報，無第三方驗證）。</p>
+    <p class="g-p">同事可在頻道點名它、私訊它、或在 thread 續問；排程範例是每天早上 8 點把 open PR 清單貼進 Slack 頻道（時區美國西岸）。</p>
+    <p class="g-p">上線前 <code>mda dev</code> 在 LangSmith Studio 對話並查 trace，之後 <code>mda deploy</code> 到 Agent Server；原文稱在本機開發與部署免費、Agent Server 可用 Plus 免費試用到 2026-12-31（原廠敘述，無第三方驗證）。</p>
+    <p class="g-p">trace 不用另外寫程式：原文字面列出誰啟動這個 run、每個模型與工具呼叫，以及途中的錯誤與延遲。</p>
+    <p class="g-p">（編輯觀點：槓桿在檔案邊界——權限、核准、記憶各佔一個位置，審一份 diff 就審了整個代理的行為。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>風險在憑證，不在模型。</b>連線層級要先選，才談功能。</p>
+      <p><b>核准與 trace 都要是標配。</b>共用系統上，原文明示 PR 需人簽核。</p>
+      <p><b>檔案邊界就是權限邊界。</b>審一份 diff，就審了代理行為。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google DeepMind</span><a href="agent-security-oversight.html">代理安全監督：先擋動作，再談自主</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-supply-chain-agent.html">供應鏈代理平台：把業務規則寫成契約</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">量子位（轉述 360 安全研究）</span><a href="ai-vuln-swarm.html">低危不等於低優先：AI 把漏洞串成 RCE 鏈</a><span class="d">2026-12-22</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文，架構圖為原文圖、自託管於本站，兩張對照表為本站整理；50% 為 LangChain 自報，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-23 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

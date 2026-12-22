@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理安全監督：先擋動作，再談自主 · AI 每日動態檔案</title>
+<meta name="description" content="Google DeepMind 的安全監督代理導讀：在代理動手前檢查動作，多數決策寫在程式碼、必要才叫 AI；對抗測試攻擊少 4 倍、Gray Swan 評估近 3 倍、內部近 99% 動作不被打擾。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理安全監督：先擋動作，再談自主</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google DeepMind 官方部落格〈Bringing real-time security oversight to AI agents〉——內建安全監督代理的早期評估，附一份技術白皮書說明如何防 prompt injection。</p>
+    <p class="g-meta">
+      <span>Google DeepMind</span>·<span>2026-12-22 發布</span>·<span>2026-12-23 收錄</span>·
+      <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>4×</b><span>對抗代理直攻系統時，成功攻擊次數為純 AI 監控的四分之一（Google 自測）</span></div>
+    <div class="g-stat"><b>近 3×</b><span>Gray Swan AI 第三方評估：搭配既有防護後，成功的提示注入攻擊少近 3 倍</span></div>
+    <div class="g-stat"><b>近 99%</b><span>Google 線上內部工作流的動作不被打擾，照常放行</span></div>
+    <div class="g-stat"><b>數千萬筆</b><span>Google 內部線上開發者動作目前已受此代理保護</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Google DeepMind 的安全監督代理守在代理動手之前：多數決策寫在程式碼裡，必要時才叫 AI 推理。</p>
+
+    <h2 class="g-h2">多出一層攻擊面，位置在「動作前」</h2>
+    <p class="g-p">原文說它是 Google DeepMind 的內建安全監督代理，與既有的模型層、系統層防護並行。</p>
+    <p class="g-p">自主代理會真的動手：跑指令、讀外部內容、跨多步流程存取檔案。</p>
+    <p class="g-p">對手把惡意指令藏進普通內容，例如網頁、文件或程式碼倉庫，誘導代理濫用自身權限外洩資料或執行未授權的程式。</p>
+    <p class="g-p">原文的難題寫得直白：靜態安全規則管不住開放式任務，而獨立的 AI 監控本身也會被騙。</p>
+    <p class="g-p">因此它被定位成「動作前」的主動防禦，檢查的是多步流程裡的真實動作，不只檢查提示詞與輸出。</p>
+    <p class="g-p">原文設計的三種結局：例行工作靜默放行、偵測到的威脅自動封鎖、高風險動作先暫停待准或直接中止。</p>
+    <p class="g-p">高風險的例子是送資料到不熟悉的網站，或刪掉還沒存檔的工作。</p>
+    <p class="g-p">部署上，它已在 Google Antigravity 的 Auto mode 對個人初步推出，先從跑指令、開網頁連結等關鍵動作做起。</p>
+    <p class="g-p">另一條線是 Gemini app 的程式碼執行。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">混合式：AI 只接升級分支</h2>
+    <p class="g-p">原文把關鍵的設計取捨講成一件事：選擇性地呼叫 AI，而不是把安全決策整包交給單一龐大的 AI 監控。</p>
+    <p class="g-p">大多數決策在程式碼裡做完，AI 只負責有針對性的任務；原文說這讓決策更可靠、也更難被繞過。</p>
+    <p class="g-p">需要時才呼叫持續更新的 Google 工具，例如 Open Source Insights，在已知惡意程式碼執行前先擋下。</p>
+    <p class="g-p">它也在同一場 session 內追蹤檔案與資料的來源，藉此識別跨多步的攻擊。</p>
+    <p class="g-p">順帶處理日常失誤：誤刪專案檔案、執行難以復原的指令。</p>
+    <p class="g-p">原文說這些檢查合起來才算完整的安全監督代理，測試採端到端評估，並在部分內部與外部產品逐步推出。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/agent-security-oversight/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/agent-security-oversight/02.webp" alt="原圖流程圖：混合式評估流程。提議的動作先過確定性檢查，經 escalate 才進 LLM-as-judge，再跑補充檢查，最後給出 Allow、Ask 或 Deny 裁決；下方狀態追蹤持續提供輸入並回寫更新" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>能由確定性規則判進或判出的動作走 fast path 直接到裁決；走了 escalate 才輪到 AI 裁判（LLM-as-judge），再跑補充檢查。狀態追蹤橫貫全程，裁決結果回寫更新它。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google DeepMind，<a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">圖上的裁決只有三種：Allow、Ask、Deny，對應放行、先問、拒絕。</p>
+    <p class="g-p">（編輯觀點：把 AI 放在升級分支、而非主幹，才是這套設計真正可審計的地方。）</p>
+    <p class="g-p">原文另附技術白皮書，載明完整架構、benchmark 結果與未解的研究問題。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">四項成效，對照基準各不相同</h2>
+    <p class="g-p">原文列了四組數字，但對照口徑各異：純 AI 監控、單靠既有防護、自家紅隊、線上工作流。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>測試場景</th><th>對照基準</th><th>原文結果</th><th>歸屬與限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="測試場景"><b>對抗代理直攻系統</b>，用外部開源攻擊框架</td><td data-l="對照基準">純 AI 監控</td><td data-l="原文結果">成功攻擊少 4 倍</td><td data-l="歸屬與限定語">Google 自家測試（自報）</td></tr>
+          <tr><td data-l="測試場景"><b>Gray Swan AI 評估</b>，代理使用 Gemini 3.8 Flash</td><td data-l="對照基準">只靠既有防護</td><td data-l="原文結果">成功的提示注入攻擊少近 3 倍</td><td data-l="歸屬與限定語">第三方（Gray Swan AI）評估，非 Google 自測</td></tr>
+          <tr><td data-l="測試場景"><b>多代理協作紅隊</b>，協同製作間接提示注入</td><td data-l="對照基準">原文未寫明對照組</td><td data-l="原文結果">成功攻擊砍半</td><td data-l="歸屬與限定語">基於 Google 近期的紅隊研究（自報）</td></tr>
+          <tr><td data-l="測試場景"><b>Google 線上內部工作流</b></td><td data-l="對照基準">無對照組</td><td data-l="原文結果">近 99% 動作不被打擾</td><td data-l="歸屬與限定語">線上部署敘述（自報）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="g-p">表為本站重繪整理；原文只以四個條列分述，未給對照表，也未標各項樣本數。</p>
+    <p class="g-p">四項裡只有 Gray Swan 那一項出自 Google 之外；其餘三項都是自家測試與線上敘述。</p>
+    <p class="g-p">（編輯推論：四項數字各換基準，不能相加，也不是同一口徑的提升幅度。）</p>
+    <p class="g-p">原文最後把話收在堆疊上：這只是縱深防禦的其中一層。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/agent-security-oversight/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/agent-security-oversight/01.webp" alt="原圖資訊圖：AI 代理的多層防禦，四個堆疊層由帳號安全與威脅情報、代理層防護（行為監控與安全監督代理）、模型對齊與防護，到基礎設施安全" width="1200" height="675" loading="lazy" decoding="async"></a>
+      <figcaption>監督代理被畫在「代理層防護」內、與行為監控並列，不是獨立外掛；上下三層各管帳號安全、模型對齊與基礎設施。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google DeepMind，<a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">原文列出的既有層：模型層防護、跨多層的 AI 監控、隔離與沙箱、資料外洩防護政策、身分與存取控制。</p>
+    <p class="g-p">它自己留的但書是：沒有單一防護能擋下每一次攻擊，強化這些防禦仍是進行中的研究。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先擋動作才是分水嶺。</b>只看提示詞和輸出，管不住多步流程濫權。</p>
+      <p><b>混合式買的是可靠。</b>決策留在程式碼，AI 只接升級分支。</p>
+      <p><b>四個數字各比各的。</b>只有 Gray Swan 那項是第三方評估。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-supply-chain-agent.html">供應鏈代理平台：把業務規則寫成契約</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="langsmith-coding-agent.html">公司程式代理四問：身分、權限、核准與存證</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">量子位（轉述 360 安全研究）</span><a href="ai-vuln-swarm.html">低危不等於低優先：AI 把漏洞串成 RCE 鏈</a><span class="d">2026-12-22</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）。兩張圖為 Google DeepMind 原文原圖，自託管後引用（合理引用、未改作）；成效對照表為本站整理，原文未給此表。四項成效中除 Gray Swan AI 第三方評估外，其餘皆為 Google 自述、無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-23 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

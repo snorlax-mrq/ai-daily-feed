@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 併購分析代理：把一份契約的定義套到另一份財報 · AI 每日動態檔案</title>
+<meta name="description" content="Hebbia 為併購打造 AI 代理：特定財務分析從約 9 步降到約 5 步（原文標題稱少 40%，Hebbia 自報），每個答案可追溯引用；並把貸款協議的槓桿定義套到借款人財報，指出緩衝最薄的一季。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>併購分析代理：把一份契約的定義套到另一份財報</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：OpenAI 客戶案例〈Hebbia gets the right answer in 40% fewer steps with GPT‑6.3〉——併購 AI 代理廠商的自測與一個契約餘裕案例</p>
+    <p class="g-meta">
+      <span>OpenAI（客戶案例）</span>·<span>2026-12-21 發布</span>·<span>2026-12-23 收錄</span>·
+      <a href="https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>約 9 → 約 5 步</b><span>特定財務分析；較早期 OpenAI 模型對上 GPT‑6.3 Astra（Hebbia 自測自報，無第三方驗證）</span></div>
+    <div class="g-stat"><b>4 類使用者</b><span>銀行家、投資人、顧問、律師；分析財報、審閱契約、答案回溯引用（原文敘述）</span></div>
+    <div class="g-stat"><b>兩層分工</b><span>Hebbia 自家 ML 模型解析文件、找段落與數字，再交給 GPT‑6.3 Astra</span></div>
+    <div class="g-stat"><b>1 個實例</b><span>資產經理問「還剩多少契約餘裕」；答案指出緩衝最薄的那一季</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">賣點不是更會聊天，而是把一份文件的定義套到另一份文件的數字上，且每個答案都追得回引用出處。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>兩層分工</b> — 文件先經 Hebbia 自家模型解析，再交 GPT‑6.3 Astra（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>複雜文件</b><small>財報、契約、修訂</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>Hebbia 自家 ML</b><small>解析文件、找出相關段落與數字</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>GPT‑6.3 Astra</b><small>跨文件套定義、重算比率、作答</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>可追溯答案</b><small>每個答案附引用來源</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文以兩段文字描述這個分工，未畫流程圖，也未給各層的準確率或延遲。末格「引用」出自原文對產品的整體描述。</p>
+    </figure>
+
+    <h2 class="g-h2">兩層分工：模型只做後半段</h2>
+    <p class="g-p">Hebbia 為併購（M&amp;A）打造 AI 代理，使用者是銀行家、投資人、顧問與律師。</p>
+    <p class="g-p">他們用它分析財務報表、審閱契約，並把每個答案追回引用來源。</p>
+    <p class="g-p">分工寫在原文明白：自家機器學習模型先解析複雜文件，找出相關段落與數字，再交給 GPT‑6.3 Astra。</p>
+    <p class="g-p">受訪者是 Hebbia 市場策略主管 Andoni Tsougarakis（Head of Go-to-Market Strategy），加入創始團隊前長年做投資銀行與資產管理。</p>
+    <p class="g-p">原文未說自家 ML 模型是哪一套，也未說它與 GPT‑6.3 Astra 的界線由誰設計。</p>
+    <p class="g-p">他說新模型特別擅長把一份文件的定義套到另一份文件的數字上，例如貸款協議的槓桿定義套上借款人財報。</p>
+    <p class="g-p">另一個變化是原始材料可以給得更多、問題可以更難，答案品質仍維持——原文未給對照數據。</p>
+    <p class="g-p">（編輯觀點：這等於把檢索與推理分開賣，模型只做後半段，換模型時不必重做解析層。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">步數少了，答案就可靠了嗎</h2>
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>完成特定財務分析的步數</b> — 約 9 步對約 5 步（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>早期 OpenAI 模型</b><span class="t"><span style="--p:100"></span></span><i>約 9 步</i></div>
+        <div class="x-bar hot"><b>GPT‑6.3 Astra</b><span class="t"><span style="--p:56"></span></span><i>約 5 步</i></div>
+      </div>
+      <p class="x-src">步數愈少愈好。數據為 Hebbia 在自家測試中自述（Hebbia 自報，無第三方驗證），基準日為原文 2026-12-21 發布。原文未交代題目數、樣本與「一步」的定義，也未給失敗率。原文標題稱少 40%；以約 9 步到約 5 步計約少 44%（編輯按）。條長依 9 與 5 比例繪製。</p>
+    </figure>
+
+    <p class="g-p">步數來自 Hebbia 的測試：較早期 OpenAI 模型完成特定財務分析通常要約 9 步，GPT‑6.3 Astra 約 5 步。</p>
+    <p class="g-p">原文標題寫少 40%（40% fewer steps），但沒說是哪幾種分析、樣本多大。</p>
+    <p class="g-p">Andoni 的說法是模型<em>「更果斷，用更少輪次就能得到正確答案」</em>。</p>
+    <p class="g-p">他把優勢放在可驗證的答案：投資人能用更少步數走到查得到出處的結果。</p>
+    <p class="g-p">（編輯觀點：步數是輪次，不是工時、成本或準確率；只報步數不報錯誤率，值得追問。）</p>
+    <p class="g-p">原文未給測試日期、題目來源與評分方式，這頁也無法用第三方基準複核。</p>
+    <p class="g-p">（編輯觀點：客戶案例只有成功流程、沒有對照組，也未與其他供應商同題比較。）</p>
+    <p class="g-p">原文的收尾是時間分配：少花時間拼數字，多花時間判斷數字對交易代表什麼。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">契約餘裕：定義在協議，數字在財報</h2>
+    <p class="g-p">案例發生在一次投資組合檢視：資產經理問 Hebbia<em>「還剩多少契約餘裕？」</em>（How much covenant headroom is left?）</p>
+    <p class="g-p">投資人想知道借款人離貸款協議的上限還有多近，難點是後續修訂改變了計算。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>一次契約餘裕提問的處理鏈</b> — 從提問到指出緩衝最薄的一季（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>1 提問</b><small>「還剩多少契約餘裕？」</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>2 讀文件並引用</b><small>協議、修訂、最新季度合規包裹；引用槓桿與利息覆蓋率定義</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>3 重算槓桿</b><small>GPT‑6.3 Astra 依修訂後條件，把債務對上盈餘</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>4 指出最薄一季</b><small>GPT-6.3 Astra 指出；投資人直接核對那一季的數學</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文按事件敘述先後（提問、讀文件、重算、指出最薄一季），未畫流程也未編號，各步由誰執行為依原文歸屬整理。</p>
+    </figure>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>文件</th><th>在問題中的角色</th><th>原文依據</th></tr></thead>
+        <tbody>
+          <tr><td data-l="文件"><b>貸款協議</b></td><td data-l="角色">定義槓桿與利息覆蓋率</td><td data-l="原文">引用了定義 leverage 與 interest coverage 的段落</td></tr>
+          <tr><td data-l="文件"><b>協議修訂</b></td><td data-l="角色">改變計算條件</td><td data-l="原文">難點在「後續修訂如何改變計算」</td></tr>
+          <tr><td data-l="文件"><b>季度合規包裹</b></td><td data-l="角色">借款人最新數字</td><td data-l="原文">與協議、修訂一起被讀取</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">Hebbia 讀了協議、修訂與最新季度合規包裹，並引用定義槓桿與利息覆蓋率的段落。</p>
+    <p class="g-p">GPT‑6.3 Astra 接著依修訂後條件重算借款人的槓桿比率，把債務對上盈餘。</p>
+    <p class="g-p">Andoni 說模型指出<em>「緩衝變薄的那一季」</em>；投資人可直接去那一季，用貸款條款核對數學。</p>
+    <p class="g-p">原文未給這個案的借款人、產業、比率數字或結論好壞，只描述流程。</p>
+    <p class="g-p">原文未說這條流程是否已在正式投資決策中生產使用。</p>
+    <p class="g-p">（編輯觀點：這題的價值不在算得快，而在跨三份文件仍說得出定義出自哪裡。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>賣點是追得回出處。</b>每個答案附引用，才敢拿去談併購。</p>
+      <p><b>步數不是準確率。</b>約 9 到約 5 步是自測自報，無第三方驗證。</p>
+      <p><b>定義跨文件最難。</b>協議、修訂、財報一起讀，才找得出緩衝最薄的一季。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">Google DeepMind</span><a href="agent-security-oversight.html">代理安全監督：先擋動作，再談自主</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">Google Developers Blog</span><a href="adk-supply-chain-agent.html">供應鏈代理平台：把業務規則寫成契約</a><span class="d">2026-12-22</span></div>
+      <div class="g-relrow"><span class="s">LangChain Blog</span><a href="langsmith-coding-agent.html">公司程式代理四問：身分、權限、核准與存證</a><span class="d">2026-12-22</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；成效數字為 Hebbia 在 OpenAI 客戶案例中受訪自述（Hebbia 自報），無第三方驗證，原文亦未給測試樣本與方法細節。原文全篇無圖，圖解 A–C 與表格均為本站重繪／整理，非原文圖，步驟排序為編輯依原文敘述排列。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-23 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
