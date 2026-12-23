@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理上線七問：難的是服務，不是原型 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 上線前檢查清單，七問拆出 serving 門檻：同對話一次一個 run、追問三選一、金鑰放 secrets manager 由 tool gateway 附加、記憶分短期與共享及個人長期並有 dreaming 去重。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理上線七問：難的是服務，不是原型</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain〈Everything you need to take an agent to production〉——上線前檢查清單，用七個問題拆出「服務一個代理」要做的決定。</p>
+    <p class="g-meta">
+      <span>LangChain</span>·<span>2026-12-23 發布</span>·<span>2026-12-24 收錄</span>·
+      <a href="https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>7 問</b><span>開工前要回答的問題數；原文定位為 pre-build checklist</span></div>
+    <div class="g-stat"><b>1 個 run</b><span>同一對話同時只跑一個；兩個 run 會互相覆蓋歷史</span></div>
+    <div class="g-stat"><b>3 選 1</b><span>追問政策：排隊、帶著新訊息重跑，或直接拒絕</span></div>
+    <div class="g-stat"><b>2 層記憶</b><span>短期歷史＋長期記憶；長期再分共享與個人，靠排程 dreaming 去重</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">做出能跑的代理已經不難，難的是持續服務它：原文用七個開工前必答的問題，把服務這件事的決定一次問清楚。</p>
+
+    <p class="g-p">原文正文把難處先列成四個特徵：長時間執行、有狀態、多使用者、會動真實系統。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>上線前七問</b> — 原文的檢查清單骨架（本站重繪）</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>Q1</i>入口</b><small>Slack、API、監控告警、排程各有格式；前面立一台 API server，每個來源一個 adapter。</small></div>
+        <div class="c"><b><i>Q2</i>長任務</b><small>收訊息與做事分離；佇列、worker、邊跑邊存，等核准時把 worker 讓出來。</small></div>
+        <div class="c"><b><i>Q3</i>併發</b><small>同一個對話一次只跑一個 run；追問三選一；等著的線上使用者優先於背景工作。</small></div>
+        <div class="c"><b><i>Q4</i>記憶</b><small>短期歷史放資料庫；長期分共享與個人；排程 dreaming 合併去重。</small></div>
+        <div class="c"><b><i>Q5</i>憑證</b><small>金鑰放 secrets manager，由 tool gateway 驗身分後附加，代理看不到。</small></div>
+        <div class="c"><b><i>Q6</i>可執行範圍</b><small>程式碼跑沙箱、敏感動作要人核准、middleware 用程式碼強制規則。</small></div>
+        <div class="c"><b><i>Q7</i>可視性</b><small>每次 run 留 trace；線上評測評真實對話；離線評測把失敗變成測資。</small></div>
+      </div>
+      <p class="x-src">本站重繪：原文以 Question #1–#7 分七節敘述，各問另有原圖，未畫成一張七問總覽圖（本頁引用其中兩張）；卡片標題為編輯簡稱，編號沿用原文章節序，不代表必須照此順序處理。</p>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">先拆開收訊息與做事</h2>
+    <p class="g-p">第一問是入口：Slack、API、監控告警、排程各用各的格式，也各期待各自的回法。</p>
+    <p class="g-p">原文建議立一台小 API server 收所有來源，每個來源配一個 adapter，並記住每個對話的起點。</p>
+    <p class="g-p">另一條建議是讓 agent 對來源無知：每次只收「說了什麼、誰說的、屬於哪個對話」。</p>
+    <p class="g-p">第二問是長任務：把「收訊息」與「做事」拆開，API server 排隊後立刻回覆，worker 在背景接手。</p>
+    <p class="g-p">進度要邊跑邊存，worker 掛了由另一台從上次存檔續跑；等核准時先把狀態存好，再把 worker 讓出來。</p>
+    <p class="g-p">原文提醒步驟要可安全重複：寄出信後、存檔前崩潰，重跑就會再寄一次。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/agent-production-checklist/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/agent-production-checklist/01.webp" alt="原圖：訊息排隊在 API server，背景的 workers 執行 agent 並存 checkpoint；一名 worker 掛掉，等待中的人核准從上方回到佇列" width="1200" height="459" loading="lazy" decoding="async"></a>
+      <figcaption>訊息排隊後立刻回覆，worker 掛掉就由另一台從 Checkpoints 接續；等核准的 run 存好狀態讓出 worker，核准到了再回佇列。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">第三問是併發：同一對話同時只跑一個 run，兩個 run 會寫同一份歷史、互相覆蓋進度；不同對話才並行。</p>
+    <p class="g-p">需求超過容量時，原文的排序原則是：等待中的線上使用者優先於背景工作。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>追問的三種政策</b> — 原文三選一（本站重繪）</figcaption>
+      <div class="x-grid">
+        <div class="c"><b>排隊</b><small>等當前 run 跑完再處理。原文：這樣 agent 可以更簡單，但使用者等更久。</small></div>
+        <div class="c"><b>重啟執行</b><small>帶著新訊息重跑。原文：若要讓追問改變當下動作，agent 要能中途乾淨停止，含已在飛的 tool call。</small></div>
+        <div class="c"><b>拒絕</b><small>直接退回這則追問；原文未說明它的代價。</small></div>
+      </div>
+      <p class="x-src">本站重繪：原文以條列列出三選項，未畫成對照；排隊與重啟的取捨出自原文兩個 if 句，原文未把它們一一對應到三選項，「拒絕」的代價原文未述。</p>
+    </figure>
+
+    <p class="g-p">原文把它擺成取捨題：接受長一點的等待，換一個更簡單的 agent；或讓 agent 多背一個可中斷的設計。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">記憶分層，憑證不進代理</h2>
+    <p class="g-p">第四問是記憶：短期歷史與長期記憶分開存，前者放資料庫（常與 checkpoint 同一個），新訊息進來先載入。</p>
+    <p class="g-p">長期記憶存的是跨對話學到的東西；原文依內容列出三種容器，長期記憶再按「誰的」分成兩層。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>層</th><th>內容</th><th>原文補充</th></tr></thead>
+        <tbody>
+          <tr><td data-l="層"><b>短期歷史</b></td><td data-l="內容">目前這段對話的進度</td><td data-l="原文補充">放資料庫，常與 checkpoint 存同一個；新訊息進來先載入歷史</td></tr>
+          <tr><td data-l="層"><b>agent memory</b>（共享）</td><td data-l="內容">全體共用知識，原文舉例：「billing API 超過 100 筆的請求會逾時」</td><td data-l="原文補充">長期記憶（兩層皆同）的容器可以是資料庫、agent 可讀寫的檔案，或可語意搜尋的向量資料庫</td></tr>
+          <tr><td data-l="層"><b>user memory</b>（每人）</td><td data-l="內容">個人的偏好，原文舉例：「摘要寫短一點」</td><td data-l="原文補充">存在該使用者的 user ID 下，一個人的偏好與其他人各自獨立</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">記憶會累積重複與過時內容，原文說許多團隊跑一個排程清理工作叫 dreaming，負責合併、更新、剪除。</p>
+    <p class="g-p">隱私是配套：記憶可能含個資，權限要與其他資料同級，並明列絕不能存的東西，例如密碼或客戶紀錄。</p>
+    <p class="g-p">第五問是憑證。原文說安全處理需要三件事：驗身分、分清楚以人還是以代理的身分動作、金鑰不進代理。</p>
+    <p class="g-p">身分用 API key 或 Okta、Auth0 這類登入 token 驗；Slack 訊息則對應到系統內的帳號。</p>
+    <p class="g-p">金鑰放 secrets manager，只在呼叫外部服務那一刻才附加，代理本身看不到。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/agent-production-checklist/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/agent-production-checklist/02.webp" alt="原圖：Ana 的請求由 agent 發起兩路 tool call，都先進 tool gateway 驗身分並從 Secrets 附加金鑰，再分別到 Inbox 與 Dashboard" width="1200" height="464" loading="lazy" decoding="async"></a>
+      <figcaption>Ana 用自己的 OAuth 寄信、共享儀表板用代理的 service account；兩條路都先過 tool gateway，金鑰只在那裡附加。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">三件事交會處是 tool gateway：代理把每個 tool call 送進去，由它判斷是誰的請求、取憑證、附加後轉發。</p>
+    <p class="g-p">原文另立一條硬規則：不得用一個人的憑證，替另一個人動作。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">護欄寫在程式碼裡，證據留在 trace</h2>
+    <p class="g-p">第六問是護欄。原文說代理越自主，就越需要 prompt 以外的限制；可強制執行的分三層。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>層</th><th>原文做法</th><th>原文補充</th></tr></thead>
+        <tbody>
+          <tr><td data-l="層"><b>隔離的程式碼執行</b></td><td data-l="原文做法">寫程式的 agent 在沙箱、容器或輕量 VM 裡跑，與你的伺服器隔開</td><td data-l="原文補充">網路與資源設上限；託管沙箱服務可省去自建</td></tr>
+          <tr><td data-l="層"><b>敏感動作要核准</b></td><td data-l="原文做法">human-in-the-loop：代理等到人同意才動手</td><td data-l="原文補充">原文對象是敏感工具（sensitive tools）</td></tr>
+          <tr><td data-l="層"><b>每個請求的規則</b></td><td data-l="原文做法">middleware 用程式碼在代理周圍強制政策</td><td data-l="原文補充">原文舉例：送進模型前先遮個資、限制每個請求的模型呼叫次數</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+
+    <p class="g-p">第七問是可視性：agent 可能 uptime 與延遲都好看，答案卻是錯的；一般日誌看不到步驟之間的推理。</p>
+    <p class="g-p">原文的作法是迴圈：每次 run 留 trace，線上評測用規則或模型當 grader 評真實對話，離線評測把失敗對話變成測資。</p>
+    <p class="g-p">原文特別點名時間點：tracing 與 evals 要在第一位使用者出現前架好，不是等第一次事故之後。</p>
+    <p class="g-p">收尾把七問換成一張待建清單：API server 與每個來源的 adapter、佇列與 worker、checkpoint 與記憶的資料庫、排程器、登入流程與 tool gateway、沙箱、tracing 與 evals。</p>
+    <p class="g-p">這是文章的推銷段（編輯觀點）：LangSmith Managed Agents 與其 runtime Agent Server（LangChain 自述／自家產品）宣稱代管這些。</p>
+    <p class="g-p">原文補說程式跑在開源 Deep Agents harness 上，不綁它的託管：可部署到 LangSmith Cloud、自己的雲端帳號或自架 LangSmith。</p>
+    <p class="g-p">（編輯觀點：七問裡真正由 runtime 決定的是 run 怎麼被觸發、怎麼存、身分怎麼處理；原文也說事後搬比一開始就寫在上面難。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>七問都得在上線前答完。</b>第七問是量尺，架好才知道前六問答對沒。</p>
+      <p><b>一個對話一次一個 run。</b>若要讓追問改變當下動作，agent 要能中途停止。</p>
+      <p><b>憑證不進代理。</b>金鑰由 tool gateway 附加，代理看不到。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-misbehavior.html">代理越權四種樣貌：不是有惡意的證據，多半是想做完事</a><span class="d">2026-12-23</span></div>
+      <div class="g-relrow"><span class="s">Google Research</span><a href="nmr-agent-elucidation.html">代理式 NMR 解析：模擬回測取代一次猜定</a><span class="d">2026-12-23</span></div>
+      <div class="g-relrow"><span class="s">Google DeepMind</span><a href="agent-security-oversight.html">代理安全監督：先擋動作，再談自主</a><span class="d">2026-12-22</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）。兩張原圖為 LangChain 原文原圖，自託管後引用（合理引用、未改作）；七問骨架與追問三選一兩張圖解、兩張對照表為本站重繪／整理，原文未給該圖示與對照（七問編號沿用原文章節序）。文中 LangSmith Managed Agents、Agent Server 與 Deep Agents harness 為 LangChain 自家產品（後者為開源），屬廠商自述；原文另含定價行銷資訊，未納入本導讀。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-24 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

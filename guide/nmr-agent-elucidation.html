@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理式 NMR 解析：模擬回測取代一次猜定 · AI 每日動態檔案</title>
+<meta name="description" content="Google Research 的代理式 NMR 解析系統結合規則工具、3D 機器學習與多個 Gemini 4 Argon 代理，不查外部資料庫；20 題實驗題庫 Rank 1 精確命中 95.0%（19/20）、前三名 100%、平均 Tanimoto 0.98（原文自述）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理式 NMR 解析：模擬回測取代一次猜定</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：Google Research 官方部落格〈Transforming raw NMR spectra into precise molecular structures〉——代理式 NMR 結構解析系統的發布文，技術報告為 <a href="https://arxiv.org/abs/2612.28288" target="_blank" rel="noopener">arXiv 2612.28288</a>。</p>
+    <p class="g-meta">
+      <span>Google Research</span>·<span>2026-12-23 發布</span>·<span>2026-12-24 收錄</span>·
+      <a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>95.0%</b><span>Rank 1 精確命中（19/20）；20 題實驗題庫，原文自述</span></div>
+    <div class="g-stat"><b>20/20</b><span>前三名候選（top-3）內必含正確結構，即 100%</span></div>
+    <div class="g-stat"><b>0.98</b><span>首選平均 Morgan Tanimoto；唯一首選誤判那題為 0.66</span></div>
+    <div class="g-stat"><b>0 筆</b><span>外部資料庫查詢；系統只靠規則、模擬與代理推理</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">一隊 Gemini 4 Argon 代理把原始 NMR 光譜反推成分子結構：不查資料庫，靠模擬反覆回測，20 題裡 19 題首選命中（原文自述）。</p>
+
+    <h2 class="g-h2">從光譜反推結構：一次猜定最容易錯</h2>
+    <p class="g-p">原文開場：同一個分子式可對應上百萬種可能結構，峰值又常重疊；結構複雜的分子連熟練化學家也得再補做耗時的 2D NMR 實驗。</p>
+    <p class="g-p">Google Research 的系統改走反覆驗證：用規則式化學工具、3D 機器學習與多個協作的 Gemini 4 Argon 代理，從原始光譜推回 2D 連接與 3D 形狀。</p>
+    <p class="g-p">它完全靠自己運作，原文強調「不查詢外部資料庫」；難處在近似異構物的峰值差異很小，容易被預測誤差或訊號重疊蓋掉。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/nmr-agent-elucidation/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/nmr-agent-elucidation/01.webp" alt="Diagram showing flow from raw experimental NMR data through an agent loop to the final predicted structure" width="1200" height="355" loading="lazy" decoding="async"></a>
+      <figcaption>代理迴圈：Generator 出候選、Simulation 預測光譜、Critic &amp; Verifier 挑錯、Repair 修回重測；右側對照模型回應（Model Response）與代理隊的預測。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Research，<a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">五根支柱：規則、模擬、互審、裁判、工作台</h2>
+    <p class="g-p">原文把除錯能力拆成五根支柱，以編號 1 到 5 條列；本站改畫成並列五格，不表示先後順序。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>五根支柱</b> — 原文的條列改排，並列不排序</figcaption>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>嚴格化學規則</b><small>持續檢查候選分子是否化學上可行、符合結構與 3D 幾何定律</small></div>
+        <div class="c"><b><i>②</i>多代理模擬比對</b><small>多輪測試數十到數百個候選 2D／3D，用模擬光譜與實測打分</small></div>
+        <div class="c"><b><i>③</i>對抗式審查代理</b><small>挑戰候選、挑出模擬與實測不符處，定向修正後送回迴圈</small></div>
+        <div class="c"><b><i>④</i>化學推理裁判</b><small>最終檢查對稱性、訊號重疊與實驗條件，留下可稽核證據鏈</small></div>
+        <div class="c"><b><i>⑤</i>互動分析工作台</b><small>由 Gemini 4 Argon 打造，並排比較近似候選與決定性峰值</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文以編號 1–5 條列，未明示須依序執行，本站改為並列呈現。</p>
+    </figure>
+
+    <p class="g-p">模擬是多層的：混用物理原理、化學資訊工具、科學運算庫與開放的 NMRNet 神經模型（建於 Uni-Mol），每輪替候選預測光譜並打分。</p>
+    <p class="g-p">審查代理一發現誤差就標錯，定向修正化學鍵或 3D 形狀，再送回迴圈重測；裁判則把高分候選連同立體化學與證據一起交出。</p>
+    <p class="g-p">工作台的重點不是展示，而是指出讓兩個長得像的異構物分高下的特徵與具體峰值。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">20 題實驗題庫：自述 95% 首選命中</h2>
+    <p class="g-p">題庫 20 題取自公開資料庫 NMRBank，每題都對回 PubMed Central 原始論文核對；其中 18 題屬 NMRGym 的 held-out 測試集。</p>
+    <p class="g-p">選題一半取自對單一代理（Gemini 4 Argon）而言偏難的子集，另一半從其餘題目隨機抽樣。</p>
+    <p class="g-p">系統回傳排序清單，Rank 1 是首選；「前三名命中 100%」指正確結構必定出現在前三名候選之內。</p>
+    <p class="g-p">結果：Rank 1 精確命中 95.0%（19/20）、前三名 100%（20/20）、首選平均 Morgan Tanimoto 0.98；唯一首選誤判那題 Tanimoto 只有 0.66。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/nmr-agent-elucidation/02.webp" target="_blank" rel="noopener"><img src="../assets/guide/nmr-agent-elucidation/02.webp" alt="Bar chart comparing Exact Match rates and Mean Morgan Tanimoto scores for different models" width="1200" height="688" loading="lazy" decoding="async"></a>
+      <figcaption>同一題庫 20 題：代理隊精確命中 95.0%（19/20）、Tanimoto 0.9829；最低的單一 Gemini 4 Argon 為 50.0%。<span class="fig-zoom-hint">（點圖看原尺寸）</span><span class="g-fig-src">圖／Google Research，<a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">圖上單一 Gemini 4 Argon 為 50.0%（10/20）、平均 Tanimoto 0.6909；其餘模型精確命中落在 55.0% 到 80.0%。</p>
+    <p class="g-p">原文稱代理隊「接近單一代理基線的兩倍」，並優於 GPT-6-Astra（圖示 Max 版）、Gemini 4 Carbon／Neon 與 Claude Opus 5.5（圖示 Max 版）；這是同篇自述的內部基準比較。</p>
+    <p class="g-p">論文摘要另給 2×2 消融：單代理加 verifier 65.0%、代理隊不帶 verifier 35.0%，說明增益同時需要多代理推理與光譜驗證器。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">重現與邊界：標準筆電可跑，複雜分子仍要補實驗</h2>
+    <p class="g-p">重現路徑寫得很具體：把技術報告餵給 Google Antigravity 並跑 Teamwork，就能在自己的電腦重建，原文稱不需太多寫碼經驗。</p>
+    <p class="g-p">Teamwork 會配一組 builder 代理與獨立 verifier，分別複核化學與程式碼；模擬器靠內建物理在標準筆電即可啟動，也能換上開放的 3D 神經模型。</p>
+    <p class="g-p">原文也留了但書：結構複雜的分子仍常需要額外的 2D NMR 實驗；系統可用模擬 2D 光譜指出該驗哪個交叉峰。</p>
+    <p class="g-p">下一步是把迭代式代理流程延伸到目標結構與生物分子的交互作用。</p>
+    <p class="g-p">（編輯觀點：這是 Google 自家研究、自家題庫與自家模型的比較，沒有第三方驗證，讀「兩倍」時要把口徑記在心裡。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>驗證迴圈比一次生成值錢。</b>近似異構物靠模擬回測才分得開。</p>
+      <p><b>95% 有前提。</b>半數題目刻意挑單一代理偏難的題，且無第三方驗證。</p>
+      <p><b>交付物是工作台。</b>模擬器標準筆電可跑，神經模型可換。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-production-checklist.html">代理上線七問：難的是服務，不是原型</a><span class="d">2026-12-23</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-misbehavior.html">代理越權四種樣貌：不是有惡意的證據，多半是想做完事</a><span class="d">2026-12-23</span></div>
+      <div class="g-relrow"><span class="s">Google DeepMind</span><a href="agent-security-oversight.html">代理安全監督：先擋動作，再談自主</a><span class="d">2026-12-22</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文（Google Research 自述，同篇內部基準比較，無第三方驗證），2×2 消融數字出自原文所連技術報告（arXiv 2612.28288）的摘要。兩張圖為原文原圖，自託管後引用（合理引用、未改作）；「五根支柱」圖解為本站重繪，原文以編號條列。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-24 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
