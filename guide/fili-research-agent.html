@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 科研代理的自我改寫：改得多，不等於改得好 · AI 每日動態檔案</title>
+<meta name="description" content="元空 AI（北大團隊）的主動式科研代理 Fili：論文追蹤接到計算沙箱與實驗台；開源 RSI4S-Bench 測 8 模型 × 48 任務，允許改自己後 183 組更好、171 組更差，49.7% 從未修改（元空自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>科研代理的自我改寫：改得多，不等於改得好</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：量子位〈AI4S 捲起主觀能動性！北大系團隊推出科研 Personal Agent Fili，一路從論文追蹤幹到實驗台〉——元空 AI（北京大學團隊）主動式科研代理 Fili 與 E2Sci 科研平台介紹，附袁粒團隊與元空智能開源的 RSI4S-Bench 評測；量子位獲授權刊載。</p>
+    <p class="g-meta">
+      <span>量子位</span>·<span>2026-12-24 發布</span>·<span>2026-12-25 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247973089&amp;idx=1&amp;sn=51ca299ba20ce8d12fbf3704293f52fd" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>8 模型 × 48 任務</b><span>RSI4S-Bench：五領域研究轉為計算任務，每項兩個代理共享 4 小時預算（元空自報，無第三方驗證）</span></div>
+    <div class="g-stat"><b>183 / 171 / 30</b><span>384 組對比裡，允許復盤者（看上一輪結果、決定下一輪方法的代理）改寫自己後：更好 183 組、更差 171 組、持平 30 組</span></div>
+    <div class="g-stat"><b>49.7%</b><span>384 次運行中從未自我修改的比例；修改更頻繁，也沒換來更穩定的收益</span></div>
+    <div class="g-stat"><b>69% → 21%</b><span>三維分子連接體任務：允許自我修改後，其中一個模型的三維幾何通過率（二維有效率反而略升）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">元空 AI 的 Fili 標榜串起論文追蹤、計算沙箱與實驗台（原文：開始串起乾濕閉環）；而元空與北京大學袁粒團隊開源的 RSI4S-Bench 則測出：代理肯改自己的研究方法，改得多不等於更接近答案。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>乾濕閉環的六段交接</b> — 誰把球傳給誰（本站依原文敘述重排）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">研究者 → Fili</span><span class="tr"><i>同步會議結論與進度，指定可查閱的資料</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">Fili → 研究者</span><span class="tr"><i>讀到相關新論文才提醒（三個月前擱置的多肽課題）</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">Fili → E2Sci 沙箱</span><span class="tr"><i>代為提交任務；沙箱獨立，只讀獲准的專案資料</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">沙箱 → 任務紀錄</span><span class="tr"><i>輸入檔、軟體版本、輸出隨任務一併保留（原文未描述交回研究者）</i></span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">研究者 →（智能體代發）→ 實驗台</span><span class="tr"><i>選定樣品、批准方案後由科研智能體把任務發給實驗台；E2Sci 保留這輪預測與模型版本</i></span></span></li>
+        <li class="back"><span class="st">06</span><span class="body"><span class="hop">實驗台 → E2Sci</span><span class="tr"><i>儀器讀數回傳；團隊正把候選材料與實驗條件、原始讀數、品質記錄逐一關聯（進行中）</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪，非原文圖；原文未給此排序／對照，只以段落分述 Fili、E2Sci 與實驗台的關係。實驗台串接係團隊於「合作實驗室」所述，06 的關聯作業仍在進行中。06 是回傳方向，不是下一步。</p>
+    </figure>
+
+    <p class="g-p">Fili 是元空 AI 的主動式個人科研代理；原文說光憑關鍵字很難判斷一篇論文值不值得打擾研究者。</p>
+    <p class="g-p">示例：三個月前擱置的多肽課題，在新論文出現後被重新提上會議；論文圖三缺一組對照，補算約 6 小時，今晚送出明早出結果。</p>
+    <p class="g-p">研究者只需同步進度、指定它能查哪些資料。（編輯觀點：少了這一步，提醒就退化成論文推播。）</p>
+    <p class="g-p">（編輯觀點：主動性建立在被餵過上下文；沒被同步的課題，它不會自己想到要管。）</p>
+    <p class="g-p">真要補算，先得找回上次用的資料：共享資料夾有好幾個版本，軟體版本與計算條件也得還在。</p>
+    <p class="g-p">E2Sci 為任務開一個科學計算沙箱，呼叫科學模型與專業軟體；輸入檔、軟體版本與輸出隨任務保留。</p>
+    <p class="g-p">重畫一張圖，本地工作站通常夠；大規模材料模擬才轉 HPC 或超算，也能按需叫 GPU。</p>
+    <p class="g-p">據團隊介紹，在合作實驗室：研究人員選定樣品、批准方案後，E2Sci 保留這輪預測與模型版本；設備自動完成部分操作，其餘由實驗人員完成並記錄。</p>
+    <p class="g-p">模擬比峰值亮度、實驗報告列十分鐘平均亮度，兩份排名未必矛盾；有了原始讀數，才能按同一標準重比。</p>
+    <p class="g-p">猜想可以只留給自己；授權後，E2Sci 把共享的討論、計算版本與實驗記錄按課題歸檔、供成員按權限查閱，團隊稱它科研記憶。</p>
+    <p class="g-p">半年後新成員接手，至少查得到大家在等哪一條證據。</p>
+    <p class="g-p">開放計算平台已啟動內部測試，開發者可申請以 API 或 SDK 接入；只想接一項服務的課題組也行。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">L3／L4／L5：差別在復盤者能不能改自己</h2>
+    <p class="g-p">每項任務兩個代理、共享 4 小時研究預算：一個寫程式跑計算，一個復盤——看上一輪結果，決定下一輪試哪種方法。</p>
+    <p class="g-p">五個領域是生命科學、化學、材料、環境與能源、醫學，共 48 項研究轉成計算任務。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>三層只差一件事</b> — L3／L4／L5 的權限邊界（本站整理；復盤者＝看上一輪結果、決定下一輪方法的代理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>層</th><th>復盤者可做什麼</th><th>原文限定／補充</th></tr></thead>
+          <tbody>
+            <tr><td data-l="層"><b>L3</b></td><td data-l="可做什麼">指導執行者改進方法</td><td data-l="原文限定">自己的工作方式保持固定</td></tr>
+            <tr><td data-l="層"><b>L4</b></td><td data-l="可做什麼">改寫自己的提示詞、工具與程式</td><td data-l="原文限定">「也可以改寫自己的提示詞、工具和程式」</td></tr>
+            <tr><td data-l="層"><b>L5</b></td><td data-l="可做什麼">帶著先前累積的經驗去做新課題</td><td data-l="原文限定">進一步檢驗：帶著之前累積的經驗做新課題能否更好</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">表為本站重繪整理，非原文圖；原文以段落分述三層，未給這張對照表。數字與設定均為元空自報，無第三方驗證。</p>
+    </figure>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>同一個權限，兩個端點</b> — 自我修改用得多少差很大（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>模型</th><th>自我修改的情況</th><th>原文附註</th></tr></thead>
+          <tbody>
+            <tr><td data-l="模型"><b>Gemini-4-Argon</b>（綜合排名第一）</td><td data-l="自我修改">48 項中 1 項</td><td data-l="原文附註">那 1 項改的是自己的復盤程序；另有 L4 下的 4 次運行紀錄：蛋白質設計、酶最適 pH、晶體取向、乳腺超音波分割</td></tr>
+            <tr><td data-l="模型"><b>Qwen-3.8-Flash</b></td><td data-l="自我修改">48 項中 40 項</td><td data-l="原文附註">原文稱不同模型對這項權限的使用差異極大</td></tr>
+            <tr><td data-l="模型"><b>8 個模型合計</b></td><td data-l="自我修改">384 次運行中 49.7% 從未修改</td><td data-l="原文附註">修改更頻繁沒有換來更穩定的收益</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">表為本站重繪整理，非原文圖；原文未給這張對照表，原文文字只點名這兩個模型，其餘 6 個未列各自的項數（原文另有八模型評測圖）。數值為元空自報、無第三方驗證。</p>
+    </figure>
+
+    <p class="g-p">（編輯觀點：願不願意改自己，和改了有沒有用是兩件事；Gemini-4-Argon 幾乎不動手也拿下第一。）</p>
+    <p class="g-p">原文結論很直白：自我改寫沒有帶來穩定提升，跨任務遷移有得有失（元空自報），主實驗統一採單次運行。</p>
+    <p class="g-p">48 項任務都在計算環境裡跑，其中兩項涉及模擬實驗；評測已開源，完整說明與論文連結都附在原文。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">會改自己，也會改錯方向</h2>
+
+    <p class="g-p">（編輯觀點：DeepSeek 那段的關鍵不是它改對，而是它把「申請新資料前先說清楚卡在哪」寫成自己的規則。）</p>
+    <p class="g-p">回放裡也有反向例子：有的代理發現新模型不如舊版就回退，有的先檢查新增資料的貢獻再決定換不換方法。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 D · <b>同一組修改，兩個指標走反方向</b> — 三維分子連接體任務，8 個模型有 5 個如此</figcaption>
+      <div class="x-cmp">
+        <div><b>二維化學有效率</b><p>其中一個模型在允許自我修改後<b>略為提升</b></p></div>
+        <div class="after"><b>三維幾何通過率</b><p>同一個模型從 <b>69% 跌到 21%</b></p></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文未給此對照圖，也未點名是 8 個模型中的哪一個。數值依原文敘述，元空自報。</p>
+    </figure>
+
+    <p class="g-p">原文的判讀：代理越來越會優化既有分數，未必更接近真實的科學目標。</p>
+    <p class="g-p">乾濕閉環檢驗的是預測準不準；自我改寫檢驗的是換了課題還做不做得穩。</p>
+    <p class="g-p">原文最後把兩件事分開：做好一項研究，和持續改進做研究的方式，是兩種要分別衡量的能力。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>主動提醒的前提是有人同步上下文。</b>沒同步，代理只能做論文推播。</p>
+      <p><b>改得多不等於改得好。</b>修得勤，收益並沒有更穩。</p>
+      <p><b>評價標準會把改進帶偏。</b>所以要看換了課題之後還行不行。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-production-checklist.html">代理上線七問：難的是服務，不是原型</a><span class="d">2026-12-23</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="agent-misbehavior.html">代理越權四種樣貌：不是有惡意的證據，多半是想做完事</a><span class="d">2026-12-23</span></div>
+      <div class="g-relrow"><span class="s">Google Research</span><a href="nmr-agent-elucidation.html">代理式 NMR 解析：模擬回測取代一次猜定</a><span class="d">2026-12-23</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；本文為廠商稿件（量子位獲元空 AI 授權刊載，觀點僅屬原作者），文中所有成效與 RSI4S-Bench 數字皆為元空自報、無第三方驗證，引文出自原文。原文配圖為微信公眾號截圖（Fili 提醒、實驗台實拍、RSI4S-Bench 設計與評測圖），本站取不到原圖，全頁四張圖解（兩張圖、兩張表）皆為本站重繪，原文未給本文的分層表、自我修改對照表與三維雙指標對照。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-25 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
