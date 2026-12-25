@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 代理自己挑工具：權限收回閘道 · AI 每日動態檔案</title>
+<meta name="description" content="騰訊雲 12 月 23 日發布 AI 閘道新版本：模型、MCP、Agent 三個閘道合一加 AI 註冊中心，把微服務的服務發現、流量調度與容災延伸到智能體。文中稱高頻問答場景精確與語意快取可省 30%–60% Token 費用，未給實測基準。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>代理自己挑工具：權限收回閘道</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：量子位〈騰訊雲 AI 閘道新版本全球發布，雲原生服務治理能力延伸至 Agent 時代〉——獲授權刊載的廠商發布稿：三個閘道合一加 AI 註冊中心，附四個匿名用例。</p>
+    <p class="g-meta">
+      <span>量子位</span>·<span>2026-12-25 發布</span>·<span>2026-12-26 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973285&amp;idx=2&amp;sn=3fb554a7f829fb834c5d4b34bf5188df" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>12 月 23 日</b><span>原文日期：騰訊雲 AI 閘道新版本面向全球發布，把模型閘道、MCP 閘道與 Agent 閘道合一，並推出 AI 註冊中心（AI Registry）</span></div>
+    <div class="g-stat"><b>30%–60%</b><span>文中稱高頻問答場景下，精確快取與語意快取可省的 Token 費用；原文未給基準流量、樣本或實測</span></div>
+    <div class="g-stat"><b>2 種協議</b><span>模型閘道可雙向轉換 OpenAI 與 Anthropic 介面協議，並對接騰訊雲 TokenHub、AWS Bedrock 與企業自建推理</span></div>
+    <div class="g-stat"><b>TSF</b><span>原文稱在騰訊雲微服務平台 TSF 上運行的服務，可直接開放為智能體工具；匯入 OpenAPI 文件則批次生成 MCP 工具、免改後端程式碼</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">智能體由模型自己決定呼叫誰，騰訊雲於是把治理點搬進統一入口：身分、權限、流量與成本都可在同一處設定與追溯。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>治理的四個位置</b> — 三個閘道守三種呼叫，註冊中心當目錄（本站重繪）</figcaption>
+      <p class="x-grid-h">原文按章節分述這四個元件，未給並列圖、名次或優先順序；編號僅為原文段落順序，非優先級</p>
+      <div class="x-grid">
+        <div class="c"><b><i>①</i>模型閘道</b><small>智能體 ↔ 大模型。接入混元、DeepSeek 等與自建推理；集中託管金鑰、統一遮蔽手機號與身分證號；Token 用量與費用可分別統計</small></div>
+        <div class="c"><b><i>②</i>MCP 閘道</b><small>智能體 ↔ 企業既有業務系統。匯入 OpenAPI 文件即可批次生成 MCP 工具、不改後端程式碼；權限細到單一操作</small></div>
+        <div class="c"><b><i>③</i>Agent 閘道</b><small>智能體 ↔ 智能體。接入遵循 A2A 協議的智能體與 Dify 等平台建構的應用；管理跨平台身分認證、任務委派與呼叫審計</small></div>
+        <div class="c"><b><i>④</i>AI 註冊中心</b><small>不是呼叫路徑，是企業內的 AI 目錄：集中登記 MCP 服務、智能體與技能（Skill）的能力描述、服務位址、版本與運作狀態</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文未附架構圖，館藏也未取得圖檔。四格為並列，原文未給排序，故不加箭頭。</p>
+    </figure>
+
+    <p class="g-p">原文的對照很直白：傳統軟體的服務呼叫關係由開發者預先設定，智能體則由大模型依任務自己挑工具、訪問系統，甚至把任務轉交其他智能體。</p>
+    <p class="g-p">騰訊雲把微服務十多年累積的服務發現、流量調度、安全管理與故障容災，搬到模型與智能體的規模化應用上。</p>
+    <p class="g-p">那不是新發明：一個應用拆成成百上千個服務的年代，就催生出服務註冊中心與 API 閘道。</p>
+    <p class="g-p">自主性一進來，要持續管的是三件事：能碰到哪些資源、花多少成本、做了哪些操作。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三個閘道各守一段呼叫</h2>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>三閘道與註冊中心的分工</b> — 守的邊界、原文能力、原文用例（本站重繪整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>元件</th><th>守的邊界與原文能力</th><th>原文用例（皆匿名）</th></tr></thead>
+          <tbody>
+            <tr><td data-l="元件"><b>模型閘道</b></td><td data-l="邊界與能力">智能體 ↔ 大模型。可對接騰訊混元、DeepSeek 等主流模型、騰訊雲 TokenHub、AWS Bedrock 與自建推理；集中託管金鑰、統一遮蔽敏感資訊；Token 用量與費用可分團隊統計，預算細到部門、應用以至個人</td><td data-l="用例">某金融保險客戶的一通智能外呼：對話、識別投保意向、生成應答話術三環節，三個團隊分用混元、他雲模型、自建模型</td></tr>
+            <tr><td data-l="元件"><b>MCP 閘道</b></td><td data-l="邊界與能力">智能體 ↔ 既有業務系統。匯入 OpenAPI 文件批次生成工具、免改後端；TSF 上的服務可直接開放；單一工具可獨立設呼叫頻率、同時上限與故障熔斷</td><td data-l="用例">某頭部茶飲品牌智能點單：接入原有菜單、庫存與訂單系統；多個智能體都能查菜單，只有指定智能體能提交訂單</td></tr>
+            <tr><td data-l="元件"><b>Agent 閘道</b></td><td data-l="邊界與能力">智能體 ↔ 智能體。接入 A2A 協議智能體與 Dify 等平台應用，統一管理跨平台身分認證、任務委派與呼叫審計</td><td data-l="用例">某頭部酒店智能預訂：規劃智能體拆解任務，交給不同平台上的酒店、出行智能體；從查房態到確認預訂的呼叫可追溯</td></tr>
+            <tr><td data-l="元件"><b>AI 註冊中心</b></td><td data-l="邊界與能力">不是呼叫路徑，是可檢索的企業 AI 目錄：登記 MCP 服務、智能體與 Skill 的能力描述、服務位址、版本、運作狀態；沿微服務的服務註冊、健康檢查與動態更新</td><td data-l="用例">某製造業設備運維：已部署診斷、備件、工單三個智能體，新開發的巡檢智能體直接檢索複用，不必重做</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站整理成表，非原文表格；原文以段落分述四個元件並各配一例，未給對照表。表格列序為編輯安排，原文未給對照表、也未給排序或優先級；案例全為匿名客戶，原文未給導入規模或成效數字。</p>
+    </figure>
+
+    <p class="g-p">原文替註冊中心鋪的難題是：不同團隊基於不同平台開發的智能體，怎麼互相發現、呼叫與複用？</p>
+    <p class="g-p">MCP 閘道的前提是：智能體要的能力早就躺在既有 IT 系統裡，例如跑了多年的菜單、庫存與訂單。</p>
+    <p class="g-p">做法是匯入 OpenAPI 文件、批次生成工具，後端程式碼不用改；限制則切到單一操作，原始金鑰留在閘道。</p>
+    <p class="g-p">原文點出代理才有的風險：智能體能在短時間連發大量請求，任務異常時又可能反覆呼叫同一個介面。</p>
+    <p class="g-p">所以頻率、同時上限與熔斷是逐工具設定。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">模型不換，換的是誰來管金鑰與帳單</h2>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>同一通外呼，接入前與接入後</b> — 三個團隊照用各自的模型，治理位置換掉（本站重繪）</figcaption>
+      <div class="x-cmp">
+        <div><b>接入前：各團隊自己管</b>
+          <p>三個業務環節各選一套模型：<b>混元</b>、<b>他雲模型</b>、<b>自建模型</b></p>
+          <p>金鑰與遮蔽規則分頭管，安全策略難統一套；各環節的 AI 成本也難算清</p>
+        </div>
+        <div class="after"><b>接入後：閘道集中管</b>
+          <p>三個團隊繼續使用各自選定的模型</p>
+          <p>金鑰集中託管、遮蔽規則統一執行；Token 與費用<b>可分團隊統計</b>，預算細到部門、應用乃至個人</p>
+        </div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文為段落敘述，未給前後對照。案例為原文舉例的金融保險客戶（匿名），原文未給任何量化成效。</p>
+    </figure>
+
+    <p class="g-p">模型閘道同時是分流器：按使用者意圖、請求長度與回應時延挑模型，日常問答給輕量模型、複雜推理給旗艦模型。</p>
+    <p class="g-p">遇到企業內部專案代號、客戶合約這類敏感資訊，就自動轉去企業私有化部署的模型處理。</p>
+    <p class="g-p">不同供應商的資源也互相補位：配額將用盡或服務異常時自動切到備用服務，降低單一模型的波動。</p>
+    <p class="g-p">成本上，快取之外這次新上線 Token 壓縮，對象是任務執行過程中的日誌與搜尋結果資料，針對的是長程任務；原文未給壓縮率。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">發布稿的邊界：四個匿名案例</h2>
+    <p class="g-p">原文收尾給的是範圍：已應用於央國企、政務、廣電、金融保險、消費零售、製造、酒店，提供公有雲全託管與私有化部署兩種模式。</p>
+    <p class="g-p">四個用例全是匿名客戶，原文沒給導入規模、時間或量化成效，也沒有第三方驗證。</p>
+    <p class="g-p">文末自述這是量子位獲授權刊載、觀點僅屬原作者，性質是廠商發布內容。</p>
+    <p class="g-p">（編輯觀點：這篇能複核的是治理位置，不是成效——代理自己挑工具之後，閘道是還握有完整呼叫清單的地方。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>治理點從程式碼搬到入口。</b>呼叫由模型當場決定，事前寫死的規則守不住。</p>
+      <p><b>代理的風險得逐工具設限。</b>它會重複打同一個介面，熔斷不能只做整條閘道。</p>
+      <p><b>四個匿名案例換不到一個實測數字。</b>這是發布稿，效益只有方向性描述。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">量子位</span><a href="fili-research-agent.html">科研代理的自我改寫：改得多，不等於改得好</a><span class="d">2026-12-24</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="wps-lingxi-2.html">Agent 成了新用戶：WPS 的三類資產被重估</a><span class="d">2026-12-24</span></div>
+      <div class="g-relrow"><span class="s">機器之心</span><a href="xr-harness.html">具身代理的勝負手：先定義身體，再談分工</a><span class="d">2026-12-24</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；原文為量子位獲授權刊載的廠商發布內容，效能敘述與客戶案例皆為騰訊雲敘述、無第三方驗證。原文為微信公眾號文章，館藏未取得任何圖檔，本文兩張圖解與一張表格皆為本站依文字重繪整理，並列與對照格式為編輯整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-26 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

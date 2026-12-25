@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 即時世界動作模型：Token 減九成五換約 60Hz · AI 每日動態檔案</title>
+<meta name="description" content="中科院 PAI Lab 與國防科大的 CoLa-WAM：視覺 Token 壓掉約 95% 只剩 128 個，論文稱 0.5B 模型在單張 RTX 4090 D 上編譯後單步去噪 16.5 毫秒、約 60Hz，LIBERO 與 G2 真機皆稱勝出。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>即時世界動作模型：Token 減九成五才有約 60Hz</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：機器之心〈從密集特徵到緊湊隱空間，中科院、國防科大聯合提出 60Hz 實時世界動作模型 CoLa-WAM〉——論文報導，作者為中國科學院工業人工智能研究所徐凱團隊（The PAI Lab）與國防科技大學等。</p>
+    <p class="g-meta">
+      <span>機器之心</span>·<span>2026-12-25 發布</span>·<span>2026-12-26 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651083111&amp;idx=3&amp;sn=fa9090d260c954563693543a4dc86a88" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>16.5 毫秒</b><span>論文稱 0.5B 的 CoLa-WAM-B 在單張 RTX 4090 D 上「編譯後」單步去噪耗時；原文以 16.5 ms／動作塊表述，約 60Hz</span></div>
+    <div class="g-stat"><b>約 95%</b><span>論文稱的視覺 Token 縮減量：三幀雙視角 2,712 個密集 Token，壓成 128 個緊湊視覺上下文 Token</span></div>
+    <div class="g-stat"><b>0.5B</b><span>論文稱無需後訓練蒸餾或量化；比同為 0.5B 的 JEPA-WAM（76 毫秒）快 4.6 倍、比 2.3B 的 LaWAM（187 毫秒）快 11 倍以上</span></div>
+    <div class="g-stat"><b>3 類真機任務</b><span>G2 雙臂機器人上疊碗、整理桌面、雙臂協同倒水；論文稱相同評測條件下均穩定超越 π0.5 與 Fast-WAM</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">論文稱機器人操作只需要少數重點視覺 Token：壓掉約 95% 之後，0.5B 模型也能在單張顯卡上跑約 60Hz 的閉環。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>CoLa-WAM 一次推論的三段</b> — 編碼、壓縮、混合 Transformer（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>凍結編碼</b><small>DINOv3 語意 196 Token／圖、DA3 幾何 256 Token／圖；三幀雙視角共 2,712 個</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>TASC 壓縮</b><small>依語言指令與機器人狀態，每幀每視角每路 32 個；雙視角兩路 128 個</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>混合 Transformer</b><small>物體、幾何、動作三專家，各自參數，遮罩聯合注意力；以隱空間擴散去噪未來特徵殘差，動作專家出未來 16 步動作塊</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖。原文附整體流程示意圖，微信圖檔未取得，本圖依文字重排；三段依原文「首先→隨後→最後」的敘述順序，「隱空間擴散」是第三步採用的手段，不是接在後面的另一段。原文另說部署時可省去未來殘差分支與重建解碼器，未畫入。</p>
+    </figure>
+
+    <p class="g-p">原文把整體流程拆成三部分：凍結的視覺編碼器抽特徵，任務感知時空壓縮（TASC）收成固定數量，混合 Transformer（MoT）在隱空間預測未來特徵殘差與動作塊。</p>
+    <p class="g-p">編碼器是 DINOv3 與 Depth Anything 3：每張圖出 196 個語意 Token、256 個幾何 Token，以 LIBERO 雙視角取 t、t-8、t-16 三幀，共 2,712 個。</p>
+    <p class="g-p">訓練時視覺與語言編碼器都凍結，只端到端聯合優化動作去噪、隱空間世界預測、特徵重建與夾爪事件監督四項損失。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">壓縮：2,712 個視覺 Token 只留 128 個</h2>
+    <p class="g-p">每幀、每視角、每路特徵壓成 32 個空間 Token：16 個用 4×4 網格平均池化保住全場景佈局，另 16 個由融合指令與機器人狀態的可學習查詢，經空間注意力挑出任務細節。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>TASC 的三項設計</b> — 壓縮之後怎麼保真與時序（本站整理成表）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>設計</th><th>原文說的</th><th>換到什麼</th></tr></thead>
+          <tbody>
+            <tr><td data-l="設計"><b>特徵重建損失</b></td><td data-l="原文說的">輕量解碼器重建原始正規化特徵</td><td data-l="換到什麼">防止壓縮時掉資訊</td></tr>
+            <tr><td data-l="設計"><b>夾爪事件區域監督</b></td><td data-l="原文說的">取示範軌跡後續 64 步內下一次合爪與鬆爪的末端三維位置，投影回當前畫面</td><td data-l="換到什麼">引導對應查詢聚焦關鍵互動區域</td></tr>
+            <tr><td data-l="設計"><b>時序門控融合</b></td><td data-l="原文說的">複用當前幀的空間聚合權重到 t-8、t-16，再以帶可學習閘門的交叉注意力融合</td><td data-l="換到什麼">引入運動歷史而不拉長序列</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站整理成表，非原文表格。原文分段落敘述這三項設計，未列成表；第三欄依原文自述的目的整理：避免壓縮流失資訊、引導查詢聚焦關鍵互動區域、引入運動歷史而不拉長序列。</p>
+    </figure>
+
+    <p class="g-p">歷史不進序列：t-8、t-16 兩幀直接複用當前幀的空間聚合權重，再用帶可學習閘門的交叉注意力把動態融進 Token。</p>
+    <p class="g-p">世界預測目標也共用這組權重：拿它壓縮 16 步後的未來幀，以未來與當前的特徵殘差當監督，避免跨幀注意力轉移生出假差值。</p>
+    <p class="g-p">雙視角、語意加幾何兩路固定輸出 128 個緊湊視覺上下文 Token，這就是論文所稱約 95% 的縮減。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">延遲：論文稱比 JEPA-WAM 快 4.6 倍</h2>
+    <p class="g-p">延遲測量條件只有第一個數字講清楚：編譯後、單張 RTX 4090 D、單步去噪；其餘幾條是論文引用的對照數字，測試條件原文未說明。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>單步去噪延遲</b> — 毫秒，條愈短愈好（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar hot"><b>CoLa-WAM-B</b><span class="t"><span style="--p:9"></span></span><i>16.5</i></div>
+        <div class="x-bar"><b>JEPA-WAM</b><span class="t"><span style="--p:41"></span></span><i>76</i></div>
+        <div class="x-bar"><b>LaWAM</b><span class="t"><span style="--p:100"></span></span><i>187</i></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文以文字列數字，未畫成圖。單位毫秒，條愈短愈好；基準日為原文 2026-12-25 發布。條長以 187 毫秒為滿尺（16.5 為 8.8%、76 為 40.6%），僅收毫秒級三條；像素級 WAM 是 1.4~4.5 秒，超出圖尺 7 倍以上故不入條。三條皆論文自報；CoLa-WAM-B 與 JEPA-WAM 為 0.5B、LaWAM 為 2.3B；原文未交代基線的測試裝置。</p>
+    </figure>
+
+    <p class="g-p">論文稱它比像素級 WAM（1.4~4.5 秒）快約百倍，比 JEPA-WAM（76 毫秒）快 4.6 倍，比 LaWAM（187 毫秒）快 11 倍以上。</p>
+    <p class="g-p">原文沒有寫這三條基線各自的測試裝置與量測方式，這幾條倍數要當論文自報看。</p>
+    <p class="g-p">快的原因在部署：聯合注意力遮罩讓 128 個乾淨視覺 Token 在計算上與帶噪的殘差、動作 Token 完全獨立。</p>
+    <p class="g-p">於是未來殘差分支與重建解碼器都能省；每次重規劃只跑一次視覺專家，各層 Key/Value 快取在去噪步驟間複用，歷史幀特徵同樣跨步複用。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">證據：指令一換，注意力峰值從盤子移到爐灶</h2>
+    <p class="g-p">機械臂持碗待放時，固定雙相機畫面與本體狀態，只把指令目標從「盤子」換成「爐灶」。</p>
+    <p class="g-p">原文說 TASC 裡與鬆爪相關的注意力峰值，在動作生成前就從盤子移到爐灶；這是任務感知最直接的證據。</p>
+    <p class="g-p">未見相機視角下拿巧克力布丁放進籃子，動作 Token 的注意力在抓取前（t=34）盯布丁，夾起搬運（t=99）轉向籃子。</p>
+    <p class="g-p">「把中間黑碗放到盤子上」遇七類環境干擾（視角偏移、暗光、深色背景、感測器模糊等），兩路視覺分支仍維持「接近期看目標碗、搬運期看目標盤」的階段切換。</p>
+    <p class="g-p">原文的單變數受控對照結論：任務感知壓縮不只提速，還濾掉背景冗餘以提升泛化；事件監督、世界預測與雙流特徵缺一不可。</p>
+    <p class="g-p">論文稱在標準 LIBERO 與不經微調的 LIBERO-Plus 零樣本遷移評測中，CoLa-WAM-B 取得最高平均成功率；該表數字未收錄在館藏全文快照。</p>
+    <p class="g-p">G2 三類任務用同一批示範資料訓練多任務策略，原文稱同時驗證了真機閉環的即時推理。</p>
+    <p class="g-p">（編輯觀點：延遲與成功率皆論文自報、無第三方驗證；真機只寫「穩定超越」，未給試驗次數與成功率。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>瓶頸是視覺 Token 太多，不是參數量。</b>論文稱壓到 128 個後，0.5B 也能跑約 60Hz。</p>
+      <p><b>壓縮要保真才有用。</b>夾爪事件監督讓任務查詢盯住互動區域，不是隨手丟特徵。</p>
+      <p><b>加速倍數等第三方重跑。</b>基線裝置未交代，全是論文自報。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">機器之心</span><a href="xr-harness.html">具身代理的勝負手：先定義身體，再談分工</a><span class="d">2026-12-25</span></div>
+      <div class="g-relrow"><span class="s">機器之心</span><a href="robot-daily-exam.html">機器人日常考：會操作不等於會上班</a><span class="d">2026-12-20</span></div>
+      <div class="g-relrow"><span class="s">Google Developers</span><a href="robotics-agentic-helium.html">機器人開發四域：agent 進場，驗證留在 MuJoCo</a><span class="d">2026-12-19</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數字出自機器之心原文，皆為論文自報、無第三方驗證；圖解與小標為編輯整理。原文附整體流程圖、TASC 示意圖與兩張評測表（全文快照未含該表數字），圖檔在微信公眾號、館藏未取得，本文三張圖解（兩圖一表）皆為本站重繪／整理。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-26 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
