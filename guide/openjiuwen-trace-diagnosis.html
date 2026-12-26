@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 軌跡診斷：有證據的歸因，才讓 RSI 不再盲試 · AI 每日動態檔案</title>
+<meta name="description" content="openJiuwen 在 AgentOS 上線軌跡診斷：四階段從分層摘要到歸因，10 次診斷耗時中位數約 11.2 分鐘、Token 佔比約 12%–77%（團隊自報）；案例含 HTTP 410 誤扣與失敗結算漏測。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>軌跡診斷：有證據的歸因，才讓 RSI 不再盲試</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：量子位刊出的 openJiuwen 產品稿，介紹 RSI 原生 AgentOS 新增的軌跡診斷；文末註明係獲授權刊載、觀點屬原作者</p>
+    <p class="g-meta">
+      <span>量子位</span>·<span>2026-12-26 發布</span>·<span>2026-12-27 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973477&amp;idx=2&amp;sn=9ea5d6f4950dfc15b428c8b8c8596e6f" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>4 個階段</b><span>軌跡摘要、任務解析、診斷分析、歸因分析；後兩段才產出歸因與建議</span></div>
+    <div class="g-stat"><b>約 11.2 分鐘</b><span>10 次診斷的耗時中位數，屬原文團隊（openJiuwen）自報統計；原文未附逐次原始資料</span></div>
+    <div class="g-stat"><b>約 294 萬 Token</b><span>單次診斷用量中位數；佔比以原任務在所選軌跡中的用量為基準計算</span></div>
+    <div class="g-stat"><b>QC-243</b><span>案例二 M043 的整機複檢報告號；換件後複檢通過這件事，只留在原始記錄裡</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">openJiuwen 把長任務的執行軌跡變成可回查的證據鏈：先摘要定位，再歸因到步驟，最後才改交付物與 Skill。</p>
+
+    <h2 class="g-h2">四段流程：先摘要，再歸因</h2>
+    <p class="g-p">HyperAgent 架構（原文未另給中文譯名）下的自演進引擎（RSI Engine）以任務軌跡與回饋為輸入，持續提出改進並驗證成效。</p>
+    <p class="g-p">但只知道結果不理想、說不清錯在哪一步，演進就容易變成盲試。</p>
+    <p class="g-p">一次長任務往往含海量訊息、工具呼叫與回傳，靠人工翻查很難快速定位。</p>
+    <p class="g-p">報錯的步驟可能早已重試成功；看似正常的呼叫，也可能讀錯了檔案。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>軌跡診斷四階段</b>—原文所列順序與各階段的角色（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>① 軌跡摘要</b><small>按 Agent 與輪次切片段，逐層彙總摘要</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>② 任務解析</b><small>由使用者原話確認要求與實際交付物</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn hot"><b>③ 診斷分析</b><small>掃執行異常、評交付物，抽出兩路線索</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn hot"><b>④ 歸因分析</b><small>回查原始記錄，定位步驟並給改進建議</small></div>
+      </div>
+      <p class="x-src">本站重繪：原文以此四階段搭配一張架構圖說明，該圖未能取得，本站改以流程鏈重排；順序照原文所列，序號沿用原文②–④，①為本站對照所補。</p>
+    </figure>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>階段</th><th>做什麼</th><th>交出什麼</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="階段"><b>① 軌跡摘要</b></td><td data-l="做什麼">依執行時記錄的 Agent 與輪次組織，長輪次再切片段；呼叫與回傳分落兩段時調整邊界或補上下文</td><td data-l="交出什麼">片段、輪次、Agent 到整段的逐層摘要，每片段記主要動作、異常線索與原始步驟範圍</td><td data-l="原文限定語">向上彙總只讀下一層摘要；回查細節靠片段的起止步驟</td></tr>
+          <tr><td data-l="階段"><b>② 任務解析</b></td><td data-l="做什麼">從使用者原話整理初始請求、補充要求與後續回饋；由工具記錄提候選檔，再結合摘要與主 Agent 回覆確認交付</td><td data-l="交出什麼">使用者要求與實際交付物</td><td data-l="原文限定語">選區未覆蓋實際交付的記錄時，跳過交付物評估</td></tr>
+          <tr><td data-l="階段"><b>③ 診斷分析</b></td><td data-l="做什麼">規則掃描工具報錯與使用者後續發言；以 Reward Engine 把硬性要求列檢查項，為品質維度訂 rubric 評分</td><td data-l="交出什麼">判定項的狀態與分數，加上執行異常線索</td><td data-l="原文限定語">證據不足標「未知」；分項與總分由程式按固定規則彙總；沒有交付物時，規則掃描的異常仍留作線索</td></tr>
+          <tr><td data-l="階段"><b>④ 歸因分析</b></td><td data-l="做什麼">沿異常與交付偏差兩路線索，由摘要找到 Agent、輪次、片段，再按步驟範圍讀呼叫、參數與回傳</td><td data-l="交出什麼">故障定位，以及修交付物、補 Skill 步驟、留給同類任務的經驗</td><td data-l="原文限定語">逐步披露是為了減少上下文開銷；摘要與原始記錄有出入時，以原始記錄為準</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文四段敘述，原文未給此欄位對照表。</p>
+
+    <p class="g-p">（編輯觀點：這個順序也是成本設計，先摘要再回查，才不必把整段軌跡一次塞進上下文。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">分層摘要：先定位，再回查</h2>
+    <p class="g-p">系統按執行邊界切片：以執行時記錄的 Agent 與輪次為單位，再把過長的輪次切片段。</p>
+    <p class="g-p">工具呼叫與回傳若分落兩個片段，原文的做法是調整切分邊界或補齊上下文，讓兩者可對照。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>摘要由內往外彙總</b>—誰包住誰、回查從哪裡進去（本站重繪）</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>4 · 整段軌跡摘要</b><small>一次任務的總覽</small></div>
+          <div class="ring">
+            <div class="ring-lb"><b>3 · Agent 摘要</b><small>每個 Agent 一份</small></div>
+            <div class="ring">
+              <div class="ring-lb"><b>2 · 輪次摘要</b><small>按執行邊界切分</small></div>
+              <div class="ring ring--core">
+                <div class="ring-lb"><b>1 · 片段摘要</b><small>主要動作、異常線索、原始步驟範圍</small></div>
+                <div class="ring-inner"><b>原始記錄</b>—工具呼叫、參數、回傳結果，按片段起止步驟逐筆回查</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>回查路徑</b>：由內層片段起止步驟回到原始記錄</span></div>
+      <p class="x-src">本站重繪：原文以文字敘述逐層彙總（原文附圖本站未能取得，未能確認是否另有示意圖），層級與文字依原文重排。</p>
+    </figure>
+
+    <p class="g-p">任務解析靠使用者原話：初始請求、補充要求、後續回饋都要留原話，當成交付評估的依據。</p>
+    <p class="g-p">交付物則由工具記錄撈出候選檔，再結合摘要與主 Agent 的回覆確認歸屬。</p>
+    <p class="g-p">交付評估用 openJiuwen 團隊提出的 Reward Engine（獎勵引擎）：硬性要求列成檢查項，品質各維度另訂評分細則。</p>
+    <p class="g-p">同一份證據可供多項共用；模型並行給出判定狀態與理由。</p>
+    <p class="g-p">歸因 Agent 走兩路線索——執行異常與交付偏差——先回摘要定位，再按步驟範圍讀原始記錄。</p>
+    <p class="g-p">沒有交付物時，規則掃描看到的異常仍可以當歸因線索。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三個實案與成本</h2>
+    <p class="g-p">三個案例都是先歸因、再動手：修當前交付物，同時回頭補 Skill 的步驟或檢查項。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>案例</th><th>診斷抓到什麼</th><th>診斷後怎麼改</th></tr></thead>
+        <tbody>
+          <tr><td data-l="案例"><b>Python 轉 Rust 去背工具</b></td><td data-l="診斷抓到什麼">對照原工具與 Rust 首版，發現圖片輸入與結果處理的功能缺口，並回查遷移軌跡定位原因；給出補功能與改遷移 Skill 兩類建議</td><td data-l="診斷後怎麼改">補上拍照與貼上輸入、保存與分享結果；Agent 再依報告更新遷移 Skill</td></tr>
+          <tr><td data-l="案例"><b>產品出廠審核</b>（B17 批次感測器）</td><td data-l="診斷抓到什麼">首輪判可發車 0 台；M043 因工單附件回 HTTP 410 被登記暫扣，回查發現它 10:45 換件、11:20 通過整機複檢（QC-243），符合放行條件</td><td data-l="診斷後怎麼改">更新核查 Skill：先從工單找複檢報告編號，再對品檢台帳；第二輪 M043 憑 QC-243 放行，M042 報告早於換件仍暫扣</td></tr>
+          <tr><td data-l="案例"><b>單檔 3D 塔防遊戲</b></td><td data-l="診斷抓到什麼">除試玩回饋外另抓到功能問題：發電站被毀仍停在戰鬥畫面、未觸發失敗結算；並建議拉近開場鏡頭、標出可建塔位置</td><td data-l="診斷後怎麼改">依建議改版：補失敗結算、把斜橋與沿河撤離街串到電站、說明近路代價、提示可建路肩與態勢圖</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文三個案例敘述；原文的案例影片本站未嵌入。</p>
+
+    <p class="g-p">（編輯觀點：案例二的關鍵是取證路徑——附件回 HTTP 410 就停止取證，才會把可放行的 M043 暫扣。）</p>
+    <p class="g-p">案例三說明試玩回饋抓不到全部：電站被毀卻停在戰鬥畫面，是診斷另外翻出來的功能問題。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>指標</th><th>數字</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="指標"><b>樣本</b></td><td data-l="數字">10 次診斷</td><td data-l="原文限定語">其中 3 次來自同一局狼人殺會話的不同選區</td></tr>
+          <tr><td data-l="指標"><b>選區規模</b></td><td data-l="數字">139–3,853 個軌跡節點</td><td data-l="原文限定語">每次診斷的選區範圍；原文未另行定義節點</td></tr>
+          <tr><td data-l="指標"><b>耗時（短選區）</b></td><td data-l="數字">7 次約 5.8–11.6 分鐘</td><td data-l="原文限定語">選區含 139–1,689 個節點的那 7 次</td></tr>
+          <tr><td data-l="指標"><b>耗時（長選區）</b></td><td data-l="數字">3 次約 22.7–33.6 分鐘</td><td data-l="原文限定語">同一局狼人殺會話的 3 個較長選區</td></tr>
+          <tr><td data-l="指標"><b>Token 佔比</b></td><td data-l="數字">約 12%–77%；8 次低於一半</td><td data-l="原文限定語">以原任務在所選軌跡中的 Token 用量為基準</td></tr>
+          <tr><td data-l="指標"><b>趨勢</b></td><td data-l="數字">軌跡越長，佔比總體越低</td><td data-l="原文限定語">原文用「總體越低」；逐次數值僅見於兩張統計圖，附圖本站未能取得</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文兩張統計圖的敘述：原文附圖未能取得，此表依文字重排；數字為原文團隊（openJiuwen）自報，未經第三方驗證。</p>
+
+    <p class="g-p">原文以「讀完幾百上千步的長軌跡並逐項取證」說明開銷情境；省用量的做法是縮小選區。</p>
+    <p class="g-p">只想回看局部問題就框選相關步驟；要評交付物，選區得含實際交付的步驟。</p>
+    <p class="g-p">上手要先在設定→實驗功能打開「啟用軌跡診斷」，且僅支援開啟後新產生的軌跡。</p>
+    <p class="g-p">交付後在會話右上角選「軌跡分析→診斷軌跡」，可按時間軸、按 Agent 泳道或勾「全部軌跡」。</p>
+    <p class="g-p">結果先看「診斷詳情」的評分、問題與原始證據，再把「診斷建議」挑給 Agent 繼續迭代。</p>
+    <p class="g-p">（編輯觀點：10 次樣本有 3 次取自同一局會話，趨勢可讀，但不宜外推成長任務的通則。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>能歸因才算自演進。</b>查不到原始證據的改進，仍是盲試。</p>
+      <p><b>摘要只是索引。</b>定位靠分層摘要，定案靠原始記錄。</p>
+      <p><b>選區決定成本。</b>10 次自報統計僅供參考，先框小範圍再談用量。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">機器之心</span><a href="vta-visual-thought-action.html">影片規劃不等於動作：VTA 把機器人的泛化與執行拆開</a><span class="d">2026-12-26</span></div>
+      <div class="g-relrow"><span class="s">機器之心</span><a href="t3os-agent-os.html">換掉人待命的預設：t3os 把整台電腦交給 Agent</a><span class="d">2026-12-26</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="dataify-agent-web-api.html">代理上網：資料供給要從訓練延伸到執行</a><span class="d">2026-12-26</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）。原文雖附架構圖、兩張統計圖與案例影片，本站均無法取得，故無可用原圖：圖解 A、B 與三張表格皆為本站重繪／整理；四階段順序照原文所列，表格欄位對照為本站所加；耗時與 Token 數字出自 openJiuwen 團隊自報的 10 次診斷統計，未經第三方驗證，逐次原始資料原文未公布。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-27 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

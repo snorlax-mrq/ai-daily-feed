@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 影片規劃不等於動作：VTA 把機器人的泛化與執行拆開 · AI 每日動態檔案</title>
+<meta name="description" content="字節跳動 Seed 等提出 VTA：通用影片模型生成子任務視覺計畫、IDM 壓成計畫記憶、VLA 閉環執行。八類任務平均執行成功率 7.00%，真機五項未見任務 81%／約 25 秒（團隊自報）。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>影片規劃不等於動作：VTA 把機器人的泛化與執行拆開</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：機器之心——VTA（Visual Thought Action Model）論文解讀稿，模型由字節跳動 Seed、清華大學、北京大學與香港中文大學研究者共同提出</p>
+    <p class="g-meta">
+      <span>機器之心</span>·<span>2026-12-26 發布</span>·<span>2026-12-27 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651083275&amp;idx=3&amp;sn=bf06d80d3ec0b5dbb4dd6f37e858939f" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>88.13% 對 7.00%</b><span>RoboDojo-Open 八類任務：MiniMax H3 底座的影片指令遵循率 88.13%，接監督訓練的執行器後執行成功率 7.00%（原文自報）</span></div>
+    <div class="g-stat"><b>約 20 小時</b><span>三個影片底座共用同一份目標本體適配資料；真機 AgileX NERO 的本體適配同樣是約 20 小時示範</span></div>
+    <div class="g-stat"><b>10.51 → 0.118 GB</b><span>以 IDM 計畫記憶取代稠密影片特徵的快取大小；單次前向 105 → 27 毫秒，不含圖像編碼</span></div>
+    <div class="g-stat"><b>81%／約 25 秒</b><span>VTA 在五項未見真機任務的平均成功率與完成時間；Astra 直接控制 84%／約 15 分鐘</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">VTA 把泛化交給通用影片模型出計畫，把操作交給計畫記憶與 VLA 閉環：兩件事可以分開補。</p>
+
+    <p class="g-p">問題來自 Astra 這類基礎模型：它們已能從畫面與指令判斷下一步，原文問的是這部分能力還要不要在機器人上專門學一遍。</p>
+
+    <h2 class="g-h2">一段影片就是一個規劃單位</h2>
+    <p class="g-p">語言模態在簡單抓取放置還說得清意圖，場景一複雜就必須交代路線細節；影片可以直接把「繞哪邊」演出來。</p>
+    <p class="g-p">VTA 於是讓上層規劃器指定下一件子任務，由影片模型一次生成整段主視角視覺計畫，執行端照著做。</p>
+    <p class="g-p">解耦是重點：泛化性若主要由通用影片模型承擔，機器人資料就只承擔操作能力的泛化。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>三條路線的決策單位</b> — 一次決策管多大（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>路線</th><th>一次決策的單位</th><th>原文交代的關鍵差異</th></tr></thead>
+          <tbody>
+            <tr><td data-l="路線"><b>VLA</b> 視覺語言動作模型</td><td data-l="決策單位">每個控制步一小段動作</td><td data-l="關鍵差異">每次更新都重讀指令與現場；理解與轉成動作都算在策略頭上</td></tr>
+            <tr><td data-l="路線"><b>WAM</b> 世界動作模型</td><td data-l="決策單位">固定時間窗內的三視角未來畫面＋動作</td><td data-l="關鍵差異">原文以圖 2 所示的 WAM 為例，設定與 VTA 影片模型的原生生成方式有差異</td></tr>
+            <tr><td data-l="路線"><b>VTA</b></td><td data-l="決策單位">一次完整子任務的整段主視角影片計畫</td><td data-l="關鍵差異">主視角影片生成與預訓練影片模型的訓練過程完全匹配，最大限度繼承其能力</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站重繪：整理自原文敘述，非原表；原文圖 2 為示意圖（VLA 按控制步、WAM 按固定時長、VTA 按完整子任務），本站改用表格對照。WAM 那列僅限原文「圖 2 所示的 WAM」此一設定。</p>
+    </figure>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>VTA 骨架</b> — 誰生成計畫、誰變成動作（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>指令＋場景</b><small>上層規劃器讀入</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>子任務</b><small>規劃器指定下一件要做的事</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>影片模型</b><small>依主視角與子任務指令，一次生成整段視覺計畫</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>IDM</b><small>逆動力學模型讀影片內部特徵，壓成緊湊的計畫記憶</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>VLA</b><small>讀計畫記憶＋三路相機與本體狀態，輸出控制動作</small></div>
+      </div>
+      <div class="x-fb"><span class="ic">↺</span><span><b>訓練回饋</b>：VLA 的動作預測誤差經計畫記憶回傳 IDM，讓它留住閉環真正有用的資訊。</span></div>
+      <p class="x-src">本站重繪。原文圖 3、圖 4 為示意圖（影片專家／IDM／動作專家、執行流程可視化），本站以文字流程重排，未複製原圖畫面；原文未給這套節點順序的編號。</p>
+    </figure>
+
+    <p class="g-p">執行時 VLA 跟著這份視覺計畫，再結合即時三視角觀測，做符合物理規律的閉環控制。</p>
+    <p class="g-p">真機繞障示範裡，Astra 判斷直接抓取會撞到電腦、改走繞行，最後因機械臂觸及關節限位而失敗（原文敘述）。</p>
+    <p class="g-p">同一套影片專家也支援零樣本上下文學習：圖片、漫畫、參考影片都能當示範，不改執行介面、不另訓策略。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">變因一：影片底座；變因二：切分位置</h2>
+    <p class="g-p">三個影片底座吃同一份約 20 小時適配資料、接同一套 VTA 執行介面，先把「底座」這個變因固定住。</p>
+    <p class="g-p">原文把兩件事分開記分：影片裡的動作符不符合指令，以及機器人最後有沒有做成。</p>
+    <p class="g-p">實驗沿著這條鏈子分開做對照：先固定本體適配資料看底座，再把計畫的時間邊界、記憶與即時回饋逐個拆開。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>三個影片底座</b> — 同一適配預算，差別在底座（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>影片底座</th><th>預訓練條件</th><th>影片指令遵循率<br>（八類平均）</th><th>雜亂場景抓取<br>執行成功率</th></tr></thead>
+          <tbody>
+            <tr><td data-l="影片底座"><b>BAGEL</b></td><td data-l="預訓練條件">通用</td><td data-l="遵循率" class="n">0.75%</td><td data-l="執行成功率" class="n">3%</td></tr>
+            <tr><td data-l="影片底座"><b>BAGEL</b></td><td data-l="預訓練條件">再以約 7 萬小時異構具身資料繼續預訓練</td><td data-l="遵循率" class="n">5.38%</td><td data-l="執行成功率" class="n">5%</td></tr>
+            <tr><td data-l="影片底座"><b>MiniMax H3</b></td><td data-l="預訓練條件">通用，無追加這類具身預訓練</td><td data-l="遵循率" class="n win">88.13%</td><td data-l="執行成功率" class="n win">27%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站重繪：整理原文圖 5 的數字，非原表；3% 與 5% 的對應依原文「兩個 BAGEL 版本」的列舉順序本站對照。原文另給三底座八類平均執行成功率 0.38%、1.00%、7.00%，未逐一點名配對。</p>
+    </figure>
+
+    <p class="g-p">H3 的八類任務有七類遵循率達 87% 以上；但接上監督訓練的執行器，三底座八類平均執行成功率只有 0.38%、1.00%、7.00%。</p>
+    <p class="g-p">同一批數字裡，H3 的執行率只有 7.00%：生成符合指令的計畫之後，閉環執行還有很大一段路。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 D · <b>計畫切在哪裡</b> — 四種切法、同一基準（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>規劃切法</th><th>影片指令遵循率</th><th>執行成功率</th><th>原文交代</th></tr></thead>
+          <tbody>
+            <tr><td data-l="規劃切法"><b>固定窗口</b>（WAM 式滑動窗口）</td><td data-l="遵循率" class="n">38%</td><td data-l="執行成功率" class="n">12%</td><td data-l="原文交代">各組都基於當前觀測生成影片段</td></tr>
+            <tr><td data-l="規劃切法"><b>按完整抓取事件</b></td><td data-l="遵循率" class="n win">93%</td><td data-l="執行成功率" class="n win">27%</td><td data-l="原文交代">繞哪邊、從哪個角度夠到，在同一段影片裡定完</td></tr>
+            <tr><td data-l="規劃切法"><b>接近 → 抓取 → 抬起</b></td><td data-l="遵循率" class="n">93%</td><td data-l="執行成功率" class="n">17%</td><td data-l="原文交代">拆成三段子任務</td></tr>
+            <tr><td data-l="規劃切法"><b>只在抓住與抬起之間分段</b></td><td data-l="遵循率" class="n">93%</td><td data-l="執行成功率" class="n">25%</td><td data-l="原文交代">兩段：抓住／抬起</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站重繪：重排原文表 1 的數字；表 1 標題寫「雜亂場景抓取」，正文敘述該組在 General Pickup 上執行，本站照原文並列、未改寫。四組皆以當前觀測生成影片段；原文表 1 的箭頭表示在兩階段之間重新規劃，本表以文字列出、未畫箭頭。</p>
+    </figure>
+
+    <p class="g-p">三種語義切法的遵循率一樣是 93%，執行成功率卻落在 27%、17%、25%：切在哪裡，決定接近、抓取、抬起能不能連貫。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">執行端：計畫記憶、成本與真機</h2>
+    <p class="g-p">第一組把「計畫記憶」與「即時觀測」各自抽掉，第二組換控制器讀到的計畫表徵，其餘不動。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 E · <b>兩組條件消融</b> — 計畫、觀測、表徵分開拆（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>對照組</th><th>設定</th><th>平均執行成功率</th></tr></thead>
+          <tbody>
+            <tr><td data-l="對照組" class="grp">計畫／觀測（逐一抽掉）</td><td data-l="設定">只有指令與現場觀測的 VLA</td><td data-l="成功率" class="n">0.88%</td></tr>
+            <tr><td data-l="對照組" class="grp">計畫 × 觀測</td><td data-l="設定">直接執行 IDM 解碼的動作，不做閉環糾偏</td><td data-l="成功率" class="n">3.88%</td></tr>
+            <tr><td data-l="對照組" class="grp">計畫 × 觀測</td><td data-l="設定">給 VLA 計畫記憶、去掉即時觀測</td><td data-l="成功率" class="n">5.75%</td></tr>
+            <tr><td data-l="對照組" class="grp">計畫 × 觀測</td><td data-l="設定">計畫記憶與即時觀測兩者都給</td><td data-l="成功率" class="n win">7.00%</td></tr>
+            <tr><td data-l="對照組" class="grp">計畫表徵</td><td data-l="設定">IDM 解碼的動作序列直接當輸入</td><td data-l="成功率" class="n">4.25%</td></tr>
+            <tr><td data-l="對照組" class="grp">計畫表徵</td><td data-l="設定">控制器直讀稠密影片特徵</td><td data-l="成功率" class="n">6.88%</td></tr>
+            <tr><td data-l="對照組" class="grp">計畫表徵</td><td data-l="設定">聯合訓練後的 IDM 計畫記憶</td><td data-l="成功率" class="n">7.00%</td></tr>
+            <tr><td data-l="對照組" class="grp">計畫表徵</td><td data-l="設定">保留動作重建訓練，但切斷 VLA 回 IDM 的梯度</td><td data-l="成功率" class="n">4.88%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站重繪：重排原文兩組消融（原文表 2 為 RoboDojo-Open 執行條件消融）；第一組為八類任務平均，第二組原文僅以「在這組任務上」指回第一組、未重列任務集，其 7.00% 與第一組「兩者都給」同值。原文未給各類分數與變異範圍。</p>
+    </figure>
+
+    <p class="g-p">計畫能把過去做不到的任務引導 VLA 完成；夾爪與物體一旦偏離預期，還是要靠當前觀測才修得回來。</p>
+    <p class="g-p">切斷 VLA 回傳 IDM 的梯度後掉到 4.88%，說明聯合訓練讓緊湊表徵真的裝進閉環需要的視覺語意。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 F · <b>動作專家的計算成本</b> — 兩種計畫表徵（本站重繪）</figcaption>
+      <div class="x-cmp">
+        <div><b>稠密影片特徵</b>
+          <p>快取 <b>10.51 GB</b>；單次前向 <b>105 毫秒</b>。</p>
+          <p>每次更新都重讀整段影片的內部特徵，閉環要反覆付這筆開銷。</p>
+        </div>
+        <div class="after"><b>IDM 計畫記憶</b>
+          <p>快取 <b>0.118 GB</b>；單次前向 <b>27 毫秒</b>。</p>
+          <p>計畫可跨多個動作塊複用；事件內部的閉環仍以 15 Hz 更新。</p>
+        </div>
+      </div>
+      <p class="x-src">本站重繪原文表 3：同一個動作專家的獨立計算測試，耗時不含圖像編碼，頻率為前向耗時的倒數。原文未交代量測硬體與日期。</p>
+    </figure>
+
+        <figure class="x-fig">
+      <figcaption class="x-cap">圖解 G · <b>五項未見真機任務</b> — 改物體、誰移動、哪一格、哪條路線（本站整理）</figcaption>
+      <div class="x-scroll">
+        <table class="x-tbl">
+          <thead><tr><th>方法</th><th>平均成功率</th><th>平均完成時間</th><th>每項試驗次數</th></tr></thead>
+          <tbody>
+            <tr><td data-l="方法"><b>VTA</b></td><td data-l="成功率" class="n">81%</td><td data-l="完成時間" class="n">約 25 秒</td><td data-l="試驗次數" class="n">20 次</td></tr>
+            <tr><td data-l="方法"><b>Astra 直接控制</b></td><td data-l="成功率" class="n">84%</td><td data-l="完成時間" class="n">約 15 分鐘</td><td data-l="試驗次數" class="n">5 次</td></tr>
+            <tr><td data-l="方法"><b>π₀.₅</b></td><td data-l="成功率" class="n">14%</td><td data-l="完成時間" class="n">約 15 秒</td><td data-l="試驗次數" class="n">20 次</td></tr>
+            <tr><td data-l="方法"><b>Fast-WAM</b></td><td data-l="成功率" class="n">4%</td><td data-l="完成時間" class="n">約 25 秒</td><td data-l="試驗次數" class="n">20 次</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="x-hint">→ 可橫向滑動</p>
+      <p class="x-src">本站重繪：重排原文表 4。AgileX NERO 以約 20 小時示範做本體適配；五項任務為團隊自行挑選的語義跟隨題。Astra 每項只跑 5 次，其餘方法 20 次，樣本量不對等；原文未給各項分數與失敗原因。</p>
+    </figure>
+
+    <p class="g-p">VTA 平均成功率接近 Astra 直接控制，平均完成時間約為 Astra 的 1/36（原文敘述）；Astra 每項只有 5 次。</p>
+    <p class="g-p">細粒度指令另做定性驗證：同一隻瓶子可指定用哪隻手、抓瓶蓋或瓶身、豎放或橫放，以及橫放時的瓶蓋朝向。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 H · <b>合成資料前後</b> — 另一套獨立 VLA，五項各測 25 次（本站重繪）</figcaption>
+      <div class="x-bars">
+        <div class="x-bar"><b>五項平均・前</b><span class="t"><span style="--p:8"></span></span><i>8%</i></div>
+        <div class="x-bar hot"><b>五項平均・後</b><span class="t"><span style="--p:76"></span></span><i>76%</i></div>
+        <div class="x-bar"><b>橫放瓶子・前</b><span class="t"><span style="--p:0"></span></span><i>0%</i></div>
+        <div class="x-bar hot"><b>橫放瓶子・後</b><span class="t"><span style="--p:76"></span></span><i>76%</i></div>
+        <div class="x-bar"><b>吐司・前</b><span class="t"><span style="--p:0"></span></span><i>0%</i></div>
+        <div class="x-bar hot"><b>吐司・後</b><span class="t"><span style="--p:32"></span></span><i>32%</i></div>
+      </div>
+      <p class="x-src">本站重繪原文表 5：前／後指加入 760 條合成影片—動作軌跡微調另一套獨立 VLA 之前與之後；原文未給各項的失敗原因。條長為成功率，同一基準（每項 25 次），愈長愈好。</p>
+    </figure>
+
+    <p class="g-p">200 張初始畫面、每張 5 條指令生成 1,000 段候選影片，篩掉模糊或偏離指令的，用 760 條微調；五項平均 8% 到 76%。</p>
+    <p class="g-p">（編輯觀點：Astra 每項只跑 5 次，84% 與 81% 的差距不足以分出高下，原文也只寫「接近」。）</p>
+    <p class="g-p">影片模型要擴大的是機器人可考慮的操作範圍，動作專家要縮小的是計畫到執行的落差；兩邊都測，才知道下一筆資料預算花在哪。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>指令遵循率不等於執行率。</b>88.13% 的計畫只換到 7.00% 執行，缺口在閉環。</p>
+      <p><b>影片切太碎會吃掉執行率。</b>三種語義切法同為 93%，執行最低只剩 17%。</p>
+      <p><b>泛化與操作能分開投資。</b>換影片底座拉規劃，換聯合訓練拉閉環。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">機器之心</span><a href="t3os-agent-os.html">換掉人待命的預設：t3os 把整台電腦交給 Agent</a><span class="d">2026-12-26</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="openjiuwen-trace-diagnosis.html">軌跡診斷：有證據的歸因，才讓 RSI 不再盲試</a><span class="d">2026-12-26</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="dataify-agent-web-api.html">代理上網：資料供給要從訓練延伸到執行</a><span class="d">2026-12-26</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；原文的圖 1–9 為示意圖、圖表與示範畫面，本站未取得可自託管的原圖，圖解 A–H 與所有表格皆為本站重繪／整理，原文圖 2、圖 5 與表 1、表 2、表 4、表 5 已有對應對照，本站改以流程與表格重排，分組與排序為本站所加。實驗數字與成功率皆為研究團隊自報，未見第三方複現；Astra 每項 5 次、其餘方法 20 次。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-27 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

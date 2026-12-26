@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 換掉人待命的預設：t3os 把整台電腦交給 Agent · AI 每日動態檔案</title>
+<meta name="description" content="Theo 開源 t3os：Ubuntu 26.04 為底、預設無人在場，每 Agent 一個虛擬螢幕、sudo 免密。自報工具呼叫錯誤比 macOS 少逾 70%、GUI 任務最高 2 倍、並行最多 3 倍；Alpha、MIT。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>換掉人待命的預設：t3os 把整台電腦交給 Agent</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：機器之心〈AI Agent 有自己的作業系統了，連螢幕都能按需生成〉——發布報導，整理 Theo 開源 t3os 的設計理由、元件與他自報的測試數字</p>
+    <p class="g-meta">
+      <span>機器之心</span>·<span>2026-12-26 發布</span>·<span>2026-12-27 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651083275&amp;idx=2&amp;sn=a1d0fb704b563858a13c05ad5c284fe1" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>逾 70%</b><span>工具呼叫錯誤減幅，對照 macOS；出自 Theo 公布的測試結果，自報、無第三方驗證</span></div>
+    <div class="g-stat"><b>最多 3 倍</b><span>並行 Agent 數量上限，對照「配置相近的 Mac」；同為 Theo 公布的測試結果</span></div>
+    <div class="g-stat"><b>逾 1 兆 Token</b><span>原文列出 macOS、Windows、Omarchy、Ubuntu、CachyOS、Nix 六種系統（原文用「等」）累計跑出的量，並據此建立數十項評測</span></div>
+    <div class="g-stat"><b>8GB／128GB</b><span>據原文引述的專案文件，最低需求：64 位元 Intel 或 AMD 處理器、8GB 記憶體、128GB 儲存空間</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600"><strong>t3os 是為 Agent 而寫的開源作業系統：預設無人在場待命，權限、螢幕、休眠都照無人值守設計。</strong></p>
+
+    <p class="g-p">原文引 Theo 的定位：「<em>t3os 不是為你打造的，也不是為我打造的。它是為你的 Agent 打造的。</em>」</p>
+
+    <h2 class="g-h2">問題出在電腦上，而電腦輸在為人設計的預設</h2>
+    <p class="g-p">Theo 過去幾個月在筆電、桌機與伺服器上跑 coding Agent，靠分析執行日誌找出拖慢的原因。</p>
+    <p class="g-p">他的結論很直接：很多時候問題出在電腦上，不是模型上。</p>
+    <p class="g-p">傳統桌面下，兩個 Agent 同時做圖形介面操作，會爭搶同一個滑鼠、鍵盤與螢幕。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>t3os 在四層換掉預設</b> — 由外到內：安全邊界 → 螢幕隔離 → 資源共用 → 系統基礎</figcaption>
+      <div class="x-stack">
+        <div class="ring">
+          <div class="ring-lb"><b>1 · 安全邊界：整台電腦</b><small>授權單位從單條命令移到整台機器</small><span class="pi">sudo 免密</span></div>
+          <div class="ring-inner"><b>sudo 免密，不再等人授權</b> — Agent 可自行安裝軟體、修改系統設定；代價是這台機器不適合再放個人隱私資料</div>
+        </div>
+        <div class="ring">
+          <div class="ring-lb"><b>2 · 螢幕：每個 Agent 一個</b><small>預設無頭（Headless），需要圖形介面才開</small><span class="pi">依需求生成</span></div>
+          <div class="ring-inner"><b>互不爭搶滑鼠鍵盤</b> — 用到時動態建一個獨立虛擬螢幕，工作階段結束就釋放；人可遠端查看、必要時接手</div>
+        </div>
+        <div class="ring">
+          <div class="ring-lb"><b>3 · 資源：同一卷 XFS</b><small>見圖解 C</small><span class="pi">硬連結</span></div>
+          <div class="ring-inner"><b>少複製一份資料</b> — 另提高系統可監控的檔案數上限，免得開發伺服器因檔案太多起不來</div>
+        </div>
+        <div class="ring ring--core">
+          <div class="ring-lb"><b>核心 · 基礎：Ubuntu 26.04 ＋ Bash</b><small>不是 Theo 偏好的 Nix／CachyOS 與 zsh／fish</small><span class="pi">Claude 擅長</span></div>
+          <div class="ring-inner"><b>選 Agent 熟悉的 Shell</b> — 減少它換機器時因 Shell 與工具差異撞到的問題</div>
+        </div>
+      </div>
+      <p class="x-src">本站重繪。原文按問題逐項敘述，未畫架構圖、未給此四層順序；層次由本站依「邊界包住執行環境」重排。</p>
+    </figure>
+
+    <p class="g-p">系統也關掉自動休眠、支援崩潰後自動重啟，沒人守著也能繼續開工。</p>
+    <p class="g-p">原文也用一句話交代這個取捨：整台電腦都交給 Agent 了，何必每執行一條命令都等授權。</p>
+    <p class="g-p">（編輯觀點：t3os 沒有換掉模型，它拿掉的是「有人坐在電腦前待命」這個前提。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">一次引號消失，該螢幕的瀏覽器停擺數天</h2>
+    <p class="g-p">傳統系統預設有人坐在螢幕前：輸入密碼、確認權限對人只是舉手之勞，對無人值守的 Agent 卻是一次任務中斷。</p>
+    <p class="g-p">並行的 Agent 一多，小問題會被放大。原文舉了 t3os 開發文件記載的一次事故。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 B · <b>一次引號消失，該螢幕上的瀏覽器停擺數天</b> — t3os 開發文件記載的事故（本站重排）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>SSH 送出腳本</b><small>Agent 想把一段 Python 腳本送到另一台電腦執行</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>引號掉了</b><small>傳輸過程中，腳本裡的引號消失</small></div>
+        <span class="ar">→</span>
+        <div class="fn hot"><b>import 變截圖指令</b><small>Bash 把首行 import sqlite3, os 讀成一條截圖命令；Linux 的 import 正好是截圖工具</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>螢幕被接管</b><small>工具接管共享螢幕，等人操作滑鼠</small></div>
+        <span class="ar">→</span>
+        <div class="fn"><b>沒有人</b><small>機器前沒人；該螢幕所有瀏覽器停擺數天</small></div>
+      </div>
+      <p class="x-src">本站重繪。原文以段落敘述此事，未畫流程圖、未編號；「數天」為原文用語，未給確切天數。</p>
+    </figure>
+
+    <p class="g-p">同類卡點還有：缺工具時 Agent 退而用更差的工具甚至跳過步驟；要裝軟體卻卡在沒人輸入 sudo 密碼，最後放棄。</p>
+    <p class="g-p">這些都能靠調設定解決，但 Agent 與機器一多，逐一處理就變繁瑣。</p>
+    <p class="g-p">原文的說法是：與其每次遇到問題都讓 Agent 想辦法繞過去，不如做一套更適合它們的系統。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">三項提升全是 Theo 公布的測試結果</h2>
+    <p class="g-p">原文列的三項提升都出自「Theo 公布的測試結果」，沒有第三方驗證，量法與基準各不相同。</p>
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>量什麼</th><th>對照基準</th><th>原文數字</th><th>原文限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="量什麼"><b>工具呼叫錯誤</b></td><td data-l="對照基準">macOS</td><td data-l="原文數字">減少超過 70%</td><td data-l="原文限定語">出自 Theo 公布的測試結果（自報）</td></tr>
+          <tr><td data-l="量什麼"><b>圖形介面任務速度</b></td><td data-l="對照基準">未單獨標明；句首冠「相比 macOS」</td><td data-l="原文數字">最高達原來 2 倍</td><td data-l="原文限定語">「最高」，非平均</td></tr>
+          <tr><td data-l="量什麼"><b>並行 Agent 數量</b></td><td data-l="對照基準">配置相近的 Mac</td><td data-l="原文數字">最多達原來 3 倍</td><td data-l="原文限定語">「最多」，且須「配置相近」</td></tr>
+          <tr><td data-l="量什麼"><b>電腦引起的 Agent 錯誤</b></td><td data-l="對照基準">Theo 先前使用的 Mac</td><td data-l="原文數字">約減少 70%</td><td data-l="原文限定語">Theo 自述，限「在日常工作中」、跑在約六台機器上</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理自原文敘述，非原文表格；前三項是「公布的測試結果」，第四項是他自己的說法，原文用語為「超過」「最高」「最多」「約」。</p>
+
+    <p class="g-p">前三項是公布出來的測試結果，第四項是他自己的說法；數字相近，量法不同。</p>
+    <p class="g-p">另有一位獲提前試用的網友自述：17 小時就消耗掉 75% 的 Claude 訂閱額度（原文引述，未說明機型與模型）。</p>
+    <p class="g-p">（編輯觀點：兩處 70% 一個寫「超過」、一個寫「約」，讀倍率時要連限定語一起看。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">多個 Agent 共用一顆 XFS 卷</h2>
+    <p class="g-p">並行開發時，各 Agent 會各自建立專案副本、重複下載相依套件，佔掉不少磁碟空間。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 C · <b>磁碟怎麼省：先試壓縮去重，改走同一卷 XFS</b> — 兩案先後（本站重排）</figcaption>
+      <div class="x-cmp">
+        <div><b>先試：磁碟壓縮＋重複資料刪除</b><p>省下約一半空間，但部分檔案寫入與 Git 快照操作耗時變成約 3 倍，於是放棄。</p></div>
+        <div class="after"><b>改成：專案、快取、Git 工作樹同一卷 XFS</b><p>讓工具以硬連結等機制減少不必要的資料複製；另提高系統可監控的檔案數上限。</p></div>
+      </div>
+      <p class="x-src">本站重繪。原文用段落敘述試錯過程，未畫對照圖；「約一半」「約 3 倍」為原文用語，未給可監控檔案數的具體數值。</p>
+    </figure>
+
+    <p class="g-p">這些細節對一般使用者可能無關緊要，但在同時跑多個 coding Agent 的機器上，每一項都影響效率。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">安裝也能交給 Agent，但不適合當唯一一台電腦</h2>
+    <p class="g-p">安裝本身也能交給 Agent：在主力電腦開 Claude Code、Codex 或 T3 Code，把官網的安裝提示詞交給它。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 D · <b>一台閒置電腦怎麼變成 Agent 工作站</b> — 誰把球傳給誰（本站重排）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">使用者 → Agent</span><span class="tr"><i>在主力電腦丟出官網的安裝提示詞</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">Agent → 目前電腦</span><span class="tr"><i>檢查規格與需求，擬定安裝方案</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">Agent → 安裝媒體</span><span class="tr"><i>製作客製化的系統安裝媒體</i></span></span></li>
+        <li><span class="st">04</span><span class="body"><span class="hop">Agent → 帳號與遠端</span><span class="tr"><i>設定 coding Agent 帳號認證、GitHub 存取、Tailscale</i></span></span></li>
+        <li><span class="st">05</span><span class="body"><span class="hop">安裝完成</span><span class="tr"><i>原本閒置的電腦成為 Agent 專用工作站</i></span></span></li>
+        <li class="side"><span class="st">05b</span><span class="body"><span class="hop">分支：之後的用法</span><span class="tr"><i>用 T3 Code 派任務給另一台，或以 SSH 跑 Claude Code／Codex</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪。原文依敘述順序說明安裝過程，未畫圖、未編步驟，也未提失敗時怎麼處理。</p>
+    </figure>
+
+    <p class="g-p">目前仍是早期 Alpha，在 GitHub（pingdotgg/t3os）以 MIT 授權開源；專案文件列的最低需求是 64 位元 Intel 或 AMD 處理器、8GB 記憶體、128GB 儲存。</p>
+    <p class="g-p">原文引 Theo 的建議：只有一台電腦不要裝，適合的是閒置又有算力的桌機、迷你主機。</p>
+    <p class="g-p">（編輯觀點：把重裝系統交給 Agent，驗證也得同步自動化，否則安裝媒體出錯時沒有人會發現。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>換的是預設，不是模型。</b>拿掉「有人待命」的前提，卡點才消失。</p>
+      <p><b>倍率都是 Theo 自報。</b>量法與基準各不相同，不能當定論。</p>
+      <p><b>整台授權，代價是隱私。</b>邊界放大到整台電腦，就不該再放私人資料。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">機器之心</span><a href="vta-visual-thought-action.html">影片規劃不等於動作：VTA 把機器人的泛化與執行拆開</a><span class="d">2026-12-26</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="openjiuwen-trace-diagnosis.html">軌跡診斷：有證據的歸因，才讓 RSI 不再盲試</a><span class="d">2026-12-26</span></div>
+      <div class="g-relrow"><span class="s">量子位</span><a href="dataify-agent-web-api.html">代理上網：資料供給要從訓練延伸到執行</a><span class="d">2026-12-26</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；原文無可用圖片，圖解 A–D 與表格均為本站重繪／整理，原文未給該順序、對照或流程編號；提升數字出自 Theo 公布的測試結果（自報），未經第三方獨立驗證；原文為媒體報導，非 t3os 官方文件。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-27 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
