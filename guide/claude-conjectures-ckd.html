@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 問題變便宜：270 條 AI 猜想與藥廠的濕實驗 · AI 每日動態檔案</title>
+<meta name="description" content="Anthropic Claude Conjectures 自約 230 萬條線索篩出 270 條生物學猜想、最高 1 億美元資助實驗驗證，僅 4 條有初步實驗支持；原文點名 #112 與 #292 兩條慢性腎病線索與對應的藥廠管線。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>問題變便宜：270 條 AI 猜想與藥廠的濕實驗</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：量子位獲授權刊載的評論稿，從 Claude Conjectures 的 270 條猜想切入，比對港股禮邦醫藥的腎病管線（觀點屬原作者）</p>
+    <p class="g-meta">
+      <span>量子位</span>·<span>2026-12-27 發布</span>·<span>2026-12-29 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973600&amp;idx=2&amp;sn=e22734465b669c074d1cf2360f467aef" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>270 條猜想</b><span>Claude Conjectures 12 月 17 日上線，自約 230 萬條線索篩出，全部公開</span></div>
+    <div class="g-stat"><b>僅 4 條</b><span>拿到 Anthropic 自家灣區濕實驗室的初步實驗支持</span></div>
+    <div class="g-stat"><b>最高 1 億美元</b><span>科研資助，請全球實驗室為這些猜想做濕實驗驗證</span></div>
+    <div class="g-stat"><b>2 條腎病線索</b><span>原文翻完全部 270 條後點名的 #112 與 #292，皆指向慢性腎病（CKD）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">Anthropic 用數千個 Claude 智能體把「提假設」的邊際成本壓低，再開放最高 1 億美元資助換人類實驗室的濕實驗；270 條裡已有初步實驗支持的只有 4 條。</p>
+
+    <h2 class="g-h2">AI 出題，人類裁決</h2>
+    <p class="g-p">原文把 Claude Conjectures 的模式寫成一句：AI 在海量公開資料中批量提出可驗證的生物學假說，再由人類實驗室以濕實驗完成最終裁決。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>從資料到猜想，再回到實驗台</b> — 原文所述的四段（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>① 掃公開資料</b><small>數千個 Claude 智能體在基因體與蛋白結構資料中比對</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn hot"><b>② 篩出 270 條</b><small>兩個月內自約 230 萬條線索收斂，全部公開</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>③ 開放資助</b><small>最高 1 億美元科研資助，邀全球實驗室驗證</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>④ 濕實驗裁決</b><small>目前僅 4 條有初步實驗支持</small></div>
+      </div>
+      <p class="x-src">本站重繪：原文以敘述交代這段流程並附官網截圖（該圖本站未能取得）；四段的切分與排序為本站整理，原文未給編號也未給此順序；其中 4 條有初步實驗支持者是 Anthropic 自家灣區實驗室所做，與同時宣布、對外開放的最高 1 億美元資助是兩件事。</p>
+    </figure>
+
+    <p class="g-p">有實驗支持的那 4 條裡，排頭牌的 #32 是一種在大腸桿菌裡待了 50 年、沒人搞清它「吃什麼」的酵素 Ebg。</p>
+    <p class="g-p">Claude 比對它的鄰居基因與蛋白結構，判斷它分解的可能是膠原降解產生的帶糖胺基酸；純化後的 Ebg 真把它切開。</p>
+    <p class="g-p">Anthropic 同步開源的 VIA-align 走的是結構比對路線：官方稱已掃描約 227 萬個預測蛋白結構，用來找出序列差異大、但空間折疊與活性中心高度相似的候選酵素。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">兩條腎病線索，與它們對得上的管線</h2>
+    <p class="g-p">原文說有人把 270 條從頭翻完（未指明是誰），指出全庫與 CKD 沾邊的方向屈指可數，並認為這幾條幾乎條條都能在禮邦醫藥（09637.HK）的在研管線裡找到鏡像。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>條目</th><th>AI 找到什麼（原文敘述）</th><th>數字與限定語</th><th>原文比對的管線</th></tr></thead>
+        <tbody>
+          <tr><td data-l="條目"><b>#112</b>（IgA）</td><td data-l="AI 找到什麼">腸道共生菌能分泌與宿主 IgA、pIgR 近乎一模一樣的肽段；差異在編碼層</td><td data-l="數字">跨 14 項馬屬動物腸道宏基因體研究；一段與馬最常見 IgA 等位基因的 32 個胺基酸一字不差；編碼密碼子一致率僅 28%，與隨機機率相當</td><td data-l="對應管線">AP308：母體 IgA 蛋白酶來自人體腸道共生菌 Thomasclavelia ramosa，2022 年自北京大學第一醫院取得全球獨家授權</td></tr>
+          <tr><td data-l="條目"><b>#292</b>（腎小管內質網）</td><td data-l="AI 找到什麼">內質網蛋白降解相關基因的罕見變異，與血漿代謝物 6-溴色胺酸偏低相關</td><td data-l="數字">4,709 例德國 CKD 研究：FOXRED2 罕見變異使該代謝物降 0.77 個標準差（P=1×10⁻¹⁶）；6,136 例芬蘭男性研究中 TXNDC16 亦應驗</td><td data-l="對應管線">AP303（deutaleglitazar）：雙重 PPAR α/γ 激動劑，機制之一是促進近端腎小管脂肪酸 β-氧化</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文；「與管線對得上」是原文作者的比對與推論，Anthropic 的猜想文本並未點名任何藥廠。原文另引 2018 年研究：6-溴色胺酸偏低可獨立於基線 GFR 預測 CKD 進展。</p>
+
+    <p class="g-p">原文對 #112 的解讀是：28% 的密碼子一致率排除了宿主 DNA 污染與近期水平基因轉移兩種可能，但這些片段怎麼演化而來仍待研究。</p>
+    <p class="g-p">對 #292，原文轉述 Claude 這條猜想的潛台詞是：腎小管內質網「可能是一條被低估的防線」——屬推論，非已驗證結論。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">題越便宜，做事的人越值錢</h2>
+    <p class="g-p">原文的論點：當「提出假設」的邊際成本被壓低，瓶頸更集中在下游——誰能把螢幕上的分子假說推進到人體臨床並做成合規藥物。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>AP308 臨床前與進度</th><th>數字</th><th>其他結果與限定語</th></tr></thead>
+        <tbody>
+          <tr><td data-l="項目"><b>切 IgA1</b></td><td data-l="數字">單一酵素分子 60 分鐘切掉 500–1,000 個人源 IgA1</td><td data-l="限定語">患者真實血清中切掉約 98% 總 IgA1，對 IgG、IgM、IgE 未見作用</td></tr>
+          <tr><td data-l="項目"><b>動物模型</b></td><td data-l="數字">小鼠連續給藥 8 週，組織學顯示腎小球 IgA 沉積完全清除</td><td data-l="限定語">6 月齡慢性模型單次給藥 7 天清除已形成的 IgA 與補體 C3 沉積</td></tr>
+          <tr><td data-l="項目"><b>免疫原性</b></td><td data-l="數字">連續給藥 ADA 滴度未見明顯升高</td><td data-l="限定語">74 例患者血清篩選出 4 例，其基線抗體未能中和</td></tr>
+          <tr><td data-l="項目"><b>監管進度</b></td><td data-l="數字">2026 年 9 月取得美國 FDA 的 IND 許可</td><td data-l="限定語">原文稱是全球首個進入臨床開發的 IgA 蛋白酶</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文引述的臨床前結果與公司說法；數字出自禮邦醫藥公布（原文註明係獲授權刊載），非第三方獨立複核。</p>
+
+    <p class="g-p">原文列出的工程門檻：血漿半衰期常只有幾分鐘、分子量等理化特性易被腎臟快速清除、細菌來源外源蛋白易誘發免疫排斥。</p>
+    <p class="g-p">對應做法是長效蛋白酶工程平台：序列截短優化搭配定點 PEG 化，同一平台也用於自主發現的 AP304（急性腎損傷與急性缺血性腦中風）。</p>
+    <p class="g-p">（編輯觀點：原文的價值判斷是投資敘事——「猜想變便宜、濕實驗變值錢」成立與否，仍取決於 270 條裡後續驗出幾條。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>猜想不等於證據。</b>270 條裡只有 4 條有初步實驗支持。</p>
+      <p><b>藥廠對照是作者推論。</b>Anthropic 未點名任何公司，映射出自原文比對。</p>
+      <p><b>成本省在提問端。</b>貴的仍是濕實驗與臨床那一段。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">機器之心</span><a href="cocoder-task-partitioning.html">順著依賴下刀：多 Agent 分工，快不等於對</a><span class="d">2026-12-28</span></div>
+      <div class="g-relrow"><span class="s">機器之心</span><a href="vta-visual-thought-action.html">影片規劃不等於動作：VTA 把機器人的泛化與執行拆開</a><span class="d">2026-12-26</span></div>
+      <div class="g-relrow"><span class="s">機器之心</span><a href="t3os-agent-os.html">換掉人待命的預設：t3os 把整台電腦交給 Agent</a><span class="d">2026-12-26</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）。原文係量子位獲授權刊載的評論稿、觀點屬原作者；藥物資料與管線描述出自禮邦醫藥公布，未經第三方獨立驗證。原文附有官網與管線截圖多張，本站均未能取得，故圖解 A 與兩張表格皆為本站重繪／整理；「猜想數、資助金額」引自原文引述的 Anthropic 頁面，本站未另行核對官網。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-29 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
