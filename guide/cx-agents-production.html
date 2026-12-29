@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 客服 agent 進生產：自助平台、語意路由與 eval · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 彙整 Lyft、Fastweb+Vodafone、LATAM 航空的客服 agent 生產經驗：Lyft 65% 不外轉率（deflection）、Vodafone Super TOBi 82% 解決率、LATAM out-of-scope 由 13% 降到 1%。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>客服 agent 進生產：自助平台、語意路由與 eval</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain 彙整 Lyft、Fastweb+Vodafone、LATAM 航空三家案例，並引 Cisco 與 Podium 的客服 agent 生產經驗</p>
+    <p class="g-meta">
+      <span>LangChain</span>·<span>2026-12-29 發布</span>·<span>2026-12-30 收錄</span>·
+      <a href="https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>65% / 35%</b><span>Lyft AI Assist 的不外轉率（deflection）與 AI 解決率；每月約 27 萬次互動、7 個以上生產 agent</span></div>
+    <div class="g-stat"><b>13% → 1%</b><span>LATAM 航空 Concierge 被歸為 out of scope 的訊息占比，補上客服專員分類之後</span></div>
+    <div class="g-stat"><b>其中 95%</b><span>原本被判 out of scope 的訊息，實為尚未設計到的真實需求（報到、行李）</span></div>
+    <div class="g-stat"><b>46% 較高</b><span>Podium 案例：五分鐘內回覆的潛在客戶轉換率高於一小時內（原文未標來源，本站視為 Podium 自報）</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">客服是 agent 發展最快的類別之一，因為 ROI 好量；原文說走得最前面的團隊都把 agent 當生產系統，持續測試、部署、監控與迭代。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>客服 agent 的四種出場位置</b> — 原文 emerging patterns 的前四類（第五類 evals 見後文 eval 一節；本站重繪）</figcaption>
+      <p class="x-grid-h">原文以段落分述這四類出場位置，未給並列圖或先後順序；編號僅為標示</p>
+      <div class="x-grid">
+        <div class="c"><b><i>01</i>面向客戶的自助 agent</b><small>用聊天或語音處理帳務、登入、索賠、預約；較快回覆可提高轉換</small></div>
+        <div class="c"><b><i>02</i>客服副駕（copilot）</b><small>陪著真人客服，提出下一步最佳動作；Cisco 用於網路工程師</small></div>
+        <div class="c"><b><i>03</i>自助設定平台</b><small>工程做不完時，讓營運與 PM 自己寫 prompt 加設定檔就開一個 agent</small></div>
+        <div class="c"><b><i>04</i>語意路由與分流</b><small>需求模糊或不完整時先分類；LATAM 靠它撈出沒被設計到的情境</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文該節共五個 emerging patterns，其中四類是 agent 的出場位置（第五類為 evals），原文未給排序，也沒說彼此互斥。四格並列，故不加箭頭。</p>
+    </figure>
+
+    <p class="g-p">原文點出的共同前提：回應更快可提高轉換、減少升級轉人工可降單次接觸成本、自助解決率提高則有助留客。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">五家企業的做法對照</h2>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>團隊</th><th>做法</th><th>原文的數字／舉例與限定</th></tr></thead>
+        <tbody>
+          <tr><td data-l="團隊"><b>Lyft</b></td><td data-l="做法">AI Assist 加自助平台：營運人員與產品經理寫 prompt 加設定檔就能開新 agent，不必找機器學習工程師</td><td data-l="數字">每月 7,900 萬趟行程、AI Assist 每月約 27 萬次互動、7 個以上生產 agent、65% 不外轉率與 35% AI 解決率；首個司機 agent 開發約 6 個月，新的可設定 agent 約 2 週</td></tr>
+          <tr><td data-l="團隊"><b>Fastweb + Vodafone</b></td><td data-l="做法">Super TOBi 對客，Super Agent 給客服中心顧問用（不直接對客）</td><td data-l="數字">Super TOBi 服務近 950 萬客戶、90% 正確率、82% 解決率、客戶費力度（CES）5.2／7；Super Agent 讓 One-Call Resolution 超過 86%</td></tr>
+          <tr><td data-l="團隊"><b>LATAM 航空</b></td><td data-l="做法">Concierge 旅遊助理，加上 Compass 把非結構對話轉成結構化訊號</td><td data-l="數字">out-of-scope 由 13% 降至 1%（補上客服專員分類後）；Compass 的知識本體（ontology）覆蓋率約 85% 至 98%、處理約 8,000 份文件</td></tr>
+          <tr><td data-l="團隊"><b>Cisco</b></td><td data-l="做法">客服副駕：把數千筆可能發現收斂成少數關鍵幾項</td><td data-l="數字">原文未給數字；舉例：只輸入「help」也能被導到對的問題；另外用 triage agent 撈失敗 trace 自動開 Jira 單</td></tr>
+          <tr><td data-l="團隊"><b>Podium</b></td><td data-l="做法">AI Employee 回覆車行、空調等本地商戶的潛在客戶來訊</td><td data-l="數字">五分鐘內回覆的轉換率比一小時內高 46%（原文未標來源，本站視為 Podium 自報）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文；原文未標明數字來源，也未附任何第三方查核。46% 一項原文置於 Podium 案例下（本站標為 Podium 自報），其餘數字為各團隊在各自案例中提出（本站視為團隊自述）。</p>
+
+    <p class="g-p">（編輯推論：LATAM 的案例顯示，先把模糊需求看清楚再談自動化；順序反了，會把真需求當成雜訊。）</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">共用的尺：eval 變成跨部門語言</h2>
+    <p class="g-p">當一種系統有多個角色都能動手改，團隊就需要一致的標準來定義「行為正確」，並判斷 agent 能不能上線。</p>
+    <p class="g-p">原文的主張：evals 把領域知識轉成具體、可測的條件，讓工程師、產品經理與營運人員用同一把尺檢視表現。</p>
+    <p class="g-p">Lyft 開放非工程師開發後，瓶頸從平台變成 prompt 品質，於是補上結構化 prompt 框架與自動檢查，在部署前抓出矛盾指示與不完整的對話路徑。</p>
+    <p class="g-p">原文也提醒可觀測性要先到位：Cisco 的做法是讓 triage agent 從 LangSmith 的 MCP 伺服器撈失敗 trace、分群並自動開單。</p>
+
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>自助平台解的是瓶頸。</b>Lyft 開出去之後，難的是 prompt 品質。</p>
+      <p><b>模糊需求先分類。</b>LATAM 補上客服專員角色才修好路由。</p>
+      <p><b>eval 是上線前提。</b>沒有共同評分標準就沒有共識。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="eval-engineering-skill.html">評測工程自動化：考題從 repo 與 trace 長出來</a><span class="d">2026-12-29</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="coding-agent-roi.html">約一半 coding 支出沒進 PR：ROI 怎麼量</a><span class="d">2026-12-29</span></div>
+      <div class="g-relrow"><span class="s">機器之心</span><a href="cocoder-task-partitioning.html">順著依賴下刀：多 Agent 分工，快不等於對</a><span class="d">2026-12-28</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；圖解為本站重繪自原文敘述，非原文圖。文中成效數字為各團隊自述（本站標示），無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-30 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

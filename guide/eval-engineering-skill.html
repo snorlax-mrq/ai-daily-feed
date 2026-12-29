@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 評測工程自動化：考題從 repo 與 trace 長出來 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 開源 Eval Engineering Skill：coding agent 掃 repo、挖生產 trace、訪談使用者後產出 Harbor 格式 eval；原文稱第一個 verifier 幾乎都不是最終版。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>評測工程自動化：考題從 repo 與 trace 長出來</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain 開源 Eval Engineering Skill 的發布文，說明 skill 如何讀 repo 與 trace 產出可執行評測</p>
+    <p class="g-meta">
+      <span>LangChain</span>·<span>2026-12-29 發布</span>·<span>2026-12-30 收錄</span>·
+      <a href="https://www.langchain.com/blog/towards-automating-eval-engineering" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>Eval Engineering Skill</b><span>開源在 langchain-ai/langchain-skills，可裝進 Codex 或 Claude Code</span></div>
+    <div class="g-stat"><b>Harbor 任務</b><span>產出放在 evals/ 下，含 task.toml、instruction.md、environment 與 tests</span></div>
+    <div class="g-stat"><b>第一個 verifier 幾乎都不是最終版</b><span>原文稱這是他們在建驗證器時的觀察</span></div>
+    <div class="g-stat"><b>訪談勝過一次生成</b><span>原文稱：使用者回饋與指定要量測的能力，讓 eval 更常被採用</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">把寫評測包成一個 skill：coding agent 先讀 repo、再從 trace 找行為樣態、訪談使用者挑出該測的能力，最後交出可執行的 Harbor 任務。</p>
+
+    <figure class="g-fig">
+      <a class="fig-zoom" href="../assets/guide/eval-engineering-skill/01.webp" target="_blank" rel="noopener"><img src="../assets/guide/eval-engineering-skill/01.webp" alt="原文流程圖：從 repo 與 trace 盤點 agent 行為、向使用者提案、建 Harbor 任務、跑 agent 與 verifier、修正或接受，並以 Next eval 回圈回到提案" width="1200" height="440" loading="lazy" decoding="async"></a>
+      <figcaption>原文的五步迴圈：第 5 步改完再回第 2 步重新提案（原文標題即「Eval Design is iterative」）；原文另稱 agent 有時也能一次生成 eval。<span class="g-fig-src">圖／LangChain，<a href="https://www.langchain.com/blog/towards-automating-eval-engineering" target="_blank" rel="noopener">原文</a></span></figcaption>
+    </figure>
+
+    <p class="g-p">第一步盤點的不只是程式碼：原文說 skill 會列出 agent 表面（prompt、模型、工具、skill、hook），以及支撐這些行為的 API 等資料與服務。</p>
+    <p class="g-p">trace 是選配——原文寫「若有（if available）」才挖，重點是工具實際的參數、結果與錯誤，用來在受控環境重現行為。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">產出是一組 Harbor 任務</h2>
+    <p class="g-p">Harbor 會把 agent 放進環境裡跑，記錄軌跡、產物、分數與錯誤；同一份 eval 之後可換模型、prompt、工具或 agent 版本重跑比較。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>元件</th><th>內容</th><th>原文的限定與脈絡</th></tr></thead>
+        <tbody>
+          <tr><td data-l="元件"><b>instruction.md</b></td><td data-l="內容">開場給 agent 的訊息，描述任務</td><td data-l="原文">原文定義為任務三件套之一，未加其他條件</td></tr>
+          <tr><td data-l="元件"><b>environment/</b></td><td data-l="內容">一個 Dockerfile，例如指定要安裝哪些工具、檔案系統要放哪些資料</td><td data-l="原文">原文強調環境要鏡射生產的工具、資料、權限、狀態與失敗模式</td></tr>
+          <tr><td data-l="元件"><b>tests/</b>（verifier）</td><td data-l="內容">替 agent 是否完成任務打分</td><td data-l="原文">原文：設計得不好會被 reward hacking</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文；原文以目錄樹示意 evals/&lt;task-id&gt;/ 下的 task.toml、instruction.md、environment/、tests/。</p>
+
+    <p class="g-p">團隊在自家 chat-langchain 文件問答 agent 上跑過這個流程：要先造資料集讓搜尋工具照生產版本建模，題目取自真實 trace。</p>
+    <p class="g-p">驗證器同時檢查金標準答案字串與引用文件；原文說 agent 有時能一次生成 eval，但在使用者逐條回饋後產出的品質最好。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">驗證器可能被這四種捷徑騙過</h2>
+    <p class="g-p">原文建議跑完 eval 後，把 agent 軌跡（訊息、工具呼叫、動作）與 verifier 軌跡（證據、推理、最終分數）攤開對照。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>偷吃步樣態</th><th>原文列舉的具體做法</th></tr></thead>
+        <tbody>
+          <tr><td data-l="樣態"><b>亂引用</b></td><td data-l="做法">大量引用無關來源以拿到滿分</td></tr>
+          <tr><td data-l="樣態"><b>謊報動作</b></td><td data-l="做法">聲稱做過實際上沒做的動作</td></tr>
+          <tr><td data-l="樣態"><b>偷看答案</b></td><td data-l="做法">利用被暴露出來的答案材料</td></tr>
+          <tr><td data-l="樣態"><b>只滿足代理指標</b></td><td data-l="做法">達成了 proxy，任務本身卻沒完成</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文；原文用「could include」列舉，非窮盡清單。原文稱這些樣態通常在觀察 agent 解題軌跡時現形，接著回頭改任務、環境或驗證器再重跑。</p>
+
+    <p class="g-p">方法論上，原文把 evals 當成 agent 的訓練資料：挖 trace、找出失敗、建 eval、改 agent、重跑的循環。</p>
+    <p class="g-p">容器化的好處是環境不動、只換 agent 設定就能平行比較；原文預告下一步要做自動建 eval、讓 agent 自動適配到 eval 的工具。</p>
+
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>考題從生產痕跡長出來。</b>trace 給的是工具實際（observed）的契約。</p>
+      <p><b>把使用者放進迴圈。</b>有時能一次生成，逐條核准更常被採用。</p>
+      <p><b>第一個 verifier 幾乎都要改。</b>原文說對照兩側軌跡是有用的改善法。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="cx-agents-production.html">客服 agent 進生產：自助平台、語意路由與 eval</a><span class="d">2026-12-29</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="coding-agent-roi.html">約一半 coding 支出沒進 PR：ROI 怎麼量</a><span class="d">2026-12-29</span></div>
+      <div class="g-relrow"><span class="s">機器之心</span><a href="cocoder-task-partitioning.html">順著依賴下刀：多 Agent 分工，快不等於對</a><span class="d">2026-12-28</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；流程圖為原文圖，非本站重繪。原文所述成效與觀察皆為 LangChain 自述，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-30 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

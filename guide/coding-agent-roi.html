@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 約一半 coding 支出沒進 PR：ROI 怎麼量 · AI 每日動態檔案</title>
+<meta name="description" content="LangChain 主張用每完成任務成本與每合併 PR 成本衡量 coding agent 投報率，自述約一半 Claude Code 支出沒產生 PR；並引 Accenture 逾 9,000 項任務數據說明模型選貴了。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86" class="day-catalog">智能代理</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86">智能代理</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>約一半 coding 支出沒進 PR：ROI 怎麼量</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：LangChain 的工程主管指標文，主張用兩個單位成本把 coding agent 花費接到實際產出</p>
+    <p class="g-meta">
+      <span>LangChain</span>·<span>2026-12-29 發布</span>·<span>2026-12-30 收錄</span>·
+      <a href="https://www.langchain.com/blog/engineering-leaders-roi" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>約一半</b><span>LangChain 自家 Claude Code 支出最後沒有產生 PR，其中多數是調查工作</span></div>
+    <div class="g-stat"><b>340 億美元</b><span>2026 年企業 coding 支出規模，原文引 Menlo Ventures 的企業 AI 調查</span></div>
+    <div class="g-stat"><b>逾 9,000 項任務</b><span>Accenture 分析：約 90% 不需要前沿模型</span></div>
+    <div class="g-stat"><b>破千美元 PR</b><span>原文舉的異常單價；教練素材取自最貴與最便宜 PR 背後的 prompt</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">兩個指標、五個問題：把 coding agent 的花費按任務類型拆開，再接上合併 PR，先看清錢去哪，再談值不值得。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>原文列出的五問</b> — 依原文編號 1–5 的次序（本站重繪）</figcaption>
+      <div class="x-flow">
+        <div class="fn"><b>① 錢花去哪</b><small>按工作類型拆：新功能、修 bug、調查、無可識別產出</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>② 對上成果</b><small>把支出接到 merged PR；agent 與 PR 目前分屬兩套系統</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>③ 浪費在哪</b><small>沒有 PR 的支出，用分類器分出調查與零回收</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn hot"><b>④ 模型選對嗎</b><small>工程師幾乎事事用高階模型；多數人沿用系統預設</small></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="fn"><b>⑤ 誰用得好</b><small>按團隊、repo、使用者、agent 歸因，找三倍成本與異常 PR</small></div>
+      </div>
+      <p class="x-src">本站重繪，非原文圖；原文本身以編號 1. 至 5. 的小標列出這五問，本站同序改繪為流程鏈，箭頭僅示意閱讀次序，原文未畫此流程圖。第 ④ 項是 LangChain 自家內部觀察；Accenture 的數據見上方統計卡與下方第三方表。</p>
+    </figure>
+
+    <p class="g-p">原文把「量測」拆成兩半：錢去了哪裡今天就能回答；花得值不值得，要接上產品出貨或簽下合約這類業務成果，多數團隊還做不到。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">兩個單位成本</h2>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>指標</th><th>原文怎麼定</th><th>原文自己的說法</th></tr></thead>
+        <tbody>
+          <tr><td data-l="指標"><b>每完成任務成本</b></td><td data-l="定義">最該聚焦的單位</td><td data-l="原文">原文稱這是最鼓勵團隊看的指標</td></tr>
+          <tr><td data-l="指標"><b>每合併 PR 成本</b></td><td data-l="定義">已審核通過的程式碼才算數</td><td data-l="原文">現階段最接近可量測的代理指標；要按任務類型分別看，不看平均</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文；原文另區分：合併的 PR 交付了通過審核的程式碼，關閉的 PR 被審過並退回，接近純浪費。</p>
+
+    <p class="g-p">原文自述做法：用沒有 PR 的支出，加上每個對話串被歸的任務類型（新功能、修 bug、重構、調查、程式碼審查、離題），找出最該優化的對象。</p>
+    <p class="g-p">沒被歸因的支出再用分類器切開，分辨哪些是調查、哪些沒有回收，也順便看它服務公司路線圖還是個人專案。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">能動的槓桿：預設模型與歸因</h2>
+    <p class="g-p">原文說在他們內部觀察到，工程師幾乎什麼都用最高階模型跑，因為工作時看不到價差，多數人沿用系統預設值。</p>
+    <p class="g-p">因此組織層級的預設模型是最實際的槓桿；把任務自動路由到合適模型則是他們內部的下一步實驗。</p>
+    <p class="g-p">按團隊、repo、使用者與 agent 歸因後會看到兩種訊號：同樣複雜度、交付量相當卻花了三倍成本的團隊，以及單價破千美元的 PR。</p>
+    <p class="g-p">作者的教練素材是最便宜與最貴 PR 背後的 prompt：範圍明確、規格寫清楚的任務回合少、成本低，開放式探索則讓帳單變高。</p>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>原文引用的第三方</th><th>數字與限定</th></tr></thead>
+        <tbody>
+          <tr><td data-l="第三方"><b>Accenture</b></td><td data-l="數字">同一份逾 9,000 項任務的分析中，54% 的請求跑在比工作所需更貴的模型上；另指僅 35% 企業能算出每項業務成果的成本（即使在其最大的 AI 用例）</td></tr>
+          <tr><td data-l="第三方"><b>Amazon 內部指引</b></td><td data-l="數字">10 月 27 日對工程師的指引：因真實成果延遲且難以隔離，退回 token、採用率與程式碼變更量等指標，並自認這些指標作為目標有缺陷</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文引述；兩者皆為原文轉述，本站未另行查核其原始報告。</p>
+
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>先量沒有 PR 的支出。</b>原文把它稱作黃旗。</p>
+      <p><b>預設模型就是成本政策。</b>原文稱多數人不會手動換模型。</p>
+      <p><b>每 PR 成本要按任務類型看。</b>原文明確說不看平均。</p>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">同一主題的其他館藏</h2>
+    <div class="g-rel">
+      <div class="g-relrow"><span class="s">LangChain</span><a href="eval-engineering-skill.html">評測工程自動化：考題從 repo 與 trace 長出來</a><span class="d">2026-12-29</span></div>
+      <div class="g-relrow"><span class="s">LangChain</span><a href="cx-agents-production.html">客服 agent 進生產：自助平台、語意路由與 eval</a><span class="d">2026-12-29</span></div>
+      <div class="g-relrow"><span class="s">機器之心</span><a href="cocoder-task-partitioning.html">順著依賴下刀：多 Agent 分工，快不等於對</a><span class="d">2026-12-28</span></div>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；圖解為本站重繪自原文敘述，非原文圖。文中 LangChain 自家數據為其自述，無第三方驗證。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2026-12-30 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
