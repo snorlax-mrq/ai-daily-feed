@@ -33,10 +33,10 @@
       <h2 class="co-tab">AMD</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-29</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-29</span><i class="chip chip--topic">硬體與基礎設施</i><i class="chip chip--topic">開源</i></div>
           <h3 class="item-title"><a href="https://www.amd.com/en/blogs/2026/run-muse-glimmer-15-on-amd-ryzen-ai-max-agentic-pcs.html" target="_blank" rel="noopener">Run Muse Glimmer 1.5 on AMD Ryzen™ AI Max Agentic PCs and Radeon™ GPUs<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           
-          
+          <ul class="item-points"><li>AMD 宣布支援 Meta 最新開源模型 Muse Glimmer 1.5 的本機執行：該模型為 30B 參數稠密（dense）模型，內含 1.8B 參數的視覺感知編碼器，以 Apache 2.0 授權釋出，官方定位是「高效推理、工具呼叫次數更少」，針對 agentic 工作流與大型 coding 專案。</li><li>規格面強調 100 萬 token 上下文，可吃文字、影像與影片，並提供可調推理強度；AMD 特別點出稠密模型每個 token 都要動用全部參數（非 MoE），因此對記憶體容量與算力的要求更高。</li><li>硬體門檻：Ryzen AI Max 平台需至少 22GB 可用顯示記憶體才能跑 64K 上下文（LM Studio 建議以 22GB 以上的 VGM／VRAM 同時容納模型與視覺元件，記憶體越多上下文越大）；工作站則可用 32GB 的 Radeon AI PRO R9700。</li><li>AMD 實驗室初步數據（Linux、hrx-loom 0.3.0、UD-Q4_K_XL 量化、512K 上下文搭 speculative decoding）：Ryzen AI Max+ 395 約 60 tok/s，單張 Radeon AI PRO R9700 達 143 tok/s，並註明數字為三次平均、之後仍會改善。</li><li>三種使用入口：LM Studio（免自建 runtime 的桌面 App，自動找模型、下載對應 build）、Unsloth Desktop（可開檔案編輯與瀏覽網頁等完整 agentic 流程）、Lemonade（AMD 自家本地 AI 平台，提供跨推論引擎的統一介面與 OpenAI 相容 API，方便開發者打包進自家應用）。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -50,7 +50,7 @@
 <footer class="foot"><div class="foot-in">
   <p class="foot-src">資料來源：OpenAI · Anthropic · Google DeepMind · Google Research · Google Blog · xAI · Meta AI · DeepSeek · Mistral · NVIDIA · AMD · OpenRouter · LangChain · Unsloth — 僅收錄官方第一手公告。</p>
   <p class="foot-md">原始資料：<a href="../md/2026-12-31.md" target="_blank" rel="noopener">2026-12-31.md</a></p>
-  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-31 07:00 (UTC+8)</p>
+  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2026-12-31 07:02 (UTC+8)</p>
 </div></footer>
 <script src="../assets/site.js" defer></script>
 </body>
