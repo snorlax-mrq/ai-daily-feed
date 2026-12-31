@@ -33,10 +33,10 @@
       <h2 class="co-tab">xAI (Grok)</h2>
       <ol class="items">
         <li><article class="item">
-          <div class="item-meta"><span class="item-date">2026-12-31</span></div>
+          <div class="item-meta"><span class="item-date">2026-12-31</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">硬體與基礎設施</i></div>
           <h3 class="item-title"><a href="https://x.ai/news/grok-5" target="_blank" rel="noopener">Introducing Grok 5<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
           <p class="item-sum">xAI（已併入 SpaceX，站台改為 spacexsi.com）開放 Grok 5 Beta：1.8 兆參數的 looped transformer、以 100 兆 token 訓練，用 22 萬顆 NVIDIA GB300 GPU 在新 C++ 訓練堆疊上 11 天跑完；主打工程與知識工作，CodeBench 4.1 67.5%、TeslaBench 85.3%、APEX-Agents 84.0%，定價每百萬輸入 2 美元／輸出 6 美元，beta 期間半價並支援 100 萬 token 長上下文。</p>
-          
+          <ul class="item-points"><li>xAI 開放 Grok 5 Beta：首個跑在新自研 C++ 訓練堆疊的模型，採 1.8 兆參數的 looped transformer 架構、以 100 兆 token 訓練，用 22 萬顆 NVIDIA GPU 在 11 天內完成，並針對 GB300 NVL72 機櫃排程最佳化（訓練期間機櫃中位功耗跑在額定 136 kW 的 86%）。</li><li>官方主打工程與知識工作：CodeBench 4.1 67.5%（Grok 4.7 為 48.6%）、TeslaBench 85.3%、SWE-Marathon v1.2 85.0%、APEX-Agents 84.0%、HLE-Diamond 60.2%；xAI 稱在 SpaceX 與 Tesla 的真實工程題目上超越目前所有公開模型，並在 SpaceX GNC 測試中取得 94.8%。</li><li>推理成本壓低：xAI 自稱位於成本效率的帕雷托前緣，CodeBench 4.1 每題成本 4.27 美元（Opus 5.6 為 15.62 美元），OfficeQA Pro V2 每題約比 Gemini 4 Neon 便宜 40%、比 Claude Fable 5.2 便宜 60%；自建推論引擎（純 CUDA／inline PTX、prefill 與 decode 分離部署、跨 NVLink/DRAM/NVMe 前綴快取）讓每顆 GPU 的 token 吞吐量是 Grok 4.7 的 5 倍。</li><li>Grok Bot 端早期結果顯示 Grok 5 每輪快約 25-40%、使用者送出訊息後首個回覆快約 60%，方法是讓模型理解 Bot 的 harness（主 agent 分派給多個 helper）並從過去不滿意的回覆中學習；RL 堆疊整層重寫，支援以 VM 快照續跑的 agentic rollout，規模到數千萬次。</li><li>定價與可用性：每百萬輸入 2 美元、輸出 6 美元、快取 token 0.2 美元，beta 期間 API 半價且用量上限大幅提高，100 萬 token 長上下文於 beta 結束後以 3 倍價提供；安全面在 beta 前完成外部獨立評估（生物風險雙用途拒答 92.9%、長程越獄有害遵從 0.00%），完整模型卡後續公布。</li></ul>
         </article></li>
       </ol>
     </section>
@@ -50,7 +50,7 @@
 <footer class="foot"><div class="foot-in">
   <p class="foot-src">資料來源：OpenAI · Anthropic · Google DeepMind · Google Research · Google Blog · xAI · Meta AI · DeepSeek · Mistral · NVIDIA · AMD · OpenRouter · LangChain · Unsloth — 僅收錄官方第一手公告。</p>
   <p class="foot-md">原始資料：<a href="../md/2027-01-01.md" target="_blank" rel="noopener">2027-01-01.md</a></p>
-  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2027-01-01 07:00 (UTC+8)</p>
+  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2027-01-01 07:01 (UTC+8)</p>
 </div></footer>
 <script src="../assets/site.js" defer></script>
 </body>
