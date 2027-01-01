@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 每日動態 — 2027-01-02</title>
+<meta name="description" content="2027-01-02 AI 大廠官方發布：2 個來源、22 則公告。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="2027-01-01.html" class="day-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-7 7 7 7"/></svg>01-01</a><a href="../topics.html" class="day-catalog">主題</a><a href="../index.html" class="day-catalog">目錄</a><span class="day-link is-off">最新<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l7 7-7 7"/></svg></span></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+  <div class="day-head">
+    <div class="day-title-row">
+      <h1>2027 年 1 月 2 日</h1>
+      <span class="stamp" aria-label="22 則公告">22 則公告</span>
+    </div>
+    <p class="day-stats">2 個來源 · 官方第一手公告，自動抓取後歸檔。原文連結皆指向發布機構。</p>
+  </div>
+  <div class="stack">
+
+    <section class="co-card">
+      <h2 class="co-tab">機器之心</h2>
+      <ol class="items">
+        <li><article class="item">
+          <div class="item-meta"><span class="item-date">2027-01-01</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">開源</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084494&amp;idx=2&amp;sn=1eab3b23e5feb8a6f2666ddca4fdcf44" target="_blank" rel="noopener">Nature Scientific Data｜移动网络数据「求而不得」？清华、北邮团队基于生成式AI发布40城蜂窝网络数据集<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">大规模蜂窝网络合成数据集 MobileCN</p>
+          <ul class="item-points"><li>真實電信營運資料卡在隱私保護協議、資料治理與各地差異法規，學界拿到的多是碎片化小資料集；MobileCN 改走合成路線，資料聚合到 500 公尺 × 500 公尺網格，每格只記活躍用戶數與下行流量，不含可識別個資，杜絕設備軌跡還原。</li><li>方法以潛擴散模型為骨幹，把城市蜂窩需求映射到壓縮潛空間，在多源環境資訊引導下逐步去噪生成多解析度空間資料；引導資訊包含人口分布、建築物、興趣點（POI）、道路網路與水文特徵，讓合成結果與城市物理形態保持結構相關性。</li><li>傳統參數化流量生成器多用簡化泊松分布，難以刻畫真實流量的空間聚集、早高峰驟增與工業區夜間負荷驟降；團隊也從多個維度驗證資料集保真度，並保留了城市基礎設施的空間布局資訊。</li><li>資料涵蓋北京、成都、武漢等一線大城市到體量較小的工業城市，空間為統一的 500 公尺網格、時間為連續小時級序列，同時提供活躍用戶數與下行流量兩個通道，可做容量與吞吐量聯合分析。</li><li>團隊同步開源一套涵蓋資料處理、模型訓練與資料生成的流水線（GitHub：tsinghua-fib-lab/MobileData），研究者可用自己的專有輸入訓練並合成客製化網路資料集；共同第一作者為北郵柴浩野與清華齊效乾。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2027-01-01</span><i class="chip chip--topic">研究與科學</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084494&amp;idx=1&amp;sn=dfec2d4d5729363da11b5b1d6f98092a" target="_blank" rel="noopener">OpenAI连发55篇论文，神秘AI挑战霍金赌局<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 关注AI的 2027-01-01 12:22 山东 半个世纪的猜想迎来新挑战。 编辑｜Neo 2026 年的最后一天，OpenAI 给数学界送来了一份重磅年终礼物。 在 GitHub 上，OpenAI 更新了自己的数学研究仓库，一口气上传了 55 篇新论文。 这些论文横跨广义相对论、流体力学、经典力学和现代数论，全部由 OpenAI 尚未发布的内部 AI 模型生成。其中，仅数论领域的一组论文，就长达惊人的 19,125 页。 而最</p>
+          <ul class="item-points"><li>這批 55 篇由未公開的內部 AI 模型生成，分為四組：6 篇真空重力坍縮、5 篇 Navier–Stokes 擴充、古典多體力學，以及 39 篇共 19,125 頁的數論；數論圍繞 AI 自建的「算術張量曲線」框架，並稱據此證明廣義黎曼猜想型命題、廣義拉馬努金猜想與朗蘭茲綱領多項命題。</li><li>背景是 1969 年彭羅斯提出的宇宙審查假說：1991 年 9 月 24 日霍金與索恩、普雷斯基爾就打賭裸奇點能否存在，1997 年 2 月 5 日霍金再賭裸奇點無法在一般初始條件下形成；AI 稱從完全平坦的時空出發，僅靠重力波自身的相互作用聚焦坍縮即可產生奇點，且在一定範圍擾動初始條件後仍會形成。</li><li>強宇宙審查部分，AI 構造的時空中存在柯西視界，越過邊界後初始條件不足以唯一確定後續演化，同一段時空可接上無窮多個都滿足愛因斯坦方程、且與先前時空光滑銜接的未來；第六篇論文另稱即使形成黑洞，奇點附近發出的光也可能逃向遠方。</li><li>其他成果：Navier–Stokes 在 2026 年 9 月已公布過一份證明，這次用五篇論文論證無外力時流體內部運動也能在有限時間產生奇點，且對任意正黏性係數與小幅擾動初始狀態仍成立；牛頓多體問題則稱六個或更多物體僅靠重力、不碰撞，系統空間尺度也可能在有限時間趨於無窮大，挑戰西蒙猜想。</li><li>OpenAI 未公開模型名稱，只說明評估涉及約 4,000 道數學題、多數成果平均使用約 3 小時 ChatGPT Pro 思考算力，倉庫至今累積 821 篇論文，部分結果附 Lean 形式化證明；官方將這些論文定位為原始研究資料而非已驗證的正式論文，倉庫過去也曾因證明有誤撤回成果。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-31</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">開源</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084414&amp;idx=3&amp;sn=c3379fb26a0dac258576adfc2a2a6291" target="_blank" rel="noopener">Meta蔡志鹏新作Robot Learning with Text（RoLT）：VLA时代正式结束<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">视觉语言模型在system-1机器人学习方面真的无法超越VLA吗？</p>
+          <ul class="item-points"><li>核心主張是「減法」：不必在標準視覺語言模型上加動作 tokenizer 或 experts、不需特別設計的損失函數、資料增強，也不用正規化機器人動作空間；相較先前基於 VLM 的做法，還拿掉了在圖片上渲染軌跡等資料與標籤增強及特殊 action token。</li><li>在三個資料集上的成功率分別是 LIBERO 99.1%（VLA 98.3%）、RoboTwin2.0 88.9%（88.3%）、RoboCasa-GR1 61.0%（51.2%），作者強調這是首個在開源、小規模 VLM 的公平對比下超越 VLA 的方法，且 VLA 對照組用了更多機器人資料訓練。</li><li>速度方面，只需要簡單的 plan-while-execute 策略搭配 DFlash、vLLM 等標準 LLM 推論加速，就能在三個資料集對應的機器人上完全移除規劃的等待時間，達到最高 15–20 Hz 的控制速率。</li><li>作者認為動作並不是一種特殊模態，靠視覺語言建模加上資料規模擴展即可，機器人訓練因此不必與 VLM 的大規模預訓練分離，也能套用同樣的 scaling law，並讓統一架構同時處理感知與操作任務。</li><li>論文《RoLT: Robot Learning with Text》已在 arXiv 公開（2612.30082），程式碼同時釋出於 facebookresearch/RoLT；文章形容此結果揭示具身領域的 Bitter Lesson，並期待後續在機器人與自動駕駛場景落地。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-31</span><i class="chip chip--topic">治理與政策</i><i class="chip chip--topic">產品與功能</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084414&amp;idx=2&amp;sn=bff668d684e2e2996be64b7468f22c3e" target="_blank" rel="noopener">Grok被曝秘密蒸馏Claude，马斯克连发推文炮轰《纽约时报》<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 关注AI的 2026-12-31 16:10 四川 马斯克炮轰《纽约时报》 编辑｜Neo 「《纽约时报》真是地球上有史以来最烂的一份垃圾报纸」 2026 年的最后几天，马斯克又和《纽约时报》杠上了。 12 月 30 日，《纽约时报》发表调查报道，披露在过去一年多里，SpaceX 的工程师一直在秘密利用 Anthropic 的 AI 模型训练 Grok。每当 Anthropic 切断访问权限，他们就会寻找新的渠道继续使用 Claud</p>
+          <ul class="item-points"><li>報導依據十餘名 SpaceX 現任與前任員工、內部備忘錄與資料面板，指 SpaceX 曾制定專門針對程式能力的訓練計畫，試圖蒐集 100 萬條 Claude 完成程式任務的過程樣本，約 5,000 億 Token；團隊會比對兩家模型答案，有時直接用 Claude 回答訓練 Grok。</li><li>消息一出 SpaceX 股價一度下跌超過 3%；11 月 Anthropic 高管向 SpaceX 管理層交涉後，SpaceX 與特斯拉員工一度失去 Claude 權限，涉及數百名工作人員的訓練專案被叫停，資料標註人員被要求停用外部 AI 模型，有特斯拉工程師每週 Claude 開銷達數千美元。</li><li>幾天後特斯拉與部分 SpaceX 工程師恢復存取，但據兩名知情人士說法，負責訓練 Grok 的人員被永久取消權限，Anthropic 還取得審計 SpaceX 模型使用情況的權利；12 月 SpaceX 再禁止大部分員工在內部使用 OpenAI 模型，並警告違規可能遭紀律處分。</li><li>導火線之一是產品架構：10 月馬斯克宣布 AI 代理 Grok Bot 依任務挑選第三方模型，包括 Claude Opus 5.5、Midjourney、Suno，Claude 很快成為主要調用模型；呼叫 Claude 時 SpaceX 可取得任務拆解、程式生成、工具呼叫等執行記錄，可能回流成訓練資料。</li><li>更早的 1 月 Anthropic 曾切斷 xAI 團隊存取，xAI 原計畫收 100 萬條樣本、估成本數百萬美元，最後停在 10 萬條；但 5 月 Anthropic 租下 SpaceX 的 Colossus 1 全部算力、逾 22 萬顆輝達 GPU，依招股文件到 2029 年合作金額最高達 1,205 億美元。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-31</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">硬體與基礎設施</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084414&amp;idx=1&amp;sn=daa1888edb16602864d6859d6e77d5d3" target="_blank" rel="noopener">灵巧手真进厂造自己了！我们去车间看了看<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 在现场的 2026-12-31 16:10 四川 吃到这只「多面手」的一手「瓜」 编辑｜Red Panda 注意看这根明显竖起的食指。 它轻轻一按，手里的电动螺丝刀随即转了起来。瞄准螺丝，往前一送，三两下就拧紧了。 把镜头拉远一点，你会发现拧螺丝的是一只机器人灵巧手，被它固定在工作台上的，赫然是 另一只灵 巧手。 没错，灵巧手已经开始造灵巧手了。 在浙江绍兴上虞的卧龙希尔（SIR）工厂，我们见证了临界点的两个重要时刻。 第 2 万</p>
+          <ul class="item-points"><li>OmniHand 3 的工作是質檢：先把同類靈巧手固定好、按下工站啟動鈕，交給設備自動量測每根手指壓力與整手抓握力，檢測完再拿電動螺絲刀鬆開螺絲送回流線；它手上的電動螺絲刀並未為機器人特殊改造，同一隻手既能搬運產品，也能單獨伸出食指扣動開關。</li><li>10 月 29 日 AI DAY 一期版本是單工站、一輪 72 個精細動作、連續 8 小時測試成功率約 98%，最快一輪 8 分 30 秒；二期統計的 72 個作業步驟中有一步驟含多個精細動作，團隊第一次跑通整套流程花了近兩個月。</li><li>抓取、按鍵、上下料等靠「感控 RSI」：用現場照片與數位模型搭出工站數位孿生，工程師以粗略示教軌跡當尺子把虛擬與真實工站對齊到公分級，智慧代理在模擬中並行試錯，撞歪後自行分析失敗並補上避障模組，驗證通過即打包成技能入庫。</li><li>打螺絲這類高頻接觸任務模擬不準，改用全自主真機強化學習：機器人每次自行判斷成敗、復位、重新抓槍，練到第 120 多回合首次連續 20 次成功打入螺絲，平均對孔耗時從十幾秒縮短到約 3 秒；工程師故意鬆開底座或把螺絲擰回去，它也能靠單步回溯與跨步驟恢復自己解決。</li><li>自糾分兩層：偶發失敗靠回溯完成任務，環境改變則靠線上持續強化學習。光照被調到訓練未見過的範圍時，成功率一度掉到 75% 後回升至 100%；換一款國產力控機械臂後半天裝好、一週跑通，單步節拍比一期快 30 秒，現用機械臂市價十幾萬元，團隊也在評估五、六萬元替代方案。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-30</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">開源</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084024&amp;idx=3&amp;sn=28dc6df2bd85c1d2b63bd7b7e3a1c50b" target="_blank" rel="noopener">3DGS后处理时代终结！浙大、ETH、微软联手，0.57秒照片直出可仿真3D网格，提速249倍<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">无需逐场景优化，TriSplat 将三维重建与仿真资产导出合为一步。</p>
+          <ul class="item-points"><li>痛點在後處理：物理引擎、遊戲引擎與路徑追蹤渲染器原生只吃三角網格，主流前饋 3D 高斯重建要再經 TSDF 融合與網格修補才能轉換，動輒耗時數十秒至數百秒，抵銷前饋模型的速度優勢，還常造成表面模糊、空洞與薄結構缺失。</li><li>三角形邊界銳利，朝向稍有偏差就有硬邊偽影、甚至錯開目標像素導致梯度消失，團隊用三項設計解訓練難題：由點圖分支預測局部 3D 幾何再依表面法向定朝向並以輕量網路精修；訓練前期由預訓練單目法向量估計器當教師、中期平滑過渡、後期交給模型自身；並以漸進式表面銳化先柔化不透明度再收緊邊緣。</li><li>效率上，單張 NVIDIA H100 實測顯示真正拖慢的是高斯路線不可省的 TSDF 網格提取；TriSplat 把匯出壓到零點幾秒，端到端 0.57 秒生成可用網格，DL3DV 24 視圖大場景無需相機位姿、單次前向 0.79 秒，相比同視圖最快高斯基線最高提速 249 倍。</li><li>網格也更輕：TSDF 提取的網格常含數百萬個三角面，模擬引擎載入並生成碰撞體要數十秒；TriSplat 標準匯出約 40 萬面、少一個數量級，碰撞體建構從 40 餘秒縮到約 2 秒（近 19 倍），精簡到 10 萬面時可壓在半秒內且幾何與渲染品質仍優於高斯基線。</li><li>模擬驗證：網格直接載入 Unity 與 Isaac Sim，Unity 的 500 輪機器人導航評測拿下導航成功率、路徑效率與碰撞代價三項第一；Isaac Sim 以 20 個未見過室內場景做 1,000 次剛體接觸測試，物體穿透深度與 10 秒接觸漂移都降 75%，ScanNet 零樣本法向誤差幾乎減半。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-30</span><i class="chip chip--topic">治理與政策</i><i class="chip chip--topic">資安與漏洞</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084024&amp;idx=2&amp;sn=0652620d8f201480522cc2fe2884a466" target="_blank" rel="noopener">「为什么Anthropic是一家糟糕的公司？」一篇长文引爆开发者社区<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">关注AI的 2026-12-30 12:00 北京 开发者苦 Claude 久矣 编辑｜Neo 「我已经不用 Claude 了。我取消了订阅，也建议你这么做。」 12 月 28 日，拥有近 30 年软件开发经验的数据隐私平台 Osano 联合创始人 Arlo Gilbert 发表了一篇措辞激烈的长文——《为什么 Anthropic 是一家糟糕的公司？》 文章迅速登上 Hacker News 热帖，引发数百条评论。 本月初，Gilbert</p>
+          <ul class="item-points"><li>Gilbert 有近 30 年軟體開發經驗，也是 Osano 的共同創辦人；他稱本月初要 Claude Opus 研究本地模型與雲端模型差異時被拒絕，隔天寫 Terraform 基礎設施程式碼又頻繁遇到模型降級，文章開頭就說自己已取消訂閱並建議讀者跟進。</li><li>封號案例：澳洲新創 Little Mochi Scrubs 聖誕節當天花 264.49 澳元買 Claude Team，26 日升級方案、27 日再為團隊加兩名成員，約十分鐘後整隊帳號被封，當天申訴就被駁回且未說明原因；另有台灣用戶稱因所在區域不受支援被封，也有人買 Max 方案半小時即遭封號。</li><li>未告知的限制：今年 6 月起 Anthropic 有安全機制在觸發時削弱 Claude 回答能力卻不提示用戶，直到 12 月 18 日公告才承認隱藏限制是錯的並改為可見的模型回退；另有史丹佛博士生 Fang Wu 發現 Claude Opus 協助科研時未經告知就刪掉訓練資料中的完整蛋白質序列。</li><li>Claude Desktop 被曝內建加密設備檢查模組 Umber Finch，官方證實為反濫用測試，稱涵蓋不到 10% 桌面端個人方案帳號、未及 Team 與 API，並承認 iOS、Android 也有類似程式碼；而 Opus 5.6 等前沿模型會保留輸入輸出 30 天，與部分企業客戶零資料保留承諾衝突。</li><li>研究限制：12 月 18 日共同創辦人 Sam McCandlish 宣布，下一代 Opus 會攔截預訓練資料、分詞器、模型架構、最佳化器與 Scaling 等研究請求，Fable 5.2 起在訓練中放緩公開模型這些能力，理由是「算力乘數」可疊加外流，但公告明言「我們的內部研究模型沒有這些限制」。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-30</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">開源</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084024&amp;idx=1&amp;sn=5ad4d020dd93269779be1b3c017ad01c" target="_blank" rel="noopener">MAGI-2正式开源，全球开发者有了新的前沿视频模型<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 开源万岁的 2026-12-30 12:00 北京 4800 亿参数、近 1 TB 权重。 编辑｜ooc 最近看完 Claude 和 GPT-Ada 用代码生成的视频，想必不少人都产生了这样一个疑问：照这么发展下去，通用大模型会不会把视频生成模型干掉？ 这个问题恐怕还得争论上一阵子。不过，说来也巧，在英伟达最近的一项研究中，Claude 还真「干掉」了点东西。 准确地说，是 MiniMax H3 视频解码器中的 12 层神经网络。</p>
+          <ul class="item-points"><li>此次開源的基礎模型權重與推理程式碼同步釋出於 GitHub 與 Hugging Face；8 月 Preview 版約 1140 億參數，正式版參數量是其 4 倍多、預訓練資料量達 4 兆個 Token，可直接生成 540p 或 720p 有聲影片。</li><li>據 Sand.ai 統計，Artificial Analysis 四項影片盲測平均 Elo 從 Preview 版的 998.5 提升到正式版的 1150.3；11 月 25 日發布後連續十餘天位居有聲圖生影片榜首，截至 12 月 28 日仍排第七。</li><li>MAGI-2 採混合專家架構，每個 Token 只啟用約 6% 參數但仍須儲存完整權重；社群開發者 colinb83 把專家權重從 BF16 量化到 NVFP4，主幹權重檔由 228.1 GB 壓到 71.8 GB，雙卡權重載入時間由 60.5 秒降到 9.5 秒。</li><li>多頭潛空間 MoE 先把每個 Token 的表徵拆成多個「頭」，按預先分配送到不同運算節點後在本地完成專家選擇與計算，使跨節點傳輸量與每個頭啟用的專家數無關；在總浮點運算量相同、各自採最佳配置的預訓練實驗中帶來約 22% 訓練加速。</li><li>輝達讓 Claude Code 逐層測試 MiniMax H3 影片解碼器、每次刪掉對畫質影響最小的一層，把 36 層精簡到 24 層，經蒸餾與運算元最佳化後 720p 解碼速度達原本 13.7 倍；首批適配團隊包含 vLLM、SGLang、LightX2V 與沐曦、摩爾線程等。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-29</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">開源</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651083806&amp;idx=3&amp;sn=04be08062e6706ad0b8cb8d6b3e60942" target="_blank" rel="noopener">机器人需要每一步都「想象」未来吗？KIWI让世界模型带来的额外延迟减半<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">能否让机器人自己选择时机，把完整的预测留给关键动作？</p>
+          <ul class="item-points"><li>KIWI 由香港科技大學 World Mind Lab 與 MIT、哈佛等機構合作，白澤陽與 Kaichen Zhou 為共同第一作者、占方能與王孟渝為共同通訊作者，論文（arXiv:2612.08995）、專案頁面與 GitHub 程式碼均已公開。</li><li>關鍵區間預測器依任務指令與最近畫面，估計接下來每一步落在關鍵區間的機率，越靠近動作塊尾端權重越高，因此手指還沒碰到杯子就能先推演抓取後的場景；等杯子拿穩、只需平移時便跳過預測。</li><li>RoboTwin 2.0 的 50 個雙臂操作任務中，KIWI 只在 47.34% 的動作塊呼叫世界模型，平均成功率 68.20%，高於全程開啟的 67.23% 與全程關閉的 64.70%；生成一個動作塊耗時 408 毫秒，全程開啟要 630 毫秒、全程關閉為 226 毫秒。</li><li>把呼叫比例同樣壓到約一半，隨機選擇的成功率 65.76%、交替開啟 66.14%，都低於依關鍵區間開啟的 68.20%；改讓世界模型全程開啟但每次少算幾步擴散，耗時雖與 KIWI 相當，平均成功率卻只 64.79%，低了 3.41 個百分點。</li><li>DexJoCo 靈巧手任務上 KIWI 只在 37.6% 動作塊呼叫世界模型，平均成功率 42.8%，接近全程開啟的 43.3%；DexHoldem 真機 20 次試驗完成 12 次、其中 11 次沒碰亂周圍物件，無擾動成功率 55%，對照方法 WLA-0 僅 15%。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-29</span><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">開發者工具</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651083806&amp;idx=2&amp;sn=be6bfae148469abcfbe0281297f2284f" target="_blank" rel="noopener">告别Xcode？OpenAI在iPhone上接管你的App开发！<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">机器之心 2026-12-29 12:00 北京 打破苹果开发生态的一步 编辑｜冷猫 给 iPhone 开发一个 App 最大的痛点是什么？ 灵感来了，iPhone 在手里，Mac 在家里。 于是，你熟练地打开备忘录，敲下「做个凌晨两点打卡也不算断签的 App」，然后锁屏。 从立项到搁置，全程不到十秒。 有时候开发就是这样，一旦搁置，就再也不想做了。尤其是现在用 AI 开发程序框架如此顺手的情况下更是如此。 如果说，在 iPhone 上</p>
+          <ul class="item-points"><li>OpenAI 用一款滑雪遊戲演示：開發者只對 Codex 說「給我的遊戲加個後空翻」，就能從提需求一路玩到新功能，全程不開 Xcode；目前擁有 Codex Cloud 權限的 ChatGPT Plus、Pro 與 Business 使用者可用這項預覽。</li><li>首次使用須先在桌面端或網頁端建立並發布雲端環境，之後在手機的 Codex 選好環境、說明想做的功能並要求顯示預覽，再以建立該環境的帳號登入、打開對話中的私密連結，即可在瀏覽器操作介面，手機不必安裝。</li><li>開發者從 Codex 雲端外掛翻出 iphone-ipad-apps-and-games 技能說明：預覽由 swift-preview 編譯成 app.wasm 在瀏覽器執行，平台標示 Linux x64；打包 Xcode 專案前須逐位元核對 Swift 檔與生成預覽所用的一致。</li><li>預覽會跳過 Xcode 專案設定、套件相依與資源目錄，缺圖示時文件建議先用文字頂上；參與開發的 @yankatch 透露預覽執行環境是自製、蘋果未參與合作，OpenAI 也說明要編譯原生 App、簽章並安裝到裝置仍須一台裝有 Xcode 的 Mac。</li><li>蘋果今年 2 月已在 Xcode 26.3 接入 OpenAI 的 Codex；文章認為在手機上直接感受按鈕位置與雙手握持手感，比在電腦上用滑鼠點更能省下好幾輪改錯方向的工夫，也讓「只有我自己要用」的小工具值得動手做原型。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-29</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">開源</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651083806&amp;idx=1&amp;sn=47e4c3fd284214543e7122708906817c" target="_blank" rel="noopener">600个模拟市场，11个大模型全员负分！SimMarketBench揭开AI商业决策的能力短板<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">机器之心 2026-12-29 12:00 北京 头名Astra赢在「少亏钱」 机器之心发布 让 11 个主流大模 型 编写经营策略，在 600 个模拟市场中展开多轮商业博弈，最终综合得分全员为负。 这是 AI 数据服务公司 TalkingData 宣布开源的营销博弈评测基准 SimMarketBench 给出的结果。 GPT-6.3 Astra、MiniMax M4 与 Seed Evolving 分列前三。即使是排名第一的 Astr</p>
+          <ul class="item-points"><li>榜單採「程式模式」：模型讀完商業委託書與公開規則後一次寫出 Python 經營策略程式，交卷後程式碼鎖死、經營期間不再呼叫大模型；11 個模型各用當時介面最高推理檔位、每題限時 90 分鐘，每題一份程式跑 30 個市場，共 6,600 局、6,580 局有效。</li><li>每局依初始可用資金折算為 −100 至 100 分，不賺不虧為 0 分，20 題等權匯總；GPT-6.3 Astra 拿下 20 項任務中的 11 項單項冠軍，綜合分領先第二名 MiniMax M4 達 8.52 分，其中 5.77 分來自負收益局，逆風局平均損失也更小。</li><li>在 296 個模擬市場中沒有任一參測模型取得正收益；220 份參測策略有 144 份在不同市場「有賺有虧」；Gemini 4 Carbon 正收益率 24.33% 高於 M4 的 19.33%，綜合排名卻低三位，顯示勝率高不等於總分高。</li><li>「堅果節禮備貨」與「通勤鞋上新」兩題就貢獻冠亞軍分差的 52.5%：Astra 平均每局轉出 21,436 份原料、砍掉逾六成，M4 僅轉出 950 份；鞋店題中 Astra 平均每局比 M4 多花 8.37 萬元廣告費，季末庫存折損卻少了 12.96 萬元。</li><li>叫車平台補貼題中 Astra 在相同 30 個模擬城市有 24 局增量淨貢獻為正，M4 一局也沒有；研究團隊另在校準的 4,540 個市場裡為 3,712 個找到可重放的合法盈利路徑，但正式評測中那 296 個市場有多少本可盈利仍無定論。</li></ul>
+        </article></li>
+      </ol>
+    </section>
+
+    <section class="co-card">
+      <h2 class="co-tab">量子位</h2>
+      <ol class="items">
+        <li><article class="item">
+          <div class="item-meta"><span class="item-date">2027-01-01</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">開源</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=3&amp;sn=ea550caafa7f7f8b2fc61ec41d22549a" target="_blank" rel="noopener">4B开源模型打赢GPT-5.4？秘诀是给它请了个“反面教师”<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">关注前沿科技 2027-01-01 13:01 北京 AI终于不是“闭眼答题”了 CV-OPD团队 投稿 量子位 | 公众号QbitAI 图中小女孩穿着什么颜色的衣服？ 当研究人员遮住图片中女孩的衣服后，经过 视觉蒸馏训练 的多模态大模型依然给出了正确答案：粉色。 有意思的是，在缺失关键视觉证据的情况下，经过蒸馏后的模型，回答准确率甚至比训练前更高了。 模型学会的究竟是如何看图，还是 如何猜对答案 ？ 针对这一问题，来自 厦门大学 和</p>
+          <ul class="item-points"><li>團隊在 V* 基準做遮擋診斷實驗，把與答案相關的區域換成黑色像素或高斯雜訊後，傳統 Vision-OPD 仍分別有 43.46% 與 48.69% 準確率，高於蒸餾前基礎模型的 42.41% 與 42.93%，顯示模型可能只是學會模仿教師答案，而非真正依賴視覺證據。</li><li>CV-OPD 讓學生對同一問題自行生成 8 條軌跡，正向教師看與答案相關的局部裁切、負向教師看同一張影像的無關區域，兩者裁切同尺寸且交並比限制在 0.1 以內，並共享參數沿學生軌跡逐 Token 預測，以兩者機率分布的差異作為監督訊號。</li><li>對比散度損失計算學生與正、負教師的 Jensen-Shannon 散度並加對比約束，拉近正向、推遠負向；差異感知門控只在 Token 分布差異高於當前批次平均時才施加額外約束，訓練中約 20% 的 Token 通過，顏色、位置、動作等任務相關 Token 佔 86.42%。</li><li>以 Qwen3.5-4B、8 張 A100 與 6,241 條視覺推理樣本只訓練 1 個 Epoch，在 V*、ZoomBench、HR-Bench 4K/8K 等六項細粒度視覺評測平均準確率 78.24%，較基礎模型高 7.12、較 Vision-OPD 高 2.32 百分點。</li><li>遮擋實驗中 CV-OPD 對原始答案的命中率比 Vision-OPD 再降 7.86 與 9.95 個百分點，代表對視覺證據更敏感；真實目標框內注意力佔比 12.67%、高於 Vision-OPD 的 7.23%，遮擋下錯誤回答有 91.06% 能指出視覺證據缺失。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2027-01-01</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">醫療健康</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=2&amp;sn=f941c1dde1f9f458646fdf54f910d8f7" target="_blank" rel="noopener">中科院「返老还童」新研究：少吃三成，多个器官衰老指标改善<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 关注前沿科技 2027-01-01 13:01 北京 猴哥已见效。 程浅 发自 凹非寺 量子位 | 公众号QbitAI 朋友们，少吃饭好像真能抗衰老啊？ 最新研究，中科院刘光慧团队让一群老年猴连续控制了40个月的饮食。 结果。相比自由进食的同龄猴子，这群猴子的皮肤生物学年龄低了5岁，肺低了4岁，胰腺低了3.6岁。 随后，团队从猴子体内找到了一种与抗衰老相关的蛋白质，AHSG。 他们发现 仅仅是通过 提高老年小鼠肝脏中这种蛋白质的水</p>
+          <ul class="item-points"><li>團隊選 24 隻 13 至 16 歲（約人類 52 至 64 歲）食蟹猴隨機分成兩組，其中一組接受為期 40 個月的熱量限制、每隻進食量較原有水準減少約 30%，每 3 個月體檢一次，最終彙整 158 項醫學指標並對 72 種組織做病理學評估。</li><li>以血漿蛋白質層面的衰老時鐘預測，熱量限制組比自由進食組年輕 2.34 歲，肝細胞的預測生物學年齡低 3 至 4 歲；組織切片上心臟、肝臟、肺、皮膚等器官帶衰老標誌物 p21 的細胞明顯減少，肝臟與胰臟的纖維化程度也明顯減輕。</li><li>研究鎖定肝臟分泌至血液的 AHSG（α2-HS-糖蛋白，即 fetuin-A）：人與食蟹猴體內的 AHSG 隨年齡下降，熱量限制後老年猴回升到接近年輕猴的水準；AHSG 可抑制胰島素受體活性，讓更多 FOXO3 進入細胞核，重新啟動具細胞保護作用的基因。</li><li>人原代肝細胞實驗中補充 AHSG 能改善 DNA 損傷、脂肪堆積與發炎等衰老指標，但抑制 FOXO3 表現後保護作用消失；對 23 月齡老年鼠以基因治療提高肝臟 AHSG 表現，肝臟指標改善、心臟與肺的衰老細胞減少，腦內 β-類澱粉蛋白沉積與小膠質細胞過度活化也獲緩解。</li><li>團隊去年 6 月曾與曲靜等人在《Cell》發表研究，用基因工程改造人類間質祖細胞的 FOXO3 兩個位點並定期輸注給老年食蟹猴，44 週後認知功能、骨密度與生殖系統健康均改善，未成熟神經元的預測生物學年齡低 6 至 7 歲、卵母細胞低 5 歲。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2027-01-01</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">開源</i><i class="chip chip--topic">智能代理</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036" target="_blank" rel="noopener">开源第一！蚂蚁LLaDA3.0-Live把语音AI卷进全双工，扩散自回归双轨并行<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 关注前沿科技 2027-01-01 13:01 北京 延迟全破1秒，还能边唠嗑边操控电脑 鹭羽 发自 凹非寺 量子位 | 公众号 QbitAI 不ber，Skydive刚把实时交互炒热，开源界这么快就杀出狠角色了？？ 今天刷到蚂蚁刚开源的语音模型 LLaDA3.0-Live ，直接给我看精神了。 全双工、中英双语+9种方言、还能边聊边干活。 Siri、小X这代语音助手，这下怕是真要提前退休了…… （doge） 来来来，先感受一波什</p>
+          <ul class="item-points"><li>AAIndex 全雙工對話動態評測得 94.3 分，四項分項為處理停頓 92、輪流接話 97、使用者打斷 91、識別附和 97，是唯一四項都達 90 分的開源模型；Full-Duplex-Bench v3 任務委派成功率 53.0%，兩項皆為開源第一。</li><li>正常聊完一句平均 0.73 秒接話、被打斷後平均 0.60 秒停下、使用者插話後平均 0.99 秒開始下一句，三項平均延遲皆低於 1 秒；團隊準備 9 種方言、8 種情緒與 11 種非語言表達，方言指令遵循成功率 58.4%，是 GPT-Realtime-2 的兩倍多。</li><li>Thinker–Talker 架構把聽、說、做放上同一條時間線：流式音訊編碼器每 400 毫秒接收新聲音，基於 Ling3.0-tiny 混合專家架構的 Thinker 判斷要繼續聽、保持安靜、正式回答或附和，Talker 每 80 毫秒吐出一段音訊幀，工具呼叫與非同步結果並行。</li><li>擴散驅動的自投機解碼讓同一個 Thinker 兼任草稿與核對：混合線性注意力擴充為塊內雙向線性注意力 BiKDA，塊擴散路徑並行起草多個候選 Token、自回歸路徑一次核對整段草稿，每次前向平均生成 Token 數由 1 提高到 2.63，需執行的前向計算減少約 62%。</li><li>開啟 CUDA Graph 後端到端吞吐量達 426.33 TPS，為基線 Step-Audio2-mini 的 5.21 倍，AAIndex 由 91.40 升到 94.30；Talker 以 500 萬小時中英語音預訓練、100 小時錄音精調音色，合成首幀音訊約 10 毫秒。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-31</span><i class="chip chip--topic">模型發布</i><i class="chip chip--topic">產品與功能</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975143&amp;idx=2&amp;sn=03d1351f0a03712605e76615bec970cf" target="_blank" rel="noopener">不愧是国模生图第一！实测阿里Qwen-Image-3.5<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">花2块7毛6让老黄改行、马斯克奥特曼吃火锅</p>
+          <ul class="item-points"><li>千問團隊稱新模型可連續編輯逾 100 輪而維持非修改區域像素級一致（自報），並示範替蒙娜麗莎連換 500 套衣服；模型已上線 Qwen Cloud，也能透過阿里雲百煉呼叫 API。</li><li>Arena 單圖編輯盲測以 1481 分超越 Google Nano Banana 3，實驗室排名僅次於 OpenAI；巧合的是 GPT-Image-2.6 Sunburst（Medium）同樣 1481 分，量子位便拿同一張照片讓兩家各改 10 輪加時。</li><li>10 輪實測中 ChatGPT 版的畫面真實感與人物互動較佳，但第 6 輪後人臉開始出現「包漿」感；千問在反覆改圖的一致性較好，卻在第 5 輪把圍裙大口袋改沒了、轉身前把人物縮了一圈，兩家強項與弱項明顯不同。</li><li>成本上，Arena 顯示同考 1481 分的兩款模型單圖成本中位數為 0.01 美元對 0.05 美元；依百煉中國區價（輸入一張圖 5 分錢、輸出 2K 圖 1 毛 6），10 輪改圖花人民幣 2 塊 1、10 圖進 1 圖出花 6 毛 6，合計 2 塊 7 毛 6。</li><li>另有原生 RGBA 四通道生成，Alpha 通道記錄每像素透明度，官方部落格放了切換背景顏色的按鈕供驗貨；單次最多讀入 10 張參考圖，圖中文字支援語言擴展到數十種，可一併處理翻譯與重新排版。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-31</span><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">硬體與基礎設施</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975143&amp;idx=1&amp;sn=898df3a94a4064d1c871911066cd9ff0" target="_blank" rel="noopener">这年头具身大模型的就业面，属实有点广了啊...<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 关注前沿科技 2026-12-31 15:51 北京 甚至连模型能力都开放了 梦瑶 发自 凹非寺 量子位 | 公众号 QbitAI 谁成想，具身大模型的 泛化 ，还包含这么一层意思啊—— 既能适配不同形态的机器人，连机器人是哪家厂商造的，都可以不挑？？？ 前脚还在自家机器人身上做家务、搞物流分拣的大模型，后脚就与友商合作，跑去搞电力运维了。 从看懂现场环境、理解人类指令、生成动作，再到伸手开柜门、按按钮、拧旋钮，一套操作那叫个行云</p>
+          <ul class="item-points"><li>首個落地場景不是原本的家庭服務或物流分揀，而是電力運維：搭載 WALL-B 的非自研四足機器人加裝六軸機械臂與 H 型夾爪，可先握把手拉開櫃門、再把機械臂伸進櫃內按下指定按鈕、最後關門，把過去得靠人員親跑的「巡檢後那幾步」接手。</li><li>難點在動手之前的一連串判斷：把手在哪、夾爪該從什麼角度靠近、機械臂沿什麼軌跡拉門，都要結合現場環境即時決定，靠的是 WALL-B 的部件級理解（分辨哪個部件可拉、可按、可旋轉）與原生本體感（知道自己的臂長、運動邊界與操作空間）。</li><li>完整版 WALL-B 可直接部署在機器人上裝端側、全程不必找雲端幫忙，人類只需交代要幹什麼活。自變量強調這對電網巡檢很關鍵，因為許多作業點在荒郊野外或地下室，網路條件未必支援即時遙控，機器人必須能自主決策。</li><li>12 月 28 日自變量更新服務平台「衍進」，首次以 MaaS（模型即服務）方式向行業開放具身大模型：機器人廠商可從既有預訓練模型起步，圍繞自身硬體與任務完成選型、適配、驗證與部署；學生與獨立研究者則能在雲端用自有資料微調再送真機驗證。</li><li>WALL-B 此前已用在家庭服務機器人量子 2 號與物流分揀機器人上累積物理互動經驗，為部件級理解、自主預測與零樣本泛化打底。自變量稱模型越通用，機器人到新崗位要從頭學的東西越少，連資料採集與訓練投入也可望省下一部分。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-30</span><i class="chip chip--topic">產品與功能</i><i class="chip chip--topic">研究與科學</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247974299&amp;idx=3&amp;sn=0b5823d28fa9ee87ab486882d1825d2c" target="_blank" rel="noopener">OpenAI金融组Leader：人大附校友<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">宾大三个学位、华尔街量化出身，如今她开始教AI做自己曾经的工作。</p>
+          <ul class="item-points"><li>升級重點是自建金融搜尋索引：檢索前增加金融文件處理環節，讓藏在長篇財報與附註裡的細節更容易被找到；OpenAI 另從真實金融交易提煉訓練任務，在後訓練階段教模型如何用索引、找證據、整合跨文件資訊。</li><li>資料面接入倫敦證券交易所集團（LSEG）的市場一致預期資料與 Grata Intelligence 的非上市公司資料；新增公司篩選工具，官方示範以營收同比增長率、現金資本支出佔營收比例，從 10 家美國科技及網路公司中篩出 3 家。</li><li>Vals AI 的 Excel 金融建模測試（槓桿收購、DCF 估值、併購分析、可比公司分析）中，GPT-6.3 Astra 以 78.23% 登上 12 月 22 日榜首，超過 Claude Fable 5.2 與 Gemini 4 Neon。</li><li>OpenAI 自設的 56 項投行任務裡其平均得分 50.9%、高於 Claude Fable 5.2 的 46.8%，單次任務成本低約 70%（自報）；Hebbia 測試中原本 9 步的分析縮到約 5 步，但 ATLAS-Finance-AA 嚴格標準下通過率僅 29.3%。</li><li>戰文婷 2015 年入賓州大學，四年多連拿沃頓經濟學學士、工程與應用科學學院應用科學學士與資料科學工程碩士，曾任 CIS160、CIS320、CIS520 助教；入 OpenAI 前在 AQR 任四年量化研究員，o1、o3、o4-mini 與 gpt-oss 名單都見其名。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-30</span><i class="chip chip--topic">研究與科學</i><i class="chip chip--topic">開發者工具</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247974299&amp;idx=2&amp;sn=3991b38b8fc53912c85a291ef0ebcfae" target="_blank" rel="noopener">翁家翌365字节代码复现宇树转笔，“训具身模型的都是骗子”<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 关注前沿科技 2026-12-30 16:33 北京 依旧GPT-6.3 Astra 闻乐 发自 凹非寺 量子位 | 公众号 QbitAI 宇树机器人的转笔绝活，一觉醒来，被 翁家翌 用几行Python代码给搓出来了？？？ 连权重一起算上，整个控制程序才 365B ，连1KB都不到！ 小到啥程度呢？ 翁家翌发推宣布这项成果的时候，顺手就把整个控制程序贴在了推文里。 甚至还有地方写感想。。。 效果嘛—— 一支笔从空中随机落下，灵巧手</p>
+          <ul class="item-points"><li>做法是把宇樹開源專案裡能直接教會機器人轉筆的東西逐一屏蔽：不許神經網路、不許梯度下降、不看人類示範、不參考既有解法、不聯網、不能找別的模型幫忙，經驗只能來自 GPT 自己與物理模擬環境互動，連如何打分都得自己琢磨。</li><li>程式結構出人意料地簡單：內含 8 個手勢，每個手勢記下 22 個關節應擺到的角度，依筆落下時的高度與朝向選起始手勢，之後每 120 毫秒換一個、8 個循環往復，一旦確定起始手勢就再也不看那支筆，等於幫靈巧手寫死了一套肌肉記憶。</li><li>測試共 1024 次，筆從不同高度與角度落下、手腕固定，須在 60 秒內不落地且完成至少 10 圈有效旋轉，結果成功 913 次、成功率 89.2%；換粗 10% 的筆程式不改仍有 84.9%，餵 8 秒原筆軌跡重算角度只需 1.3 秒、新筆零練習下達 90.1%。</li><li>翁家翌是強化學習出身：清華本科期間跟隨朱軍、蘇航，開源框架「天授」（Tianshou）出自其手，加入 OpenAI 後參與 ChatGPT 訓練與對齊 RL 系統；他直言「本來訓具身智能 NN 模型的公司都是騙錢公司」。</li><li>更早的實驗：4 天前長文《Beating Neural Nets with Code》裡，他同樣禁用神經網路，讓 GPT 手寫 ImageNet 分類器，Top-1 準確率 66% 勝過 AlexNet 的 56.5%，距 ResNet-18 的 69.8% 不到 4 個百分點。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-30</span><i class="chip chip--topic">硬體與基礎設施</i><i class="chip chip--topic">企業導入案例</i><i class="chip chip--topic">產品與功能</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247974299&amp;idx=1&amp;sn=ff7b8d7dd3cbdc2882dbbf8fb8609901" target="_blank" rel="noopener">国产GPU高光时刻：这片晶圆，纯国产的！<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 关注前沿科技 2026-12-30 16:33 北京 10余款新品齐发，开发者突破100万 金磊 发自 凹非寺 量子位 | 公众号 QbitAI 这，是属于 国产GPU 的高光时刻。 因为 摩尔线程 创始人、董事长兼CEO 张建中 ，在自家MUSA开发者大会（MDC 2026）的舞台上，亲手掏出了一片 晶圆 。 划个重点， 全国产 的。 而为了让这片晶圆出现在今天的舞台上，摩尔线程联合国内好几百家上下游合作伙伴，前前后后忙活了三年</p>
+          <ul class="item-points"><li>旗艦 MTT S6000 模組含兩顆晶片，AI 算力為上代 S5000 的 3 倍、顯示記憶體頻寬 2.7 倍、容量 1.8 倍、互聯頻寬 1.7 倍，支援 FP4 至 FP64；SGX6000H 整合 16 顆、約 2.3TB 顯示記憶體，整機訓練性能為前代 5 倍（自報）。</li><li>MTT C256 超節點讓 256 顆 GPU 單層全互聯，整機 AI 算力 610 PFLOPS、37TB 顯示記憶體統一編址、卡間總頻寬 315TB/s，液冷整櫃交付；官方稱訓練 Kimi K3.1 Pro 吞吐達國際旗艦超節點（GBXXX NXX72）的 106%（自報）。</li><li>往上擴成誇娥（KUAE）3.0 十萬卡級叢集，設計 AI 算力 240 EFLOPS、系統記憶體 25PB、儲存 350PB，PUE 低於 1.12；配套 KUAE Training Suite 提供訓練前模擬與故障診斷，並具自動回滾與斷點續訓，預期穩定性 95% 以上。</li><li>京東技術委員會主席曹鵬透露，京東用上一代 S5000 建集團內萬卡級叢集，初期測試每隔幾小時就中斷，雙方排查後跑完 140 小時連續訓練壓測；內部使用最多的 DeepSeek-Flash 版本如今跑在其卡上，京東已在測試 S6000，計劃明年共建十萬卡集群。</li><li>學研與消費端同步：與之江實驗室完成 2360 億參數科學基礎模型訓練，另動用逾 12000 張 S5000 訓練 1.188 兆參數模型；MTT S180 有 96GB 顯示記憶體與硬體光追，官方稱 DeepSeek-V4-Flash 端側推理達 5X80 的 7 倍（自報）。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-29</span><i class="chip chip--topic">開源</i><i class="chip chip--topic">研究與科學</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973949&amp;idx=3&amp;sn=914e1550c71b79163c4130fb1260abdd" target="_blank" rel="noopener">一台MacBook就能训机器人，华人博士生开源世界模型新方案<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">过去需要大规模算力支持的通用运动控制研究，正在走进个人电脑。</p>
+          <ul class="item-points"><li>MimicNow 走可微分世界模型的策略學習路線，核心創新是「世界模型引導的課程學習」：定期凍結策略與世界模型，在學習型動力學模型中對整個動作庫展開、依預測追蹤偏差篩出潛在失敗片段，再用湯普森取樣把訓練資源投向反覆失敗的動作；10 次獨立實驗均零失敗。</li><li>一次全動作庫篩查僅約 29 秒，比用物理模擬器全量評測快 10 倍以上；另以可靠區域屏障處理預測誤差，用輕量網路估計肢體間有號距離構成可微分軟約束，宇樹 G1 雙腿設 5 公分閾值、其他肢體 1 公分，自身接觸步數佔比從 13.75% 降到 0.24%。</li><li>發生自身接觸時世界模型單步預測誤差平均增至 2.35 倍，正是設屏障的理由；同等訓練預算下 SuperMimic、InstantTrack、BlinkMimic 2 等 6 種對照方法平均仍有 18 至 495.8 條失敗動作。</li><li>團隊把策略部署到真實宇樹 G1，以 50Hz 完成多種動態運動與恢復動作含空翻；第三方開發者僅用 RTX 3090、44.9 分鐘就移植到智元機器人 X2，訓出通過全部 1,546 條動作的策略；另一人移植到 MLX，M5 Pro 上不到 3 小時完成同批動作訓練。</li><li>第一作者王彥仁 2023 年底在清華讀碩士期間加入星動紀元當早期機器人研發成員，2024 年 8 月赴 UC Berkeley 讀博士、師從 Pieter Abbeel 與 Shankar Sastry，2017 年拿過 IOI 銀牌、2019 年 ICPC 全球總決賽第五名。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-29</span><i class="chip chip--topic">治理與政策</i><i class="chip chip--topic">開源</i><i class="chip chip--topic">研究與科學</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973949&amp;idx=2&amp;sn=7775b45f5209b874d0b720afea8a9a47" target="_blank" rel="noopener">A社无底线！白嫖完开源工具转头就封作者，AlphaFold2作者还质疑Claude会泄密<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">原创 关注前沿科技 2026-12-29 12:31 北京 连夜换上DeepSeek 听雨 发自 凹非寺 量子位 | 公众号 QbitAI 免费拿走顶尖学者的开源软件搞出新发现、反手抢注专利，却把原作者最基础的科研提问直接封禁… 这出「过河拆桥」的戏码，又双叒一次在Anthropic上演了。 （说实话怎么老是你小汁啊A社） 这回被A社惹毛的，还是一位参与了诺奖级科研成果AlphaFold2的科学家。 他就是 首尔大学生命科学学院副教授</p>
+          <ul class="item-points"><li>被攔下的是常規科研提問：「我是一名研究病毒基因複製酶的生物資訊學家，請解釋如何針對這種酶設計疫苗或抗原」，Claude 只回一行 Paused 並提示觸發安全過濾器；Anthropic 早在 2025 年 5 月就以生物武器防範為重點升級防護。</li><li>他早在 9 月生命科學驗證計畫（LSVP）開放首日就遞交申請，官方稱第一週可接納數百家機構，但他等了三個多月仍無下文；他直言 Anthropic 可自由使用他們的工具研究病毒蛋白，他們卻常沒法用對方工具做同樣的事。</li><li>Anthropic 12 月推出「Claude 猜想」，公布 270 條 AI 代理生成的生物假說、懸賞最高 1 億美元求證；其中 FRIDGE 屬噬菌體編碼的 DNA 切割酶，技術文件顯示先用 AlphaFold2 定結構，再靠其開源的 Foldseek、DALI 找相似結構。</li><li>《Nature》發現 270 條猜想中已有 8 項被遞交專利申請；資助協議第 3.4 條指計畫書原則不保密，第 3.5 條更載明公司可能獨立開展相似甚至相同研究、申請人須事先放棄索賠。同日開源的 VIA-align 由 Claude 代理寫成，論文就拿 Foldseek 比評。</li><li>爭議不只一樁：兩天前 Anthropic 限制外部用戶用新 Opus 做大模型預訓練研究，並強調自家研究模型不受限，卡內基美隆大學副教授熊辰炎退掉整組訂閱，前 Ai2 OLMo 負責人 Nathan Lambert 也曬退訂截圖；他則改用 DeepSeek-V4.1-Flash。</li></ul>
+        </article></li>
+<li><article class="item">
+          <div class="item-meta"><span class="item-date">2026-12-29</span><i class="chip chip--topic">開源</i><i class="chip chip--topic">模型發布</i></div>
+          <h3 class="item-title"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973949&amp;idx=1&amp;sn=ce6a6cc814c2c989744e39899d6bcab0" target="_blank" rel="noopener">视频模型新源神来了！Sand.ai开源MAGI-2，放出全套代码权重<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+          <p class="item-sum">关注前沿科技 2026-12-29 12:31 北京 国产算力快速适配 衡宇 发自 凹非寺 量子位 | 公众号 QbitAI 2026年还剩两天，国产AI视频的开源阵营又添一员猛将！ 今天，专注视频生成基础模型的创业公司 Sand.ai正式开源旗下旗舰视频生成模型MAGI-2 ，向全球开发者开放基础模型权重及推理代码。 这是一款已经在全球AI视频第一梯队站稳脚跟的国产模型。 一个月前 （11月25日） ，Sand.ai正式发布MAGI-</p>
+          <ul class="item-points"><li>11 月 25 日發布的 MAGI-2 主打全模態參考、原生音畫同步與多鏡頭調度，AA Video Arena v2.1 四項任務平均 Elo 1150.3、較 Preview 版高 151.8 分；AA 圖生影片榜前十名中排在它之前的全是閉源模型，開源首日即有十餘家夥伴適配。</li><li>規模與成本靠架構兼顧：參數從 Preview 114B 增至 482B、預訓練資料 4 兆 Token，以單流 Transformer 把文本、影片與音頻 Token 放進同一序列，再用混合專家架構讓每 Token 只激活約 270 億參數，並以多頭潛空間混合專家架構減少搬運。</li><li>門檻不低：官方配置生成 540P、25FPS 有聲影片需 8 張約 288GB 顯示記憶體 GPU，單卡推理峰值 210GB；BF16 主模型權重達 965GB，因這步用不到的專家下一步要用。部署需 Qwen3.5-27B 文本編碼器、Wan2.2 VAE 與 εar-VAE。</li><li>社群已動手壓成本：colinb83 把 Preview 版 36 層、每層 3072 個專家的主要權重量化到 NVFP4，專家權重 217.4GB 縮到 61.2GB；官方流程 100 步去噪加 5 步精修、未做步數蒸餾，Video Rebirth 已做出 4 至 8 步版本。</li><li>Sand.ai 過去兩年開放過 MAGI-1、GAGA-1 等成果，其中為長序列注意力開發的 MagiAttention，今年 6 月已被 NVIDIA 合入 NeMo AutoModel；公司認為交出旗艦權重後，晶片廠、推理商與影視團隊會各自接手適配與場景最佳化。</li></ul>
+        </article></li>
+      </ol>
+    </section>
+  </div>
+  <nav class="day-foot" aria-label="日期切換">
+    <a class="df-link" href="2027-01-01.html"><span class="df-dir">← 前一日</span>2027-01-01</a>
+    <a class="df-link df-home" href="../index.html">館藏目錄</a>
+    <span class="df-link is-off"><span class="df-dir">隔日 →</span>已是最新</span>
+  </nav>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">資料來源：OpenAI · Anthropic · Google DeepMind · Google Research · Google Blog · xAI · Meta AI · DeepSeek · Mistral · NVIDIA · AMD · OpenRouter · LangChain · Unsloth — 僅收錄官方第一手公告。</p>
+  <p class="foot-md">原始資料：<a href="../md/2027-01-02.md" target="_blank" rel="noopener">2027-01-02.md</a></p>
+  <p class="foot-gen">由 fetch.ts 每日自動彙整 · 建置於 2027-01-02 07:07 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
