@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀 — 語音模型全雙工：1 秒內接話靠自投機解碼 · AI 每日動態檔案</title>
+<meta name="description" content="螞蟻開源 LLaDA3.0-Live：Thinker（7.9B／激活 1.3B）每 400 毫秒接一段新聲音就重選該聽或該說，Talker 每 80 毫秒出一幀音訊；AAIndex 94.3、三項平均延遲全在 1 秒內。">
+<script>(function(){var t=null;try{t=localStorage.getItem("ai-news-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();(function(){var f=null;try{f=localStorage.getItem("ai-news-font")}catch(e){}if(f==="lg"||f==="xl")document.documentElement.dataset.font=f})();</script>
+<link rel="stylesheet" href="../assets/archive.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="../index.html" aria-label="回館藏目錄"><span class="seal" aria-hidden="true"></span>AI 每日動態檔案</a>
+  <nav class="bar-nav"><a href="../topics.html?t=%E6%A8%A1%E5%9E%8B%E7%99%BC%E5%B8%83" class="day-catalog">模型發布</a><a href="../index.html" class="day-catalog">目錄</a></nav>
+  <button id="fontBtn" class="font-btn" type="button" aria-label="字級：點擊切換 標準／放大／特大" title="字級：點擊切換 標準／放大／特大">A</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="切換深淺色">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 7.6 7.6 0 1 0 20 13.2Z"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+
+  <p class="g-crumb"><a href="../topics.html">主題目錄</a> › <a href="../topics.html?t=%E6%A8%A1%E5%9E%8B%E7%99%BC%E5%B8%83">模型發布</a> › 導讀</p>
+  <header class="g-head">
+    <div class="day-title-row">
+      <h1>語音模型全雙工：1 秒內接話靠自投機解碼</h1>
+      <span class="stamp">導讀</span>
+    </div>
+    <p class="g-orig">原文：量子位報導螞蟻開源 LLaDA3.0-Live，含技術報告敘述與語音操控電腦示範</p>
+    <p class="g-meta">
+      <span>量子位</span>·<span>2027-01-01 發布</span>·<span>2027-01-02 收錄</span>·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036" target="_blank" rel="noopener">閱讀官方原文<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </header>
+
+  <div class="g-stats">
+    <div class="g-stat"><b>94.3 分</b><span>Artificial Analysis 的 AAIndex 全雙工對話動態評測；分項為停頓 92／輪流接話 97／打斷 91／識別附和 97</span></div>
+    <div class="g-stat"><b>0.73 秒</b><span>正常接話的平均延遲；被打斷 0.60 秒停下、被插話後 0.99 秒回應，三項都在 1 秒內（原文引團隊數據）</span></div>
+    <div class="g-stat"><b>2.63 個</b><span>每次前向平均生成的 Token 數（原為 1）；靠塊擴散並行起草、自迴歸一次核對</span></div>
+    <div class="g-stat"><b>7.9B／1.3B</b><span>Thinker 總參數與每 Token 激活量，基於 Ling3.0-tiny 混合專家架構</span></div>
+  </div>
+
+  <section class="g-sec">
+    <p class="g-p" style="margin-top:24px;font-size:1.19em;font-weight:600">全雙工不只是把延遲壓小：每 400 毫秒一段新聲音進來，同一顆 Thinker 就重選一次該聽、該靜、該答還是該附和。</p>
+
+    <figure class="x-fig">
+      <figcaption class="x-cap">圖解 A · <b>三種節奏跑在同一條時間線</b> — 誰每 400 毫秒、誰每 80 毫秒（本站重繪）</figcaption>
+      <ul class="x-seq">
+        <li><span class="st">01</span><span class="body"><span class="hop">串流音訊編碼器 → Thinker</span><span class="tr"><i>每 400 毫秒送進一段新聲音</i></span></span></li>
+        <li><span class="st">02</span><span class="body"><span class="hop">Thinker 自己四選一</span><span class="tr"><i>繼續聽／保持安靜／正式回答／簡短附和</i></span></span></li>
+        <li><span class="st">03</span><span class="body"><span class="hop">Thinker → Talker</span><span class="tr"><i>每 80 毫秒流出一段音訊幀</i></span></span></li>
+        <li class="side"><span class="st">03b</span><span class="body"><span class="hop">旁支：Thinker → 工具呼叫</span><span class="tr"><i>非同步結果回到同一條時間線，不阻塞發聲</i></span></span></li>
+      </ul>
+      <p class="x-src">本站重繪，非原文圖；原文以文字敘述這三個節奏（原文圖表未納入本次快照）。02 的四個選項是原文列出的四種互動狀態判斷。</p>
+    </figure>
+
+    <p class="g-p">原文的示範：模型正講杭州演出，使用者插話想去北京，話茬停在半截，再開口已在問北京行程與預算。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">自投機解碼：同一顆 Thinker 兼草稿與核對</h2>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>路徑</th><th>做什麼</th><th>原文說法</th></tr></thead>
+        <tbody>
+          <tr><td data-l="路徑"><b>塊擴散（BD）</b></td><td data-l="工作">並行起草多個候選 Token</td><td data-l="原文">與自迴歸路徑共用模型主幹、輸出頭與音訊特徵</td></tr>
+          <tr><td data-l="路徑"><b>自迴歸（AR）</b></td><td data-l="工作">一次核對整段草稿</td><td data-l="原文">每段語音只需編碼一次</td></tr>
+          <tr><td data-l="路徑"><b>合計</b></td><td data-l="工作">每次前向 1 → 2.63 個 Token</td><td data-l="原文">同長度內容需執行的前向計算減少約 62%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文技術報告段落，非原文圖表。</p>
+
+    <p class="g-p">關鍵是不必另掛草稿小模型：單向混合線性注意力被擴充成塊內雙向線性注意力（BiKDA）。</p>
+    <p class="g-p">開 CUDA Graph 後，端到端 426.33 TPS，原文稱是最強基線 Step-Audio2-mini 的 5.21 倍。</p>
+    <p class="g-p">同一組測試裡 AAIndex 由 91.40 升到 94.30，Full-Duplex-Bench v3 的任務委派成功率由 50.0% 到 53.0%。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">排行榜上的位置與原文點出的短處</h2>
+
+    <div class="x-scroll">
+      <table class="x-tbl">
+        <thead><tr><th>模型</th><th>AAIndex</th><th>原文備註</th></tr></thead>
+        <tbody>
+          <tr><td data-l="模型"><b>LLaDA3.0-Live</b></td><td data-l="分數" class="n">94.3</td><td data-l="備註">開源；原文列 GitHub、Hugging Face、ModelScope 連結</td></tr>
+          <tr><td data-l="模型">GPT-Realtime</td><td data-l="分數" class="n">93.9</td><td data-l="備註">閉源，原文稱已被超越</td></tr>
+          <tr><td data-l="模型">GPT-Live</td><td data-l="分數" class="n">97.3</td><td data-l="備註">閉源，原文稱差距 3 分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="x-hint">→ 可橫向滑動</p>
+    <p class="x-src">本站整理原文轉述的 Artificial Analysis 排行榜；原文未標示排行榜日期與受測版本。</p>
+
+    <p class="g-p">分項中「識別附和」追平 GPT-Live，比同為開源的 NVIDIA PersonaPlex 高 9 分。</p>
+    <p class="g-p">模型備有 9 種方言、8 種情緒、11 種非語言表達；方言指令遵循 58.4%，原文稱是 GPT-Realtime-2 的兩倍多。</p>
+    <p class="g-p">訓練上，Thinker 走四階段預訓練（音訊對齊、450B 多模態、32K 長上下文、雙流自投機），再經 SFT、全雙工微調與大規模 RL。</p>
+    <p class="g-p">Talker 以 500 萬小時中英語音預訓練、100 小時高品質錄音精調音色，合成首幀音訊約 10 毫秒。</p>
+    <p class="g-p">示範把模型接上多模態智能代理 Agent-Venus：先把家人的檢查單與複診單上傳螞蟻阿福，醫院臨時改期後再讓模型補上新資訊。</p>
+    <p class="g-p">接著指揮它在電腦備忘錄寫行程，中途改口「改成具體時間」，就由後台代理補齊時間節點。</p>
+    <p class="g-p">短處也寫進原文：有海外開發者指多步驟任務仍吃力、只支援中英文；前台聽後台做仍是串聯，改口要等語音模型重新打包指令。</p>
+    <p class="g-p">團隊預告下一步 LLaDA-Dive：同一個 Thinker 既能聽聲音也能看畫面，做成端到端全雙工桌面智能代理。</p>
+  </section>
+
+  <section class="g-sec">
+    <h2 class="g-h2">帶走三件事</h2>
+    <div class="x-take">
+      <p><b>全雙工是決策問題。</b>每 400 毫秒新聲音進來就得重選一次。</p>
+      <p><b>自投機解碼省算力。</b>同一顆 Thinker 兼草稿與核對。</p>
+      <p><b>串聯仍是短處。</b>改口要重等指令，端到端等 LLaDA-Dive。</p>
+    </div>
+  </section>
+
+  <p class="g-note">導讀為本站編輯內容（AI 摘解自原文與館藏重點，非官方文件）；引述數據出自原文所引團隊與評測數字，圖表與小標為編輯整理（本站重繪，原文圖表未納入本次快照）。內容經對照原文的獨立事實審查後發布。</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p class="foot-src">AI 每日動態檔案 — 僅收錄官方第一手公告，導讀頁為編輯加值內容。</p>
+  <p class="foot-gen">館藏導讀 · 建置於 2027-01-02 (UTC+8)</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
